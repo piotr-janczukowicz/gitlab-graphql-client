@@ -1,0 +1,49 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.model;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.Assertions.entry;
+
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.Map;
+import org.jspecify.annotations.Nullable;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class GitLabConfigureDependencyScanningInputTest {
+
+    @Test
+    void constructor_shouldRefuseNull_whenProjectPathIsNull() {
+        final GitLabConfigureDependencyScanningInputBuilder builder =
+                GitLabConfigureDependencyScanningInputBuilder.builder(
+                                ModelCatalogFixtures.configureDependencyScanningInput())
+                        .projectPath(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectPath");
+    }
+
+    @Test
+    void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
+        final GitLabConfigureDependencyScanningInput input = GitLabConfigureDependencyScanningInputBuilder.builder()
+                .projectPath("x")
+                .build();
+
+        final Map<String, @Nullable Object> variable = input.toVariable();
+
+        assertThat(variable).containsExactly(entry("projectPath", "x"));
+    }
+
+    @Test
+    void toVariable_shouldContainEveryField_whenAllAreSet() {
+        final GitLabConfigureDependencyScanningInput input = GitLabConfigureDependencyScanningInputBuilder.builder()
+                .clientMutationId("x")
+                .projectPath("x")
+                .build();
+
+        final Map<String, @Nullable Object> variable = input.toVariable();
+
+        assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("projectPath", "x"));
+    }
+}

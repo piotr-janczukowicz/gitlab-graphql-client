@@ -1,0 +1,34 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.internal;
+
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCdSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceSettingsUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import java.util.List;
+import java.util.function.Function;
+import org.jspecify.annotations.Nullable;
+
+final class GitLabNamespaceSettingsUpdatePayloadSelectorImpl implements GitLabNamespaceSettingsUpdatePayloadSelector {
+
+    private final Cursor cursor;
+
+    GitLabNamespaceSettingsUpdatePayloadSelectorImpl(final Cursor cursor) {
+        this.cursor = cursor;
+    }
+
+    @Override
+    public <R extends @Nullable Object> R ciCdSettings(final Function<GitLabCiCdSettingsSelector, R> selection) {
+        return cursor.requiredObject(
+                "ciCdSettings", child -> selection.apply(new GitLabCiCdSettingsSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable String clientMutationId() {
+        return cursor.scalar("clientMutationId", LeafType.STRING);
+    }
+
+    @Override
+    public List<String> errors() {
+        return cursor.requiredScalarList("errors", LeafType.STRING);
+    }
+}

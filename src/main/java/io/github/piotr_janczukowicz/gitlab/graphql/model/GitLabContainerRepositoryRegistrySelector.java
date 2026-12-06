@@ -1,0 +1,51 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.model;
+
+import java.time.Instant;
+import org.jspecify.annotations.Nullable;
+
+public interface GitLabContainerRepositoryRegistrySelector {
+
+    @Nullable Boolean checksumMismatch();
+
+    String containerRepositoryId();
+
+    @Nullable Instant createdAt();
+
+    @Nullable String dataManagementDetailsPath();
+
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated(since = "17.10")
+    @Nullable Boolean forceToRedownload();
+
+    String id();
+
+    @Nullable String lastSyncFailure();
+
+    @Nullable Instant lastSyncedAt();
+
+    @Nullable Boolean missingOnPrimary();
+
+    @Nullable Integer modelRecordId();
+
+    @Nullable Instant retryAt();
+
+    @Nullable Integer retryCount();
+
+    @Nullable GitLabRegistryState state();
+
+    @Nullable String verificationChecksum();
+
+    @Nullable String verificationChecksumMismatched();
+
+    @Nullable String verificationFailure();
+
+    @Nullable Instant verificationRetryAt();
+
+    @Nullable Integer verificationRetryCount();
+
+    @Nullable Instant verificationStartedAt();
+
+    @Nullable GitLabVerificationStateEnum verificationState();
+
+    @Nullable Instant verifiedAt();
+}

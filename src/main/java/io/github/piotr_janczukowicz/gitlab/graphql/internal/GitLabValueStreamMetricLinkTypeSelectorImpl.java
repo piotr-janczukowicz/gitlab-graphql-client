@@ -1,0 +1,35 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.internal;
+
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamMetricLinkTypeSelector;
+import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import org.jspecify.annotations.Nullable;
+
+final class GitLabValueStreamMetricLinkTypeSelectorImpl implements GitLabValueStreamMetricLinkTypeSelector {
+
+    private final Cursor cursor;
+
+    GitLabValueStreamMetricLinkTypeSelectorImpl(final Cursor cursor) {
+        this.cursor = cursor;
+    }
+
+    @Override
+    public @Nullable Boolean docsLink() {
+        return cursor.scalar("docsLink", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public String label() {
+        return cursor.requiredScalar("label", LeafType.STRING);
+    }
+
+    @Override
+    public String name() {
+        return cursor.requiredScalar("name", LeafType.STRING);
+    }
+
+    @Override
+    public String url() {
+        return cursor.requiredScalar("url", LeafType.STRING);
+    }
+}

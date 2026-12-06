@@ -1,0 +1,22 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.model;
+
+import java.time.Instant;
+import java.util.function.Function;
+import org.jspecify.annotations.Nullable;
+
+public interface GitLabWorkItemTimelogSelector {
+
+    String id();
+
+    <R extends @Nullable Object> @Nullable R note(Function<GitLabNoteSelector, R> selection);
+
+    @Nullable Instant spentAt();
+
+    @Nullable String summary();
+
+    int timeSpent();
+
+    <R extends @Nullable Object> R user(Function<GitLabUserCoreSelector, R> selection);
+
+    <R extends @Nullable Object> R userPermissions(Function<GitLabTimelogPermissionsSelector, R> selection);
+}
