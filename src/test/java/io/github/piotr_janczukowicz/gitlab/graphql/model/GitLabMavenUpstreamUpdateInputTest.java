@@ -1,0 +1,81 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.model;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.Assertions.entry;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
+
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.Map;
+import org.jspecify.annotations.Nullable;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class GitLabMavenUpstreamUpdateInputTest {
+
+    @Test
+    void constructor_shouldRefuseNull_whenIdIsNull() {
+        final GitLabMavenUpstreamUpdateInputBuilder builder = GitLabMavenUpstreamUpdateInputBuilder.builder(
+                        ModelCatalogFixtures.mavenUpstreamUpdateInput())
+                .id(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("id");
+    }
+
+    @Test
+    void toString_shouldMaskTheValue_whenPasswordIsACredential() {
+        final GitLabMavenUpstreamUpdateInput value = GitLabMavenUpstreamUpdateInputBuilder.builder(
+                        ModelCatalogFixtures.mavenUpstreamUpdateInput())
+                .password("s3cr3t-pr0be")
+                .build();
+
+        final String text = value.toString();
+
+        assertSoftly(softly -> {
+            softly.assertThat(text).contains("password=<redacted>");
+            softly.assertThat(text).doesNotContain("s3cr3t-pr0be");
+            softly.assertThat(value.password()).isEqualTo("s3cr3t-pr0be");
+        });
+    }
+
+    @Test
+    void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
+        final GitLabMavenUpstreamUpdateInput input =
+                GitLabMavenUpstreamUpdateInputBuilder.builder().id("x").build();
+
+        final Map<String, @Nullable Object> variable = input.toVariable();
+
+        assertThat(variable).containsExactly(entry("id", "x"));
+    }
+
+    @Test
+    void toVariable_shouldContainEveryField_whenAllAreSet() {
+        final GitLabMavenUpstreamUpdateInput input = GitLabMavenUpstreamUpdateInputBuilder.builder()
+                .clientMutationId("x")
+                .id("x")
+                .name("x")
+                .description("x")
+                .url("x")
+                .cacheValidityHours(1)
+                .metadataCacheValidityHours(1)
+                .username("x")
+                .password("x")
+                .build();
+
+        final Map<String, @Nullable Object> variable = input.toVariable();
+
+        assertThat(variable)
+                .containsExactly(
+                        entry("clientMutationId", "x"),
+                        entry("id", "x"),
+                        entry("name", "x"),
+                        entry("description", "x"),
+                        entry("url", "x"),
+                        entry("cacheValidityHours", 1),
+                        entry("metadataCacheValidityHours", 1),
+                        entry("username", "x"),
+                        entry("password", "x"));
+    }
+}

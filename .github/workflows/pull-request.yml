@@ -1,0 +1,21 @@
+name: Pull request
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    permissions:
+      contents: read
+      security-events: write
+    uses: piotr-janczukowicz/common-parent/.github/workflows/reusable-pull-request.yml@14c30bdbfc282949b52964c0c65a28a6be6372db # v19
+    secrets: inherit

@@ -1,0 +1,41 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.internal;
+
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariableType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScheduleVariableSelector;
+import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import org.jspecify.annotations.Nullable;
+
+final class GitLabPipelineScheduleVariableSelectorImpl implements GitLabPipelineScheduleVariableSelector {
+
+    private final Cursor cursor;
+
+    GitLabPipelineScheduleVariableSelectorImpl(final Cursor cursor) {
+        this.cursor = cursor;
+    }
+
+    @Override
+    public String id() {
+        return cursor.requiredScalar("id", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String key() {
+        return cursor.scalar("key", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable Boolean raw() {
+        return cursor.scalar("raw", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable String value() {
+        return cursor.scalar("value", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable GitLabCiVariableType variableType() {
+        return cursor.scalar("variableType", LeafType.ofEnum(GitLabCiVariableType::of, GitLabCiVariableType.ENV_VAR));
+    }
+}

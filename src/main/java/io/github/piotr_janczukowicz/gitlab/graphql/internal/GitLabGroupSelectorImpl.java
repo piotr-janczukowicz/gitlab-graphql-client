@@ -1,0 +1,4697 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.internal;
+
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
+
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAccessLevelEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAccessLevelSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAchievementSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAddOnUserSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiAgentIdentitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiAgentIdentityStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogGroupItemEnabledBy;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiDomainSettingType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiExternalAgentType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceAgentClass;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsTimeframe;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNegatedFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiNamespaceSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageDataSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUserMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUserMetricsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAmazonS3ConfigurationTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerGroupStatusTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnthropicComplianceIntegrationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAssigneeWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAutocompletedUserSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCdSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiGroupEnvironmentScopeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiGroupVariableSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiPipelineSources;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerCloudProvider;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerCloudProvisioningSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerMembershipFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerUpgradeStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariableSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCodeCoverageActivitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworkCoverageDetailSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworkCoverageSummarySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworkFilters;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworkSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworkSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworksNeedingAttentionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentVersionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContactSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContactStateCountsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerRegistrySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerRepositorySort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerUpstreamSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContributionAnalyticsContributionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomAttributeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomEmojiSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomFieldSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomFieldType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomerRelationsContactSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomerRelationsContactState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomerRelationsOrganizationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomerRelationsOrganizationState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashboardCategory;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashboardSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashboardVisualizationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyAggregationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallActivitySummarySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallRuleActivitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyLocationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyBlobSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyImageTtlGroupPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyManifestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxySettingSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencySort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraPerformanceScoreCountSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraProjectFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSessionArtifactNegatedFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSessionArtifactSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicBoardSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEventDestinationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGoogleCloudLoggingConfigurationTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAchievementsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAchievementsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAddOnEligibleUsersFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAddOnEligibleUsersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiAgentIdentitiesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiAgentIdentitiesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiCatalogItemsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiCatalogItemsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiDomainSettingsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiDomainSettingsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiGovernanceMetricsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiGovernanceMetricsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiGovernanceSessionsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiGovernanceSessionsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiGovernanceToolCallsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiGovernanceToolCallsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiMetricsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiMetricsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiUserMetricsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAiUserMetricsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupApprovalPoliciesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupApprovalPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAuditEventStreamingDestinationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAutocompleteUsersFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAutocompleteUsersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAvailableSecurityScanProfilesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupAvailableSecurityScanProfilesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupBillableMembersCountFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupBillableMembersCountFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupBoardsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupBoardsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCiQueueingHistoryFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCiQueueingHistoryFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCiVariablesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCiVariablesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupClusterAgentsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupClusterAgentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupComplianceFrameworksFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupComplianceFrameworksFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupComponentsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupComponentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupContactStateCountsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupContactStateCountsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupContactsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupContactsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupContainerRepositoriesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupContainerRepositoriesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCustomEmojiFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCustomEmojiFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCustomFieldsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCustomFieldsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCustomizableDashboardVisualizationsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCustomizableDashboardVisualizationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCustomizableDashboardsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupCustomizableDashboardsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDataTransferFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDataTransferFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDataTransferSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependenciesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependenciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyAggregationsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyAggregationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyFirewallActivitySummaryFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyFirewallActivitySummaryFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyFirewallRuleActivityFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyFirewallRuleActivityFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyLocationsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyLocationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDescendantGroupsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDescendantGroupsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDoraPerformanceScoreCountsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDoraPerformanceScoreCountsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDoraSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDuoWorkflowSessionArtifactsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDuoWorkflowSessionArtifactsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEnvironmentScopesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEnvironmentScopesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGroupMembersFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGroupMembersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupHookSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupImportSourceUsersFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupImportSourceUsersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupIssuesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupIssuesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupIterationCadencesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupIterationCadencesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupIterationsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupIterationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupLabelsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupLabelsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberRelation;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberRolesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberRolesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestViolationsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestViolationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMilestonesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMilestonesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupOrganizationStateCountsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupOrganizationStateCountsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupOrganizationsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupOrganizationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPackagesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPackagesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPagesDeploymentsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPagesDeploymentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPermissionsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPipelineAnalyticsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPipelineAnalyticsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPipelineExecutionPoliciesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPipelineExecutionPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPipelineExecutionSchedulePoliciesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupPipelineExecutionSchedulePoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectComplianceRequirementsStatusFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectComplianceRequirementsStatusFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectComplianceStandardsAdherenceFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectComplianceStandardsAdherenceFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectComplianceViolationsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectComplianceViolationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectRequirementComplianceStatusInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupProjectsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupReleaseSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupReleasesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupReleasesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupRunnersFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupRunnersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSavedRepliesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSavedRepliesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSavedReplySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSavedViewsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSavedViewsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupScanExecutionPoliciesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupScanExecutionPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupScanResultPoliciesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupScanResultPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSecurityMetricsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSecurityMetricsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSecurityPoliciesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSecurityPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSecurityPolicyProjectSuggestionsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSecurityPolicyProjectSuggestionsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSharedGroupsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSharedGroupsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSharedProjectsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSharedProjectsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStandardRoleFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStandardRoleFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStandardRolesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStandardRolesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStatsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStatusesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStatusesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTimelogsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTimelogsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTriageAndRemediationCoverageCountersFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTriageAndRemediationCoverageCountersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupValueStreamAnalyticsFlowMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupValueStreamsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupValueStreamsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVirtualRegistriesContainerUpstreamsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVirtualRegistriesContainerUpstreamsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVirtualRegistriesPackagesMavenUpstreamsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVirtualRegistriesPackagesMavenUpstreamsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVulnerabilitiesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVulnerabilitiesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVulnerabilityGradesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVulnerabilityGradesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVulnerabilityManagementPoliciesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVulnerabilityManagementPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVulnerabilitySeveritiesCountFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVulnerabilitySeveritiesCountFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWikiPagesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWikiPagesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemDescriptionTemplatesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemDescriptionTemplatesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemStateCountsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemStateCountsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemTypesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemTypesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsWidgetsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsWidgetsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatusFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHierarchyFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabImportSourceUserSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabImportSourceUserStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssuableSearchableField;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssuableState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationCadenceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationSearchableField;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLabelSearchFieldList;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLabelSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLicensedFeature;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLicensedFeatureAvailabilitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMarkdownPathsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMavenRegistrySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMavenUpstreamSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberApprovalSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberRoleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberRolesOrderBy;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestReviewState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestsResolverNegatedParams;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneStateEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceAvailableFeaturesSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceClusterAgentFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceMetadataSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespacePlanSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceProjectSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceProjectStatisticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceSidebarSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespacesLinkPathsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNegatedEpicFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNegatedIssueFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNegatedWorkItemFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitNamespaceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationStateCountsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageGroupSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageManager;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPagesDeploymentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPendingMemberInterfaceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineAnalyticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionSchedulePolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyViolations;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPreviewBillableUserChangeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusOrderBy;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceViolationFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceViolationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueueingDelayHistorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReachabilityType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReleaseSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReleaseTagWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementControlCoverageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementCoverageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementLegacyFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReviewerWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRootStorageStatisticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSbomSourceType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanExecutionPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanProfileTriggerType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanProfileTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanResultPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecretsManagerEntitlementSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityCategorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPostureCountersSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefScope;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSharedRunnersSetting;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSortDirectionEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSourceUserSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabStandardRoleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionHistorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsAddOnType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserRole;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTargetedMessageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeTrackingTimelogCategorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeframe;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelogSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelogSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationCoverageCountersSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationTriggerFlowStatusSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedEpicFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedIssueFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedMergeRequestFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedWorkItemFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamAnalyticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamDashboardCountSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamDashboardMetric;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVerificationStatusFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVirtualRegistriesSettingSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVirtualRegistryCleanupPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitiesCountByDaySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityAuthenticationFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityAuthorizationFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDismissalReason;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDueDateWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityFindingTokenStatusState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityGrade;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityNamespaceStatisticTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwasp2021Top10;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwasp2025Top10;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwaspTop10;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityReportType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityScannerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySecurityBoundaryFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySensitiveDataFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySeveritiesCountSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySeverity;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerableProjectsByGradeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWeightWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWikiPageFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWikiPageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWikiPageSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemDescriptionTemplateSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemLifecycleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemMoveTargetSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemParentWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemRelativeDateFiltersInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSavedViewTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemStateCountsTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemStatusSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetCustomFieldFilterInputType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetStatusFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemsSavedViewsSort;
+import io.github.piotr_janczukowicz.graphql.Connection;
+import io.github.piotr_janczukowicz.graphql.Paging;
+import io.github.piotr_janczukowicz.graphql.internal.Argument;
+import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import java.math.BigInteger;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.function.Function;
+import org.jspecify.annotations.Nullable;
+
+final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
+
+    private static final String TYPE_INT_NON_NULL = "Int!";
+    private static final String TYPE_STRING = "String";
+    private static final String TYPE_USER_ID = "UserID";
+    private static final String TYPE_AI_GOVERNANCE_AGENT_CLASS = "AiGovernanceAgentClass";
+    private static final String TYPE_TIME = "Time";
+    private static final String TYPE_DATE = "Date";
+    private static final String TYPE_SECURITY_POLICY_RELATION_TYPE = "SecurityPolicyRelationType";
+    private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_STRING_NON_NULL = "String!";
+    private static final String TYPE_ISO_8601_DATE_NON_NULL = "ISO8601Date!";
+    private static final String TYPE_STRING_NON_NULL_LIST = "[String!]";
+    private static final String TYPE_POLICY_VIOLATIONS_NON_NULL_LIST = "[PolicyViolations!]";
+    private static final String TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST =
+            "[SecurityProjectTrackedContextID!]";
+    private static final String TYPE_SECURITY_TRACKED_REF_SCOPE = "SecurityTrackedRefScope";
+    private static final String TYPE_INT = "Int";
+    private static final String TYPE_ID_NON_NULL_LIST = "[ID!]";
+    private static final String TYPE_TIMEFRAME = "Timeframe";
+    private static final String TYPE_ISSUABLE_SEARCHABLE_FIELD_NON_NULL_LIST = "[IssuableSearchableField!]";
+    private static final String TYPE_ID = "ID";
+    private static final String TYPE_SUBSCRIPTION_STATUS = "SubscriptionStatus";
+    private static final String TYPE_WORK_ITEM_WIDGET_CUSTOM_FIELD_FILTER_NON_NULL_LIST =
+            "[WorkItemWidgetCustomFieldFilterInputType!]";
+    private static final String TYPE_ASSIGNEE_WILDCARD_ID = "AssigneeWildcardId";
+    private static final String TYPE_STRING_LIST = "[String]";
+    private static final String TYPE_MILESTONE_WILDCARD_ID = "MilestoneWildcardId";
+    private static final String TYPE_ISSUE_TYPE_NON_NULL_LIST = "[IssueType!]";
+    private static final String TYPE_WORK_ITEMS_TYPE_ID_NON_NULL_LIST = "[WorkItemsTypeID!]";
+    private static final String TYPE_ID_LIST = "[ID]";
+    private static final String TYPE_ITERATION_WILDCARD_ID = "IterationWildcardId";
+    private static final String TYPE_ITERATIONS_CADENCE_ID_NON_NULL_LIST = "[IterationsCadenceID!]";
+    private static final String TYPE_WEIGHT_WILDCARD_ID = "WeightWildcardId";
+    private static final String TYPE_HEALTH_STATUS_FILTER = "HealthStatusFilter";
+    private static final String TYPE_WORK_ITEM_WIDGET_STATUS_FILTER_INPUT = "WorkItemWidgetStatusFilterInput";
+    private static final String TYPE_ISSUABLE_STATE = "IssuableState";
+    private static final String TYPE_VULNERABILITY_REPORT_TYPE_NON_NULL_LIST = "[VulnerabilityReportType!]";
+    private static final String TYPE_ATTRIBUTE_FILTER_INPUT_NON_NULL_LIST = "[AttributeFilterInput!]";
+    private static final String TYPE_WORK_ITEM_ID_NON_NULL_LIST = "[WorkItemID!]";
+    private static final String PARAM_PAGING = "paging";
+    private static final String PARAM_FILTER = "filter";
+    private static final String FIRST = "first";
+    private static final String AFTER = "after";
+    private static final String PARAM_IDS = "ids";
+    private static final String SORT = "sort";
+    private static final String PARAM_SEARCH = "search";
+    private static final String STATUS = "status";
+    private static final String PARAM_TIMEFRAME = "timeframe";
+    private static final String AGENT_CLASS = "agentClass";
+    private static final String PARAM_ID = "id";
+    private static final String NOT = "not";
+    private static final String PARAM_START_DATE = "startDate";
+    private static final String PARAM_END_DATE = "endDate";
+    private static final String RELATIONSHIP = "relationship";
+    private static final String INCLUDE_UNSCOPED = "includeUnscoped";
+    private static final String DEDUPLICATE_POLICIES = "deduplicatePolicies";
+    private static final String PARAM_ARCHIVED = "archived";
+    private static final String TYPE = "type";
+    private static final String PARAM_COMPONENT_VERSIONS = "componentVersions";
+    private static final String PARAM_NAME = "name";
+    private static final String STATE = "state";
+    private static final String PARAM_FROM = "from";
+    private static final String PARAM_TO = "to";
+    private static final String INCLUDE_ANCESTOR_GROUPS = "includeAncestorGroups";
+    private static final String PARAM_CUSTOM_FIELD = "customField";
+    private static final String ACTIVE = "active";
+    private static final String POLICY_VIOLATIONS = "policyViolations";
+    private static final String TRACKED_REF_IDS = "trackedRefIds";
+    private static final String TRACKED_REFS_SCOPE = "trackedRefsScope";
+    private static final String MALWARE = "malware";
+    private static final String IN = "in";
+    private static final String PARAM_IID = "iid";
+    private static final String IIDS = "iids";
+    private static final String AUTHOR_USERNAME = "authorUsername";
+    private static final String LABEL_NAME = "labelName";
+    private static final String MILESTONE_TITLE = "milestoneTitle";
+    private static final String INCLUDE_DESCENDANT_GROUPS = "includeDescendantGroups";
+    private static final String CONFIDENTIAL = "confidential";
+    private static final String MY_REACTION_EMOJI = "myReactionEmoji";
+    private static final String SUBSCRIBED = "subscribed";
+    private static final String CREATED_AFTER = "createdAfter";
+    private static final String CREATED_BEFORE = "createdBefore";
+    private static final String UPDATED_AFTER = "updatedAfter";
+    private static final String UPDATED_BEFORE = "updatedBefore";
+    private static final String OR = "or";
+    private static final String ASSIGNEE_USERNAMES = "assigneeUsernames";
+    private static final String ASSIGNEE_WILDCARD_ID = "assigneeWildcardId";
+    private static final String CLOSED_AFTER = "closedAfter";
+    private static final String CLOSED_BEFORE = "closedBefore";
+    private static final String CRM_CONTACT_ID = "crmContactId";
+    private static final String CRM_ORGANIZATION_ID = "crmOrganizationId";
+    private static final String DUE_AFTER = "dueAfter";
+    private static final String DUE_BEFORE = "dueBefore";
+    private static final String MILESTONE_WILDCARD_ID = "milestoneWildcardId";
+    private static final String TYPES = "types";
+    private static final String WORK_ITEM_TYPE_IDS = "workItemTypeIds";
+    private static final String ITERATION_ID = "iterationId";
+    private static final String ITERATION_WILDCARD_ID = "iterationWildcardId";
+    private static final String ITERATION_CADENCE_ID = "iterationCadenceId";
+    private static final String WEIGHT = "weight";
+    private static final String WEIGHT_WILDCARD_ID = "weightWildcardId";
+    private static final String HEALTH_STATUS_FILTER = "healthStatusFilter";
+    private static final String INCLUDE_SUBGROUPS = "includeSubgroups";
+    private static final String INCLUDE_ARCHIVED = "includeArchived";
+    private static final String PARAM_TITLE = "title";
+    private static final String INCLUDE_ANCESTORS = "includeAncestors";
+    private static final String INCLUDE_DESCENDANTS = "includeDescendants";
+    private static final String FILTERS = "filters";
+    private static final String RELEASE_TAG = "releaseTag";
+    private static final String PROJECT_ID = "projectId";
+    private static final String REPORT_TYPE = "reportType";
+    private static final String SECURITY_ATTRIBUTES_FILTERS = "securityAttributesFilters";
+
+    private final Cursor cursor;
+
+    GitLabGroupSelectorImpl(final Cursor cursor) {
+        this.cursor = cursor;
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> achievements(
+            final Paging paging,
+            final GitLabGroupAchievementsFilter filter,
+            final Function<GitLabAchievementSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "achievements",
+                child -> selection.apply(new GitLabAchievementSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_IDS, "[AchievementsAchievementID!]", filter.ids()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> achievements(
+            final Paging paging, final Function<GitLabAchievementSelector, R> selection) {
+        return achievements(
+                paging, GitLabGroupAchievementsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable String achievementsPath() {
+        return cursor.scalar("achievementsPath", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable Double actualRepositorySizeLimit() {
+        return cursor.scalar("actualRepositorySizeLimit", LeafType.FLOAT);
+    }
+
+    @Override
+    public @Nullable Double actualSizeLimit() {
+        return cursor.scalar("actualSizeLimit", LeafType.FLOAT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> addOnEligibleUsers(
+            final GitLabSubscriptionsAddOnType addOnType,
+            final List<String> addOnPurchaseIds,
+            final Paging paging,
+            final GitLabGroupAddOnEligibleUsersFilter filter,
+            final Function<GitLabAddOnUserSelector, R> selection) {
+        requireNonNull(addOnType, "addOnType");
+        requireNonNull(addOnPurchaseIds, "addOnPurchaseIds");
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "addOnEligibleUsers",
+                child -> selection.apply(new GitLabAddOnUserSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "GitlabSubscriptionsUserSort", filter.sort(), GitLabSubscriptionsUserSort::value),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        "addOnType", "GitlabSubscriptionsAddOnType!", addOnType, GitLabSubscriptionsAddOnType::value),
+                Argument.of("addOnPurchaseIds", "[GitlabSubscriptionsAddOnPurchaseID!]!", addOnPurchaseIds),
+                Argument.of("filterByAssignedSeat", TYPE_STRING, filter.filterByAssignedSeat()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> addOnEligibleUsers(
+            final GitLabSubscriptionsAddOnType addOnType,
+            final List<String> addOnPurchaseIds,
+            final Paging paging,
+            final Function<GitLabAddOnUserSelector, R> selection) {
+        return addOnEligibleUsers(
+                addOnType,
+                addOnPurchaseIds,
+                paging,
+                GitLabGroupAddOnEligibleUsersFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
+    public @Nullable Double additionalPurchasedStorageSize() {
+        return cursor.scalar("additionalPurchasedStorageSize", LeafType.FLOAT);
+    }
+
+    @Override
+    public @Nullable String adminEditPath() {
+        return cursor.scalar("adminEditPath", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String adminShowPath() {
+        return cursor.scalar("adminShowPath", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiAgentIdentities(
+            final Paging paging,
+            final GitLabGroupAiAgentIdentitiesFilter filter,
+            final Function<GitLabAiAgentIdentitySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "aiAgentIdentities",
+                child -> selection.apply(new GitLabAiAgentIdentitySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        "agentTypes", "[AiExternalAgentType!]", filter.agentTypes(), GitLabAiExternalAgentType::value),
+                Argument.of("userId", TYPE_USER_ID, filter.userId()),
+                Argument.of(STATUS, "AiAgentIdentityStatus", filter.status(), GitLabAiAgentIdentityStatus::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiAgentIdentities(
+            final Paging paging, final Function<GitLabAiAgentIdentitySelector, R> selection) {
+        return aiAgentIdentities(
+                paging, GitLabGroupAiAgentIdentitiesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Boolean aiAuditEventsStorageEnabled() {
+        return cursor.scalar("aiAuditEventsStorageEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiCatalogItems(
+            final Paging paging,
+            final GitLabGroupAiCatalogItemsFilter filter,
+            final Function<GitLabAiCatalogItemSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.requiredPage(
+                "aiCatalogItems",
+                child -> selection.apply(new GitLabAiCatalogItemSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("itemTypes", "[AiCatalogItemType!]", filter.itemTypes(), GitLabAiCatalogItemType::value),
+                Argument.of(
+                        "enabledBy",
+                        "[AiCatalogGroupItemEnabledBy!]",
+                        filter.enabledBy(),
+                        GitLabAiCatalogGroupItemEnabledBy::value),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(SORT, "AiCatalogItemsSort", filter.sort(), GitLabAiCatalogItemsSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiCatalogItems(
+            final Paging paging, final Function<GitLabAiCatalogItemSelector, R> selection) {
+        return aiCatalogItems(
+                paging, GitLabGroupAiCatalogItemsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public Connection<String> aiDomainSettings(
+            final GitLabAiDomainSettingType domainSettingType,
+            final Paging paging,
+            final GitLabGroupAiDomainSettingsFilter filter) {
+        requireNonNull(domainSettingType, "domainSettingType");
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.scalarPage(
+                "aiDomainSettings",
+                LeafType.STRING,
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        "domainSettingType",
+                        "AiDomainSettingType!",
+                        domainSettingType,
+                        GitLabAiDomainSettingType::value),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()));
+    }
+
+    @Override
+    public Connection<String> aiDomainSettings(final GitLabAiDomainSettingType domainSettingType, final Paging paging) {
+        return aiDomainSettings(
+                domainSettingType,
+                paging,
+                GitLabGroupAiDomainSettingsFilterBuilder.builder().build());
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiGovernanceMetrics(
+            final GitLabGroupAiGovernanceMetricsFilter filter,
+            final Function<GitLabAiGovernanceMetricsSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "aiGovernanceMetrics",
+                child -> selection.apply(new GitLabAiGovernanceMetricsSelectorImpl(child)),
+                Argument.of(
+                        PARAM_TIMEFRAME,
+                        "AiGovernanceMetricsTimeframe",
+                        filter.timeframe(),
+                        GitLabAiGovernanceMetricsTimeframe::value),
+                Argument.of(
+                        AGENT_CLASS,
+                        TYPE_AI_GOVERNANCE_AGENT_CLASS,
+                        filter.agentClass(),
+                        GitLabAiGovernanceAgentClass::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiGovernanceMetrics(
+            final Function<GitLabAiGovernanceMetricsSelector, R> selection) {
+        return aiGovernanceMetrics(
+                GitLabGroupAiGovernanceMetricsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiGovernanceSessions(
+            final Paging paging,
+            final GitLabGroupAiGovernanceSessionsFilter filter,
+            final Function<GitLabAiGovernanceSessionSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "aiGovernanceSessions",
+                child -> selection.apply(new GitLabAiGovernanceSessionSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_ID, "AiGovernanceSessionID", filter.id()),
+                Argument.of("flowType", TYPE_STRING, filter.flowType()),
+                Argument.of(
+                        AGENT_CLASS,
+                        TYPE_AI_GOVERNANCE_AGENT_CLASS,
+                        filter.agentClass(),
+                        GitLabAiGovernanceAgentClass::value),
+                Argument.of("agentType", TYPE_STRING, filter.agentType()),
+                Argument.of("sessionStartedAfter", TYPE_TIME, filter.sessionStartedAfter()),
+                Argument.of("sessionStartedBefore", TYPE_TIME, filter.sessionStartedBefore()),
+                Argument.of("triggeredByUserId", TYPE_USER_ID, filter.triggeredByUserId()),
+                Argument.of(
+                        NOT,
+                        "AiGovernanceSessionNegatedFilterInput",
+                        filter.not(),
+                        GitLabAiGovernanceSessionNegatedFilterInput::toVariable),
+                Argument.of("projectPath", TYPE_STRING, filter.projectPath()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiGovernanceSessions(
+            final Paging paging, final Function<GitLabAiGovernanceSessionSelector, R> selection) {
+        return aiGovernanceSessions(
+                paging, GitLabGroupAiGovernanceSessionsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiGovernanceToolCalls(
+            final GitLabGroupAiGovernanceToolCallsFilter filter,
+            final Function<GitLabAiGovernanceToolCallsReportSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "aiGovernanceToolCalls",
+                child -> selection.apply(new GitLabAiGovernanceToolCallsReportSelectorImpl(child)),
+                Argument.of(
+                        PARAM_TIMEFRAME,
+                        "AiGovernanceMetricsTimeframe",
+                        filter.timeframe(),
+                        GitLabAiGovernanceMetricsTimeframe::value),
+                Argument.of(
+                        AGENT_CLASS,
+                        TYPE_AI_GOVERNANCE_AGENT_CLASS,
+                        filter.agentClass(),
+                        GitLabAiGovernanceAgentClass::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiGovernanceToolCalls(
+            final Function<GitLabAiGovernanceToolCallsReportSelector, R> selection) {
+        return aiGovernanceToolCalls(
+                GitLabGroupAiGovernanceToolCallsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiMetrics(
+            final GitLabGroupAiMetricsFilter filter, final Function<GitLabAiMetricsSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "aiMetrics",
+                child -> selection.apply(new GitLabAiMetricsSelectorImpl(child)),
+                Argument.of(PARAM_START_DATE, TYPE_DATE, filter.startDate()),
+                Argument.of(PARAM_END_DATE, TYPE_DATE, filter.endDate()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiMetrics(final Function<GitLabAiMetricsSelector, R> selection) {
+        return aiMetrics(GitLabGroupAiMetricsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiSettings(
+            final Function<GitLabAiNamespaceSettingsSelector, R> selection) {
+        return cursor.object("aiSettings", child -> selection.apply(new GitLabAiNamespaceSettingsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiUsageData(
+            final Function<GitLabAiUsageDataSelector, R> selection) {
+        return cursor.object("aiUsageData", child -> selection.apply(new GitLabAiUsageDataSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiUserMetrics(
+            final Paging paging,
+            final GitLabGroupAiUserMetricsFilter filter,
+            final Function<GitLabAiUserMetricsSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "aiUserMetrics",
+                child -> selection.apply(new GitLabAiUserMetricsSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_START_DATE, TYPE_DATE, filter.startDate()),
+                Argument.of(PARAM_END_DATE, TYPE_DATE, filter.endDate()),
+                Argument.of(SORT, "AiUserMetricsSort", filter.sort(), GitLabAiUserMetricsSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiUserMetrics(
+            final Paging paging, final Function<GitLabAiUserMetricsSelector, R> selection) {
+        return aiUserMetrics(
+                paging, GitLabGroupAiUserMetricsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public boolean allowStaleRunnerPruning() {
+        return cursor.requiredScalar("allowStaleRunnerPruning", LeafType.BOOLEAN);
+    }
+
+    @Deprecated(since = "18.10")
+    @Override
+    public <R extends @Nullable Object> Connection<R> amazonS3Configurations(
+            final Paging paging, final Function<GitLabAmazonS3ConfigurationTypeSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "amazonS3Configurations",
+                child -> selection.apply(new GitLabAmazonS3ConfigurationTypeSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R analytics(final Function<GitLabAnalyticsSelector, R> selection) {
+        return cursor.object("analytics", child -> selection.apply(new GitLabAnalyticsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> analyzerStatuses(
+            final Function<GitLabAnalyzerGroupStatusTypeSelector, R> selection) {
+        return cursor.list(
+                "analyzerStatuses", child -> selection.apply(new GitLabAnalyzerGroupStatusTypeSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R anthropicComplianceIntegration(
+            final Function<GitLabAnthropicComplianceIntegrationSelector, R> selection) {
+        return cursor.object(
+                "anthropicComplianceIntegration",
+                child -> selection.apply(new GitLabAnthropicComplianceIntegrationSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> approvalPolicies(
+            final Paging paging,
+            final GitLabGroupApprovalPoliciesFilter filter,
+            final Function<GitLabApprovalPolicySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "approvalPolicies",
+                child -> selection.apply(new GitLabApprovalPolicySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        RELATIONSHIP,
+                        TYPE_SECURITY_POLICY_RELATION_TYPE,
+                        filter.relationship(),
+                        GitLabSecurityPolicyRelationType::value),
+                Argument.of(INCLUDE_UNSCOPED, TYPE_BOOLEAN, filter.includeUnscoped()),
+                Argument.of(DEDUPLICATE_POLICIES, TYPE_BOOLEAN, filter.deduplicatePolicies()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> approvalPolicies(
+            final Paging paging, final Function<GitLabApprovalPolicySelector, R> selection) {
+        return approvalPolicies(
+                paging, GitLabGroupApprovalPoliciesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Boolean archived() {
+        return cursor.scalar(PARAM_ARCHIVED, LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean autoDevopsEnabled() {
+        return cursor.scalar("autoDevopsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> autocompleteUsers(
+            final GitLabGroupAutocompleteUsersFilter filter,
+            final Function<GitLabAutocompletedUserSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.list(
+                "autocompleteUsers",
+                child -> selection.apply(new GitLabAutocompletedUserSelectorImpl(child)),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> autocompleteUsers(
+            final Function<GitLabAutocompletedUserSelector, R> selection) {
+        return autocompleteUsers(
+                GitLabGroupAutocompleteUsersFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> R availableFeatures(
+            final Function<GitLabNamespaceAvailableFeaturesSelector, R> selection) {
+        return cursor.requiredObject(
+                "availableFeatures", child -> selection.apply(new GitLabNamespaceAvailableFeaturesSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> availableSecurityScanProfiles(
+            final GitLabGroupAvailableSecurityScanProfilesFilter filter,
+            final Function<GitLabScanProfileTypeSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.list(
+                "availableSecurityScanProfiles",
+                child -> selection.apply(new GitLabScanProfileTypeSelectorImpl(child)),
+                Argument.of(TYPE, "SecurityScanProfileType", filter.type(), GitLabSecurityScanProfileType::value),
+                Argument.of("gitlabRecommended", TYPE_BOOLEAN, filter.gitlabRecommended()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> availableSecurityScanProfiles(
+            final Function<GitLabScanProfileTypeSelector, R> selection) {
+        return availableSecurityScanProfiles(
+                GitLabGroupAvailableSecurityScanProfilesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable String avatarUrl() {
+        return cursor.scalar("avatarUrl", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable Integer billableMembersCount(final GitLabGroupBillableMembersCountFilter filter) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.scalar(
+                "billableMembersCount",
+                LeafType.INT,
+                Argument.of("requestedHostedPlan", TYPE_STRING, filter.requestedHostedPlan()));
+    }
+
+    @Override
+    public @Nullable Integer billableMembersCount() {
+        return billableMembersCount(
+                GitLabGroupBillableMembersCountFilterBuilder.builder().build());
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R board(
+            final String id, final Function<GitLabBoardSelector, R> selection) {
+        requireNonNull(id, PARAM_ID);
+        return cursor.object(
+                "board",
+                child -> selection.apply(new GitLabBoardSelectorImpl(child)),
+                Argument.of(PARAM_ID, "BoardID!", id));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> boards(
+            final Paging paging,
+            final GitLabGroupBoardsFilter filter,
+            final Function<GitLabBoardSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "boards",
+                child -> selection.apply(new GitLabBoardSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_ID, "BoardID", filter.id()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> boards(
+            final Paging paging, final Function<GitLabBoardSelector, R> selection) {
+        return boards(paging, GitLabGroupBoardsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Boolean builtInProjectTemplatesEnabled() {
+        return cursor.scalar("builtInProjectTemplatesEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean canPushInitialCommit() {
+        return cursor.requiredScalar("canPushInitialCommit", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R ciCdSettings(
+            final Function<GitLabCiCdSettingsSelector, R> selection) {
+        return cursor.object("ciCdSettings", child -> selection.apply(new GitLabCiCdSettingsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R ciQueueingHistory(
+            final GitLabGroupCiQueueingHistoryFilter filter,
+            final Function<GitLabQueueingDelayHistorySelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "ciQueueingHistory",
+                child -> selection.apply(new GitLabQueueingDelayHistorySelectorImpl(child)),
+                Argument.of("fromTime", TYPE_TIME, filter.fromTime()),
+                Argument.of("toTime", TYPE_TIME, filter.toTime()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R ciQueueingHistory(
+            final Function<GitLabQueueingDelayHistorySelector, R> selection) {
+        return ciQueueingHistory(
+                GitLabGroupCiQueueingHistoryFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> ciVariables(
+            final Paging paging,
+            final GitLabGroupCiVariablesFilter filter,
+            final Function<GitLabCiGroupVariableSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "ciVariables",
+                child -> selection.apply(new GitLabCiGroupVariableSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "CiVariableSort", filter.sort(), GitLabCiVariableSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> ciVariables(
+            final Paging paging, final Function<GitLabCiGroupVariableSelector, R> selection) {
+        return ciVariables(paging, GitLabGroupCiVariablesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> clusterAgents(
+            final Paging paging,
+            final GitLabGroupClusterAgentsFilter filter,
+            final Function<GitLabClusterAgentSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "clusterAgents",
+                child -> selection.apply(new GitLabClusterAgentSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("hasVulnerabilities", TYPE_BOOLEAN, filter.hasVulnerabilities()),
+                Argument.of("hasRemoteDevelopmentAgentConfig", TYPE_BOOLEAN, filter.hasRemoteDevelopmentAgentConfig()),
+                Argument.of("hasWorkspacesAgentConfig", TYPE_BOOLEAN, filter.hasWorkspacesAgentConfig()),
+                Argument.of("hasRemoteDevelopmentEnabled", TYPE_BOOLEAN, filter.hasRemoteDevelopmentEnabled()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> clusterAgents(
+            final Paging paging, final Function<GitLabClusterAgentSelector, R> selection) {
+        return clusterAgents(
+                paging, GitLabGroupClusterAgentsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> codeCoverageActivities(
+            final LocalDate startDate,
+            final Paging paging,
+            final Function<GitLabCodeCoverageActivitySelector, R> selection) {
+        requireNonNull(startDate, PARAM_START_DATE);
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "codeCoverageActivities",
+                child -> selection.apply(new GitLabCodeCoverageActivitySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_START_DATE, "Date!", startDate));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R complianceFrameworkCoverageSummary(
+            final Function<GitLabComplianceFrameworkCoverageSummarySelector, R> selection) {
+        return cursor.object(
+                "complianceFrameworkCoverageSummary",
+                child -> selection.apply(new GitLabComplianceFrameworkCoverageSummarySelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> complianceFrameworks(
+            final Paging paging,
+            final GitLabGroupComplianceFrameworksFilter filter,
+            final Function<GitLabComplianceFrameworkSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "complianceFrameworks",
+                child -> selection.apply(new GitLabComplianceFrameworkSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_ID, "ComplianceManagementFrameworkID", filter.id()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(SORT, "ComplianceFrameworkSort", filter.sort(), GitLabComplianceFrameworkSort::value),
+                Argument.of(PARAM_IDS, "[ComplianceManagementFrameworkID!]", filter.ids()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> complianceFrameworks(
+            final Paging paging, final Function<GitLabComplianceFrameworkSelector, R> selection) {
+        return complianceFrameworks(
+                paging, GitLabGroupComplianceFrameworksFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> complianceFrameworksCoverageDetails(
+            final Paging paging, final Function<GitLabComplianceFrameworkCoverageDetailSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "complianceFrameworksCoverageDetails",
+                child -> selection.apply(new GitLabComplianceFrameworkCoverageDetailSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> complianceFrameworksNeedingAttention(
+            final Paging paging, final Function<GitLabComplianceFrameworksNeedingAttentionSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "complianceFrameworksNeedingAttention",
+                child -> selection.apply(new GitLabComplianceFrameworksNeedingAttentionSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R complianceRequirementControlCoverage(
+            final Function<GitLabRequirementControlCoverageSelector, R> selection) {
+        return cursor.object(
+                "complianceRequirementControlCoverage",
+                child -> selection.apply(new GitLabRequirementControlCoverageSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R complianceRequirementCoverage(
+            final Function<GitLabRequirementCoverageSelector, R> selection) {
+        return cursor.object(
+                "complianceRequirementCoverage",
+                child -> selection.apply(new GitLabRequirementCoverageSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> componentVersions(
+            final String componentName,
+            final Paging paging,
+            final Function<GitLabComponentVersionSelector, R> selection) {
+        requireNonNull(componentName, "componentName");
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.requiredPage(
+                PARAM_COMPONENT_VERSIONS,
+                child -> selection.apply(new GitLabComponentVersionSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("componentName", TYPE_STRING_NON_NULL, componentName));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> components(
+            final GitLabGroupComponentsFilter filter, final Function<GitLabComponentSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.list(
+                "components",
+                child -> selection.apply(new GitLabComponentSelectorImpl(child)),
+                Argument.of(PARAM_NAME, TYPE_STRING, filter.name()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> components(final Function<GitLabComponentSelector, R> selection) {
+        return components(GitLabGroupComponentsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R contactStateCounts(
+            final GitLabGroupContactStateCountsFilter filter,
+            final Function<GitLabContactStateCountsSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "contactStateCounts",
+                child -> selection.apply(new GitLabContactStateCountsSelectorImpl(child)),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        STATE,
+                        "CustomerRelationsContactState",
+                        filter.state(),
+                        GitLabCustomerRelationsContactState::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R contactStateCounts(
+            final Function<GitLabContactStateCountsSelector, R> selection) {
+        return contactStateCounts(
+                GitLabGroupContactStateCountsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> contacts(
+            final Paging paging,
+            final GitLabGroupContactsFilter filter,
+            final Function<GitLabCustomerRelationsContactSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "contacts",
+                child -> selection.apply(new GitLabCustomerRelationsContactSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "ContactSort", filter.sort(), GitLabContactSort::value),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        STATE,
+                        "CustomerRelationsContactState",
+                        filter.state(),
+                        GitLabCustomerRelationsContactState::value),
+                Argument.of(PARAM_IDS, "[CustomerRelationsContactID!]", filter.ids()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> contacts(
+            final Paging paging, final Function<GitLabCustomerRelationsContactSelector, R> selection) {
+        return contacts(paging, GitLabGroupContactsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> containerRepositories(
+            final Paging paging,
+            final GitLabGroupContainerRepositoriesFilter filter,
+            final Function<GitLabContainerRepositorySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "containerRepositories",
+                child -> selection.apply(new GitLabContainerRepositorySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_NAME, TYPE_STRING, filter.name()),
+                Argument.of(SORT, "ContainerRepositorySort", filter.sort(), GitLabContainerRepositorySort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> containerRepositories(
+            final Paging paging, final Function<GitLabContainerRepositorySelector, R> selection) {
+        return containerRepositories(
+                paging, GitLabGroupContainerRepositoriesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public int containerRepositoriesCount() {
+        return cursor.requiredScalar("containerRepositoriesCount", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable Boolean containsLockedProjects() {
+        return cursor.scalar("containsLockedProjects", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> contributions(
+            final LocalDate from,
+            final LocalDate to,
+            final Paging paging,
+            final Function<GitLabContributionAnalyticsContributionSelector, R> selection) {
+        requireNonNull(from, PARAM_FROM);
+        requireNonNull(to, PARAM_TO);
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "contributions",
+                child -> selection.apply(new GitLabContributionAnalyticsContributionSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_FROM, TYPE_ISO_8601_DATE_NON_NULL, from),
+                Argument.of(PARAM_TO, TYPE_ISO_8601_DATE_NON_NULL, to));
+    }
+
+    @Override
+    public @Nullable Instant createdAt() {
+        return cursor.scalar("createdAt", LeafType.INSTANT);
+    }
+
+    @Override
+    public boolean crossProjectPipelineAvailable() {
+        return cursor.requiredScalar("crossProjectPipelineAvailable", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> customAttributes(
+            final Function<GitLabCustomAttributeSelector, R> selection) {
+        return cursor.list("customAttributes", child -> selection.apply(new GitLabCustomAttributeSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> customEmoji(
+            final Paging paging,
+            final GitLabGroupCustomEmojiFilter filter,
+            final Function<GitLabCustomEmojiSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "customEmoji",
+                child -> selection.apply(new GitLabCustomEmojiSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(INCLUDE_ANCESTOR_GROUPS, TYPE_BOOLEAN, filter.includeAncestorGroups()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> customEmoji(
+            final Paging paging, final Function<GitLabCustomEmojiSelector, R> selection) {
+        return customEmoji(paging, GitLabGroupCustomEmojiFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R customField(
+            final String id, final Function<GitLabCustomFieldSelector, R> selection) {
+        requireNonNull(id, PARAM_ID);
+        return cursor.object(
+                PARAM_CUSTOM_FIELD,
+                child -> selection.apply(new GitLabCustomFieldSelectorImpl(child)),
+                Argument.of(PARAM_ID, "IssuablesCustomFieldID!", id));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> customFields(
+            final Paging paging,
+            final GitLabGroupCustomFieldsFilter filter,
+            final Function<GitLabCustomFieldSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "customFields",
+                child -> selection.apply(new GitLabCustomFieldSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(ACTIVE, TYPE_BOOLEAN, filter.active()),
+                Argument.of("fieldType", "CustomFieldType", filter.fieldType(), GitLabCustomFieldType::value),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of("workItemTypeId", "WorkItemsTypeID", filter.workItemTypeId()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> customFields(
+            final Paging paging, final Function<GitLabCustomFieldSelector, R> selection) {
+        return customFields(
+                paging, GitLabGroupCustomFieldsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> customizableDashboardVisualizations(
+            final Paging paging,
+            final GitLabGroupCustomizableDashboardVisualizationsFilter filter,
+            final Function<GitLabCustomizableDashboardVisualizationSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "customizableDashboardVisualizations",
+                child -> selection.apply(new GitLabCustomizableDashboardVisualizationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("slug", TYPE_STRING, filter.slug()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> customizableDashboardVisualizations(
+            final Paging paging, final Function<GitLabCustomizableDashboardVisualizationSelector, R> selection) {
+        return customizableDashboardVisualizations(
+                paging,
+                GitLabGroupCustomizableDashboardVisualizationsFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> customizableDashboards(
+            final Paging paging,
+            final GitLabGroupCustomizableDashboardsFilter filter,
+            final Function<GitLabCustomizableDashboardSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "customizableDashboards",
+                child -> selection.apply(new GitLabCustomizableDashboardSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("slug", TYPE_STRING, filter.slug()),
+                Argument.of(
+                        "category",
+                        "CustomizableDashboardCategory",
+                        filter.category(),
+                        GitLabCustomizableDashboardCategory::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> customizableDashboards(
+            final Paging paging, final Function<GitLabCustomizableDashboardSelector, R> selection) {
+        return customizableDashboards(
+                paging, GitLabGroupCustomizableDashboardsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dataTransfer(
+            final GitLabGroupDataTransferFilter filter, final Function<GitLabGroupDataTransferSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "dataTransfer",
+                child -> selection.apply(new GitLabGroupDataTransferSelectorImpl(child)),
+                Argument.of(PARAM_FROM, TYPE_DATE, filter.from()),
+                Argument.of(PARAM_TO, TYPE_DATE, filter.to()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dataTransfer(
+            final Function<GitLabGroupDataTransferSelector, R> selection) {
+        return dataTransfer(GitLabGroupDataTransferFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> dependencies(
+            final Paging paging,
+            final GitLabGroupDependenciesFilter filter,
+            final Function<GitLabDependencySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "dependencies",
+                child -> selection.apply(new GitLabDependencySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "DependencySort", filter.sort(), GitLabDependencySort::value),
+                Argument.of(
+                        "packageManagers", "[PackageManager!]", filter.packageManagers(), GitLabPackageManager::value),
+                Argument.of("componentNames", TYPE_STRING_NON_NULL_LIST, filter.componentNames()),
+                Argument.of("componentIds", "[SbomComponentID!]", filter.componentIds()),
+                Argument.of("sourceTypes", "[SbomSourceType!]", filter.sourceTypes(), GitLabSbomSourceType::value),
+                Argument.of(PARAM_COMPONENT_VERSIONS, TYPE_STRING_NON_NULL_LIST, filter.componentVersions()),
+                Argument.of("licenses", TYPE_STRING_NON_NULL_LIST, filter.licenses()),
+                Argument.of("notComponentVersions", TYPE_STRING_NON_NULL_LIST, filter.notComponentVersions()),
+                Argument.of(
+                        POLICY_VIOLATIONS,
+                        TYPE_POLICY_VIOLATIONS_NON_NULL_LIST,
+                        filter.policyViolations(),
+                        GitLabPolicyViolations::value),
+                Argument.of(
+                        TRACKED_REF_IDS,
+                        TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST,
+                        filter.trackedRefIds()),
+                Argument.of(
+                        TRACKED_REFS_SCOPE,
+                        TYPE_SECURITY_TRACKED_REF_SCOPE,
+                        filter.trackedRefsScope(),
+                        GitLabSecurityTrackedRefScope::value),
+                Argument.of(MALWARE, TYPE_BOOLEAN, filter.malware()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> dependencies(
+            final Paging paging, final Function<GitLabDependencySelector, R> selection) {
+        return dependencies(
+                paging, GitLabGroupDependenciesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> dependencyAggregations(
+            final Paging paging,
+            final GitLabGroupDependencyAggregationsFilter filter,
+            final Function<GitLabDependencyAggregationSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "dependencyAggregations",
+                child -> selection.apply(new GitLabDependencyAggregationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "DependencySort", filter.sort(), GitLabDependencySort::value),
+                Argument.of(
+                        "packageManagers", "[PackageManager!]", filter.packageManagers(), GitLabPackageManager::value),
+                Argument.of("componentNames", TYPE_STRING_NON_NULL_LIST, filter.componentNames()),
+                Argument.of("componentIds", "[SbomComponentID!]", filter.componentIds()),
+                Argument.of("sourceTypes", "[SbomSourceType!]", filter.sourceTypes(), GitLabSbomSourceType::value),
+                Argument.of(PARAM_COMPONENT_VERSIONS, TYPE_STRING_NON_NULL_LIST, filter.componentVersions()),
+                Argument.of("licenses", TYPE_STRING_NON_NULL_LIST, filter.licenses()),
+                Argument.of("notComponentVersions", TYPE_STRING_NON_NULL_LIST, filter.notComponentVersions()),
+                Argument.of(
+                        POLICY_VIOLATIONS,
+                        TYPE_POLICY_VIOLATIONS_NON_NULL_LIST,
+                        filter.policyViolations(),
+                        GitLabPolicyViolations::value),
+                Argument.of(
+                        TRACKED_REF_IDS,
+                        TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST,
+                        filter.trackedRefIds()),
+                Argument.of(
+                        TRACKED_REFS_SCOPE,
+                        TYPE_SECURITY_TRACKED_REF_SCOPE,
+                        filter.trackedRefsScope(),
+                        GitLabSecurityTrackedRefScope::value),
+                Argument.of(MALWARE, TYPE_BOOLEAN, filter.malware()),
+                Argument.of("projectCountMin", TYPE_INT, filter.projectCountMin()),
+                Argument.of("projectCountMax", TYPE_INT, filter.projectCountMax()),
+                Argument.of("projectIds", "[ProjectID!]", filter.projectIds()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> dependencyAggregations(
+            final Paging paging, final Function<GitLabDependencyAggregationSelector, R> selection) {
+        return dependencyAggregations(
+                paging, GitLabGroupDependencyAggregationsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dependencyFirewallActivitySummary(
+            final GitLabGroupDependencyFirewallActivitySummaryFilter filter,
+            final Function<GitLabDependencyFirewallActivitySummarySelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "dependencyFirewallActivitySummary",
+                child -> selection.apply(new GitLabDependencyFirewallActivitySummarySelectorImpl(child)),
+                Argument.of(PARAM_FROM, TYPE_DATE, filter.from()),
+                Argument.of(PARAM_TO, TYPE_DATE, filter.to()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dependencyFirewallActivitySummary(
+            final Function<GitLabDependencyFirewallActivitySummarySelector, R> selection) {
+        return dependencyFirewallActivitySummary(
+                GitLabGroupDependencyFirewallActivitySummaryFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> dependencyFirewallRuleActivity(
+            final GitLabGroupDependencyFirewallRuleActivityFilter filter,
+            final Function<GitLabDependencyFirewallRuleActivitySelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.list(
+                "dependencyFirewallRuleActivity",
+                child -> selection.apply(new GitLabDependencyFirewallRuleActivitySelectorImpl(child)),
+                Argument.of(PARAM_FROM, TYPE_DATE, filter.from()),
+                Argument.of(PARAM_TO, TYPE_DATE, filter.to()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> dependencyFirewallRuleActivity(
+            final Function<GitLabDependencyFirewallRuleActivitySelector, R> selection) {
+        return dependencyFirewallRuleActivity(
+                GitLabGroupDependencyFirewallRuleActivityFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> dependencyLocations(
+            final String componentVersionId,
+            final Paging paging,
+            final GitLabGroupDependencyLocationsFilter filter,
+            final Function<GitLabDependencyLocationSelector, R> selection) {
+        requireNonNull(componentVersionId, "componentVersionId");
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "dependencyLocations",
+                child -> selection.apply(new GitLabDependencyLocationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("componentVersionId", "SbomComponentVersionID!", componentVersionId),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> dependencyLocations(
+            final String componentVersionId,
+            final Paging paging,
+            final Function<GitLabDependencyLocationSelector, R> selection) {
+        return dependencyLocations(
+                componentVersionId,
+                paging,
+                GitLabGroupDependencyLocationsFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
+    public int dependencyProxyBlobCount() {
+        return cursor.requiredScalar("dependencyProxyBlobCount", LeafType.INT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> dependencyProxyBlobs(
+            final Paging paging, final Function<GitLabDependencyProxyBlobSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "dependencyProxyBlobs",
+                child -> selection.apply(new GitLabDependencyProxyBlobSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public int dependencyProxyImageCount() {
+        return cursor.requiredScalar("dependencyProxyImageCount", LeafType.INT);
+    }
+
+    @Override
+    public String dependencyProxyImagePrefix() {
+        return cursor.requiredScalar("dependencyProxyImagePrefix", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dependencyProxyImageTtlPolicy(
+            final Function<GitLabDependencyProxyImageTtlGroupPolicySelector, R> selection) {
+        return cursor.object(
+                "dependencyProxyImageTtlPolicy",
+                child -> selection.apply(new GitLabDependencyProxyImageTtlGroupPolicySelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> dependencyProxyManifests(
+            final Paging paging, final Function<GitLabDependencyProxyManifestSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "dependencyProxyManifests",
+                child -> selection.apply(new GitLabDependencyProxyManifestSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dependencyProxySetting(
+            final Function<GitLabDependencyProxySettingSelector, R> selection) {
+        return cursor.object(
+                "dependencyProxySetting",
+                child -> selection.apply(new GitLabDependencyProxySettingSelectorImpl(child)));
+    }
+
+    @Override
+    public String dependencyProxyTotalSize() {
+        return cursor.requiredScalar("dependencyProxyTotalSize", LeafType.STRING);
+    }
+
+    @Override
+    public BigInteger dependencyProxyTotalSizeBytes() {
+        return cursor.requiredScalar("dependencyProxyTotalSizeBytes", LeafType.BIG_INTEGER);
+    }
+
+    @Deprecated(since = "16.1")
+    @Override
+    public int dependencyProxyTotalSizeInBytes() {
+        return cursor.requiredScalar("dependencyProxyTotalSizeInBytes", LeafType.INT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> descendantGroups(
+            final Paging paging,
+            final GitLabGroupDescendantGroupsFilter filter,
+            final Function<GitLabGroupSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "descendantGroups",
+                child -> selection.apply(new GitLabGroupSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("includeParentDescendants", TYPE_BOOLEAN, filter.includeParentDescendants()),
+                Argument.of("owned", TYPE_BOOLEAN, filter.owned()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(PARAM_IDS, TYPE_ID_NON_NULL_LIST, filter.ids()),
+                Argument.of(PARAM_ARCHIVED, TYPE_BOOLEAN, filter.archived()),
+                Argument.of(SORT, "GroupSort", filter.sort(), GitLabGroupSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> descendantGroups(
+            final Paging paging, final Function<GitLabGroupSelector, R> selection) {
+        return descendantGroups(
+                paging, GitLabGroupDescendantGroupsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public int descendantGroupsCount() {
+        return cursor.requiredScalar("descendantGroupsCount", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable String description() {
+        return cursor.scalar("description", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String descriptionHtml() {
+        return cursor.scalar("descriptionHtml", LeafType.STRING);
+    }
+
+    @Override
+    public boolean designatedAsCsp() {
+        return cursor.requiredScalar("designatedAsCsp", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dora(final Function<GitLabGroupDoraSelector, R> selection) {
+        return cursor.object("dora", child -> selection.apply(new GitLabGroupDoraSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> doraPerformanceScoreCounts(
+            final Paging paging,
+            final GitLabGroupDoraPerformanceScoreCountsFilter filter,
+            final Function<GitLabDoraPerformanceScoreCountSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "doraPerformanceScoreCounts",
+                child -> selection.apply(new GitLabDoraPerformanceScoreCountSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        "projectFilters",
+                        "DoraProjectFilterInput",
+                        filter.projectFilters(),
+                        GitLabDoraProjectFilterInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> doraPerformanceScoreCounts(
+            final Paging paging, final Function<GitLabDoraPerformanceScoreCountSelector, R> selection) {
+        return doraPerformanceScoreCounts(
+                paging,
+                GitLabGroupDoraPerformanceScoreCountsFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
+    public @Nullable Boolean duoAutoModeEnabled() {
+        return cursor.scalar("duoAutoModeEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean duoFeaturesEnabled() {
+        return cursor.scalar("duoFeaturesEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public List<String> duoMcpServerNames() {
+        return cursor.scalarList("duoMcpServerNames", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String duoSettingsPath() {
+        return cursor.scalar("duoSettingsPath", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable Boolean duoWorkflowRunnerAvailable() {
+        return cursor.scalar("duoWorkflowRunnerAvailable", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> duoWorkflowSessionArtifacts(
+            final Paging paging,
+            final GitLabGroupDuoWorkflowSessionArtifactsFilter filter,
+            final Function<GitLabDuoWorkflowSessionArtifactSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "duoWorkflowSessionArtifacts",
+                child -> selection.apply(new GitLabDuoWorkflowSessionArtifactSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("workflowDefinition", TYPE_STRING, filter.workflowDefinition()),
+                Argument.of(
+                        AGENT_CLASS,
+                        TYPE_AI_GOVERNANCE_AGENT_CLASS,
+                        filter.agentClass(),
+                        GitLabAiGovernanceAgentClass::value),
+                Argument.of("workflowCreatedAfter", TYPE_TIME, filter.workflowCreatedAfter()),
+                Argument.of("workflowCreatedBefore", TYPE_TIME, filter.workflowCreatedBefore()),
+                Argument.of(
+                        NOT,
+                        "DuoWorkflowSessionArtifactNegatedFilterInput",
+                        filter.not(),
+                        GitLabDuoWorkflowSessionArtifactNegatedFilterInput::toVariable),
+                Argument.of("workflowId", "AiDuoWorkflowsWorkflowID", filter.workflowId()),
+                Argument.of("triggeredByUserId", TYPE_USER_ID, filter.triggeredByUserId()),
+                Argument.of("projectPath", TYPE_STRING, filter.projectPath()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> duoWorkflowSessionArtifacts(
+            final Paging paging, final Function<GitLabDuoWorkflowSessionArtifactSelector, R> selection) {
+        return duoWorkflowSessionArtifacts(
+                paging,
+                GitLabGroupDuoWorkflowSessionArtifactsFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
+    public @Nullable String duoWorkflowUsableRunnerType() {
+        return cursor.scalar("duoWorkflowUsableRunnerType", LeafType.STRING);
+    }
+
+    @Override
+    public String editPath() {
+        return cursor.requiredScalar("editPath", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable Boolean emailsDisabled() {
+        return cursor.scalar("emailsDisabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean emailsEnabled() {
+        return cursor.scalar("emailsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean enforceFreeUserCap() {
+        return cursor.scalar("enforceFreeUserCap", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> environmentScopes(
+            final Paging paging,
+            final GitLabGroupEnvironmentScopesFilter filter,
+            final Function<GitLabCiGroupEnvironmentScopeSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "environmentScopes",
+                child -> selection.apply(new GitLabCiGroupEnvironmentScopeSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_NAME, TYPE_STRING, filter.name()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> environmentScopes(
+            final Paging paging, final Function<GitLabCiGroupEnvironmentScopeSelector, R> selection) {
+        return environmentScopes(
+                paging, GitLabGroupEnvironmentScopesFilterBuilder.builder().build(), selection);
+    }
+
+    @Deprecated(since = "17.5")
+    @Override
+    public <R extends @Nullable Object> @Nullable R epic(
+            final GitLabGroupEpicFilter filter, final Function<GitLabEpicSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "epic",
+                child -> selection.apply(new GitLabEpicSelectorImpl(child)),
+                Argument.of(PARAM_TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        IN,
+                        TYPE_ISSUABLE_SEARCHABLE_FIELD_NON_NULL_LIST,
+                        filter.in(),
+                        GitLabIssuableSearchableField::value),
+                Argument.of(PARAM_IID, TYPE_ID, filter.iid()),
+                Argument.of(IIDS, TYPE_ID_NON_NULL_LIST, filter.iids()),
+                Argument.of(STATE, "EpicState", filter.state(), GitLabEpicState::value),
+                Argument.of(SORT, "EpicSort", filter.sort(), GitLabEpicSort::value),
+                Argument.of(AUTHOR_USERNAME, TYPE_STRING, filter.authorUsername()),
+                Argument.of(LABEL_NAME, TYPE_STRING_NON_NULL_LIST, filter.labelName()),
+                Argument.of(MILESTONE_TITLE, TYPE_STRING, filter.milestoneTitle()),
+                Argument.of("iidStartsWith", TYPE_STRING, filter.iidStartsWith()),
+                Argument.of(INCLUDE_ANCESTOR_GROUPS, TYPE_BOOLEAN, filter.includeAncestorGroups()),
+                Argument.of(INCLUDE_DESCENDANT_GROUPS, TYPE_BOOLEAN, filter.includeDescendantGroups()),
+                Argument.of(CONFIDENTIAL, TYPE_BOOLEAN, filter.confidential()),
+                Argument.of(MY_REACTION_EMOJI, TYPE_STRING, filter.myReactionEmoji()),
+                Argument.of(SUBSCRIBED, TYPE_SUBSCRIPTION_STATUS, filter.subscribed(), GitLabSubscriptionStatus::value),
+                Argument.of(
+                        PARAM_CUSTOM_FIELD,
+                        TYPE_WORK_ITEM_WIDGET_CUSTOM_FIELD_FILTER_NON_NULL_LIST,
+                        filter.customField(),
+                        GitLabWorkItemWidgetCustomFieldFilterInputType::toVariable),
+                Argument.of(CREATED_AFTER, TYPE_TIME, filter.createdAfter()),
+                Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()),
+                Argument.of(UPDATED_AFTER, TYPE_TIME, filter.updatedAfter()),
+                Argument.of(UPDATED_BEFORE, TYPE_TIME, filter.updatedBefore()),
+                Argument.of(NOT, "NegatedEpicFilterInput", filter.not(), GitLabNegatedEpicFilterInput::toVariable),
+                Argument.of(OR, "UnionedEpicFilterInput", filter.or(), GitLabUnionedEpicFilterInput::toVariable),
+                Argument.of("topLevelHierarchyOnly", TYPE_BOOLEAN, filter.topLevelHierarchyOnly()));
+    }
+
+    @Deprecated(since = "17.5")
+    @Override
+    public <R extends @Nullable Object> @Nullable R epic(final Function<GitLabEpicSelector, R> selection) {
+        return epic(GitLabGroupEpicFilterBuilder.builder().build(), selection);
+    }
+
+    @Deprecated(since = "17.5")
+    @Override
+    public <R extends @Nullable Object> @Nullable R epicBoard(
+            final String id, final Function<GitLabEpicBoardSelector, R> selection) {
+        requireNonNull(id, PARAM_ID);
+        return cursor.object(
+                "epicBoard",
+                child -> selection.apply(new GitLabEpicBoardSelectorImpl(child)),
+                Argument.of(PARAM_ID, "BoardsEpicBoardID!", id));
+    }
+
+    @Deprecated(since = "17.5")
+    @Override
+    public <R extends @Nullable Object> Connection<R> epicBoards(
+            final Paging paging, final Function<GitLabEpicBoardSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "epicBoards",
+                child -> selection.apply(new GitLabEpicBoardSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Deprecated(since = "17.5")
+    @Override
+    public <R extends @Nullable Object> Connection<R> epics(
+            final Paging paging, final GitLabGroupEpicsFilter filter, final Function<GitLabEpicSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "epics",
+                child -> selection.apply(new GitLabEpicSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        IN,
+                        TYPE_ISSUABLE_SEARCHABLE_FIELD_NON_NULL_LIST,
+                        filter.in(),
+                        GitLabIssuableSearchableField::value),
+                Argument.of(PARAM_IID, TYPE_ID, filter.iid()),
+                Argument.of(IIDS, TYPE_ID_NON_NULL_LIST, filter.iids()),
+                Argument.of(STATE, "EpicState", filter.state(), GitLabEpicState::value),
+                Argument.of(SORT, "EpicSort", filter.sort(), GitLabEpicSort::value),
+                Argument.of(AUTHOR_USERNAME, TYPE_STRING, filter.authorUsername()),
+                Argument.of(LABEL_NAME, TYPE_STRING_NON_NULL_LIST, filter.labelName()),
+                Argument.of(MILESTONE_TITLE, TYPE_STRING, filter.milestoneTitle()),
+                Argument.of("iidStartsWith", TYPE_STRING, filter.iidStartsWith()),
+                Argument.of(INCLUDE_ANCESTOR_GROUPS, TYPE_BOOLEAN, filter.includeAncestorGroups()),
+                Argument.of(INCLUDE_DESCENDANT_GROUPS, TYPE_BOOLEAN, filter.includeDescendantGroups()),
+                Argument.of(CONFIDENTIAL, TYPE_BOOLEAN, filter.confidential()),
+                Argument.of(MY_REACTION_EMOJI, TYPE_STRING, filter.myReactionEmoji()),
+                Argument.of(SUBSCRIBED, TYPE_SUBSCRIPTION_STATUS, filter.subscribed(), GitLabSubscriptionStatus::value),
+                Argument.of(
+                        PARAM_CUSTOM_FIELD,
+                        TYPE_WORK_ITEM_WIDGET_CUSTOM_FIELD_FILTER_NON_NULL_LIST,
+                        filter.customField(),
+                        GitLabWorkItemWidgetCustomFieldFilterInputType::toVariable),
+                Argument.of(CREATED_AFTER, TYPE_TIME, filter.createdAfter()),
+                Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()),
+                Argument.of(UPDATED_AFTER, TYPE_TIME, filter.updatedAfter()),
+                Argument.of(UPDATED_BEFORE, TYPE_TIME, filter.updatedBefore()),
+                Argument.of(NOT, "NegatedEpicFilterInput", filter.not(), GitLabNegatedEpicFilterInput::toVariable),
+                Argument.of(OR, "UnionedEpicFilterInput", filter.or(), GitLabUnionedEpicFilterInput::toVariable),
+                Argument.of("topLevelHierarchyOnly", TYPE_BOOLEAN, filter.topLevelHierarchyOnly()));
+    }
+
+    @Deprecated(since = "17.5")
+    @Override
+    public <R extends @Nullable Object> Connection<R> epics(
+            final Paging paging, final Function<GitLabEpicSelector, R> selection) {
+        return epics(paging, GitLabGroupEpicsFilterBuilder.builder().build(), selection);
+    }
+
+    @Deprecated(since = "17.5")
+    @Override
+    public @Nullable Boolean epicsEnabled() {
+        return cursor.scalar("epicsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Deprecated(since = "18.10")
+    @Override
+    public <R extends @Nullable Object> Connection<R> externalAuditEventDestinations(
+            final Paging paging, final Function<GitLabExternalAuditEventDestinationSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "externalAuditEventDestinations",
+                child -> selection.apply(new GitLabExternalAuditEventDestinationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> externalAuditEventStreamingDestinations(
+            final Paging paging, final Function<GitLabGroupAuditEventStreamingDestinationSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "externalAuditEventStreamingDestinations",
+                child -> selection.apply(new GitLabGroupAuditEventStreamingDestinationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R flowMetrics(
+            final Function<GitLabGroupValueStreamAnalyticsFlowMetricsSelector, R> selection) {
+        return cursor.object(
+                "flowMetrics",
+                child -> selection.apply(new GitLabGroupValueStreamAnalyticsFlowMetricsSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable String fullName() {
+        return cursor.scalar("fullName", LeafType.STRING);
+    }
+
+    @Override
+    public String fullPath() {
+        return cursor.requiredScalar("fullPath", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R gitlabSubscription(
+            final Function<GitLabSubscriptionSelector, R> selection) {
+        return cursor.object("gitlabSubscription", child -> selection.apply(new GitLabSubscriptionSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R gitlabSubscriptionsPreviewBillableUserChange(
+            final GitLabSubscriptionsUserRole role,
+            final GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilter filter,
+            final Function<GitLabPreviewBillableUserChangeSelector, R> selection) {
+        requireNonNull(role, "role");
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "gitlabSubscriptionsPreviewBillableUserChange",
+                child -> selection.apply(new GitLabPreviewBillableUserChangeSelectorImpl(child)),
+                Argument.of("addGroupId", TYPE_INT, filter.addGroupId()),
+                Argument.of("addUserEmails", TYPE_STRING_NON_NULL_LIST, filter.addUserEmails()),
+                Argument.of("addUserIds", "[Int!]", filter.addUserIds()),
+                Argument.of("memberRoleId", TYPE_INT, filter.memberRoleId()),
+                Argument.of("role", "GitlabSubscriptionsUserRole!", role, GitLabSubscriptionsUserRole::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R gitlabSubscriptionsPreviewBillableUserChange(
+            final GitLabSubscriptionsUserRole role,
+            final Function<GitLabPreviewBillableUserChangeSelector, R> selection) {
+        return gitlabSubscriptionsPreviewBillableUserChange(
+                role,
+                GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Deprecated(since = "18.10")
+    @Override
+    public <R extends @Nullable Object> Connection<R> googleCloudLoggingConfigurations(
+            final Paging paging, final Function<GitLabGoogleCloudLoggingConfigurationTypeSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "googleCloudLoggingConfigurations",
+                child -> selection.apply(new GitLabGoogleCloudLoggingConfigurationTypeSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> groupMembers(
+            final Paging paging,
+            final GitLabGroupGroupMembersFilter filter,
+            final Function<GitLabGroupMemberSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "groupMembers",
+                child -> selection.apply(new GitLabGroupMemberSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(SORT, "MemberSort", filter.sort(), GitLabMemberSort::value),
+                Argument.of(
+                        "relations", "[GroupMemberRelation!]", filter.relations(), GitLabGroupMemberRelation::value),
+                Argument.of("accessLevels", "[AccessLevelEnum!]", filter.accessLevels(), GitLabAccessLevelEnum::value),
+                Argument.of("enterprise", TYPE_BOOLEAN, filter.enterprise()),
+                Argument.of(PARAM_IDS, TYPE_ID_NON_NULL_LIST, filter.ids()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> groupMembers(
+            final Paging paging, final Function<GitLabGroupMemberSelector, R> selection) {
+        return groupMembers(
+                paging, GitLabGroupGroupMembersFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public int groupMembersCount() {
+        return cursor.requiredScalar("groupMembersCount", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable String id() {
+        return cursor.scalar(PARAM_ID, LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> importSourceUsers(
+            final Paging paging,
+            final GitLabGroupImportSourceUsersFilter filter,
+            final Function<GitLabImportSourceUserSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "importSourceUsers",
+                child -> selection.apply(new GitLabImportSourceUserSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        "statuses",
+                        "[ImportSourceUserStatus!]",
+                        filter.statuses(),
+                        GitLabImportSourceUserStatus::value),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(SORT, "SourceUserSort", filter.sort(), GitLabSourceUserSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> importSourceUsers(
+            final Paging paging, final Function<GitLabImportSourceUserSelector, R> selection) {
+        return importSourceUsers(
+                paging, GitLabGroupImportSourceUsersFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Boolean isLinkedToSubscription() {
+        return cursor.scalar("isLinkedToSubscription", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean isSelfArchived() {
+        return cursor.scalar("isSelfArchived", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean isSelfDeletionInProgress() {
+        return cursor.requiredScalar("isSelfDeletionInProgress", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean isSelfDeletionScheduled() {
+        return cursor.requiredScalar("isSelfDeletionScheduled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> issues(
+            final Paging paging,
+            final GitLabGroupIssuesFilter filter,
+            final Function<GitLabIssueSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "issues",
+                child -> selection.apply(new GitLabIssueSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        IN,
+                        TYPE_ISSUABLE_SEARCHABLE_FIELD_NON_NULL_LIST,
+                        filter.in(),
+                        GitLabIssuableSearchableField::value),
+                Argument.of("assigneeId", TYPE_STRING, filter.assigneeId()),
+                Argument.of("assigneeUsername", TYPE_STRING, filter.assigneeUsername()),
+                Argument.of(ASSIGNEE_USERNAMES, TYPE_STRING_NON_NULL_LIST, filter.assigneeUsernames()),
+                Argument.of(
+                        ASSIGNEE_WILDCARD_ID,
+                        TYPE_ASSIGNEE_WILDCARD_ID,
+                        filter.assigneeWildcardId(),
+                        GitLabAssigneeWildcardId::value),
+                Argument.of(AUTHOR_USERNAME, TYPE_STRING, filter.authorUsername()),
+                Argument.of(CLOSED_AFTER, TYPE_TIME, filter.closedAfter()),
+                Argument.of(CLOSED_BEFORE, TYPE_TIME, filter.closedBefore()),
+                Argument.of(CONFIDENTIAL, TYPE_BOOLEAN, filter.confidential()),
+                Argument.of(CREATED_AFTER, TYPE_TIME, filter.createdAfter()),
+                Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()),
+                Argument.of(CRM_CONTACT_ID, TYPE_STRING, filter.crmContactId()),
+                Argument.of(CRM_ORGANIZATION_ID, TYPE_STRING, filter.crmOrganizationId()),
+                Argument.of(DUE_AFTER, TYPE_TIME, filter.dueAfter()),
+                Argument.of(DUE_BEFORE, TYPE_TIME, filter.dueBefore()),
+                Argument.of(PARAM_IID, TYPE_STRING, filter.iid()),
+                Argument.of(IIDS, TYPE_STRING_NON_NULL_LIST, filter.iids()),
+                Argument.of(LABEL_NAME, TYPE_STRING_LIST, filter.labelName()),
+                Argument.of(MILESTONE_TITLE, TYPE_STRING_LIST, filter.milestoneTitle()),
+                Argument.of(
+                        MILESTONE_WILDCARD_ID,
+                        TYPE_MILESTONE_WILDCARD_ID,
+                        filter.milestoneWildcardId(),
+                        GitLabMilestoneWildcardId::value),
+                Argument.of(MY_REACTION_EMOJI, TYPE_STRING, filter.myReactionEmoji()),
+                Argument.of(NOT, "NegatedIssueFilterInput", filter.not(), GitLabNegatedIssueFilterInput::toVariable),
+                Argument.of(OR, "UnionedIssueFilterInput", filter.or(), GitLabUnionedIssueFilterInput::toVariable),
+                Argument.of(SUBSCRIBED, TYPE_SUBSCRIPTION_STATUS, filter.subscribed(), GitLabSubscriptionStatus::value),
+                Argument.of(TYPES, TYPE_ISSUE_TYPE_NON_NULL_LIST, filter.types(), GitLabIssueType::value),
+                Argument.of(UPDATED_AFTER, TYPE_TIME, filter.updatedAfter()),
+                Argument.of(UPDATED_BEFORE, TYPE_TIME, filter.updatedBefore()),
+                Argument.of(WORK_ITEM_TYPE_IDS, TYPE_WORK_ITEMS_TYPE_ID_NON_NULL_LIST, filter.workItemTypeIds()),
+                Argument.of(
+                        PARAM_CUSTOM_FIELD,
+                        TYPE_WORK_ITEM_WIDGET_CUSTOM_FIELD_FILTER_NON_NULL_LIST,
+                        filter.customField(),
+                        GitLabWorkItemWidgetCustomFieldFilterInputType::toVariable),
+                Argument.of("epicId", TYPE_STRING, filter.epicId()),
+                Argument.of("epicWildcardId", "EpicWildcardId", filter.epicWildcardId(), GitLabEpicWildcardId::value),
+                Argument.of("includeSubepics", TYPE_BOOLEAN, filter.includeSubepics()),
+                Argument.of(ITERATION_ID, TYPE_ID_LIST, filter.iterationId()),
+                Argument.of("iterationTitle", TYPE_STRING, filter.iterationTitle()),
+                Argument.of(
+                        ITERATION_WILDCARD_ID,
+                        TYPE_ITERATION_WILDCARD_ID,
+                        filter.iterationWildcardId(),
+                        GitLabIterationWildcardId::value),
+                Argument.of(
+                        ITERATION_CADENCE_ID, TYPE_ITERATIONS_CADENCE_ID_NON_NULL_LIST, filter.iterationCadenceId()),
+                Argument.of(WEIGHT, TYPE_STRING, filter.weight()),
+                Argument.of(
+                        WEIGHT_WILDCARD_ID,
+                        TYPE_WEIGHT_WILDCARD_ID,
+                        filter.weightWildcardId(),
+                        GitLabWeightWildcardId::value),
+                Argument.of(
+                        HEALTH_STATUS_FILTER,
+                        TYPE_HEALTH_STATUS_FILTER,
+                        filter.healthStatusFilter(),
+                        GitLabHealthStatusFilter::value),
+                Argument.of(
+                        STATUS,
+                        TYPE_WORK_ITEM_WIDGET_STATUS_FILTER_INPUT,
+                        filter.status(),
+                        GitLabWorkItemWidgetStatusFilterInput::toVariable),
+                Argument.of(SORT, "IssueSort", filter.sort(), GitLabIssueSort::value),
+                Argument.of(STATE, TYPE_ISSUABLE_STATE, filter.state(), GitLabIssuableState::value),
+                Argument.of("healthStatus", "HealthStatus", filter.healthStatus(), GitLabHealthStatus::value),
+                Argument.of(INCLUDE_SUBGROUPS, TYPE_BOOLEAN, filter.includeSubgroups()),
+                Argument.of(INCLUDE_ARCHIVED, TYPE_BOOLEAN, filter.includeArchived()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> issues(
+            final Paging paging, final Function<GitLabIssueSelector, R> selection) {
+        return issues(paging, GitLabGroupIssuesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> iterationCadences(
+            final Paging paging,
+            final GitLabGroupIterationCadencesFilter filter,
+            final Function<GitLabIterationCadenceSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "iterationCadences",
+                child -> selection.apply(new GitLabIterationCadenceSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_ID, "IterationsCadenceID", filter.id()),
+                Argument.of(PARAM_TITLE, TYPE_STRING, filter.title()),
+                Argument.of("durationInWeeks", TYPE_INT, filter.durationInWeeks()),
+                Argument.of("automatic", TYPE_BOOLEAN, filter.automatic()),
+                Argument.of(ACTIVE, TYPE_BOOLEAN, filter.active()),
+                Argument.of(INCLUDE_ANCESTOR_GROUPS, TYPE_BOOLEAN, filter.includeAncestorGroups()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> iterationCadences(
+            final Paging paging, final Function<GitLabIterationCadenceSelector, R> selection) {
+        return iterationCadences(
+                paging, GitLabGroupIterationCadencesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> iterations(
+            final Paging paging,
+            final GitLabGroupIterationsFilter filter,
+            final Function<GitLabIterationSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "iterations",
+                child -> selection.apply(new GitLabIterationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable),
+                Argument.of(STATE, "IterationState", filter.state(), GitLabIterationState::value),
+                Argument.of(PARAM_TITLE, TYPE_STRING, filter.title()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(IN, "[IterationSearchableField!]", filter.in(), GitLabIterationSearchableField::value),
+                Argument.of(PARAM_ID, TYPE_ID, filter.id()),
+                Argument.of(PARAM_IID, TYPE_ID, filter.iid()),
+                Argument.of(INCLUDE_ANCESTORS, TYPE_BOOLEAN, filter.includeAncestors()),
+                Argument.of(INCLUDE_DESCENDANTS, TYPE_BOOLEAN, filter.includeDescendants()),
+                Argument.of(
+                        "iterationCadenceIds", TYPE_ITERATIONS_CADENCE_ID_NON_NULL_LIST, filter.iterationCadenceIds()),
+                Argument.of(SORT, "IterationSort", filter.sort(), GitLabIterationSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> iterations(
+            final Paging paging, final Function<GitLabIterationSelector, R> selection) {
+        return iterations(paging, GitLabGroupIterationsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R label(
+            final String title, final Function<GitLabLabelSelector, R> selection) {
+        requireNonNull(title, PARAM_TITLE);
+        return cursor.object(
+                "label",
+                child -> selection.apply(new GitLabLabelSelectorImpl(child)),
+                Argument.of(PARAM_TITLE, TYPE_STRING_NON_NULL, title));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> labels(
+            final Paging paging,
+            final GitLabGroupLabelsFilter filter,
+            final Function<GitLabLabelSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "labels",
+                child -> selection.apply(new GitLabLabelSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_TITLE, TYPE_STRING, filter.title()),
+                Argument.of("searchTerm", TYPE_STRING, filter.searchTerm()),
+                Argument.of("fuzzySearch", TYPE_BOOLEAN, filter.fuzzySearch()),
+                Argument.of(
+                        "searchIn", "[LabelSearchFieldList!]!", filter.searchIn(), GitLabLabelSearchFieldList::value),
+                Argument.of(INCLUDE_ANCESTOR_GROUPS, TYPE_BOOLEAN, filter.includeAncestorGroups()),
+                Argument.of(PARAM_ARCHIVED, TYPE_BOOLEAN, filter.archived()),
+                Argument.of(INCLUDE_DESCENDANT_GROUPS, TYPE_BOOLEAN, filter.includeDescendantGroups()),
+                Argument.of("onlyGroupLabels", TYPE_BOOLEAN, filter.onlyGroupLabels()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> labels(
+            final Paging paging, final Function<GitLabLabelSelector, R> selection) {
+        return labels(paging, GitLabGroupLabelsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Boolean lfsEnabled() {
+        return cursor.scalar("lfsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> R licensedFeatureAvailability(
+            final GitLabLicensedFeature feature,
+            final Function<GitLabLicensedFeatureAvailabilitySelector, R> selection) {
+        requireNonNull(feature, "feature");
+        return cursor.requiredObject(
+                "licensedFeatureAvailability",
+                child -> selection.apply(new GitLabLicensedFeatureAvailabilitySelectorImpl(child)),
+                Argument.of("feature", "LicensedFeature!", feature, GitLabLicensedFeature::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> R licensedFeatures(
+            final Function<GitLabNamespaceAvailableFeaturesSelector, R> selection) {
+        return cursor.requiredObject(
+                "licensedFeatures", child -> selection.apply(new GitLabNamespaceAvailableFeaturesSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> lifecycleTemplates(
+            final Function<GitLabWorkItemLifecycleSelector, R> selection) {
+        return cursor.list(
+                "lifecycleTemplates", child -> selection.apply(new GitLabWorkItemLifecycleSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> lifecycles(
+            final Paging paging, final Function<GitLabWorkItemLifecycleSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "lifecycles",
+                child -> selection.apply(new GitLabWorkItemLifecycleSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R linkPaths(
+            final Function<GitLabNamespacesLinkPathsSelector, R> selection) {
+        return cursor.object("linkPaths", child -> selection.apply(new GitLabNamespacesLinkPathsSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable Boolean lockAiAuditEventsStorageEnabled() {
+        return cursor.scalar("lockAiAuditEventsStorageEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean lockBuiltInProjectTemplatesEnabled() {
+        return cursor.scalar("lockBuiltInProjectTemplatesEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean lockDuoAutoModeEnabled() {
+        return cursor.scalar("lockDuoAutoModeEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean lockDuoFeaturesEnabled() {
+        return cursor.scalar("lockDuoFeaturesEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean lockMathRenderingLimitsEnabled() {
+        return cursor.scalar("lockMathRenderingLimitsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean lockToolApprovalForSessionEnabled() {
+        return cursor.scalar("lockToolApprovalForSessionEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R markdownPaths(
+            final Function<GitLabMarkdownPathsSelector, R> selection) {
+        return cursor.object("markdownPaths", child -> selection.apply(new GitLabMarkdownPathsSelectorImpl(child)));
+    }
+
+    @Override
+    public boolean markedForDeletion() {
+        return cursor.requiredScalar("markedForDeletion", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Instant markedForDeletionOn() {
+        return cursor.scalar("markedForDeletionOn", LeafType.INSTANT);
+    }
+
+    @Override
+    public @Nullable Boolean mathRenderingLimitsEnabled() {
+        return cursor.scalar("mathRenderingLimitsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> R maxAccessLevel(final Function<GitLabAccessLevelSelector, R> selection) {
+        return cursor.requiredObject(
+                "maxAccessLevel", child -> selection.apply(new GitLabAccessLevelSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> memberRoles(
+            final Paging paging,
+            final GitLabGroupMemberRolesFilter filter,
+            final Function<GitLabMemberRoleSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "memberRoles",
+                child -> selection.apply(new GitLabMemberRoleSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("assignable", TYPE_BOOLEAN, filter.assignable()),
+                Argument.of(PARAM_ID, "MemberRoleID", filter.id()),
+                Argument.of(PARAM_IDS, "[MemberRoleID!]", filter.ids()),
+                Argument.of("orderBy", "MemberRolesOrderBy", filter.orderBy(), GitLabMemberRolesOrderBy::value),
+                Argument.of(SORT, "SortDirectionEnum", filter.sort(), GitLabSortDirectionEnum::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> memberRoles(
+            final Paging paging, final Function<GitLabMemberRoleSelector, R> selection) {
+        return memberRoles(paging, GitLabGroupMemberRolesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Boolean mentionsDisabled() {
+        return cursor.scalar("mentionsDisabled", LeafType.BOOLEAN);
+    }
+
+    @Deprecated(since = "19.6")
+    @Override
+    public <R extends @Nullable Object> Connection<R> mergeRequestViolations(
+            final Paging paging,
+            final GitLabGroupMergeRequestViolationsFilter filter,
+            final Function<GitLabComplianceViolationSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "mergeRequestViolations",
+                child -> selection.apply(new GitLabComplianceViolationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "ComplianceViolationSort", filter.sort(), GitLabComplianceViolationSort::value),
+                Argument.of(
+                        FILTERS,
+                        "ComplianceViolationInput",
+                        filter.filters(),
+                        GitLabComplianceViolationInput::toVariable));
+    }
+
+    @Deprecated(since = "19.6")
+    @Override
+    public <R extends @Nullable Object> Connection<R> mergeRequestViolations(
+            final Paging paging, final Function<GitLabComplianceViolationSelector, R> selection) {
+        return mergeRequestViolations(
+                paging, GitLabGroupMergeRequestViolationsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> mergeRequests(
+            final Paging paging,
+            final GitLabGroupMergeRequestsFilter filter,
+            final Function<GitLabMergeRequestSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "mergeRequests",
+                child -> selection.apply(new GitLabMergeRequestSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        IN,
+                        TYPE_ISSUABLE_SEARCHABLE_FIELD_NON_NULL_LIST,
+                        filter.in(),
+                        GitLabIssuableSearchableField::value),
+                Argument.of("approver", TYPE_STRING_NON_NULL_LIST, filter.approver()),
+                Argument.of("approvedBy", TYPE_STRING_NON_NULL_LIST, filter.approvedBy()),
+                Argument.of(RELEASE_TAG, TYPE_STRING, filter.releaseTag()),
+                Argument.of(IIDS, TYPE_STRING_NON_NULL_LIST, filter.iids()),
+                Argument.of("mergedBy", TYPE_STRING, filter.mergedBy()),
+                Argument.of(MY_REACTION_EMOJI, TYPE_STRING, filter.myReactionEmoji()),
+                Argument.of(
+                        OR,
+                        "UnionedMergeRequestFilterInput",
+                        filter.or(),
+                        GitLabUnionedMergeRequestFilterInput::toVariable),
+                Argument.of("sourceBranches", TYPE_STRING_NON_NULL_LIST, filter.sourceBranches()),
+                Argument.of("targetBranches", TYPE_STRING_NON_NULL_LIST, filter.targetBranches()),
+                Argument.of(STATE, "MergeRequestState", filter.state(), GitLabMergeRequestState::value),
+                Argument.of("draft", TYPE_BOOLEAN, filter.draft()),
+                Argument.of("blobPath", TYPE_STRING, filter.blobPath()),
+                Argument.of(CLOSED_AFTER, TYPE_TIME, filter.closedAfter()),
+                Argument.of(CLOSED_BEFORE, TYPE_TIME, filter.closedBefore()),
+                Argument.of(CREATED_AFTER, TYPE_TIME, filter.createdAfter()),
+                Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()),
+                Argument.of("deployedAfter", TYPE_TIME, filter.deployedAfter()),
+                Argument.of("deployedBefore", TYPE_TIME, filter.deployedBefore()),
+                Argument.of("deploymentId", TYPE_STRING, filter.deploymentId()),
+                Argument.of("environmentName", TYPE_STRING, filter.environmentName()),
+                Argument.of(UPDATED_AFTER, TYPE_TIME, filter.updatedAfter()),
+                Argument.of(UPDATED_BEFORE, TYPE_TIME, filter.updatedBefore()),
+                Argument.of("ignoredReviewerUsername", TYPE_STRING, filter.ignoredReviewerUsername()),
+                Argument.of(LABEL_NAME, TYPE_STRING_LIST, filter.labelName()),
+                Argument.of("labels", TYPE_STRING_NON_NULL_LIST, filter.labels()),
+                Argument.of("mergedAfter", TYPE_TIME, filter.mergedAfter()),
+                Argument.of("mergedBefore", TYPE_TIME, filter.mergedBefore()),
+                Argument.of(MILESTONE_TITLE, TYPE_STRING, filter.milestoneTitle()),
+                Argument.of(
+                        MILESTONE_WILDCARD_ID,
+                        TYPE_MILESTONE_WILDCARD_ID,
+                        filter.milestoneWildcardId(),
+                        GitLabMilestoneWildcardId::value),
+                Argument.of(
+                        "reviewState",
+                        "MergeRequestReviewState",
+                        filter.reviewState(),
+                        GitLabMergeRequestReviewState::value),
+                Argument.of(
+                        "reviewStates",
+                        "[MergeRequestReviewState!]",
+                        filter.reviewStates(),
+                        GitLabMergeRequestReviewState::value),
+                Argument.of(SUBSCRIBED, TYPE_SUBSCRIPTION_STATUS, filter.subscribed(), GitLabSubscriptionStatus::value),
+                Argument.of(
+                        NOT,
+                        "MergeRequestsResolverNegatedParams",
+                        filter.not(),
+                        GitLabMergeRequestsResolverNegatedParams::toVariable),
+                Argument.of(SORT, "MergeRequestSort", filter.sort(), GitLabMergeRequestSort::value),
+                Argument.of(INCLUDE_SUBGROUPS, TYPE_BOOLEAN, filter.includeSubgroups()),
+                Argument.of(INCLUDE_ARCHIVED, TYPE_BOOLEAN, filter.includeArchived()),
+                Argument.of("assigneeUsername", TYPE_STRING, filter.assigneeUsername()),
+                Argument.of(ASSIGNEE_USERNAMES, TYPE_STRING_NON_NULL_LIST, filter.assigneeUsernames()),
+                Argument.of(
+                        ASSIGNEE_WILDCARD_ID,
+                        TYPE_ASSIGNEE_WILDCARD_ID,
+                        filter.assigneeWildcardId(),
+                        GitLabAssigneeWildcardId::value),
+                Argument.of("reviewerUsername", TYPE_STRING, filter.reviewerUsername()),
+                Argument.of(
+                        "reviewerWildcardId",
+                        "ReviewerWildcardId",
+                        filter.reviewerWildcardId(),
+                        GitLabReviewerWildcardId::value),
+                Argument.of(AUTHOR_USERNAME, TYPE_STRING, filter.authorUsername()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> mergeRequests(
+            final Paging paging, final Function<GitLabMergeRequestSelector, R> selection) {
+        return mergeRequests(
+                paging, GitLabGroupMergeRequestsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public boolean mergeRequestsEnabled() {
+        return cursor.requiredScalar("mergeRequestsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R metadata(
+            final Function<GitLabNamespaceMetadataSelector, R> selection) {
+        return cursor.object("metadata", child -> selection.apply(new GitLabNamespaceMetadataSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> milestones(
+            final Paging paging,
+            final GitLabGroupMilestonesFilter filter,
+            final Function<GitLabMilestoneSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "milestones",
+                child -> selection.apply(new GitLabMilestoneSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable),
+                Argument.of(PARAM_IDS, TYPE_ID_NON_NULL_LIST, filter.ids()),
+                Argument.of(STATE, "MilestoneStateEnum", filter.state(), GitLabMilestoneStateEnum::value),
+                Argument.of(PARAM_TITLE, TYPE_STRING, filter.title()),
+                Argument.of("searchTitle", TYPE_STRING, filter.searchTitle()),
+                Argument.of("containingDate", TYPE_TIME, filter.containingDate()),
+                Argument.of(SORT, "MilestoneSort", filter.sort(), GitLabMilestoneSort::value),
+                Argument.of(INCLUDE_ANCESTORS, TYPE_BOOLEAN, filter.includeAncestors()),
+                Argument.of(INCLUDE_DESCENDANTS, TYPE_BOOLEAN, filter.includeDescendants()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> milestones(
+            final Paging paging, final Function<GitLabMilestoneSelector, R> selection) {
+        return milestones(paging, GitLabGroupMilestonesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable String name() {
+        return cursor.scalar(PARAM_NAME, LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R namespaceSettings(
+            final Function<GitLabNamespaceSettingsSelector, R> selection) {
+        return cursor.object(
+                "namespaceSettings", child -> selection.apply(new GitLabNamespaceSettingsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R orbit(final Function<GitLabOrbitNamespaceSelector, R> selection) {
+        return cursor.object("orbit", child -> selection.apply(new GitLabOrbitNamespaceSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable String organizationEditPath() {
+        return cursor.scalar("organizationEditPath", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R organizationStateCounts(
+            final GitLabGroupOrganizationStateCountsFilter filter,
+            final Function<GitLabOrganizationStateCountsSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "organizationStateCounts",
+                child -> selection.apply(new GitLabOrganizationStateCountsSelectorImpl(child)),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        STATE,
+                        "CustomerRelationsOrganizationState",
+                        filter.state(),
+                        GitLabCustomerRelationsOrganizationState::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R organizationStateCounts(
+            final Function<GitLabOrganizationStateCountsSelector, R> selection) {
+        return organizationStateCounts(
+                GitLabGroupOrganizationStateCountsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> organizations(
+            final Paging paging,
+            final GitLabGroupOrganizationsFilter filter,
+            final Function<GitLabCustomerRelationsOrganizationSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "organizations",
+                child -> selection.apply(new GitLabCustomerRelationsOrganizationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "OrganizationSort", filter.sort(), GitLabOrganizationSort::value),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        STATE,
+                        "CustomerRelationsOrganizationState",
+                        filter.state(),
+                        GitLabCustomerRelationsOrganizationState::value),
+                Argument.of(PARAM_IDS, "[CustomerRelationsOrganizationID!]", filter.ids()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> organizations(
+            final Paging paging, final Function<GitLabCustomerRelationsOrganizationSelector, R> selection) {
+        return organizations(
+                paging, GitLabGroupOrganizationsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R packageSettings(
+            final Function<GitLabPackageSettingsSelector, R> selection) {
+        return cursor.object("packageSettings", child -> selection.apply(new GitLabPackageSettingsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> packages(
+            final Paging paging,
+            final GitLabGroupPackagesFilter filter,
+            final Function<GitLabPackageSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "packages",
+                child -> selection.apply(new GitLabPackageSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "PackageGroupSort", filter.sort(), GitLabPackageGroupSort::value),
+                Argument.of("packageName", TYPE_STRING, filter.packageName()),
+                Argument.of("packageType", "PackageTypeEnum", filter.packageType(), GitLabPackageTypeEnum::value),
+                Argument.of("packageVersion", TYPE_STRING, filter.packageVersion()),
+                Argument.of(STATUS, "PackageStatus", filter.status(), GitLabPackageStatus::value),
+                Argument.of("includeVersionless", TYPE_BOOLEAN, filter.includeVersionless()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> packages(
+            final Paging paging, final Function<GitLabPackageSelector, R> selection) {
+        return packages(paging, GitLabGroupPackagesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> pagesDeployments(
+            final Paging paging,
+            final GitLabGroupPagesDeploymentsFilter filter,
+            final Function<GitLabPagesDeploymentSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "pagesDeployments",
+                child -> selection.apply(new GitLabPagesDeploymentSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(ACTIVE, TYPE_BOOLEAN, filter.active()),
+                Argument.of(SORT, "Sort", filter.sort(), GitLabSort::value),
+                Argument.of("versioned", TYPE_BOOLEAN, filter.versioned()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> pagesDeployments(
+            final Paging paging, final Function<GitLabPagesDeploymentSelector, R> selection) {
+        return pagesDeployments(
+                paging, GitLabGroupPagesDeploymentsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R parent(final Function<GitLabGroupSelector, R> selection) {
+        return cursor.object("parent", child -> selection.apply(new GitLabGroupSelectorImpl(child)));
+    }
+
+    @Override
+    public String path() {
+        return cursor.requiredScalar("path", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> pendingMemberApprovals(
+            final Paging paging, final Function<GitLabMemberApprovalSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "pendingMemberApprovals",
+                child -> selection.apply(new GitLabMemberApprovalSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> pendingMembers(
+            final Paging paging, final Function<GitLabPendingMemberInterfaceSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "pendingMembers",
+                child -> selection.apply(new GitLabPendingMemberInterfaceSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public @Nullable String permanentDeletionDate() {
+        return cursor.scalar("permanentDeletionDate", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R pipelineAnalytics(
+            final GitLabGroupPipelineAnalyticsFilter filter,
+            final Function<GitLabPipelineAnalyticsSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "pipelineAnalytics",
+                child -> selection.apply(new GitLabPipelineAnalyticsSelectorImpl(child)),
+                Argument.of("source", "CiPipelineSources", filter.source(), GitLabCiPipelineSources::value),
+                Argument.of("ref", TYPE_STRING, filter.ref()),
+                Argument.of("fromTime", TYPE_TIME, filter.fromTime()),
+                Argument.of("toTime", TYPE_TIME, filter.toTime()),
+                Argument.of("subgroupFullPaths", TYPE_STRING_NON_NULL_LIST, filter.subgroupFullPaths()),
+                Argument.of("nameSearch", TYPE_STRING, filter.nameSearch()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R pipelineAnalytics(
+            final Function<GitLabPipelineAnalyticsSelector, R> selection) {
+        return pipelineAnalytics(
+                GitLabGroupPipelineAnalyticsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> pipelineExecutionPolicies(
+            final Paging paging,
+            final GitLabGroupPipelineExecutionPoliciesFilter filter,
+            final Function<GitLabPipelineExecutionPolicySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "pipelineExecutionPolicies",
+                child -> selection.apply(new GitLabPipelineExecutionPolicySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        RELATIONSHIP,
+                        TYPE_SECURITY_POLICY_RELATION_TYPE,
+                        filter.relationship(),
+                        GitLabSecurityPolicyRelationType::value),
+                Argument.of(INCLUDE_UNSCOPED, TYPE_BOOLEAN, filter.includeUnscoped()),
+                Argument.of(DEDUPLICATE_POLICIES, TYPE_BOOLEAN, filter.deduplicatePolicies()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> pipelineExecutionPolicies(
+            final Paging paging, final Function<GitLabPipelineExecutionPolicySelector, R> selection) {
+        return pipelineExecutionPolicies(
+                paging,
+                GitLabGroupPipelineExecutionPoliciesFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> pipelineExecutionSchedulePolicies(
+            final Paging paging,
+            final GitLabGroupPipelineExecutionSchedulePoliciesFilter filter,
+            final Function<GitLabPipelineExecutionSchedulePolicySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "pipelineExecutionSchedulePolicies",
+                child -> selection.apply(new GitLabPipelineExecutionSchedulePolicySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        RELATIONSHIP,
+                        TYPE_SECURITY_POLICY_RELATION_TYPE,
+                        filter.relationship(),
+                        GitLabSecurityPolicyRelationType::value),
+                Argument.of(INCLUDE_UNSCOPED, TYPE_BOOLEAN, filter.includeUnscoped()),
+                Argument.of(DEDUPLICATE_POLICIES, TYPE_BOOLEAN, filter.deduplicatePolicies()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> pipelineExecutionSchedulePolicies(
+            final Paging paging, final Function<GitLabPipelineExecutionSchedulePolicySelector, R> selection) {
+        return pipelineExecutionSchedulePolicies(
+                paging,
+                GitLabGroupPipelineExecutionSchedulePoliciesFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R plan(final Function<GitLabNamespacePlanSelector, R> selection) {
+        return cursor.object("plan", child -> selection.apply(new GitLabNamespacePlanSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R policyStore(
+            final Function<GitLabPolicyStoreSelector, R> selection) {
+        return cursor.object("policyStore", child -> selection.apply(new GitLabPolicyStoreSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> projectComplianceRequirementsStatus(
+            final Paging paging,
+            final GitLabGroupProjectComplianceRequirementsStatusFilter filter,
+            final Function<GitLabProjectComplianceRequirementStatusSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "projectComplianceRequirementsStatus",
+                child -> selection.apply(new GitLabProjectComplianceRequirementStatusSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        FILTERS,
+                        "GroupProjectRequirementComplianceStatusInput",
+                        filter.filters(),
+                        GitLabGroupProjectRequirementComplianceStatusInput::toVariable),
+                Argument.of(
+                        "orderBy",
+                        "ProjectComplianceRequirementStatusOrderBy",
+                        filter.orderBy(),
+                        GitLabProjectComplianceRequirementStatusOrderBy::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> projectComplianceRequirementsStatus(
+            final Paging paging, final Function<GitLabProjectComplianceRequirementStatusSelector, R> selection) {
+        return projectComplianceRequirementsStatus(
+                paging,
+                GitLabGroupProjectComplianceRequirementsStatusFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> projectComplianceStandardsAdherence(
+            final Paging paging,
+            final GitLabGroupProjectComplianceStandardsAdherenceFilter filter,
+            final Function<GitLabComplianceStandardsAdherenceSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "projectComplianceStandardsAdherence",
+                child -> selection.apply(new GitLabComplianceStandardsAdherenceSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        FILTERS,
+                        "ComplianceStandardsAdherenceInput",
+                        filter.filters(),
+                        GitLabComplianceStandardsAdherenceInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> projectComplianceStandardsAdherence(
+            final Paging paging, final Function<GitLabComplianceStandardsAdherenceSelector, R> selection) {
+        return projectComplianceStandardsAdherence(
+                paging,
+                GitLabGroupProjectComplianceStandardsAdherenceFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> projectComplianceViolations(
+            final Paging paging,
+            final GitLabGroupProjectComplianceViolationsFilter filter,
+            final Function<GitLabProjectComplianceViolationSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "projectComplianceViolations",
+                child -> selection.apply(new GitLabProjectComplianceViolationSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        FILTERS,
+                        "ProjectComplianceViolationFilterInput",
+                        filter.filters(),
+                        GitLabProjectComplianceViolationFilterInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> projectComplianceViolations(
+            final Paging paging, final Function<GitLabProjectComplianceViolationSelector, R> selection) {
+        return projectComplianceViolations(
+                paging,
+                GitLabGroupProjectComplianceViolationsFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
+    public @Nullable String projectCreationLevel() {
+        return cursor.scalar("projectCreationLevel", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R projectStatistics(
+            final Function<GitLabNamespaceProjectStatisticsSelector, R> selection) {
+        return cursor.object(
+                "projectStatistics", child -> selection.apply(new GitLabNamespaceProjectStatisticsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> projects(
+            final Paging paging,
+            final GitLabGroupProjectsFilter filter,
+            final Function<GitLabProjectSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.requiredPage(
+                "projects",
+                child -> selection.apply(new GitLabProjectSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(INCLUDE_SUBGROUPS, TYPE_BOOLEAN, filter.includeSubgroups()),
+                Argument.of("includeSiblingProjects", TYPE_BOOLEAN, filter.includeSiblingProjects()),
+                Argument.of(INCLUDE_ARCHIVED, TYPE_BOOLEAN, filter.includeArchived()),
+                Argument.of("notAimedForDeletion", TYPE_BOOLEAN, filter.notAimedForDeletion()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(SORT, "NamespaceProjectSort", filter.sort(), GitLabNamespaceProjectSort::value),
+                Argument.of(PARAM_IDS, TYPE_ID_NON_NULL_LIST, filter.ids()),
+                Argument.of("withIssuesEnabled", TYPE_BOOLEAN, filter.withIssuesEnabled()),
+                Argument.of("withMergeRequestsEnabled", TYPE_BOOLEAN, filter.withMergeRequestsEnabled()),
+                Argument.of("withNamespaceDomainPages", TYPE_BOOLEAN, filter.withNamespaceDomainPages()),
+                Argument.of("archivedOnly", TYPE_BOOLEAN, filter.archivedOnly()),
+                Argument.of(
+                        "complianceFrameworkFilters",
+                        "ComplianceFrameworkFilters",
+                        filter.complianceFrameworkFilters(),
+                        GitLabComplianceFrameworkFilters::toVariable),
+                Argument.of("hasCodeCoverage", TYPE_BOOLEAN, filter.hasCodeCoverage()),
+                Argument.of("hasVulnerabilities", TYPE_BOOLEAN, filter.hasVulnerabilities()),
+                Argument.of("sbomComponentId", TYPE_ID, filter.sbomComponentId()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> projects(
+            final Paging paging, final Function<GitLabProjectSelector, R> selection) {
+        return projects(paging, GitLabGroupProjectsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public int projectsCount() {
+        return cursor.requiredScalar("projectsCount", LeafType.INT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> recentIssueBoards(
+            final Paging paging, final Function<GitLabBoardSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "recentIssueBoards",
+                child -> selection.apply(new GitLabBoardSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> releases(
+            final Paging paging,
+            final GitLabGroupReleasesFilter filter,
+            final Function<GitLabReleaseSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "releases",
+                child -> selection.apply(new GitLabReleaseSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "GroupReleaseSort", filter.sort(), GitLabGroupReleaseSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> releases(
+            final Paging paging, final Function<GitLabReleaseSelector, R> selection) {
+        return releases(paging, GitLabGroupReleasesFilterBuilder.builder().build(), selection);
+    }
+
+    @Deprecated(since = "17.8")
+    @Override
+    public <R extends @Nullable Object> Connection<R> remoteDevelopmentClusterAgents(
+            final GitLabNamespaceClusterAgentFilter filter,
+            final Paging paging,
+            final Function<GitLabClusterAgentSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "remoteDevelopmentClusterAgents",
+                child -> selection.apply(new GitLabClusterAgentSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        PARAM_FILTER,
+                        "NamespaceClusterAgentFilter!",
+                        filter,
+                        GitLabNamespaceClusterAgentFilter::value));
+    }
+
+    @Override
+    public @Nullable Integer repositorySizeExcessProjectCount() {
+        return cursor.scalar("repositorySizeExcessProjectCount", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable Boolean requestAccessEnabled() {
+        return cursor.scalar("requestAccessEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean requireTwoFactorAuthentication() {
+        return cursor.scalar("requireTwoFactorAuthentication", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> R rootNamespace(final Function<GitLabNamespaceSelector, R> selection) {
+        return cursor.requiredObject("rootNamespace", child -> selection.apply(new GitLabNamespaceSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R rootStorageStatistics(
+            final Function<GitLabRootStorageStatisticsSelector, R> selection) {
+        return cursor.object(
+                "rootStorageStatistics", child -> selection.apply(new GitLabRootStorageStatisticsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R runnerCloudProvisioning(
+            final GitLabCiRunnerCloudProvider provider,
+            final String cloudProjectId,
+            final Function<GitLabCiRunnerCloudProvisioningSelector, R> selection) {
+        requireNonNull(provider, "provider");
+        requireNonNull(cloudProjectId, "cloudProjectId");
+        return cursor.object(
+                "runnerCloudProvisioning",
+                child -> selection.apply(new GitLabCiRunnerCloudProvisioningSelectorImpl(child)),
+                Argument.of("provider", "CiRunnerCloudProvider!", provider, GitLabCiRunnerCloudProvider::value),
+                Argument.of("cloudProjectId", "GoogleCloudProject!", cloudProjectId));
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> runners(
+            final Paging paging,
+            final GitLabGroupRunnersFilter filter,
+            final Function<GitLabCiRunnerSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "runners",
+                child -> selection.apply(new GitLabCiRunnerSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(ACTIVE, TYPE_BOOLEAN, filter.active()),
+                Argument.of("paused", TYPE_BOOLEAN, filter.paused()),
+                Argument.of(STATUS, "CiRunnerStatus", filter.status(), GitLabCiRunnerStatus::value),
+                Argument.of(TYPE, "CiRunnerType", filter.type(), GitLabCiRunnerType::value),
+                Argument.of("tagList", TYPE_STRING_NON_NULL_LIST, filter.tagList()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(SORT, "CiRunnerSort", filter.sort(), GitLabCiRunnerSort::value),
+                Argument.of(
+                        "upgradeStatus",
+                        "CiRunnerUpgradeStatus",
+                        filter.upgradeStatus(),
+                        GitLabCiRunnerUpgradeStatus::value),
+                Argument.of("creatorId", TYPE_USER_ID, filter.creatorId()),
+                Argument.of("creatorUsername", TYPE_STRING, filter.creatorUsername()),
+                Argument.of("versionPrefix", TYPE_STRING, filter.versionPrefix()),
+                Argument.of("ownerFullPath", TYPE_STRING, filter.ownerFullPath()),
+                Argument.of(
+                        "membership",
+                        "CiRunnerMembershipFilter",
+                        filter.membership(),
+                        GitLabCiRunnerMembershipFilter::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> runners(
+            final Paging paging, final Function<GitLabCiRunnerSelector, R> selection) {
+        return runners(paging, GitLabGroupRunnersFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> savedReplies(
+            final Paging paging,
+            final GitLabGroupSavedRepliesFilter filter,
+            final Function<GitLabGroupSavedReplySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "savedReplies",
+                child -> selection.apply(new GitLabGroupSavedReplySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(INCLUDE_ANCESTOR_GROUPS, TYPE_BOOLEAN, filter.includeAncestorGroups()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> savedReplies(
+            final Paging paging, final Function<GitLabGroupSavedReplySelector, R> selection) {
+        return savedReplies(
+                paging, GitLabGroupSavedRepliesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R savedReply(
+            final String id, final Function<GitLabGroupSavedReplySelector, R> selection) {
+        requireNonNull(id, PARAM_ID);
+        return cursor.object(
+                "savedReply",
+                child -> selection.apply(new GitLabGroupSavedReplySelectorImpl(child)),
+                Argument.of(PARAM_ID, "GroupsSavedReplyID!", id));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> savedViews(
+            final Paging paging,
+            final GitLabGroupSavedViewsFilter filter,
+            final Function<GitLabWorkItemSavedViewTypeSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "savedViews",
+                child -> selection.apply(new GitLabWorkItemSavedViewTypeSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_ID, "WorkItemsSavedViewsSavedViewID", filter.id()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of("subscribedOnly", TYPE_BOOLEAN, filter.subscribedOnly()),
+                Argument.of(SORT, "WorkItemsSavedViewsSort", filter.sort(), GitLabWorkItemsSavedViewsSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> savedViews(
+            final Paging paging, final Function<GitLabWorkItemSavedViewTypeSelector, R> selection) {
+        return savedViews(paging, GitLabGroupSavedViewsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> scanExecutionPolicies(
+            final Paging paging,
+            final GitLabGroupScanExecutionPoliciesFilter filter,
+            final Function<GitLabScanExecutionPolicySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "scanExecutionPolicies",
+                child -> selection.apply(new GitLabScanExecutionPolicySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        "actionScanTypes",
+                        "[SecurityReportTypeEnum!]",
+                        filter.actionScanTypes(),
+                        GitLabSecurityReportTypeEnum::value),
+                Argument.of(
+                        RELATIONSHIP,
+                        TYPE_SECURITY_POLICY_RELATION_TYPE,
+                        filter.relationship(),
+                        GitLabSecurityPolicyRelationType::value),
+                Argument.of(INCLUDE_UNSCOPED, TYPE_BOOLEAN, filter.includeUnscoped()),
+                Argument.of(DEDUPLICATE_POLICIES, TYPE_BOOLEAN, filter.deduplicatePolicies()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> scanExecutionPolicies(
+            final Paging paging, final Function<GitLabScanExecutionPolicySelector, R> selection) {
+        return scanExecutionPolicies(
+                paging, GitLabGroupScanExecutionPoliciesFilterBuilder.builder().build(), selection);
+    }
+
+    @Deprecated(since = "16.9")
+    @Override
+    public <R extends @Nullable Object> Connection<R> scanResultPolicies(
+            final Paging paging,
+            final GitLabGroupScanResultPoliciesFilter filter,
+            final Function<GitLabScanResultPolicySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "scanResultPolicies",
+                child -> selection.apply(new GitLabScanResultPolicySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        RELATIONSHIP,
+                        TYPE_SECURITY_POLICY_RELATION_TYPE,
+                        filter.relationship(),
+                        GitLabSecurityPolicyRelationType::value),
+                Argument.of(INCLUDE_UNSCOPED, TYPE_BOOLEAN, filter.includeUnscoped()),
+                Argument.of(DEDUPLICATE_POLICIES, TYPE_BOOLEAN, filter.deduplicatePolicies()));
+    }
+
+    @Deprecated(since = "16.9")
+    @Override
+    public <R extends @Nullable Object> Connection<R> scanResultPolicies(
+            final Paging paging, final Function<GitLabScanResultPolicySelector, R> selection) {
+        return scanResultPolicies(
+                paging, GitLabGroupScanResultPoliciesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R secretsManagerEntitlement(
+            final Function<GitLabSecretsManagerEntitlementSelector, R> selection) {
+        return cursor.object(
+                "secretsManagerEntitlement",
+                child -> selection.apply(new GitLabSecretsManagerEntitlementSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> securityCategories(
+            final Function<GitLabSecurityCategorySelector, R> selection) {
+        return cursor.list(
+                "securityCategories", child -> selection.apply(new GitLabSecurityCategorySelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R securityMetrics(
+            final GitLabGroupSecurityMetricsFilter filter, final Function<GitLabSecurityMetricsSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "securityMetrics",
+                child -> selection.apply(new GitLabSecurityMetricsSelectorImpl(child)),
+                Argument.of(PROJECT_ID, TYPE_ID_NON_NULL_LIST, filter.projectId()),
+                Argument.of(
+                        REPORT_TYPE,
+                        TYPE_VULNERABILITY_REPORT_TYPE_NON_NULL_LIST,
+                        filter.reportType(),
+                        GitLabVulnerabilityReportType::value),
+                Argument.of(
+                        SECURITY_ATTRIBUTES_FILTERS,
+                        TYPE_ATTRIBUTE_FILTER_INPUT_NON_NULL_LIST,
+                        filter.securityAttributesFilters(),
+                        GitLabAttributeFilterInput::toVariable),
+                Argument.of(
+                        TRACKED_REF_IDS,
+                        TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST,
+                        filter.trackedRefIds()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R securityMetrics(
+            final Function<GitLabSecurityMetricsSelector, R> selection) {
+        return securityMetrics(GitLabGroupSecurityMetricsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> securityPolicies(
+            final Paging paging,
+            final GitLabGroupSecurityPoliciesFilter filter,
+            final Function<GitLabSecurityPolicyTypeSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "securityPolicies",
+                child -> selection.apply(new GitLabSecurityPolicyTypeSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        RELATIONSHIP,
+                        TYPE_SECURITY_POLICY_RELATION_TYPE,
+                        filter.relationship(),
+                        GitLabSecurityPolicyRelationType::value),
+                Argument.of(INCLUDE_UNSCOPED, TYPE_BOOLEAN, filter.includeUnscoped()),
+                Argument.of(TYPE, "PolicyType", filter.type(), GitLabPolicyType::value),
+                Argument.of("enabled", TYPE_BOOLEAN, filter.enabled()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> securityPolicies(
+            final Paging paging, final Function<GitLabSecurityPolicyTypeSelector, R> selection) {
+        return securityPolicies(
+                paging, GitLabGroupSecurityPoliciesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R securityPolicyProject(
+            final Function<GitLabProjectSelector, R> selection) {
+        return cursor.object("securityPolicyProject", child -> selection.apply(new GitLabProjectSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> securityPolicyProjectSuggestions(
+            final String search,
+            final Paging paging,
+            final GitLabGroupSecurityPolicyProjectSuggestionsFilter filter,
+            final Function<GitLabProjectSelector, R> selection) {
+        requireNonNull(search, PARAM_SEARCH);
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "securityPolicyProjectSuggestions",
+                child -> selection.apply(new GitLabProjectSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING_NON_NULL, search),
+                Argument.of("onlyLinked", TYPE_BOOLEAN, filter.onlyLinked()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> securityPolicyProjectSuggestions(
+            final String search, final Paging paging, final Function<GitLabProjectSelector, R> selection) {
+        return securityPolicyProjectSuggestions(
+                search,
+                paging,
+                GitLabGroupSecurityPolicyProjectSuggestionsFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R securityPostureCounters(
+            final Function<GitLabSecurityPostureCountersSelector, R> selection) {
+        return cursor.object(
+                "securityPostureCounters",
+                child -> selection.apply(new GitLabSecurityPostureCountersSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable Boolean shareWithGroupLock() {
+        return cursor.scalar("shareWithGroupLock", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> sharedGroups(
+            final Paging paging,
+            final GitLabGroupSharedGroupsFilter filter,
+            final Function<GitLabGroupSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "sharedGroups",
+                child -> selection.apply(new GitLabGroupSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(SORT, "GroupSort", filter.sort(), GitLabGroupSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> sharedGroups(
+            final Paging paging, final Function<GitLabGroupSelector, R> selection) {
+        return sharedGroups(
+                paging, GitLabGroupSharedGroupsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> sharedProjects(
+            final Paging paging,
+            final GitLabGroupSharedProjectsFilter filter,
+            final Function<GitLabProjectSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "sharedProjects",
+                child -> selection.apply(new GitLabProjectSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(SORT, TYPE_STRING, filter.sort()),
+                Argument.of("minAccessLevel", "AccessLevelEnum", filter.minAccessLevel(), GitLabAccessLevelEnum::value),
+                Argument.of("programmingLanguageName", TYPE_STRING, filter.programmingLanguageName()),
+                Argument.of(ACTIVE, TYPE_BOOLEAN, filter.active()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> sharedProjects(
+            final Paging paging, final Function<GitLabProjectSelector, R> selection) {
+        return sharedProjects(
+                paging, GitLabGroupSharedProjectsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable GitLabSharedRunnersSetting sharedRunnersSetting() {
+        return cursor.scalar(
+                "sharedRunnersSetting",
+                LeafType.ofEnum(GitLabSharedRunnersSetting::of, GitLabSharedRunnersSetting.DISABLED_AND_UNOVERRIDABLE));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R sidebar(
+            final Function<GitLabNamespaceSidebarSelector, R> selection) {
+        return cursor.object("sidebar", child -> selection.apply(new GitLabNamespaceSidebarSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R standardRole(
+            final GitLabGroupStandardRoleFilter filter, final Function<GitLabStandardRoleSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "standardRole",
+                child -> selection.apply(new GitLabStandardRoleSelectorImpl(child)),
+                Argument.of(
+                        "accessLevel", "[MemberAccessLevel!]", filter.accessLevel(), GitLabMemberAccessLevel::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R standardRole(
+            final Function<GitLabStandardRoleSelector, R> selection) {
+        return standardRole(GitLabGroupStandardRoleFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> standardRoles(
+            final Paging paging,
+            final GitLabGroupStandardRolesFilter filter,
+            final Function<GitLabStandardRoleSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "standardRoles",
+                child -> selection.apply(new GitLabStandardRoleSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        "accessLevel", "[MemberAccessLevel!]", filter.accessLevel(), GitLabMemberAccessLevel::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> standardRoles(
+            final Paging paging, final Function<GitLabStandardRoleSelector, R> selection) {
+        return standardRoles(
+                paging, GitLabGroupStandardRolesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R stats(final Function<GitLabGroupStatsSelector, R> selection) {
+        return cursor.object("stats", child -> selection.apply(new GitLabGroupStatsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> statuses(
+            final Paging paging,
+            final GitLabGroupStatusesFilter filter,
+            final Function<GitLabWorkItemStatusSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "statuses",
+                child -> selection.apply(new GitLabWorkItemStatusSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_IDS, "[WorkItemsStatusesStatusID!]", filter.ids()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> statuses(
+            final Paging paging, final Function<GitLabWorkItemStatusSelector, R> selection) {
+        return statuses(paging, GitLabGroupStatusesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Double storageSizeLimit() {
+        return cursor.scalar("storageSizeLimit", LeafType.FLOAT);
+    }
+
+    @Override
+    public @Nullable String subgroupCreationLevel() {
+        return cursor.scalar("subgroupCreationLevel", LeafType.STRING);
+    }
+
+    @Override
+    public int subscribedSavedViewLimit() {
+        return cursor.requiredScalar("subscribedSavedViewLimit", LeafType.INT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> subscriptionHistory(
+            final Paging paging, final Function<GitLabSubscriptionHistorySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "subscriptionHistory",
+                child -> selection.apply(new GitLabSubscriptionHistorySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> targetedMessages(
+            final Function<GitLabTargetedMessageSelector, R> selection) {
+        return cursor.list("targetedMessages", child -> selection.apply(new GitLabTargetedMessageSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> timelogCategories(
+            final Paging paging, final Function<GitLabTimeTrackingTimelogCategorySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "timelogCategories",
+                child -> selection.apply(new GitLabTimeTrackingTimelogCategorySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> timelogs(
+            final Paging paging,
+            final GitLabGroupTimelogsFilter filter,
+            final Function<GitLabTimelogSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.requiredPage(
+                "timelogs",
+                child -> selection.apply(new GitLabTimelogSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_START_DATE, TYPE_TIME, filter.startDate()),
+                Argument.of(PARAM_END_DATE, TYPE_TIME, filter.endDate()),
+                Argument.of("startTime", TYPE_TIME, filter.startTime()),
+                Argument.of("endTime", TYPE_TIME, filter.endTime()),
+                Argument.of(PROJECT_ID, "ProjectID", filter.projectId()),
+                Argument.of("groupId", "GroupID", filter.groupId()),
+                Argument.of("username", TYPE_STRING, filter.username()),
+                Argument.of(SORT, "TimelogSort", filter.sort(), GitLabTimelogSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> timelogs(
+            final Paging paging, final Function<GitLabTimelogSelector, R> selection) {
+        return timelogs(paging, GitLabGroupTimelogsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Boolean toolApprovalForSessionEnabled() {
+        return cursor.scalar("toolApprovalForSessionEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Double totalRepositorySize() {
+        return cursor.scalar("totalRepositorySize", LeafType.FLOAT);
+    }
+
+    @Override
+    public @Nullable Double totalRepositorySizeExcess() {
+        return cursor.scalar("totalRepositorySizeExcess", LeafType.FLOAT);
+    }
+
+    @Override
+    public boolean transferInProgress() {
+        return cursor.requiredScalar("transferInProgress", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R triageAndRemediationCoverageCounters(
+            final GitLabGroupTriageAndRemediationCoverageCountersFilter filter,
+            final Function<GitLabTriageAndRemediationCoverageCountersSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "triageAndRemediationCoverageCounters",
+                child -> selection.apply(new GitLabTriageAndRemediationCoverageCountersSelectorImpl(child)),
+                Argument.of(
+                        "triggerType",
+                        "ScanProfileTriggerType",
+                        filter.triggerType(),
+                        GitLabScanProfileTriggerType::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R triageAndRemediationCoverageCounters(
+            final Function<GitLabTriageAndRemediationCoverageCountersSelector, R> selection) {
+        return triageAndRemediationCoverageCounters(
+                GitLabGroupTriageAndRemediationCoverageCountersFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> triageAndRemediationFlowStatuses(
+            final Function<GitLabTriageAndRemediationTriggerFlowStatusSelector, R> selection) {
+        return cursor.list(
+                "triageAndRemediationFlowStatuses",
+                child -> selection.apply(new GitLabTriageAndRemediationTriggerFlowStatusSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable Integer twoFactorGracePeriod() {
+        return cursor.scalar("twoFactorGracePeriod", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable Instant updatedAt() {
+        return cursor.scalar("updatedAt", LeafType.INSTANT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> R userPermissions(final Function<GitLabGroupPermissionsSelector, R> selection) {
+        return cursor.requiredObject(
+                "userPermissions", child -> selection.apply(new GitLabGroupPermissionsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R valueStreamAnalytics(
+            final Function<GitLabValueStreamAnalyticsSelector, R> selection) {
+        return cursor.object(
+                "valueStreamAnalytics", child -> selection.apply(new GitLabValueStreamAnalyticsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R valueStreamDashboardUsageOverview(
+            final GitLabTimeframe timeframe,
+            final GitLabValueStreamDashboardMetric identifier,
+            final Function<GitLabValueStreamDashboardCountSelector, R> selection) {
+        requireNonNull(timeframe, PARAM_TIMEFRAME);
+        requireNonNull(identifier, "identifier");
+        return cursor.object(
+                "valueStreamDashboardUsageOverview",
+                child -> selection.apply(new GitLabValueStreamDashboardCountSelectorImpl(child)),
+                Argument.of(PARAM_TIMEFRAME, "Timeframe!", timeframe, GitLabTimeframe::toVariable),
+                Argument.of(
+                        "identifier",
+                        "ValueStreamDashboardMetric!",
+                        identifier,
+                        GitLabValueStreamDashboardMetric::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> valueStreams(
+            final Paging paging,
+            final GitLabGroupValueStreamsFilter filter,
+            final Function<GitLabValueStreamSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "valueStreams",
+                child -> selection.apply(new GitLabValueStreamSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_ID, TYPE_ID, filter.id()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> valueStreams(
+            final Paging paging, final Function<GitLabValueStreamSelector, R> selection) {
+        return valueStreams(
+                paging, GitLabGroupValueStreamsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R virtualRegistriesCleanupPolicy(
+            final Function<GitLabVirtualRegistryCleanupPolicySelector, R> selection) {
+        return cursor.object(
+                "virtualRegistriesCleanupPolicy",
+                child -> selection.apply(new GitLabVirtualRegistryCleanupPolicySelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> virtualRegistriesContainerRegistries(
+            final Paging paging, final Function<GitLabContainerRegistrySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "virtualRegistriesContainerRegistries",
+                child -> selection.apply(new GitLabContainerRegistrySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> virtualRegistriesContainerUpstreams(
+            final Paging paging,
+            final GitLabGroupVirtualRegistriesContainerUpstreamsFilter filter,
+            final Function<GitLabContainerUpstreamSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "virtualRegistriesContainerUpstreams",
+                child -> selection.apply(new GitLabContainerUpstreamSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("upstreamName", TYPE_STRING, filter.upstreamName()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> virtualRegistriesContainerUpstreams(
+            final Paging paging, final Function<GitLabContainerUpstreamSelector, R> selection) {
+        return virtualRegistriesContainerUpstreams(
+                paging,
+                GitLabGroupVirtualRegistriesContainerUpstreamsFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> virtualRegistriesPackagesMavenRegistries(
+            final Paging paging, final Function<GitLabMavenRegistrySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "virtualRegistriesPackagesMavenRegistries",
+                child -> selection.apply(new GitLabMavenRegistrySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> virtualRegistriesPackagesMavenUpstreams(
+            final Paging paging,
+            final GitLabGroupVirtualRegistriesPackagesMavenUpstreamsFilter filter,
+            final Function<GitLabMavenUpstreamSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "virtualRegistriesPackagesMavenUpstreams",
+                child -> selection.apply(new GitLabMavenUpstreamSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("upstreamName", TYPE_STRING, filter.upstreamName()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> virtualRegistriesPackagesMavenUpstreams(
+            final Paging paging, final Function<GitLabMavenUpstreamSelector, R> selection) {
+        return virtualRegistriesPackagesMavenUpstreams(
+                paging,
+                GitLabGroupVirtualRegistriesPackagesMavenUpstreamsFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R virtualRegistriesSetting(
+            final Function<GitLabVirtualRegistriesSettingSelector, R> selection) {
+        return cursor.object(
+                "virtualRegistriesSetting",
+                child -> selection.apply(new GitLabVirtualRegistriesSettingSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable String visibility() {
+        return cursor.scalar("visibility", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> vulnerabilities(
+            final Paging paging,
+            final GitLabGroupVulnerabilitiesFilter filter,
+            final Function<GitLabVulnerabilitySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "vulnerabilities",
+                child -> selection.apply(new GitLabVulnerabilitySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PROJECT_ID, TYPE_ID_NON_NULL_LIST, filter.projectId()),
+                Argument.of(
+                        REPORT_TYPE,
+                        TYPE_VULNERABILITY_REPORT_TYPE_NON_NULL_LIST,
+                        filter.reportType(),
+                        GitLabVulnerabilityReportType::value),
+                Argument.of(
+                        "severity", "[VulnerabilitySeverity!]", filter.severity(), GitLabVulnerabilitySeverity::value),
+                Argument.of(STATE, "[VulnerabilityState!]", filter.state(), GitLabVulnerabilityState::value),
+                Argument.of(
+                        "owaspTopTen",
+                        "[VulnerabilityOwaspTop10!]",
+                        filter.owaspTopTen(),
+                        GitLabVulnerabilityOwaspTop10::value),
+                Argument.of(
+                        "owaspTopTen2021",
+                        "[VulnerabilityOwasp2021Top10!]",
+                        filter.owaspTopTen2021(),
+                        GitLabVulnerabilityOwasp2021Top10::value),
+                Argument.of(
+                        "owaspTopTen2025",
+                        "[VulnerabilityOwasp2025Top10!]",
+                        filter.owaspTopTen2025(),
+                        GitLabVulnerabilityOwasp2025Top10::value),
+                Argument.of("identifierName", TYPE_STRING, filter.identifierName()),
+                Argument.of("scanner", TYPE_STRING_NON_NULL_LIST, filter.scanner()),
+                Argument.of("scannerId", "[VulnerabilitiesScannerID!]", filter.scannerId()),
+                Argument.of(SORT, "VulnerabilitySort", filter.sort(), GitLabVulnerabilitySort::value),
+                Argument.of("hasResolution", TYPE_BOOLEAN, filter.hasResolution()),
+                Argument.of("hasAiResolution", TYPE_BOOLEAN, filter.hasAiResolution()),
+                Argument.of("hasIssues", TYPE_BOOLEAN, filter.hasIssues()),
+                Argument.of("hasMergeRequest", TYPE_BOOLEAN, filter.hasMergeRequest()),
+                Argument.of("image", TYPE_STRING_NON_NULL_LIST, filter.image()),
+                Argument.of("clusterId", "[ClustersClusterID!]", filter.clusterId()),
+                Argument.of("clusterAgentId", "[ClustersAgentID!]", filter.clusterAgentId()),
+                Argument.of(
+                        "dismissalReason",
+                        "[VulnerabilityDismissalReason!]",
+                        filter.dismissalReason(),
+                        GitLabVulnerabilityDismissalReason::value),
+                Argument.of("hasRemediations", TYPE_BOOLEAN, filter.hasRemediations()),
+                Argument.of("reachability", "ReachabilityType", filter.reachability(), GitLabReachabilityType::value),
+                Argument.of(
+                        "validityCheck",
+                        "[VulnerabilityFindingTokenStatusState!]",
+                        filter.validityCheck(),
+                        GitLabVulnerabilityFindingTokenStatusState::value),
+                Argument.of(
+                        POLICY_VIOLATIONS,
+                        TYPE_POLICY_VIOLATIONS_NON_NULL_LIST,
+                        filter.policyViolations(),
+                        GitLabPolicyViolations::value),
+                Argument.of("policyAutoDismissed", TYPE_BOOLEAN, filter.policyAutoDismissed()),
+                Argument.of("falsePositive", TYPE_BOOLEAN, filter.falsePositive()),
+                Argument.of(MALWARE, TYPE_BOOLEAN, filter.malware()),
+                Argument.of("dueDateAfter", TYPE_DATE, filter.dueDateAfter()),
+                Argument.of("dueDateBefore", TYPE_DATE, filter.dueDateBefore()),
+                Argument.of(
+                        "dueDateWildcard",
+                        "VulnerabilityDueDateWildcardId",
+                        filter.dueDateWildcard(),
+                        GitLabVulnerabilityDueDateWildcardId::value),
+                Argument.of(
+                        TRACKED_REF_IDS,
+                        TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST,
+                        filter.trackedRefIds()),
+                Argument.of(
+                        TRACKED_REFS_SCOPE,
+                        TYPE_SECURITY_TRACKED_REF_SCOPE,
+                        filter.trackedRefsScope(),
+                        GitLabSecurityTrackedRefScope::value),
+                Argument.of(
+                        SECURITY_ATTRIBUTES_FILTERS,
+                        TYPE_ATTRIBUTE_FILTER_INPUT_NON_NULL_LIST,
+                        filter.securityAttributesFilters(),
+                        GitLabAttributeFilterInput::toVariable),
+                Argument.of(
+                        "securityBoundary",
+                        "[VulnerabilitySecurityBoundaryFilter!]",
+                        filter.securityBoundary(),
+                        GitLabVulnerabilitySecurityBoundaryFilter::value),
+                Argument.of(
+                        "authentication",
+                        "[VulnerabilityAuthenticationFilter!]",
+                        filter.authentication(),
+                        GitLabVulnerabilityAuthenticationFilter::value),
+                Argument.of(
+                        "authorization",
+                        "[VulnerabilityAuthorizationFilter!]",
+                        filter.authorization(),
+                        GitLabVulnerabilityAuthorizationFilter::value),
+                Argument.of(
+                        "sensitiveData",
+                        "[VulnerabilitySensitiveDataFilter!]",
+                        filter.sensitiveData(),
+                        GitLabVulnerabilitySensitiveDataFilter::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> vulnerabilities(
+            final Paging paging, final Function<GitLabVulnerabilitySelector, R> selection) {
+        return vulnerabilities(
+                paging, GitLabGroupVulnerabilitiesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> vulnerabilitiesCountByDay(
+            final LocalDate startDate,
+            final LocalDate endDate,
+            final Paging paging,
+            final Function<GitLabVulnerabilitiesCountByDaySelector, R> selection) {
+        requireNonNull(startDate, PARAM_START_DATE);
+        requireNonNull(endDate, PARAM_END_DATE);
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "vulnerabilitiesCountByDay",
+                child -> selection.apply(new GitLabVulnerabilitiesCountByDaySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_START_DATE, TYPE_ISO_8601_DATE_NON_NULL, startDate),
+                Argument.of(PARAM_END_DATE, TYPE_ISO_8601_DATE_NON_NULL, endDate));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> vulnerabilityGrades(
+            final GitLabGroupVulnerabilityGradesFilter filter,
+            final Function<GitLabVulnerableProjectsByGradeSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.list(
+                "vulnerabilityGrades",
+                child -> selection.apply(new GitLabVulnerableProjectsByGradeSelectorImpl(child)),
+                Argument.of(INCLUDE_SUBGROUPS, TYPE_BOOLEAN, filter.includeSubgroups()),
+                Argument.of(
+                        "letterGrade", "VulnerabilityGrade", filter.letterGrade(), GitLabVulnerabilityGrade::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> vulnerabilityGrades(
+            final Function<GitLabVulnerableProjectsByGradeSelector, R> selection) {
+        return vulnerabilityGrades(
+                GitLabGroupVulnerabilityGradesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public List<String> vulnerabilityIdentifierSearch(final String name) {
+        requireNonNull(name, PARAM_NAME);
+        return cursor.scalarList(
+                "vulnerabilityIdentifierSearch", LeafType.STRING, Argument.of(PARAM_NAME, TYPE_STRING_NON_NULL, name));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> vulnerabilityManagementPolicies(
+            final Paging paging,
+            final GitLabGroupVulnerabilityManagementPoliciesFilter filter,
+            final Function<GitLabVulnerabilityManagementPolicySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "vulnerabilityManagementPolicies",
+                child -> selection.apply(new GitLabVulnerabilityManagementPolicySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        RELATIONSHIP,
+                        TYPE_SECURITY_POLICY_RELATION_TYPE,
+                        filter.relationship(),
+                        GitLabSecurityPolicyRelationType::value),
+                Argument.of(INCLUDE_UNSCOPED, TYPE_BOOLEAN, filter.includeUnscoped()),
+                Argument.of(DEDUPLICATE_POLICIES, TYPE_BOOLEAN, filter.deduplicatePolicies()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> vulnerabilityManagementPolicies(
+            final Paging paging, final Function<GitLabVulnerabilityManagementPolicySelector, R> selection) {
+        return vulnerabilityManagementPolicies(
+                paging,
+                GitLabGroupVulnerabilityManagementPoliciesFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R vulnerabilityNamespaceStatistic(
+            final Function<GitLabVulnerabilityNamespaceStatisticTypeSelector, R> selection) {
+        return cursor.object(
+                "vulnerabilityNamespaceStatistic",
+                child -> selection.apply(new GitLabVulnerabilityNamespaceStatisticTypeSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> vulnerabilityScanners(
+            final Paging paging, final Function<GitLabVulnerabilityScannerSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "vulnerabilityScanners",
+                child -> selection.apply(new GitLabVulnerabilityScannerSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R vulnerabilitySeveritiesCount(
+            final GitLabGroupVulnerabilitySeveritiesCountFilter filter,
+            final Function<GitLabVulnerabilitySeveritiesCountSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "vulnerabilitySeveritiesCount",
+                child -> selection.apply(new GitLabVulnerabilitySeveritiesCountSelectorImpl(child)),
+                Argument.of(PROJECT_ID, TYPE_ID_NON_NULL_LIST, filter.projectId()),
+                Argument.of(
+                        REPORT_TYPE,
+                        TYPE_VULNERABILITY_REPORT_TYPE_NON_NULL_LIST,
+                        filter.reportType(),
+                        GitLabVulnerabilityReportType::value),
+                Argument.of(
+                        "severity", "[VulnerabilitySeverity!]", filter.severity(), GitLabVulnerabilitySeverity::value),
+                Argument.of(STATE, "[VulnerabilityState!]", filter.state(), GitLabVulnerabilityState::value),
+                Argument.of(
+                        "owaspTopTen",
+                        "[VulnerabilityOwaspTop10!]",
+                        filter.owaspTopTen(),
+                        GitLabVulnerabilityOwaspTop10::value),
+                Argument.of(
+                        "owaspTopTen2021",
+                        "[VulnerabilityOwasp2021Top10!]",
+                        filter.owaspTopTen2021(),
+                        GitLabVulnerabilityOwasp2021Top10::value),
+                Argument.of(
+                        "owaspTopTen2025",
+                        "[VulnerabilityOwasp2025Top10!]",
+                        filter.owaspTopTen2025(),
+                        GitLabVulnerabilityOwasp2025Top10::value),
+                Argument.of("scanner", TYPE_STRING_NON_NULL_LIST, filter.scanner()),
+                Argument.of("scannerId", "[VulnerabilitiesScannerID!]", filter.scannerId()),
+                Argument.of("hasIssues", TYPE_BOOLEAN, filter.hasIssues()),
+                Argument.of("hasResolution", TYPE_BOOLEAN, filter.hasResolution()),
+                Argument.of("hasAiResolution", TYPE_BOOLEAN, filter.hasAiResolution()),
+                Argument.of("image", TYPE_STRING_NON_NULL_LIST, filter.image()),
+                Argument.of("clusterAgentId", "[ClustersAgentID!]", filter.clusterAgentId()),
+                Argument.of("hasMergeRequest", TYPE_BOOLEAN, filter.hasMergeRequest()),
+                Argument.of(
+                        "dismissalReason",
+                        "[VulnerabilityDismissalReason!]",
+                        filter.dismissalReason(),
+                        GitLabVulnerabilityDismissalReason::value),
+                Argument.of("hasRemediations", TYPE_BOOLEAN, filter.hasRemediations()),
+                Argument.of("capped", TYPE_BOOLEAN, filter.capped()),
+                Argument.of("identifierName", TYPE_STRING, filter.identifierName()),
+                Argument.of("reachability", "ReachabilityType", filter.reachability(), GitLabReachabilityType::value),
+                Argument.of(
+                        "validityCheck",
+                        "[VulnerabilityFindingTokenStatusState!]",
+                        filter.validityCheck(),
+                        GitLabVulnerabilityFindingTokenStatusState::value),
+                Argument.of(
+                        POLICY_VIOLATIONS,
+                        TYPE_POLICY_VIOLATIONS_NON_NULL_LIST,
+                        filter.policyViolations(),
+                        GitLabPolicyViolations::value),
+                Argument.of("policyAutoDismissed", TYPE_BOOLEAN, filter.policyAutoDismissed()),
+                Argument.of("falsePositive", TYPE_BOOLEAN, filter.falsePositive()),
+                Argument.of(
+                        TRACKED_REF_IDS,
+                        TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST,
+                        filter.trackedRefIds()),
+                Argument.of(
+                        TRACKED_REFS_SCOPE,
+                        TYPE_SECURITY_TRACKED_REF_SCOPE,
+                        filter.trackedRefsScope(),
+                        GitLabSecurityTrackedRefScope::value),
+                Argument.of(MALWARE, TYPE_BOOLEAN, filter.malware()),
+                Argument.of("dueDateAfter", TYPE_DATE, filter.dueDateAfter()),
+                Argument.of("dueDateBefore", TYPE_DATE, filter.dueDateBefore()),
+                Argument.of(
+                        "dueDateWildcard",
+                        "VulnerabilityDueDateWildcardId",
+                        filter.dueDateWildcard(),
+                        GitLabVulnerabilityDueDateWildcardId::value),
+                Argument.of(
+                        SECURITY_ATTRIBUTES_FILTERS,
+                        TYPE_ATTRIBUTE_FILTER_INPUT_NON_NULL_LIST,
+                        filter.securityAttributesFilters(),
+                        GitLabAttributeFilterInput::toVariable),
+                Argument.of(
+                        "securityBoundary",
+                        "[VulnerabilitySecurityBoundaryFilter!]",
+                        filter.securityBoundary(),
+                        GitLabVulnerabilitySecurityBoundaryFilter::value),
+                Argument.of(
+                        "authentication",
+                        "[VulnerabilityAuthenticationFilter!]",
+                        filter.authentication(),
+                        GitLabVulnerabilityAuthenticationFilter::value),
+                Argument.of(
+                        "authorization",
+                        "[VulnerabilityAuthorizationFilter!]",
+                        filter.authorization(),
+                        GitLabVulnerabilityAuthorizationFilter::value),
+                Argument.of(
+                        "sensitiveData",
+                        "[VulnerabilitySensitiveDataFilter!]",
+                        filter.sensitiveData(),
+                        GitLabVulnerabilitySensitiveDataFilter::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R vulnerabilitySeveritiesCount(
+            final Function<GitLabVulnerabilitySeveritiesCountSelector, R> selection) {
+        return vulnerabilitySeveritiesCount(
+                GitLabGroupVulnerabilitySeveritiesCountFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public boolean webBasedCommitSigningEnabled() {
+        return cursor.requiredScalar("webBasedCommitSigningEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public String webPath() {
+        return cursor.requiredScalar("webPath", LeafType.STRING);
+    }
+
+    @Override
+    public String webUrl() {
+        return cursor.requiredScalar("webUrl", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R webhook(
+            final String id, final Function<GitLabGroupHookSelector, R> selection) {
+        requireNonNull(id, PARAM_ID);
+        return cursor.object(
+                "webhook",
+                child -> selection.apply(new GitLabGroupHookSelectorImpl(child)),
+                Argument.of(PARAM_ID, "GroupHookID!", id));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> wikiPages(
+            final Paging paging,
+            final GitLabGroupWikiPagesFilter filter,
+            final Function<GitLabWikiPageSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "wikiPages",
+                child -> selection.apply(new GitLabWikiPageSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(SORT, "WikiPageSort", filter.sort(), GitLabWikiPageSort::value),
+                Argument.of(PARAM_FILTER, "WikiPageFilter", filter.filter(), GitLabWikiPageFilter::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> wikiPages(
+            final Paging paging, final Function<GitLabWikiPageSelector, R> selection) {
+        return wikiPages(paging, GitLabGroupWikiPagesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R workItem(
+            final String iid, final Function<GitLabWorkItemSelector, R> selection) {
+        requireNonNull(iid, PARAM_IID);
+        return cursor.object(
+                "workItem",
+                child -> selection.apply(new GitLabWorkItemSelectorImpl(child)),
+                Argument.of(PARAM_IID, TYPE_STRING_NON_NULL, iid));
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> workItemDescriptionTemplates(
+            final Paging paging,
+            final GitLabGroupWorkItemDescriptionTemplatesFilter filter,
+            final Function<GitLabWorkItemDescriptionTemplateSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "workItemDescriptionTemplates",
+                child -> selection.apply(new GitLabWorkItemDescriptionTemplateSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_NAME, TYPE_STRING, filter.name()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> workItemDescriptionTemplates(
+            final Paging paging, final Function<GitLabWorkItemDescriptionTemplateSelector, R> selection) {
+        return workItemDescriptionTemplates(
+                paging,
+                GitLabGroupWorkItemDescriptionTemplatesFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> workItemMoveTargets(
+            final String sourceFullPath,
+            final List<String> sourceTypeIds,
+            final Function<GitLabWorkItemMoveTargetSelector, R> selection) {
+        requireNonNull(sourceFullPath, "sourceFullPath");
+        requireNonNull(sourceTypeIds, "sourceTypeIds");
+        return cursor.list(
+                "workItemMoveTargets",
+                child -> selection.apply(new GitLabWorkItemMoveTargetSelectorImpl(child)),
+                Argument.of("sourceFullPath", TYPE_STRING_NON_NULL, sourceFullPath),
+                Argument.of("sourceTypeIds", "[WorkItemsTypeID!]!", sourceTypeIds));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R workItemSettings(
+            final Function<GitLabWorkItemSettingsSelector, R> selection) {
+        return cursor.object(
+                "workItemSettings", child -> selection.apply(new GitLabWorkItemSettingsSelectorImpl(child)));
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> @Nullable R workItemStateCounts(
+            final GitLabGroupWorkItemStateCountsFilter filter,
+            final Function<GitLabWorkItemStateCountsTypeSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "workItemStateCounts",
+                child -> selection.apply(new GitLabWorkItemStateCountsTypeSelectorImpl(child)),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        IN,
+                        TYPE_ISSUABLE_SEARCHABLE_FIELD_NON_NULL_LIST,
+                        filter.in(),
+                        GitLabIssuableSearchableField::value),
+                Argument.of(PARAM_IDS, TYPE_WORK_ITEM_ID_NON_NULL_LIST, filter.ids()),
+                Argument.of(AUTHOR_USERNAME, TYPE_STRING, filter.authorUsername()),
+                Argument.of(CONFIDENTIAL, TYPE_BOOLEAN, filter.confidential()),
+                Argument.of(ASSIGNEE_USERNAMES, TYPE_STRING_NON_NULL_LIST, filter.assigneeUsernames()),
+                Argument.of(
+                        ASSIGNEE_WILDCARD_ID,
+                        TYPE_ASSIGNEE_WILDCARD_ID,
+                        filter.assigneeWildcardId(),
+                        GitLabAssigneeWildcardId::value),
+                Argument.of(LABEL_NAME, TYPE_STRING_NON_NULL_LIST, filter.labelName()),
+                Argument.of(MILESTONE_TITLE, TYPE_STRING_NON_NULL_LIST, filter.milestoneTitle()),
+                Argument.of(
+                        MILESTONE_WILDCARD_ID,
+                        TYPE_MILESTONE_WILDCARD_ID,
+                        filter.milestoneWildcardId(),
+                        GitLabMilestoneWildcardId::value),
+                Argument.of(MY_REACTION_EMOJI, TYPE_STRING, filter.myReactionEmoji()),
+                Argument.of(IIDS, TYPE_STRING_NON_NULL_LIST, filter.iids()),
+                Argument.of(STATE, TYPE_ISSUABLE_STATE, filter.state(), GitLabIssuableState::value),
+                Argument.of(TYPES, TYPE_ISSUE_TYPE_NON_NULL_LIST, filter.types(), GitLabIssueType::value),
+                Argument.of(WORK_ITEM_TYPE_IDS, TYPE_WORK_ITEMS_TYPE_ID_NON_NULL_LIST, filter.workItemTypeIds()),
+                Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()),
+                Argument.of(CREATED_AFTER, TYPE_TIME, filter.createdAfter()),
+                Argument.of(UPDATED_BEFORE, TYPE_TIME, filter.updatedBefore()),
+                Argument.of(UPDATED_AFTER, TYPE_TIME, filter.updatedAfter()),
+                Argument.of(DUE_BEFORE, TYPE_TIME, filter.dueBefore()),
+                Argument.of(DUE_AFTER, TYPE_TIME, filter.dueAfter()),
+                Argument.of(CLOSED_BEFORE, TYPE_TIME, filter.closedBefore()),
+                Argument.of(CLOSED_AFTER, TYPE_TIME, filter.closedAfter()),
+                Argument.of(
+                        "relativeDateFilters",
+                        "WorkItemRelativeDateFiltersInput",
+                        filter.relativeDateFilters(),
+                        GitLabWorkItemRelativeDateFiltersInput::toVariable),
+                Argument.of(SUBSCRIBED, TYPE_SUBSCRIPTION_STATUS, filter.subscribed(), GitLabSubscriptionStatus::value),
+                Argument.of(
+                        NOT, "NegatedWorkItemFilterInput", filter.not(), GitLabNegatedWorkItemFilterInput::toVariable),
+                Argument.of(
+                        OR, "UnionedWorkItemFilterInput", filter.or(), GitLabUnionedWorkItemFilterInput::toVariable),
+                Argument.of(
+                        "hierarchyFilters",
+                        "HierarchyFilterInput",
+                        filter.hierarchyFilters(),
+                        GitLabHierarchyFilterInput::toVariable),
+                Argument.of("parentIds", TYPE_WORK_ITEM_ID_NON_NULL_LIST, filter.parentIds()),
+                Argument.of(
+                        "parentWildcardId",
+                        "WorkItemParentWildcardId",
+                        filter.parentWildcardId(),
+                        GitLabWorkItemParentWildcardId::value),
+                Argument.of("includeDescendantWorkItems", TYPE_BOOLEAN, filter.includeDescendantWorkItems()),
+                Argument.of(RELEASE_TAG, TYPE_STRING_NON_NULL_LIST, filter.releaseTag()),
+                Argument.of(
+                        "releaseTagWildcardId",
+                        "ReleaseTagWildcardId",
+                        filter.releaseTagWildcardId(),
+                        GitLabReleaseTagWildcardId::value),
+                Argument.of(CRM_CONTACT_ID, TYPE_STRING, filter.crmContactId()),
+                Argument.of(CRM_ORGANIZATION_ID, TYPE_STRING, filter.crmOrganizationId()),
+                Argument.of(PARAM_IID, TYPE_STRING, filter.iid()),
+                Argument.of(SORT, "WorkItemSort", filter.sort(), GitLabWorkItemSort::value),
+                Argument.of(
+                        "verificationStatusWidget",
+                        "VerificationStatusFilterInput",
+                        filter.verificationStatusWidget(),
+                        GitLabVerificationStatusFilterInput::toVariable),
+                Argument.of(
+                        "requirementLegacyWidget",
+                        "RequirementLegacyFilterInput",
+                        filter.requirementLegacyWidget(),
+                        GitLabRequirementLegacyFilterInput::toVariable),
+                Argument.of(
+                        HEALTH_STATUS_FILTER,
+                        TYPE_HEALTH_STATUS_FILTER,
+                        filter.healthStatusFilter(),
+                        GitLabHealthStatusFilter::value),
+                Argument.of(WEIGHT, TYPE_STRING, filter.weight()),
+                Argument.of(
+                        WEIGHT_WILDCARD_ID,
+                        TYPE_WEIGHT_WILDCARD_ID,
+                        filter.weightWildcardId(),
+                        GitLabWeightWildcardId::value),
+                Argument.of(
+                        PARAM_CUSTOM_FIELD,
+                        TYPE_WORK_ITEM_WIDGET_CUSTOM_FIELD_FILTER_NON_NULL_LIST,
+                        filter.customField(),
+                        GitLabWorkItemWidgetCustomFieldFilterInputType::toVariable),
+                Argument.of(
+                        STATUS,
+                        TYPE_WORK_ITEM_WIDGET_STATUS_FILTER_INPUT,
+                        filter.status(),
+                        GitLabWorkItemWidgetStatusFilterInput::toVariable),
+                Argument.of(ITERATION_ID, TYPE_ID_LIST, filter.iterationId()),
+                Argument.of(
+                        ITERATION_WILDCARD_ID,
+                        TYPE_ITERATION_WILDCARD_ID,
+                        filter.iterationWildcardId(),
+                        GitLabIterationWildcardId::value),
+                Argument.of(
+                        ITERATION_CADENCE_ID, TYPE_ITERATIONS_CADENCE_ID_NON_NULL_LIST, filter.iterationCadenceId()),
+                Argument.of(INCLUDE_ANCESTORS, TYPE_BOOLEAN, filter.includeAncestors()),
+                Argument.of(INCLUDE_DESCENDANTS, TYPE_BOOLEAN, filter.includeDescendants()),
+                Argument.of("excludeProjects", TYPE_BOOLEAN, filter.excludeProjects()),
+                Argument.of("excludeGroupWorkItems", TYPE_BOOLEAN, filter.excludeGroupWorkItems()),
+                Argument.of(INCLUDE_ARCHIVED, TYPE_BOOLEAN, filter.includeArchived()),
+                Argument.of(PARAM_TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R workItemStateCounts(
+            final Function<GitLabWorkItemStateCountsTypeSelector, R> selection) {
+        return workItemStateCounts(
+                GitLabGroupWorkItemStateCountsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> workItemTypes(
+            final Paging paging,
+            final GitLabGroupWorkItemTypesFilter filter,
+            final Function<GitLabWorkItemTypeSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "workItemTypes",
+                child -> selection.apply(new GitLabWorkItemTypeSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_NAME, "IssueType", filter.name(), GitLabIssueType::value),
+                Argument.of("onlyAvailable", TYPE_BOOLEAN, filter.onlyAvailable()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> workItemTypes(
+            final Paging paging, final Function<GitLabWorkItemTypeSelector, R> selection) {
+        return workItemTypes(
+                paging, GitLabGroupWorkItemTypesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> workItems(
+            final Paging paging,
+            final GitLabGroupWorkItemsFilter filter,
+            final Function<GitLabWorkItemSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "workItems",
+                child -> selection.apply(new GitLabWorkItemSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        IN,
+                        TYPE_ISSUABLE_SEARCHABLE_FIELD_NON_NULL_LIST,
+                        filter.in(),
+                        GitLabIssuableSearchableField::value),
+                Argument.of(PARAM_IDS, TYPE_WORK_ITEM_ID_NON_NULL_LIST, filter.ids()),
+                Argument.of(AUTHOR_USERNAME, TYPE_STRING, filter.authorUsername()),
+                Argument.of(CONFIDENTIAL, TYPE_BOOLEAN, filter.confidential()),
+                Argument.of(ASSIGNEE_USERNAMES, TYPE_STRING_NON_NULL_LIST, filter.assigneeUsernames()),
+                Argument.of(
+                        ASSIGNEE_WILDCARD_ID,
+                        TYPE_ASSIGNEE_WILDCARD_ID,
+                        filter.assigneeWildcardId(),
+                        GitLabAssigneeWildcardId::value),
+                Argument.of(LABEL_NAME, TYPE_STRING_NON_NULL_LIST, filter.labelName()),
+                Argument.of(MILESTONE_TITLE, TYPE_STRING_NON_NULL_LIST, filter.milestoneTitle()),
+                Argument.of(
+                        MILESTONE_WILDCARD_ID,
+                        TYPE_MILESTONE_WILDCARD_ID,
+                        filter.milestoneWildcardId(),
+                        GitLabMilestoneWildcardId::value),
+                Argument.of(MY_REACTION_EMOJI, TYPE_STRING, filter.myReactionEmoji()),
+                Argument.of(IIDS, TYPE_STRING_NON_NULL_LIST, filter.iids()),
+                Argument.of(STATE, TYPE_ISSUABLE_STATE, filter.state(), GitLabIssuableState::value),
+                Argument.of(TYPES, TYPE_ISSUE_TYPE_NON_NULL_LIST, filter.types(), GitLabIssueType::value),
+                Argument.of(WORK_ITEM_TYPE_IDS, TYPE_WORK_ITEMS_TYPE_ID_NON_NULL_LIST, filter.workItemTypeIds()),
+                Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()),
+                Argument.of(CREATED_AFTER, TYPE_TIME, filter.createdAfter()),
+                Argument.of(UPDATED_BEFORE, TYPE_TIME, filter.updatedBefore()),
+                Argument.of(UPDATED_AFTER, TYPE_TIME, filter.updatedAfter()),
+                Argument.of(DUE_BEFORE, TYPE_TIME, filter.dueBefore()),
+                Argument.of(DUE_AFTER, TYPE_TIME, filter.dueAfter()),
+                Argument.of(CLOSED_BEFORE, TYPE_TIME, filter.closedBefore()),
+                Argument.of(CLOSED_AFTER, TYPE_TIME, filter.closedAfter()),
+                Argument.of(
+                        "relativeDateFilters",
+                        "WorkItemRelativeDateFiltersInput",
+                        filter.relativeDateFilters(),
+                        GitLabWorkItemRelativeDateFiltersInput::toVariable),
+                Argument.of(SUBSCRIBED, TYPE_SUBSCRIPTION_STATUS, filter.subscribed(), GitLabSubscriptionStatus::value),
+                Argument.of(
+                        NOT, "NegatedWorkItemFilterInput", filter.not(), GitLabNegatedWorkItemFilterInput::toVariable),
+                Argument.of(
+                        OR, "UnionedWorkItemFilterInput", filter.or(), GitLabUnionedWorkItemFilterInput::toVariable),
+                Argument.of(
+                        "hierarchyFilters",
+                        "HierarchyFilterInput",
+                        filter.hierarchyFilters(),
+                        GitLabHierarchyFilterInput::toVariable),
+                Argument.of("parentIds", TYPE_WORK_ITEM_ID_NON_NULL_LIST, filter.parentIds()),
+                Argument.of(
+                        "parentWildcardId",
+                        "WorkItemParentWildcardId",
+                        filter.parentWildcardId(),
+                        GitLabWorkItemParentWildcardId::value),
+                Argument.of("includeDescendantWorkItems", TYPE_BOOLEAN, filter.includeDescendantWorkItems()),
+                Argument.of(RELEASE_TAG, TYPE_STRING_NON_NULL_LIST, filter.releaseTag()),
+                Argument.of(
+                        "releaseTagWildcardId",
+                        "ReleaseTagWildcardId",
+                        filter.releaseTagWildcardId(),
+                        GitLabReleaseTagWildcardId::value),
+                Argument.of(CRM_CONTACT_ID, TYPE_STRING, filter.crmContactId()),
+                Argument.of(CRM_ORGANIZATION_ID, TYPE_STRING, filter.crmOrganizationId()),
+                Argument.of(PARAM_IID, TYPE_STRING, filter.iid()),
+                Argument.of(SORT, "WorkItemSort", filter.sort(), GitLabWorkItemSort::value),
+                Argument.of(
+                        "verificationStatusWidget",
+                        "VerificationStatusFilterInput",
+                        filter.verificationStatusWidget(),
+                        GitLabVerificationStatusFilterInput::toVariable),
+                Argument.of(
+                        "requirementLegacyWidget",
+                        "RequirementLegacyFilterInput",
+                        filter.requirementLegacyWidget(),
+                        GitLabRequirementLegacyFilterInput::toVariable),
+                Argument.of(
+                        HEALTH_STATUS_FILTER,
+                        TYPE_HEALTH_STATUS_FILTER,
+                        filter.healthStatusFilter(),
+                        GitLabHealthStatusFilter::value),
+                Argument.of(WEIGHT, TYPE_STRING, filter.weight()),
+                Argument.of(
+                        WEIGHT_WILDCARD_ID,
+                        TYPE_WEIGHT_WILDCARD_ID,
+                        filter.weightWildcardId(),
+                        GitLabWeightWildcardId::value),
+                Argument.of(
+                        PARAM_CUSTOM_FIELD,
+                        TYPE_WORK_ITEM_WIDGET_CUSTOM_FIELD_FILTER_NON_NULL_LIST,
+                        filter.customField(),
+                        GitLabWorkItemWidgetCustomFieldFilterInputType::toVariable),
+                Argument.of(
+                        STATUS,
+                        TYPE_WORK_ITEM_WIDGET_STATUS_FILTER_INPUT,
+                        filter.status(),
+                        GitLabWorkItemWidgetStatusFilterInput::toVariable),
+                Argument.of(ITERATION_ID, TYPE_ID_LIST, filter.iterationId()),
+                Argument.of(
+                        ITERATION_WILDCARD_ID,
+                        TYPE_ITERATION_WILDCARD_ID,
+                        filter.iterationWildcardId(),
+                        GitLabIterationWildcardId::value),
+                Argument.of(
+                        ITERATION_CADENCE_ID, TYPE_ITERATIONS_CADENCE_ID_NON_NULL_LIST, filter.iterationCadenceId()),
+                Argument.of(INCLUDE_ANCESTORS, TYPE_BOOLEAN, filter.includeAncestors()),
+                Argument.of(INCLUDE_DESCENDANTS, TYPE_BOOLEAN, filter.includeDescendants()),
+                Argument.of("excludeProjects", TYPE_BOOLEAN, filter.excludeProjects()),
+                Argument.of("excludeGroupWorkItems", TYPE_BOOLEAN, filter.excludeGroupWorkItems()),
+                Argument.of(INCLUDE_ARCHIVED, TYPE_BOOLEAN, filter.includeArchived()),
+                Argument.of(PARAM_TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> workItems(
+            final Paging paging, final Function<GitLabWorkItemSelector, R> selection) {
+        return workItems(paging, GitLabGroupWorkItemsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public List<String> workItemsWidgets(final List<String> ids, final GitLabGroupWorkItemsWidgetsFilter filter) {
+        requireNonNull(ids, PARAM_IDS);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.scalarList(
+                "workItemsWidgets",
+                LeafType.STRING,
+                Argument.of(PARAM_IDS, "[WorkItemsTypeID!]!", ids),
+                Argument.of("union", "Boolean!", filter.union()));
+    }
+
+    @Override
+    public List<String> workItemsWidgets(final List<String> ids) {
+        return workItemsWidgets(
+                ids, GitLabGroupWorkItemsWidgetsFilterBuilder.builder().build());
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> workspacesClusterAgents(
+            final GitLabNamespaceClusterAgentFilter filter,
+            final Paging paging,
+            final Function<GitLabClusterAgentSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "workspacesClusterAgents",
+                child -> selection.apply(new GitLabClusterAgentSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        PARAM_FILTER,
+                        "NamespaceClusterAgentFilter!",
+                        filter,
+                        GitLabNamespaceClusterAgentFilter::value));
+    }
+}

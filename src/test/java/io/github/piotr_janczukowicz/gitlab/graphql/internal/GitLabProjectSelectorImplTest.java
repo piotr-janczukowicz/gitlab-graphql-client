@@ -1,0 +1,2953 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.internal;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAccessLevelDeployKeySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAccessLevelEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAccessLevelSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAgentConfigurationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAggregationStatusSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiAgentIdentitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiAgentIdentityStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerKind;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiExternalAgentType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerEventType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerKind;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerLastRunStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceAgentClass;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceKpiSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsTimeframe;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNegatedFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageEventSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageEventType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUserMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUserMetricsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiXrayReportSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementAlertSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementAlertSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementAlertStatusCountsTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementDomainFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementHttpIntegrationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementIntegrationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementIntegrationType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementPayloadAlertFieldSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerProjectStatusTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerTypeForStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApiFuzzingCiConfigurationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApiFuzzingScanMode;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAscpComponentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAscpScanSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAscpScanType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAssigneeWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterOperator;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAutocompletedUserSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBranchRuleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogResourceComponentUsageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiConfigVariableSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiGroupVariablesSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiInputsSpecSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiInputsValue;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobAnalyticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobAnalyticsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobKind;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobSource;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobTokenAuthLogSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobTokenScopeAllowlistEntrySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobTokenScopeTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiPipelineCreationRequestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiPipelineSources;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiProjectSubscriptionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiProjectVariableSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerCloudProvider;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerGkeProvisioningSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerUpgradeStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiSubscriptionsProjectSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiTemplateSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariableSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentAuthorizationCiAccessSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentAuthorizationUserAccessSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCodeCoverageSummarySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCommitParentNamesSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworkSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworkSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceCheckName;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsProjectAdherenceInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationProjectInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentVersionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerExpirationPolicyCadenceEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerExpirationPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerProtectionRepositoryRuleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerProtectionTagRuleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerRepositorySort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerTagsExpirationPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCoverageFuzzingCorpusSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomAttributeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashboardCategory;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashboardSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashboardVisualizationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDapFactoryConfigurationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDapFactoryValidationResultSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastProfileSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastScannerProfileSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastSiteProfileSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastSiteValidationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastSiteValidationStatusEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallActivitySummarySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallRuleActivitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyPathEdgeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyPackagesSettingSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencySort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyTrackedRefSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeploymentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDetailedImportStatusSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraMetricSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoContextExclusionSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowEnablementSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowEventSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSessionArtifactNegatedFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSessionArtifactSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSourceType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatusGroup;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowsWorkflowSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEnvironmentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEscalationPolicyTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExclusionScannerEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExclusionTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabForkDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGoogleCloudArtifactRegistryRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGrafanaIntegrationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatusFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHierarchyFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIncidentManagementOncallScheduleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabInheritedCiVariableSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssuableSearchableField;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssuableState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueStatusCountsTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationCadenceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationSearchableField;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabJiraImportSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabJson;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLabelSearchFieldList;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLabelSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLicensedFeature;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLicensedFeatureAvailabilitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberApprovalSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberInterfaceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberRoleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberRolesOrderBy;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestReviewState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestsResolverNegatedParamsBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeTrainSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeTrainStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneStateEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlExperimentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlModelSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlModelsOrderBy;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNegatedIssueFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNegatedWorkItemFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNestedEnvironmentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabObservabilityLogSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabObservabilityMetricSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabObservabilityTraceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOpenTelemetryMetricType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitNamespaceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageManager;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackagesCleanupPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackagesProtectionRuleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPagesDeploymentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPathLockSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineAnalyticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineCountsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionSchedulePolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScheduleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScheduleSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScheduleStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScheduleStatusCountSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScopeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineStatusEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineTriggerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreActionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyViolations;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPreviewBillableUserChangeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiAgentIdentitiesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiCatalogItemConsumerForItemFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiCatalogItemFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiCatalogItemsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiFlowTriggersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceMetricsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceSessionsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceToolCallsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiMetricsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiUserMetricsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAlertManagementAlertFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAlertManagementAlertStatusCountsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAlertManagementAlertsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAlertManagementHttpIntegrationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAlertManagementIntegrationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectApprovalPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAscpComponentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAscpScansFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAutocompleteUsersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAvailableDeployKeysFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectBoardsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectBranchRulesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectCiCdSettingSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectCiConfigVariablesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectCiPipelineCreationInputsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectCiVariablesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectClusterAgentFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectClusterAgentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceControlStatusFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceControlStatusInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceControlStatusTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceFrameworksFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusOrderBy;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceStandardsAdherenceFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComponentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectContainerRepositoriesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectCustomizableDashboardVisualizationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectCustomizableDashboardsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDastProfileFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDastProfilesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDastSiteValidationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDataTransferFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDataTransferSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDependenciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDependencyFirewallActivitySummaryFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDependencyFirewallRuleActivityFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDependencyPathsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDependencyTrackedRefsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDuoWorkflowSessionArtifactsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectDuoWorkflowWorkflowsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectEnvironmentFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectEnvironmentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectFeatureAccessSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectForkDetailsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectForkTargetsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectGitlabSubscriptionsPreviewBillableUserChangeFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectHookSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectIncidentManagementEscalationPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectIncidentManagementEscalationPolicyFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectIncidentManagementOncallSchedulesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectInheritedCiVariablesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectIssueFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectIssueStatusCountsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectIssuesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectIterationCadencesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectIterationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectJobAnalyticsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectJobsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectLabelsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMemberRelation;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMemberRolesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeRequestViolationsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeRequestsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeTrainsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMilestonesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMlExperimentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMlModelsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectNestedEnvironmentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectNewMergeRequestPipelinesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectObservabilityLogsLinksFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectObservabilityMetricsLinksFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectObservabilityTracesLinksFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPackagesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPagesDeploymentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPathLocksFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPermissionsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPipelineAnalyticsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPipelineCountsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPipelineExecutionPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPipelineExecutionSchedulePoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPipelineFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPipelineSchedulesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPipelinesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectPlanLimitsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectProjectMembersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectReleasesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectRequirementComplianceStatusInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectRequirementFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectRequirementsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectRunnersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSavedReplySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectScanExecutionPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectScanResultPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityExclusionFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityExclusionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityExclusionsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityMetricsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityPolicyEligibleProjectsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityPolicyProjectLinkedGroupsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityPolicyProjectSuggestionsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityTrackedRefsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityTrainingProvidersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityTrainingSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityTrainingUrlsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectServicesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSnippetsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSourcedMergeRequestsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectStatisticsRedirectSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectStatisticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectTargetBranchRuleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectTimelogsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectUnprotectedBranchesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectValueStreamsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectVisibleForksFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectVulnerabilitiesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectVulnerabilityManagementPoliciesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectVulnerabilitySeveritiesCountFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectVulnerabilityWorkflowExecutionFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectWikiPagesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectWorkItemStateCountsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectWorkItemTypesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectWorkItemsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPushRulesSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReachabilityType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRefType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReleaseSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReleaseSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReleaseTagWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRepositoryLanguageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementLegacyFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementStatesCountSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementStatusFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReviewerWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRiskScoreSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSastCiConfigurationAnalyzersEntitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSbomSourceType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanExecutionPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanProfileProjectStatusSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanProfileTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanResultPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityAttributeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScannerType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScannersSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefScope;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrainingUrlSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSentryDetailedErrorSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSentryErrorCollectionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabServiceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabServiceType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSnippetSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSortDirectionEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserRole;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTerraformStateProtectionRuleAllowedFrom;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTerraformStateProtectionRuleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTerraformStateSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeTrackingTimelogCategorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeframeBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelineEventTagTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelineEventTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelogSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelogSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationCapabilitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedIssueFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedMergeRequestFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedWorkItemFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamAnalyticsMetricSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamDashboardCountSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamDashboardProjectLevelMetric;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabValueStreamSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVerificationStatusFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVisibilityScopesEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitiesCountByDaySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityArchiveSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityAuthenticationFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityAuthorizationFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityContainerImageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDismissalReason;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDueDateWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDuoWorkflow;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityFindingTokenStatusState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwasp2021Top10;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwasp2025Top10;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwaspTop10;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityReportType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityScannerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySecurityBoundaryFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySensitiveDataFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySeveritiesCountSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySeverity;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityStatisticTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityWorkflowExecutionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWebhookAlertStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWeightWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWikiPageFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWikiPageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWikiPageSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemParentWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemRelativeDateFiltersInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemStateCountsTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetStatusFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkflowEnvironment;
+import io.github.piotr_janczukowicz.graphql.Connection;
+import io.github.piotr_janczukowicz.graphql.Paging;
+import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.math.BigInteger;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+@SuppressWarnings("deprecation")
+@UnitTest
+class GitLabProjectSelectorImplTest {
+
+    private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
+
+    private static final String TEXT = "text";
+
+    private static final String RESPONSE = "{" + "\"actualRepositorySizeLimit\":1.5" + "," + "\"adminEditPath\":\"x\""
+            + "," + "\"adminShowPath\":\"x\"" + ","
+            + "\"agentConfigurations\":{\"nodes\": [{\"agentName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"aiAgentIdentities\":{\"nodes\": [{\"agentType\": \"CLAUDE_CODE\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"aiCatalogItem\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"aiCatalogItemConsumerForItem\":{\"consumerKind\": \"DIRECT\"}" + ","
+            + "\"aiCatalogItems\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"aiFlowTriggers\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"aiGovernanceMetrics\":{\"agents\": {\"count\": 1}}" + ","
+            + "\"aiGovernanceSessions\":{\"nodes\": [{\"agentType\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"aiGovernanceToolCalls\":{\"approximate\": true}" + ","
+            + "\"aiMetrics\":{\"codeContributorsCount\": 1}" + ","
+            + "\"aiUsageData\":{\"all\": {\"nodes\": [{\"event\": \"CODE_SUGGESTIONS_REQUESTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
+            + ","
+            + "\"aiUserMetrics\":{\"nodes\": [{\"lastDuoActivityOn\": \"2024-05-01\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"aiXrayReports\":{\"nodes\": [{\"language\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"alertManagementAlert\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"alertManagementAlertStatusCounts\":{\"acknowledged\": 1}" + ","
+            + "\"alertManagementAlerts\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"alertManagementHttpIntegrations\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"alertManagementIntegrations\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"alertManagementPayloadFields\":[{\"label\": \"x\"}]" + ","
+            + "\"allowMergeOnSkippedPipeline\":true" + "," + "\"allowsMultipleMergeRequestAssignees\":true" + ","
+            + "\"allowsMultipleMergeRequestReviewers\":true" + ","
+            + "\"analytics\":{\"agentPlatformCreditsSyncedAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"analyzerStatuses\":[{\"analyzerType\": \"DEPENDENCY_SCANNING_POST_PROCESSING\"}]" + ","
+            + "\"apiFuzzingCiConfiguration\":{\"scanModes\": [\"HAR\"]}" + ","
+            + "\"approvalPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"archived\":true" + ","
+            + "\"ascpComponents\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"ascpScans\":{\"nodes\": [{\"baseCommitSha\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"autocloseReferencedIssues\":true" + "," + "\"autocompleteUsers\":[{\"active\": true}]" + ","
+            + "\"availableDeployKeys\":{\"nodes\": [{\"expiresAt\": \"2024-05-01\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"avatarUrl\":\"x\"" + "," + "\"board\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"boards\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"branchRules\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"ciAccessAuthorizedAgents\":{\"nodes\": [{\"config\": \"text\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"ciCdSettings\":{\"crossProjectPushForJobTokenAllowed\": true}" + ","
+            + "\"ciConfigPathOrDefault\":\"x\"" + "," + "\"ciConfigVariables\":[{\"description\": \"x\"}]" + ","
+            + "\"ciDownstreamProjectSubscriptions\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"ciJobTokenAuthLogs\":{\"nodes\": [{\"lastAuthorizedAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"ciJobTokenScope\":{\"groupAllowlistAutopopulatedIds\": [\"x\"]}" + ","
+            + "\"ciJobTokenScopeAllowlist\":{\"groupsAllowlist\": {\"nodes\": [{\"autopopulated\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
+            + "," + "\"ciPipelineCreationInputs\":[{\"default\": \"text\"}]" + ","
+            + "\"ciPipelineCreationRequest\":{\"error\": \"x\"}" + ","
+            + "\"ciSubscribedProjects\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"ciSubscriptionsProjects\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"ciTemplate\":{\"content\": \"x\"}" + ","
+            + "\"ciUpstreamProjectSubscriptions\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"ciVariables\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"clusterAgent\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"clusterAgents\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"codeCoverageSummary\":{\"averageCoverage\": 1.5}" + ","
+            + "\"commitReferences\":{\"containingBranches\": {\"names\": [\"x\"]}}" + ","
+            + "\"complianceControlStatus\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"complianceFrameworks\":{\"nodes\": [{\"color\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"complianceRequirementStatuses\":{\"nodes\": [{\"failCount\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"complianceStandardsAdherence\":{\"nodes\": [{\"checkName\": \"PREVENT_APPROVAL_BY_MERGE_REQUEST_AUTHOR\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"componentUsages\":{\"nodes\": [{\"lastUsedDate\": \"2024-05-01\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"componentVersions\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"components\":[{\"id\": \"x\"}]" + ","
+            + "\"containerExpirationPolicy\":{\"cadence\": \"EVERY_DAY\"}" + ","
+            + "\"containerProtectionRepositoryRules\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"containerProtectionTagRules\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"containerRegistryEnabled\":true" + ","
+            + "\"containerRepositories\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"containerRepositoriesCount\":1" + "," + "\"containerScanningForRegistryEnabled\":true" + ","
+            + "\"containerTagsExpirationPolicy\":{\"cadence\": \"EVERY_DAY\"}" + ","
+            + "\"corpuses\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"customAttributes\":[{\"key\": \"x\"}]" + ","
+            + "\"customizableDashboardVisualizations\":{\"nodes\": [{\"data\": \"text\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"customizableDashboards\":{\"nodes\": [{\"category\": \"ANALYTICS\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"dapFactoryConfiguration\":{\"content\": \"x\"}" + ","
+            + "\"dapFactoryConfigurationValidation\":{\"valid\": true}" + ","
+            + "\"dastProfile\":{\"description\": \"x\"}" + ","
+            + "\"dastProfiles\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"dastScannerProfiles\":{\"nodes\": [{\"editPath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"dastSiteProfile\":{\"editPath\": \"x\"}" + ","
+            + "\"dastSiteProfiles\":{\"nodes\": [{\"editPath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"dastSiteValidations\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"dataTransfer\":{\"totalEgress\": \"1\"}" + ","
+            + "\"defaultMergeRequestTarget\":{\"actualRepositorySizeLimit\": 1.5}" + ","
+            + "\"dependencies\":{\"nodes\": [{\"hasDependencyPaths\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"dependencyFirewallActivitySummary\":{\"activeRules\": 1}" + ","
+            + "\"dependencyFirewallRuleActivity\":[{\"activityCount\": 1}]" + ","
+            + "\"dependencyPaths\":{\"edges\": [{\"cursor\": \"x\"}]}" + ","
+            + "\"dependencyProxyPackagesSetting\":{\"enabled\": true}" + ","
+            + "\"dependencyTrackedRefs\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"deployment\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"description\":\"x\"" + ","
+            + "\"descriptionHtml\":\"x\"" + "," + "\"detailedImportStatus\":{\"id\": \"x\"}" + ","
+            + "\"dora\":{\"metrics\": [{\"changeFailureRate\": 1.5}]}" + "," + "\"duoAgenticChatAvailable\":true" + ","
+            + "\"duoCodeSuggestionsEnabled\":true" + ","
+            + "\"duoContextExclusionSettings\":{\"exclusionRules\": [\"x\"]}" + ","
+            + "\"duoDependencyBumpBreakingChangesAvailable\":true" + "," + "\"duoFeaturesEnabled\":true" + ","
+            + "\"duoMcpServerNames\":[\"x\"]" + "," + "\"duoMcpServersCount\":1" + ","
+            + "\"duoWorkflowEvents\":{\"nodes\": [{\"checkpointNs\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"duoWorkflowRunnerAvailable\":true" + ","
+            + "\"duoWorkflowSessionArtifacts\":{\"nodes\": [{\"agentType\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"duoWorkflowStatusCheck\":{\"createDuoWorkflowForCiAllowed\": true}" + ","
+            + "\"duoWorkflowUsableRunnerType\":\"x\"" + ","
+            + "\"duoWorkflowWorkflows\":{\"nodes\": [{\"agentName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"editPath\":\"x\"" + "," + "\"environment\":{\"autoDeleteAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"environments\":{\"nodes\": [{\"autoDeleteAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"exploreCatalogPath\":\"x\"" + "," + "\"flowMetrics\":{\"cycleTime\": {\"identifier\": \"x\"}}"
+            + "," + "\"forkDetails\":{\"ahead\": 1}" + ","
+            + "\"forkTargets\":{\"nodes\": [{\"achievementsPath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"forkedFrom\":{\"actualRepositorySizeLimit\": 1.5}" + ","
+            + "\"forkingAccessLevel\":{\"integerValue\": 1}" + "," + "\"forksCount\":1" + "," + "\"fullPath\":\"x\""
+            + "," + "\"gitlabSubscriptionsPreviewBillableUserChange\":{\"newBillableUserCount\": 1}" + ","
+            + "\"googleCloudArtifactRegistryRepository\":{\"artifactRegistryRepositoryUrl\": \"x\"}" + ","
+            + "\"grafanaIntegration\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"group\":{\"achievementsPath\": \"x\"}" + "," + "\"hasJiraVulnerabilityIssueCreationEnabled\":true"
+            + "," + "\"httpUrlToRepo\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"importStatus\":\"x\"" + ","
+            + "\"incidentManagementEscalationPolicies\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"incidentManagementEscalationPolicy\":{\"description\": \"x\"}" + ","
+            + "\"incidentManagementOncallSchedules\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"incidentManagementTimelineEvent\":{\"action\": \"x\"}" + ","
+            + "\"incidentManagementTimelineEventTags\":[{\"id\": \"x\"}]" + ","
+            + "\"incidentManagementTimelineEvents\":{\"nodes\": [{\"action\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"inheritedCiVariables\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"isCatalogResource\":true" + "," + "\"isForked\":true" + "," + "\"isPublished\":true" + ","
+            + "\"isSelfArchived\":true" + "," + "\"isSelfDeletionInProgress\":true" + ","
+            + "\"isSelfDeletionScheduled\":true" + "," + "\"issue\":{\"blocked\": true}" + ","
+            + "\"issueStatusCounts\":{\"all\": 1}" + ","
+            + "\"issues\":{\"nodes\": [{\"blocked\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"issuesAccessLevel\":{\"integerValue\": 1}" + "," + "\"issuesEnabled\":true" + ","
+            + "\"iterationCadences\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"iterations\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"jiraImportStatus\":\"x\"" + ","
+            + "\"jiraImports\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"job\":{\"active\": true}" + ","
+            + "\"jobAnalytics\":{\"nodes\": [{\"name\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"jobs\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"jobsEnabled\":true" + "," + "\"label\":{\"archived\": true}" + ","
+            + "\"labels\":{\"nodes\": [{\"archived\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"languages\":[{\"color\": \"x\"}]" + "," + "\"lastActivityAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"lfsEnabled\":true" + "," + "\"licensedFeatureAvailability\":{\"available\": true}" + ","
+            + "\"markedForDeletion\":true" + "," + "\"markedForDeletionOn\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"maxAccessLevel\":{\"humanAccess\": \"x\"}" + ","
+            + "\"memberRoles\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"mergeCommitTemplate\":\"x\"" + "," + "\"mergeRequest\":{\"allowCollaboration\": true}" + ","
+            + "\"mergeRequestTitleRegex\":\"x\"" + "," + "\"mergeRequestTitleRegexDescription\":\"x\"" + ","
+            + "\"mergeRequestViolations\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"mergeRequests\":{\"nodes\": [{\"allowCollaboration\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"mergeRequestsAccessLevel\":{\"integerValue\": 1}" + ","
+            + "\"mergeRequestsDefaultTargetSelf\":true" + "," + "\"mergeRequestsDisableCommittersApproval\":true" + ","
+            + "\"mergeRequestsEnabled\":true" + "," + "\"mergeRequestsFfOnlyEnabled\":true" + ","
+            + "\"mergeTrains\":{\"nodes\": [{\"targetBranch\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"milestones\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"mlExperiments\":{\"nodes\": [{\"candidateCount\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"mlModels\":{\"nodes\": [{\"candidateCount\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"name\":\"x\"" + "," + "\"nameWithNamespace\":\"x\"" + ","
+            + "\"namespace\":{\"achievementsPath\": \"x\"}" + ","
+            + "\"nestedEnvironments\":{\"nodes\": [{\"name\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"newMergeRequestPipelines\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"observabilityLogsLinks\":{\"nodes\": [{\"fingerprint\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"observabilityMetricsLinks\":{\"nodes\": [{\"name\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"observabilityTracesLinks\":{\"nodes\": [{\"traceIdentifier\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"onlyAllowMergeIfAllDiscussionsAreResolved\":true" + ","
+            + "\"onlyAllowMergeIfAllStatusChecksPassed\":true" + "," + "\"onlyAllowMergeIfPipelineSucceeds\":true" + ","
+            + "\"openIssuesCount\":1" + "," + "\"openMergeRequestsCount\":1" + "," + "\"orbit\":{\"enabled\": true}"
+            + "," + "\"organizationEditPath\":\"x\"" + ","
+            + "\"packages\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"packagesCleanupPolicy\":{\"deleteGenericPackagesNotDownloadedInDays\": 1}" + ","
+            + "\"packagesProtectionRules\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"pagesDeployments\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"pagesForceHttps\":true" + "," + "\"pagesUseUniqueDomain\":true" + "," + "\"path\":\"x\"" + ","
+            + "\"pathLocks\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"pendingMemberApprovals\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"permanentDeletionDate\":\"x\"" + "," + "\"pipeline\":{\"active\": true}" + ","
+            + "\"pipelineAnalytics\":{\"monthPipelinesLabels\": [\"x\"]}" + "," + "\"pipelineCounts\":{\"all\": 1}"
+            + ","
+            + "\"pipelineExecutionPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"pipelineExecutionSchedulePolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"pipelineScheduleStatusCounts\":{\"active\": 1}" + ","
+            + "\"pipelineSchedules\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"pipelineTriggers\":{\"nodes\": [{\"canAccessProject\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"pipelines\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"policyStore\":{\"actions\": [{\"id\": \"x\"}]}" + ","
+            + "\"preReceiveSecretDetectionEnabled\":true" + "," + "\"preventMergeWithoutJiraIssueEnabled\":true" + ","
+            + "\"printingMergeRequestLinkEnabled\":true" + ","
+            + "\"projectMembers\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"projectPlanLimits\":{\"ciPipelineSchedules\": 1}" + "," + "\"protectableBranches\":[\"x\"]" + ","
+            + "\"publicJobs\":true" + "," + "\"pushRules\":{\"authorEmailRegex\": \"x\"}" + ","
+            + "\"recentIssueBoards\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"release\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"releases\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"removeSourceBranchAfterMerge\":true" + "," + "\"repository\":{\"branchCount\": 1}" + ","
+            + "\"repositorySizeExcess\":1.5" + "," + "\"requestAccessEnabled\":true" + ","
+            + "\"requirement\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"requirementStatesCount\":{\"archived\": 1}" + ","
+            + "\"requirements\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"rootGroup\":{\"achievementsPath\": \"x\"}" + ","
+            + "\"runnerCloudProvisioning\":{\"__typename\": \"CiRunnerGkeProvisioning\", \"projectSetupShellScript\": \"x\"}"
+            + ","
+            + "\"runners\":{\"nodes\": [{\"accessLevel\": \"NOT_PROTECTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"sastCiConfiguration\":{\"analyzers\": {\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
+            + ","
+            + "\"savedReplies\":{\"nodes\": [{\"content\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"savedReply\":{\"content\": \"x\"}" + ","
+            + "\"scanExecutionPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"scanProfileStatuses\":[{\"buildId\": \"x\"}]" + ","
+            + "\"scanResultPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"secretPushProtectionEnabled\":true" + ","
+            + "\"securityAttributes\":{\"nodes\": [{\"color\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"securityConfigurationPath\":\"x\"" + "," + "\"securityDashboardPath\":\"x\"" + ","
+            + "\"securityExclusion\":{\"active\": true}" + ","
+            + "\"securityExclusions\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"securityMetrics\":{\"riskScore\": {\"projectCount\": 1}}" + ","
+            + "\"securityPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"securityPolicyEligibleProjects\":{\"nodes\": [{\"actualRepositorySizeLimit\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"securityPolicyPipelineMustSucceed\":true" + ","
+            + "\"securityPolicyProject\":{\"actualRepositorySizeLimit\": 1.5}" + ","
+            + "\"securityPolicyProjectLinkedGroups\":{\"nodes\": [{\"achievementsPath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"securityPolicyProjectLinkedNamespaces\":{\"nodes\": [{\"achievementsPath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"securityPolicyProjectLinkedProjects\":{\"nodes\": [{\"actualRepositorySizeLimit\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"securityPolicyProjectSuggestions\":{\"nodes\": [{\"actualRepositorySizeLimit\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"securityScanProfiles\":[{\"configuration\": \"text\"}]" + ","
+            + "\"securityScanners\":{\"available\": [\"SAST\"]}" + ","
+            + "\"securityTrackedRefs\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"securityTrainingProviders\":[{\"description\": \"x\"}]" + ","
+            + "\"securityTrainingUrls\":[{\"identifier\": \"x\"}]" + "," + "\"sentryDetailedError\":{\"count\": 1}"
+            + "," + "\"sentryErrors\":{\"externalUrl\": \"x\"}" + "," + "\"serviceDeskAddress\":\"x\"" + ","
+            + "\"serviceDeskEnabled\":true" + ","
+            + "\"services\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"sharedRunnersEnabled\":true" + ","
+            + "\"snippets\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"snippetsEnabled\":true" + ","
+            + "\"sourcedMergeRequests\":{\"nodes\": [{\"allowCollaboration\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"squashCommitTemplate\":\"x\"" + "," + "\"squashReadOnly\":true" + "," + "\"sshUrlToRepo\":\"x\""
+            + "," + "\"starCount\":1" + "," + "\"statistics\":{\"buildArtifactsSize\": 1.5}" + ","
+            + "\"statisticsDetailsPaths\":{\"buildArtifacts\": \"x\"}" + "," + "\"suggestionCommitMessage\":\"x\"" + ","
+            + "\"tagList\":\"x\"" + ","
+            + "\"targetBranchRules\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"terraformState\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"terraformStateProtectionRules\":{\"nodes\": [{\"allowedFrom\": \"ANYWHERE\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"terraformStates\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"timelogCategories\":{\"nodes\": [{\"billable\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"timelogs\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"topics\":[\"x\"]" + "," + "\"trackingKey\":\"x\"" + "," + "\"transferInProgress\":true" + ","
+            + "\"triageAndRemediationCoverage\":{\"capabilities\": [{\"enabled\": true}]}" + ","
+            + "\"unprotectedBranches\":{\"nodes\": [\"x\"], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"userAccessAuthorizedAgents\":{\"nodes\": [{\"config\": \"text\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"userPermissions\":{\"adminAiCatalogItem\": true}" + ","
+            + "\"valueStreamAnalytics\":{\"aggregationStatus\": {\"enabled\": true}}" + ","
+            + "\"valueStreamDashboardUsageOverview\":{\"count\": 1}" + ","
+            + "\"valueStreams\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"visibility\":\"x\"" + ","
+            + "\"visibleForks\":{\"nodes\": [{\"actualRepositorySizeLimit\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"vulnerabilities\":{\"nodes\": [{\"aiExplanationAvailable\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"vulnerabilitiesCountByDay\":{\"nodes\": [{\"critical\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"vulnerabilityArchives\":[{\"archivedRecordsCount\": 1}]" + ","
+            + "\"vulnerabilityIdentifierSearch\":[\"x\"]" + ","
+            + "\"vulnerabilityImages\":{\"nodes\": [{\"name\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"vulnerabilityManagementPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"vulnerabilityScanners\":{\"nodes\": [{\"externalId\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"vulnerabilitySeveritiesCount\":{\"critical\": 1}" + ","
+            + "\"vulnerabilityStatistic\":{\"critical\": 1}" + ","
+            + "\"vulnerabilityWorkflowExecution\":{\"batchSize\": 1}" + "," + "\"webBasedCommitSigningEnabled\":true"
+            + "," + "\"webPath\":\"x\"" + "," + "\"webUrl\":\"x\"" + ","
+            + "\"webhook\":{\"alertStatus\": \"EXECUTABLE\"}" + "," + "\"wikiEnabled\":true" + ","
+            + "\"wikiPages\":{\"nodes\": [{\"content\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"workItemStateCounts\":{\"all\": 1}" + ","
+            + "\"workItemTypes\":{\"nodes\": [{\"archived\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"workItems\":{\"nodes\": [{\"archived\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "}";
+
+    @SuppressWarnings("PMD.NcssCount")
+    private static List<Object> readWithArguments(final GitLabProjectSelectorImpl selector) {
+        final List<Object> values = new ArrayList<>();
+        values.add(selector.actualRepositorySizeLimit());
+        values.add(selector.adminEditPath());
+        values.add(selector.adminShowPath());
+        values.add(selector.agentConfigurations(Paging.first(1), GitLabAgentConfigurationSelector::agentName));
+        values.add(selector.aiAgentIdentities(
+                Paging.first(1),
+                GitLabProjectAiAgentIdentitiesFilterBuilder.builder()
+                        .agentTypes(List.of(GitLabAiExternalAgentType.CLAUDE_CODE))
+                        .userId("x")
+                        .status(GitLabAiAgentIdentityStatus.ACTIVE)
+                        .build(),
+                GitLabAiAgentIdentitySelector::agentType));
+        values.add(selector.aiCatalogItem(
+                "x",
+                GitLabProjectAiCatalogItemFilterBuilder.builder()
+                        .showSoftDeleted(true)
+                        .build(),
+                GitLabAiCatalogItemSelector::createdAt));
+        values.add(selector.aiCatalogItemConsumerForItem(
+                "x",
+                GitLabProjectAiCatalogItemConsumerForItemFilterBuilder.builder()
+                        .includeInherited(true)
+                        .build(),
+                GitLabAiCatalogItemConsumerSelector::consumerKind));
+        values.add(selector.aiCatalogItems(
+                Paging.first(1),
+                GitLabProjectAiCatalogItemsFilterBuilder.builder()
+                        .itemTypes(List.of(GitLabAiCatalogItemType.AGENT))
+                        .enabled(true)
+                        .allAvailable(true)
+                        .search("x")
+                        .sort(GitLabAiCatalogItemsSort.CATALOG_PRIORITY)
+                        .build(),
+                GitLabAiCatalogItemSelector::createdAt));
+        values.add(selector.aiFlowTriggers(
+                Paging.first(1),
+                GitLabProjectAiFlowTriggersFilterBuilder.builder()
+                        .ids(List.of("x"))
+                        .kind(GitLabAiFlowTriggerKind.SCHEDULED)
+                        .active(true)
+                        .eventType(GitLabAiFlowTriggerEventType.MENTION)
+                        .search("x")
+                        .lastRunStatus(GitLabAiFlowTriggerLastRunStatus.PENDING)
+                        .sort(GitLabAiFlowTriggerSort.NAME_ASC)
+                        .build(),
+                GitLabAiFlowTriggerTypeSelector::active));
+        values.add(selector.aiGovernanceMetrics(
+                GitLabProjectAiGovernanceMetricsFilterBuilder.builder()
+                        .timeframe(GitLabAiGovernanceMetricsTimeframe.LAST_24_HOURS)
+                        .agentClass(GitLabAiGovernanceAgentClass.ALL)
+                        .build(),
+                child -> child.agents(GitLabAiGovernanceKpiSelector::count)));
+        values.add(selector.aiGovernanceSessions(
+                Paging.first(1),
+                GitLabProjectAiGovernanceSessionsFilterBuilder.builder()
+                        .id("x")
+                        .flowType("x")
+                        .agentClass(GitLabAiGovernanceAgentClass.ALL)
+                        .agentType("x")
+                        .sessionStartedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .sessionStartedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .triggeredByUserId("x")
+                        .not(GitLabAiGovernanceSessionNegatedFilterInputBuilder.builder()
+                                .build())
+                        .build(),
+                GitLabAiGovernanceSessionSelector::agentType));
+        values.add(selector.aiGovernanceToolCalls(
+                GitLabProjectAiGovernanceToolCallsFilterBuilder.builder()
+                        .timeframe(GitLabAiGovernanceMetricsTimeframe.LAST_24_HOURS)
+                        .agentClass(GitLabAiGovernanceAgentClass.ALL)
+                        .build(),
+                GitLabAiGovernanceToolCallsReportSelector::approximate));
+        values.add(selector.aiMetrics(
+                GitLabProjectAiMetricsFilterBuilder.builder()
+                        .startDate(LocalDate.of(2024, 5, 1))
+                        .endDate(LocalDate.of(2024, 5, 1))
+                        .build(),
+                GitLabAiMetricsSelector::codeContributorsCount));
+        values.add(selector.aiUsageData(child -> child.all(Paging.first(1), GitLabAiUsageEventSelector::event)));
+        values.add(selector.aiUserMetrics(
+                Paging.first(1),
+                GitLabProjectAiUserMetricsFilterBuilder.builder()
+                        .startDate(LocalDate.of(2024, 5, 1))
+                        .endDate(LocalDate.of(2024, 5, 1))
+                        .sort(GitLabAiUserMetricsSort.TOTAL_EVENTS_COUNT_DESC)
+                        .build(),
+                GitLabAiUserMetricsSelector::lastDuoActivityOn));
+        values.add(selector.aiXrayReports(Paging.first(1), GitLabAiXrayReportSelector::language));
+        values.add(selector.alertManagementAlert(
+                GitLabProjectAlertManagementAlertFilterBuilder.builder()
+                        .iid("x")
+                        .statuses(List.of(GitLabAlertManagementStatus.TRIGGERED))
+                        .sort(GitLabAlertManagementAlertSort.STARTED_AT_ASC)
+                        .domain(GitLabAlertManagementDomainFilter.OPERATIONS)
+                        .search("x")
+                        .assigneeUsername("x")
+                        .build(),
+                GitLabAlertManagementAlertSelector::createdAt));
+        values.add(selector.alertManagementAlertStatusCounts(
+                GitLabProjectAlertManagementAlertStatusCountsFilterBuilder.builder()
+                        .search("x")
+                        .assigneeUsername("x")
+                        .build(),
+                GitLabAlertManagementAlertStatusCountsTypeSelector::acknowledged));
+        values.add(selector.alertManagementAlerts(
+                Paging.first(1),
+                GitLabProjectAlertManagementAlertsFilterBuilder.builder()
+                        .iid("x")
+                        .statuses(List.of(GitLabAlertManagementStatus.TRIGGERED))
+                        .sort(GitLabAlertManagementAlertSort.STARTED_AT_ASC)
+                        .domain(GitLabAlertManagementDomainFilter.OPERATIONS)
+                        .search("x")
+                        .assigneeUsername("x")
+                        .build(),
+                GitLabAlertManagementAlertSelector::createdAt));
+        values.add(selector.alertManagementHttpIntegrations(
+                Paging.first(1),
+                GitLabProjectAlertManagementHttpIntegrationsFilterBuilder.builder()
+                        .id("x")
+                        .types(List.of(GitLabAlertManagementIntegrationType.PROMETHEUS))
+                        .build(),
+                GitLabAlertManagementHttpIntegrationSelector::active));
+        values.add(selector.alertManagementIntegrations(
+                Paging.first(1),
+                GitLabProjectAlertManagementIntegrationsFilterBuilder.builder()
+                        .id("x")
+                        .build(),
+                GitLabAlertManagementIntegrationSelector::active));
+        values.add(selector.alertManagementPayloadFields("x", GitLabAlertManagementPayloadAlertFieldSelector::label));
+        values.add(selector.allowMergeOnSkippedPipeline());
+        values.add(selector.allowsMultipleMergeRequestAssignees());
+        values.add(selector.allowsMultipleMergeRequestReviewers());
+        values.add(selector.analytics(GitLabAnalyticsSelector::agentPlatformCreditsSyncedAt));
+        values.add(selector.analyzerStatuses(GitLabAnalyzerProjectStatusTypeSelector::analyzerType));
+        values.add(selector.apiFuzzingCiConfiguration(GitLabApiFuzzingCiConfigurationSelector::scanModes));
+        values.add(selector.approvalPolicies(
+                Paging.first(1),
+                GitLabProjectApprovalPoliciesFilterBuilder.builder()
+                        .relationship(GitLabSecurityPolicyRelationType.DIRECT)
+                        .includeUnscoped(true)
+                        .deduplicatePolicies(true)
+                        .build(),
+                GitLabApprovalPolicySelector::csp));
+        values.add(selector.archived());
+        values.add(selector.ascpComponents(
+                Paging.first(1),
+                GitLabProjectAscpComponentsFilterBuilder.builder()
+                        .title("x")
+                        .subDirectory("x")
+                        .build(),
+                GitLabAscpComponentSelector::createdAt));
+        values.add(selector.ascpScans(
+                Paging.first(1),
+                GitLabProjectAscpScansFilterBuilder.builder()
+                        .scanType(GitLabAscpScanType.FULL)
+                        .build(),
+                GitLabAscpScanSelector::baseCommitSha));
+        values.add(selector.autocloseReferencedIssues());
+        values.add(selector.autocompleteUsers(
+                GitLabProjectAutocompleteUsersFilterBuilder.builder()
+                        .search("x")
+                        .build(),
+                GitLabAutocompletedUserSelector::active));
+        values.add(selector.availableDeployKeys(
+                Paging.first(1),
+                GitLabProjectAvailableDeployKeysFilterBuilder.builder()
+                        .titleQuery("x")
+                        .build(),
+                GitLabAccessLevelDeployKeySelector::expiresAt));
+        values.add(selector.avatarUrl());
+        values.add(selector.board("x", GitLabBoardSelector::createdAt));
+        values.add(selector.boards(
+                Paging.first(1),
+                GitLabProjectBoardsFilterBuilder.builder().id("x").build(),
+                GitLabBoardSelector::createdAt));
+        values.add(selector.branchRules(
+                Paging.first(1),
+                GitLabProjectBranchRulesFilterBuilder.builder()
+                        .buildMissing(true)
+                        .build(),
+                GitLabBranchRuleSelector::createdAt));
+        values.add(selector.ciAccessAuthorizedAgents(
+                Paging.first(1), GitLabClusterAgentAuthorizationCiAccessSelector::config));
+        values.add(selector.ciCdSettings(GitLabProjectCiCdSettingSelector::crossProjectPushForJobTokenAllowed));
+        values.add(selector.ciConfigPathOrDefault());
+        values.add(selector.ciConfigVariables(
+                "x",
+                GitLabProjectCiConfigVariablesFilterBuilder.builder()
+                        .failOnCacheMiss(true)
+                        .build(),
+                GitLabCiConfigVariableSelector::description));
+        values.add(selector.ciDownstreamProjectSubscriptions(Paging.first(1), GitLabCiProjectSubscriptionSelector::id));
+        values.add(selector.ciJobTokenAuthLogs(Paging.first(1), GitLabCiJobTokenAuthLogSelector::lastAuthorizedAt));
+        values.add(selector.ciJobTokenScope(GitLabCiJobTokenScopeTypeSelector::groupAllowlistAutopopulatedIds));
+        values.add(selector.ciJobTokenScopeAllowlist(child ->
+                child.groupsAllowlist(Paging.first(1), GitLabCiJobTokenScopeAllowlistEntrySelector::autopopulated)));
+        values.add(selector.ciPipelineCreationInputs(
+                "x",
+                GitLabProjectCiPipelineCreationInputsFilterBuilder.builder()
+                        .failOnCacheMiss(true)
+                        .build(),
+                GitLabCiInputsSpecSelector::defaultValue));
+        values.add(selector.ciPipelineCreationRequest("x", GitLabCiPipelineCreationRequestSelector::error));
+        values.add(selector.ciSubscribedProjects(Paging.first(1), GitLabCiSubscriptionsProjectSelector::id));
+        values.add(selector.ciSubscriptionsProjects(Paging.first(1), GitLabCiSubscriptionsProjectSelector::id));
+        values.add(selector.ciTemplate("x", GitLabCiTemplateSelector::content));
+        values.add(selector.ciUpstreamProjectSubscriptions(Paging.first(1), GitLabCiProjectSubscriptionSelector::id));
+        values.add(selector.ciVariables(
+                Paging.first(1),
+                GitLabProjectCiVariablesFilterBuilder.builder()
+                        .sort(GitLabCiVariableSort.KEY_ASC)
+                        .build(),
+                GitLabCiProjectVariableSelector::description));
+        values.add(selector.clusterAgent(
+                "x",
+                GitLabProjectClusterAgentFilterBuilder.builder()
+                        .hasVulnerabilities(true)
+                        .hasRemoteDevelopmentAgentConfig(true)
+                        .hasWorkspacesAgentConfig(true)
+                        .hasRemoteDevelopmentEnabled(true)
+                        .build(),
+                GitLabClusterAgentSelector::createdAt));
+        values.add(selector.clusterAgents(
+                Paging.first(1),
+                GitLabProjectClusterAgentsFilterBuilder.builder()
+                        .hasVulnerabilities(true)
+                        .hasRemoteDevelopmentAgentConfig(true)
+                        .hasWorkspacesAgentConfig(true)
+                        .hasRemoteDevelopmentEnabled(true)
+                        .build(),
+                GitLabClusterAgentSelector::createdAt));
+        values.add(selector.codeCoverageSummary(GitLabCodeCoverageSummarySelector::averageCoverage));
+        values.add(selector.commitReferences(
+                "x", child -> child.containingBranches(GitLabCommitParentNamesSelector::names)));
+        values.add(selector.complianceControlStatus(
+                Paging.first(1),
+                GitLabProjectComplianceControlStatusFilterBuilder.builder()
+                        .filters(GitLabProjectComplianceControlStatusInputBuilder.builder()
+                                .build())
+                        .build(),
+                GitLabProjectComplianceControlStatusTypeSelector::id));
+        values.add(selector.complianceFrameworks(
+                Paging.first(1),
+                GitLabProjectComplianceFrameworksFilterBuilder.builder()
+                        .sort(GitLabComplianceFrameworkSort.NAME_ASC)
+                        .build(),
+                GitLabComplianceFrameworkSelector::color));
+        values.add(selector.complianceRequirementStatuses(
+                Paging.first(1),
+                GitLabProjectComplianceRequirementStatusesFilterBuilder.builder()
+                        .filters(GitLabProjectRequirementComplianceStatusInputBuilder.builder()
+                                .build())
+                        .orderBy(GitLabProjectComplianceRequirementStatusOrderBy.PROJECT)
+                        .build(),
+                GitLabProjectComplianceRequirementStatusSelector::failCount));
+        values.add(selector.complianceStandardsAdherence(
+                Paging.first(1),
+                GitLabProjectComplianceStandardsAdherenceFilterBuilder.builder()
+                        .filters(GitLabComplianceStandardsProjectAdherenceInputBuilder.builder()
+                                .build())
+                        .build(),
+                GitLabComplianceStandardsAdherenceSelector::checkName));
+        values.add(
+                selector.componentUsages(Paging.first(1), GitLabCiCatalogResourceComponentUsageSelector::lastUsedDate));
+        values.add(selector.componentVersions("x", Paging.first(1), GitLabComponentVersionSelector::id));
+        values.add(selector.components(
+                GitLabProjectComponentsFilterBuilder.builder().name("x").build(), GitLabComponentSelector::id));
+        values.add(selector.containerExpirationPolicy(GitLabContainerExpirationPolicySelector::cadence));
+        values.add(selector.containerProtectionRepositoryRules(
+                Paging.first(1), GitLabContainerProtectionRepositoryRuleSelector::id));
+        values.add(selector.containerProtectionTagRules(Paging.first(1), GitLabContainerProtectionTagRuleSelector::id));
+        values.add(selector.containerRegistryEnabled());
+        values.add(selector.containerRepositories(
+                Paging.first(1),
+                GitLabProjectContainerRepositoriesFilterBuilder.builder()
+                        .name("x")
+                        .sort(GitLabContainerRepositorySort.NAME_ASC)
+                        .build(),
+                GitLabContainerRepositorySelector::createdAt));
+        values.add(selector.containerRepositoriesCount());
+        values.add(selector.containerScanningForRegistryEnabled());
+        values.add(selector.containerTagsExpirationPolicy(GitLabContainerTagsExpirationPolicySelector::cadence));
+        values.add(selector.corpuses(Paging.first(1), GitLabCoverageFuzzingCorpusSelector::id));
+        values.add(selector.createdAt());
+        values.add(selector.customAttributes(GitLabCustomAttributeSelector::key));
+        values.add(selector.customizableDashboardVisualizations(
+                Paging.first(1),
+                GitLabProjectCustomizableDashboardVisualizationsFilterBuilder.builder()
+                        .slug("x")
+                        .build(),
+                GitLabCustomizableDashboardVisualizationSelector::data));
+        values.add(selector.customizableDashboards(
+                Paging.first(1),
+                GitLabProjectCustomizableDashboardsFilterBuilder.builder()
+                        .slug("x")
+                        .category(GitLabCustomizableDashboardCategory.ANALYTICS)
+                        .build(),
+                GitLabCustomizableDashboardSelector::category));
+        values.add(selector.dapFactoryConfiguration(GitLabDapFactoryConfigurationSelector::content));
+        values.add(selector.dapFactoryConfigurationValidation("x", GitLabDapFactoryValidationResultSelector::valid));
+        values.add(selector.dastProfile(
+                "x",
+                GitLabProjectDastProfileFilterBuilder.builder()
+                        .hasDastProfileSchedule(true)
+                        .build(),
+                GitLabDastProfileSelector::description));
+        values.add(selector.dastProfiles(
+                Paging.first(1),
+                GitLabProjectDastProfilesFilterBuilder.builder()
+                        .hasDastProfileSchedule(true)
+                        .build(),
+                GitLabDastProfileSelector::description));
+        values.add(selector.dastScannerProfiles(Paging.first(1), GitLabDastScannerProfileSelector::editPath));
+        values.add(selector.dastSiteProfile("x", GitLabDastSiteProfileSelector::editPath));
+        values.add(selector.dastSiteProfiles(Paging.first(1), GitLabDastSiteProfileSelector::editPath));
+        values.add(selector.dastSiteValidations(
+                Paging.first(1),
+                GitLabProjectDastSiteValidationsFilterBuilder.builder()
+                        .normalizedTargetUrls(List.of("x"))
+                        .status(GitLabDastSiteValidationStatusEnum.PENDING_VALIDATION)
+                        .build(),
+                GitLabDastSiteValidationSelector::id));
+        values.add(selector.dataTransfer(
+                GitLabProjectDataTransferFilterBuilder.builder()
+                        .from(LocalDate.of(2024, 5, 1))
+                        .to(LocalDate.of(2024, 5, 1))
+                        .build(),
+                GitLabProjectDataTransferSelector::totalEgress));
+        values.add(selector.defaultMergeRequestTarget(GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.dependencies(
+                Paging.first(1),
+                GitLabProjectDependenciesFilterBuilder.builder()
+                        .sort(GitLabDependencySort.NAME_DESC)
+                        .packageManagers(List.of(GitLabPackageManager.BUNDLER))
+                        .componentNames(List.of("x"))
+                        .componentIds(List.of("x"))
+                        .sourceTypes(List.of(GitLabSbomSourceType.CONTAINER_SCANNING_FOR_REGISTRY))
+                        .componentVersions(List.of("x"))
+                        .licenses(List.of("x"))
+                        .notComponentVersions(List.of("x"))
+                        .policyViolations(List.of(GitLabPolicyViolations.DISMISSED_IN_MR))
+                        .trackedRefIds(List.of("x"))
+                        .trackedRefsScope(GitLabSecurityTrackedRefScope.DEFAULT_BRANCHES)
+                        .malware(true)
+                        .build(),
+                GitLabDependencySelector::hasDependencyPaths));
+        values.add(selector.dependencyFirewallActivitySummary(
+                GitLabProjectDependencyFirewallActivitySummaryFilterBuilder.builder()
+                        .from(LocalDate.of(2024, 5, 1))
+                        .to(LocalDate.of(2024, 5, 1))
+                        .build(),
+                GitLabDependencyFirewallActivitySummarySelector::activeRules));
+        values.add(selector.dependencyFirewallRuleActivity(
+                GitLabProjectDependencyFirewallRuleActivityFilterBuilder.builder()
+                        .from(LocalDate.of(2024, 5, 1))
+                        .to(LocalDate.of(2024, 5, 1))
+                        .build(),
+                GitLabDependencyFirewallRuleActivitySelector::activityCount));
+        values.add(selector.dependencyPaths(
+                "x",
+                GitLabProjectDependencyPathsFilterBuilder.builder()
+                        .after("x")
+                        .before("x")
+                        .limit(1)
+                        .build(),
+                child -> child.edges(GitLabDependencyPathEdgeSelector::cursor)));
+        values.add(selector.dependencyProxyPackagesSetting(GitLabDependencyProxyPackagesSettingSelector::enabled));
+        values.add(selector.dependencyTrackedRefs(
+                "x",
+                Paging.first(1),
+                GitLabProjectDependencyTrackedRefsFilterBuilder.builder()
+                        .search("x")
+                        .build(),
+                GitLabDependencyTrackedRefSelector::id));
+        values.add(selector.deployment("x", GitLabDeploymentSelector::createdAt));
+        values.add(selector.description());
+        values.add(selector.descriptionHtml());
+        values.add(selector.detailedImportStatus(GitLabDetailedImportStatusSelector::id));
+        values.add(selector.dora(child -> child.metrics(GitLabDoraMetricSelector::changeFailureRate)));
+        values.add(selector.duoAgenticChatAvailable());
+        values.add(selector.duoCodeSuggestionsEnabled());
+        values.add(selector.duoContextExclusionSettings(GitLabDuoContextExclusionSettingsSelector::exclusionRules));
+        values.add(selector.duoDependencyBumpBreakingChangesAvailable());
+        values.add(selector.duoFeaturesEnabled());
+        values.add(selector.duoMcpServerNames());
+        values.add(selector.duoMcpServersCount());
+        values.add(selector.duoWorkflowEvents("x", Paging.first(1), GitLabDuoWorkflowEventSelector::checkpointNs));
+        values.add(selector.duoWorkflowRunnerAvailable());
+        values.add(selector.duoWorkflowSessionArtifacts(
+                Paging.first(1),
+                GitLabProjectDuoWorkflowSessionArtifactsFilterBuilder.builder()
+                        .workflowDefinition("x")
+                        .agentClass(GitLabAiGovernanceAgentClass.ALL)
+                        .workflowCreatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .workflowCreatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .not(GitLabDuoWorkflowSessionArtifactNegatedFilterInputBuilder.builder()
+                                .build())
+                        .workflowId("x")
+                        .triggeredByUserId("x")
+                        .build(),
+                GitLabDuoWorkflowSessionArtifactSelector::agentType));
+        values.add(selector.duoWorkflowStatusCheck(GitLabDuoWorkflowEnablementSelector::createDuoWorkflowForCiAllowed));
+        values.add(selector.duoWorkflowUsableRunnerType());
+        values.add(selector.duoWorkflowWorkflows(
+                Paging.first(1),
+                GitLabProjectDuoWorkflowWorkflowsFilterBuilder.builder()
+                        .projectPath("x")
+                        .projectId("x")
+                        .mergeRequestIid("x")
+                        .type("x")
+                        .excludeTypes(List.of("x"))
+                        .excludeSourceTypes(List.of(GitLabDuoWorkflowSourceType.SLACK))
+                        .excludeCreatedInteractiveCliSessions(true)
+                        .sort(GitLabDuoWorkflowsWorkflowSort.STATUS_ASC)
+                        .environment(GitLabWorkflowEnvironment.CHAT_PARTIAL)
+                        .workflowId("x")
+                        .ids(List.of("x"))
+                        .search("x")
+                        .statusGroup(GitLabDuoWorkflowStatusGroup.ACTIVE)
+                        .statuses(List.of(GitLabDuoWorkflowStatus.CREATED))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .workItemIid("x")
+                        .build(),
+                GitLabDuoWorkflowSelector::agentName));
+        values.add(selector.editPath());
+        values.add(selector.environment(
+                GitLabProjectEnvironmentFilterBuilder.builder()
+                        .name("x")
+                        .search("x")
+                        .states(List.of("x"))
+                        .type("x")
+                        .build(),
+                GitLabEnvironmentSelector::autoDeleteAt));
+        values.add(selector.environments(
+                Paging.first(1),
+                GitLabProjectEnvironmentsFilterBuilder.builder()
+                        .name("x")
+                        .search("x")
+                        .states(List.of("x"))
+                        .type("x")
+                        .build(),
+                GitLabEnvironmentSelector::autoDeleteAt));
+        values.add(selector.exploreCatalogPath());
+        values.add(selector.flowMetrics(child -> child.cycleTime(
+                Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                GitLabValueStreamAnalyticsMetricSelector::identifier)));
+        values.add(selector.forkDetails(
+                GitLabProjectForkDetailsFilterBuilder.builder().ref("x").build(), GitLabForkDetailsSelector::ahead));
+        values.add(selector.forkTargets(
+                Paging.first(1),
+                GitLabProjectForkTargetsFilterBuilder.builder().search("x").build(),
+                GitLabNamespaceSelector::achievementsPath));
+        values.add(selector.forkedFrom(GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.forkingAccessLevel(GitLabProjectFeatureAccessSelector::integerValue));
+        values.add(selector.forksCount());
+        values.add(selector.fullPath());
+        values.add(selector.gitlabSubscriptionsPreviewBillableUserChange(
+                GitLabSubscriptionsUserRole.GUEST,
+                GitLabProjectGitlabSubscriptionsPreviewBillableUserChangeFilterBuilder.builder()
+                        .addGroupId(1)
+                        .addUserEmails(List.of("x"))
+                        .addUserIds(List.of(1))
+                        .memberRoleId(1)
+                        .build(),
+                GitLabPreviewBillableUserChangeSelector::newBillableUserCount));
+        values.add(selector.googleCloudArtifactRegistryRepository(
+                GitLabGoogleCloudArtifactRegistryRepositorySelector::artifactRegistryRepositoryUrl));
+        values.add(selector.grafanaIntegration(GitLabGrafanaIntegrationSelector::createdAt));
+        values.add(selector.group(GitLabGroupSelector::achievementsPath));
+        values.add(selector.hasJiraVulnerabilityIssueCreationEnabled());
+        values.add(selector.httpUrlToRepo());
+        values.add(selector.id());
+        values.add(selector.importStatus());
+        values.add(selector.incidentManagementEscalationPolicies(
+                Paging.first(1),
+                GitLabProjectIncidentManagementEscalationPoliciesFilterBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabEscalationPolicyTypeSelector::description));
+        values.add(selector.incidentManagementEscalationPolicy(
+                "x",
+                GitLabProjectIncidentManagementEscalationPolicyFilterBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabEscalationPolicyTypeSelector::description));
+        values.add(selector.incidentManagementOncallSchedules(
+                Paging.first(1),
+                GitLabProjectIncidentManagementOncallSchedulesFilterBuilder.builder()
+                        .iids(List.of("x"))
+                        .build(),
+                GitLabIncidentManagementOncallScheduleSelector::description));
+        values.add(selector.incidentManagementTimelineEvent("x", "x", GitLabTimelineEventTypeSelector::action));
+        values.add(selector.incidentManagementTimelineEventTags(GitLabTimelineEventTagTypeSelector::id));
+        values.add(selector.incidentManagementTimelineEvents(
+                "x", Paging.first(1), GitLabTimelineEventTypeSelector::action));
+        values.add(selector.inheritedCiVariables(
+                Paging.first(1),
+                GitLabProjectInheritedCiVariablesFilterBuilder.builder()
+                        .sort(GitLabCiGroupVariablesSort.CREATED_DESC)
+                        .build(),
+                GitLabInheritedCiVariableSelector::description));
+        values.add(selector.isCatalogResource());
+        values.add(selector.isForked());
+        values.add(selector.isPublished());
+        values.add(selector.isSelfArchived());
+        values.add(selector.isSelfDeletionInProgress());
+        values.add(selector.isSelfDeletionScheduled());
+        values.add(selector.issue(
+                GitLabProjectIssueFilterBuilder.builder()
+                        .search("x")
+                        .in(List.of(GitLabIssuableSearchableField.TITLE))
+                        .assigneeId("x")
+                        .assigneeUsername("x")
+                        .assigneeUsernames(List.of("x"))
+                        .assigneeWildcardId(GitLabAssigneeWildcardId.NONE)
+                        .authorUsername("x")
+                        .closedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .closedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .confidential(true)
+                        .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .crmContactId("x")
+                        .crmOrganizationId("x")
+                        .dueAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .dueBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .iid("x")
+                        .iids(List.of("x"))
+                        .labelName(List.of("x"))
+                        .milestoneTitle(List.of("x"))
+                        .milestoneWildcardId(GitLabMilestoneWildcardId.NONE)
+                        .myReactionEmoji("x")
+                        .not(GitLabNegatedIssueFilterInputBuilder.builder().build())
+                        .or(GitLabUnionedIssueFilterInputBuilder.builder().build())
+                        .subscribed(GitLabSubscriptionStatus.EXPLICITLY_SUBSCRIBED)
+                        .types(List.of(GitLabIssueType.ISSUE))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .workItemTypeIds(List.of("x"))
+                        .customField(List.of(GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder.builder()
+                                .build()))
+                        .epicId("x")
+                        .epicWildcardId(GitLabEpicWildcardId.NONE)
+                        .includeSubepics(true)
+                        .iterationId(List.of("x"))
+                        .iterationTitle("x")
+                        .iterationWildcardId(GitLabIterationWildcardId.NONE)
+                        .iterationCadenceId(List.of("x"))
+                        .weight("x")
+                        .weightWildcardId(GitLabWeightWildcardId.NONE)
+                        .healthStatusFilter(GitLabHealthStatusFilter.NONE)
+                        .status(GitLabWorkItemWidgetStatusFilterInputBuilder.builder()
+                                .build())
+                        .sort(GitLabIssueSort.DUE_DATE_ASC)
+                        .state(GitLabIssuableState.OPENED)
+                        .healthStatus(GitLabHealthStatus.ON_TRACK)
+                        .releaseTag(List.of("x"))
+                        .releaseTagWildcardId(GitLabReleaseTagWildcardId.NONE)
+                        .build(),
+                GitLabIssueSelector::blocked));
+        values.add(selector.issueStatusCounts(
+                GitLabProjectIssueStatusCountsFilterBuilder.builder()
+                        .search("x")
+                        .in(List.of(GitLabIssuableSearchableField.TITLE))
+                        .assigneeId("x")
+                        .assigneeUsername("x")
+                        .assigneeUsernames(List.of("x"))
+                        .assigneeWildcardId(GitLabAssigneeWildcardId.NONE)
+                        .authorUsername("x")
+                        .closedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .closedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .confidential(true)
+                        .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .crmContactId("x")
+                        .crmOrganizationId("x")
+                        .dueAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .dueBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .iid("x")
+                        .iids(List.of("x"))
+                        .labelName(List.of("x"))
+                        .milestoneTitle(List.of("x"))
+                        .milestoneWildcardId(GitLabMilestoneWildcardId.NONE)
+                        .myReactionEmoji("x")
+                        .not(GitLabNegatedIssueFilterInputBuilder.builder().build())
+                        .or(GitLabUnionedIssueFilterInputBuilder.builder().build())
+                        .subscribed(GitLabSubscriptionStatus.EXPLICITLY_SUBSCRIBED)
+                        .types(List.of(GitLabIssueType.ISSUE))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .workItemTypeIds(List.of("x"))
+                        .customField(List.of(GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder.builder()
+                                .build()))
+                        .epicId("x")
+                        .epicWildcardId(GitLabEpicWildcardId.NONE)
+                        .includeSubepics(true)
+                        .iterationId(List.of("x"))
+                        .iterationTitle("x")
+                        .iterationWildcardId(GitLabIterationWildcardId.NONE)
+                        .iterationCadenceId(List.of("x"))
+                        .weight("x")
+                        .weightWildcardId(GitLabWeightWildcardId.NONE)
+                        .healthStatusFilter(GitLabHealthStatusFilter.NONE)
+                        .status(GitLabWorkItemWidgetStatusFilterInputBuilder.builder()
+                                .build())
+                        .releaseTag(List.of("x"))
+                        .releaseTagWildcardId(GitLabReleaseTagWildcardId.NONE)
+                        .build(),
+                GitLabIssueStatusCountsTypeSelector::all));
+        values.add(selector.issues(
+                Paging.first(1),
+                GitLabProjectIssuesFilterBuilder.builder()
+                        .search("x")
+                        .in(List.of(GitLabIssuableSearchableField.TITLE))
+                        .assigneeId("x")
+                        .assigneeUsername("x")
+                        .assigneeUsernames(List.of("x"))
+                        .assigneeWildcardId(GitLabAssigneeWildcardId.NONE)
+                        .authorUsername("x")
+                        .closedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .closedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .confidential(true)
+                        .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .crmContactId("x")
+                        .crmOrganizationId("x")
+                        .dueAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .dueBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .iid("x")
+                        .iids(List.of("x"))
+                        .labelName(List.of("x"))
+                        .milestoneTitle(List.of("x"))
+                        .milestoneWildcardId(GitLabMilestoneWildcardId.NONE)
+                        .myReactionEmoji("x")
+                        .not(GitLabNegatedIssueFilterInputBuilder.builder().build())
+                        .or(GitLabUnionedIssueFilterInputBuilder.builder().build())
+                        .subscribed(GitLabSubscriptionStatus.EXPLICITLY_SUBSCRIBED)
+                        .types(List.of(GitLabIssueType.ISSUE))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .workItemTypeIds(List.of("x"))
+                        .customField(List.of(GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder.builder()
+                                .build()))
+                        .epicId("x")
+                        .epicWildcardId(GitLabEpicWildcardId.NONE)
+                        .includeSubepics(true)
+                        .iterationId(List.of("x"))
+                        .iterationTitle("x")
+                        .iterationWildcardId(GitLabIterationWildcardId.NONE)
+                        .iterationCadenceId(List.of("x"))
+                        .weight("x")
+                        .weightWildcardId(GitLabWeightWildcardId.NONE)
+                        .healthStatusFilter(GitLabHealthStatusFilter.NONE)
+                        .status(GitLabWorkItemWidgetStatusFilterInputBuilder.builder()
+                                .build())
+                        .sort(GitLabIssueSort.DUE_DATE_ASC)
+                        .state(GitLabIssuableState.OPENED)
+                        .healthStatus(GitLabHealthStatus.ON_TRACK)
+                        .releaseTag(List.of("x"))
+                        .releaseTagWildcardId(GitLabReleaseTagWildcardId.NONE)
+                        .build(),
+                GitLabIssueSelector::blocked));
+        values.add(selector.issuesAccessLevel(GitLabProjectFeatureAccessSelector::integerValue));
+        values.add(selector.issuesEnabled());
+        values.add(selector.iterationCadences(
+                Paging.first(1),
+                GitLabProjectIterationCadencesFilterBuilder.builder()
+                        .id("x")
+                        .title("x")
+                        .durationInWeeks(1)
+                        .automatic(true)
+                        .active(true)
+                        .includeAncestorGroups(true)
+                        .build(),
+                GitLabIterationCadenceSelector::active));
+        values.add(selector.iterations(
+                Paging.first(1),
+                GitLabProjectIterationsFilterBuilder.builder()
+                        .timeframe(GitLabTimeframeBuilder.builder()
+                                .start(LocalDate.of(2024, 5, 1))
+                                .end(LocalDate.of(2024, 5, 1))
+                                .build())
+                        .state(GitLabIterationState.UPCOMING)
+                        .title("x")
+                        .search("x")
+                        .in(List.of(GitLabIterationSearchableField.TITLE))
+                        .id("x")
+                        .iid("x")
+                        .includeAncestors(true)
+                        .includeDescendants(true)
+                        .iterationCadenceIds(List.of("x"))
+                        .sort(GitLabIterationSort.CADENCE_AND_DUE_DATE_ASC)
+                        .build(),
+                GitLabIterationSelector::createdAt));
+        values.add(selector.jiraImportStatus());
+        values.add(selector.jiraImports(Paging.first(1), GitLabJiraImportSelector::createdAt));
+        values.add(selector.job("x", GitLabCiJobSelector::active));
+        values.add(selector.jobAnalytics(
+                Paging.first(1),
+                GitLabProjectJobAnalyticsFilterBuilder.builder()
+                        .nameSearch("x")
+                        .sort(GitLabCiJobAnalyticsSort.NAME_ASC)
+                        .source(GitLabCiPipelineSources.UNKNOWN)
+                        .ref("x")
+                        .fromTime(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .toTime(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .build(),
+                GitLabCiJobAnalyticsSelector::name));
+        values.add(selector.jobs(
+                Paging.first(1),
+                GitLabProjectJobsFilterBuilder.builder()
+                        .statuses(List.of(GitLabCiJobStatus.CREATED))
+                        .withArtifacts(true)
+                        .name("x")
+                        .sources(List.of(GitLabCiJobSource.SCAN_EXECUTION_POLICY))
+                        .kind(GitLabCiJobKind.BUILD)
+                        .pipelineIid("x")
+                        .build(),
+                GitLabCiJobSelector::active));
+        values.add(selector.jobsEnabled());
+        values.add(selector.label("x", GitLabLabelSelector::archived));
+        values.add(selector.labels(
+                Paging.first(1),
+                GitLabProjectLabelsFilterBuilder.builder()
+                        .title("x")
+                        .searchTerm("x")
+                        .fuzzySearch(true)
+                        .searchIn(List.of(GitLabLabelSearchFieldList.TITLE))
+                        .includeAncestorGroups(true)
+                        .archived(true)
+                        .build(),
+                GitLabLabelSelector::archived));
+        values.add(selector.languages(GitLabRepositoryLanguageSelector::color));
+        values.add(selector.lastActivityAt());
+        values.add(selector.lfsEnabled());
+        values.add(selector.licensedFeatureAvailability(
+                GitLabLicensedFeature.AUDIT_EVENTS, GitLabLicensedFeatureAvailabilitySelector::available));
+        values.add(selector.markedForDeletion());
+        values.add(selector.markedForDeletionOn());
+        values.add(selector.maxAccessLevel(GitLabAccessLevelSelector::humanAccess));
+        values.add(selector.memberRoles(
+                Paging.first(1),
+                GitLabProjectMemberRolesFilterBuilder.builder()
+                        .assignable(true)
+                        .id("x")
+                        .ids(List.of("x"))
+                        .orderBy(GitLabMemberRolesOrderBy.NAME)
+                        .sort(GitLabSortDirectionEnum.ASC)
+                        .build(),
+                GitLabMemberRoleSelector::createdAt));
+        values.add(selector.mergeCommitTemplate());
+        values.add(selector.mergeRequest("x", GitLabMergeRequestSelector::allowCollaboration));
+        values.add(selector.mergeRequestTitleRegex());
+        values.add(selector.mergeRequestTitleRegexDescription());
+        values.add(selector.mergeRequestViolations(
+                Paging.first(1),
+                GitLabProjectMergeRequestViolationsFilterBuilder.builder()
+                        .sort(GitLabComplianceViolationSort.SEVERITY_LEVEL_DESC)
+                        .filters(GitLabComplianceViolationProjectInputBuilder.builder()
+                                .build())
+                        .build(),
+                GitLabComplianceViolationSelector::id));
+        values.add(selector.mergeRequests(
+                Paging.first(1),
+                GitLabProjectMergeRequestsFilterBuilder.builder()
+                        .search("x")
+                        .in(List.of(GitLabIssuableSearchableField.TITLE))
+                        .approver(List.of("x"))
+                        .approvedBy(List.of("x"))
+                        .releaseTag("x")
+                        .iids(List.of("x"))
+                        .mergedBy("x")
+                        .myReactionEmoji("x")
+                        .or(GitLabUnionedMergeRequestFilterInputBuilder.builder()
+                                .build())
+                        .sourceBranches(List.of("x"))
+                        .targetBranches(List.of("x"))
+                        .state(GitLabMergeRequestState.MERGED)
+                        .draft(true)
+                        .blobPath("x")
+                        .closedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .closedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .deployedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .deployedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .deploymentId("x")
+                        .environmentName("x")
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .ignoredReviewerUsername("x")
+                        .labelName(List.of("x"))
+                        .labels(List.of("x"))
+                        .mergedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .mergedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .milestoneTitle("x")
+                        .milestoneWildcardId(GitLabMilestoneWildcardId.NONE)
+                        .reviewState(GitLabMergeRequestReviewState.UNREVIEWED)
+                        .reviewStates(List.of(GitLabMergeRequestReviewState.UNREVIEWED))
+                        .subscribed(GitLabSubscriptionStatus.EXPLICITLY_SUBSCRIBED)
+                        .not(GitLabMergeRequestsResolverNegatedParamsBuilder.builder()
+                                .build())
+                        .sort(GitLabMergeRequestSort.MERGED_AT_ASC)
+                        .assigneeUsername("x")
+                        .assigneeUsernames(List.of("x"))
+                        .assigneeWildcardId(GitLabAssigneeWildcardId.NONE)
+                        .authorUsername("x")
+                        .reviewerUsername("x")
+                        .reviewerWildcardId(GitLabReviewerWildcardId.NONE)
+                        .build(),
+                GitLabMergeRequestSelector::allowCollaboration));
+        values.add(selector.mergeRequestsAccessLevel(GitLabProjectFeatureAccessSelector::integerValue));
+        values.add(selector.mergeRequestsDefaultTargetSelf());
+        values.add(selector.mergeRequestsDisableCommittersApproval());
+        values.add(selector.mergeRequestsEnabled());
+        values.add(selector.mergeRequestsFfOnlyEnabled());
+        values.add(selector.mergeTrains(
+                Paging.first(1),
+                GitLabProjectMergeTrainsFilterBuilder.builder()
+                        .status(GitLabMergeTrainStatus.ACTIVE)
+                        .targetBranches(List.of("x"))
+                        .build(),
+                GitLabMergeTrainSelector::targetBranch));
+        values.add(selector.milestones(
+                Paging.first(1),
+                GitLabProjectMilestonesFilterBuilder.builder()
+                        .timeframe(GitLabTimeframeBuilder.builder()
+                                .start(LocalDate.of(2024, 5, 1))
+                                .end(LocalDate.of(2024, 5, 1))
+                                .build())
+                        .ids(List.of("x"))
+                        .state(GitLabMilestoneStateEnum.ACTIVE)
+                        .title("x")
+                        .searchTitle("x")
+                        .containingDate(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .sort(GitLabMilestoneSort.DUE_DATE_ASC)
+                        .includeAncestors(true)
+                        .build(),
+                GitLabMilestoneSelector::createdAt));
+        values.add(selector.mlExperiments(
+                Paging.first(1),
+                GitLabProjectMlExperimentsFilterBuilder.builder()
+                        .name("x")
+                        .orderBy(GitLabMlModelsOrderBy.NAME)
+                        .sort(GitLabSortDirectionEnum.ASC)
+                        .build(),
+                GitLabMlExperimentSelector::candidateCount));
+        values.add(selector.mlModels(
+                Paging.first(1),
+                GitLabProjectMlModelsFilterBuilder.builder()
+                        .name("x")
+                        .orderBy(GitLabMlModelsOrderBy.NAME)
+                        .sort(GitLabSortDirectionEnum.ASC)
+                        .build(),
+                GitLabMlModelSelector::candidateCount));
+        values.add(selector.name());
+        values.add(selector.nameWithNamespace());
+        values.add(selector.namespace(GitLabNamespaceSelector::achievementsPath));
+        values.add(selector.nestedEnvironments(
+                Paging.first(1),
+                GitLabProjectNestedEnvironmentsFilterBuilder.builder()
+                        .name("x")
+                        .search("x")
+                        .states(List.of("x"))
+                        .type("x")
+                        .build(),
+                GitLabNestedEnvironmentSelector::name));
+        values.add(selector.newMergeRequestPipelines(
+                "x",
+                Paging.first(1),
+                GitLabProjectNewMergeRequestPipelinesFilterBuilder.builder()
+                        .status(GitLabPipelineStatusEnum.CREATED)
+                        .scope(GitLabPipelineScopeEnum.RUNNING)
+                        .ref("x")
+                        .refType(GitLabRefType.HEADS)
+                        .sha("x")
+                        .source("x")
+                        .ids(List.of("x"))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .username("x")
+                        .targetBranch("x")
+                        .targetProjectPath("x")
+                        .build(),
+                GitLabPipelineSelector::active));
+        values.add(selector.observabilityLogsLinks(
+                Paging.first(1),
+                GitLabProjectObservabilityLogsLinksFilterBuilder.builder()
+                        .serviceName("x")
+                        .severityNumber(1)
+                        .timestamp(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .traceIdentifier("x")
+                        .fingerprint("x")
+                        .build(),
+                GitLabObservabilityLogSelector::fingerprint));
+        values.add(selector.observabilityMetricsLinks(
+                Paging.first(1),
+                GitLabProjectObservabilityMetricsLinksFilterBuilder.builder()
+                        .name("x")
+                        .type(GitLabOpenTelemetryMetricType.GAUGE_TYPE)
+                        .build(),
+                GitLabObservabilityMetricSelector::name));
+        values.add(selector.observabilityTracesLinks(
+                Paging.first(1),
+                GitLabProjectObservabilityTracesLinksFilterBuilder.builder()
+                        .traceIdentifier("x")
+                        .build(),
+                GitLabObservabilityTraceSelector::traceIdentifier));
+        values.add(selector.onlyAllowMergeIfAllDiscussionsAreResolved());
+        values.add(selector.onlyAllowMergeIfAllStatusChecksPassed());
+        values.add(selector.onlyAllowMergeIfPipelineSucceeds());
+        values.add(selector.openIssuesCount());
+        values.add(selector.openMergeRequestsCount());
+        values.add(selector.orbit(GitLabOrbitNamespaceSelector::enabled));
+        values.add(selector.organizationEditPath());
+        values.add(selector.packages(
+                Paging.first(1),
+                GitLabProjectPackagesFilterBuilder.builder()
+                        .sort(GitLabPackageSort.CREATED_DESC)
+                        .packageName("x")
+                        .packageType(GitLabPackageTypeEnum.MAVEN)
+                        .packageVersion("x")
+                        .status(GitLabPackageStatus.DEFAULT)
+                        .includeVersionless(true)
+                        .build(),
+                GitLabPackageSelector::createdAt));
+        values.add(selector.packagesCleanupPolicy(
+                GitLabPackagesCleanupPolicySelector::deleteGenericPackagesNotDownloadedInDays));
+        values.add(selector.packagesProtectionRules(Paging.first(1), GitLabPackagesProtectionRuleSelector::id));
+        values.add(selector.pagesDeployments(
+                Paging.first(1),
+                GitLabProjectPagesDeploymentsFilterBuilder.builder()
+                        .active(true)
+                        .sort(GitLabSort.UPDATED_DESC)
+                        .versioned(true)
+                        .build(),
+                GitLabPagesDeploymentSelector::active));
+        values.add(selector.pagesForceHttps());
+        values.add(selector.pagesUseUniqueDomain());
+        values.add(selector.path());
+        values.add(selector.pathLocks(
+                Paging.first(1),
+                GitLabProjectPathLocksFilterBuilder.builder().path("x").build(),
+                GitLabPathLockSelector::createdAt));
+        values.add(selector.pendingMemberApprovals(Paging.first(1), GitLabMemberApprovalSelector::createdAt));
+        values.add(selector.permanentDeletionDate());
+        values.add(selector.pipeline(
+                GitLabProjectPipelineFilterBuilder.builder()
+                        .id("x")
+                        .iid("x")
+                        .sha("x")
+                        .build(),
+                GitLabPipelineSelector::active));
+        values.add(selector.pipelineAnalytics(
+                GitLabProjectPipelineAnalyticsFilterBuilder.builder()
+                        .source(GitLabCiPipelineSources.UNKNOWN)
+                        .ref("x")
+                        .fromTime(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .toTime(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .subgroupFullPaths(List.of("x"))
+                        .nameSearch("x")
+                        .build(),
+                GitLabPipelineAnalyticsSelector::monthPipelinesLabels));
+        values.add(selector.pipelineCounts(
+                GitLabProjectPipelineCountsFilterBuilder.builder()
+                        .ref("x")
+                        .sha("x")
+                        .source("x")
+                        .build(),
+                GitLabPipelineCountsSelector::all));
+        values.add(selector.pipelineExecutionPolicies(
+                Paging.first(1),
+                GitLabProjectPipelineExecutionPoliciesFilterBuilder.builder()
+                        .relationship(GitLabSecurityPolicyRelationType.DIRECT)
+                        .includeUnscoped(true)
+                        .deduplicatePolicies(true)
+                        .build(),
+                GitLabPipelineExecutionPolicySelector::csp));
+        values.add(selector.pipelineExecutionSchedulePolicies(
+                Paging.first(1),
+                GitLabProjectPipelineExecutionSchedulePoliciesFilterBuilder.builder()
+                        .relationship(GitLabSecurityPolicyRelationType.DIRECT)
+                        .includeUnscoped(true)
+                        .deduplicatePolicies(true)
+                        .build(),
+                GitLabPipelineExecutionSchedulePolicySelector::csp));
+        values.add(selector.pipelineScheduleStatusCounts(GitLabPipelineScheduleStatusCountSelector::active));
+        values.add(selector.pipelineSchedules(
+                Paging.first(1),
+                GitLabProjectPipelineSchedulesFilterBuilder.builder()
+                        .status(GitLabPipelineScheduleStatus.ACTIVE)
+                        .ids(List.of("x"))
+                        .sort(GitLabPipelineScheduleSort.ID_DESC)
+                        .build(),
+                GitLabPipelineScheduleSelector::active));
+        values.add(selector.pipelineTriggers(Paging.first(1), GitLabPipelineTriggerSelector::canAccessProject));
+        values.add(selector.pipelines(
+                Paging.first(1),
+                GitLabProjectPipelinesFilterBuilder.builder()
+                        .status(GitLabPipelineStatusEnum.CREATED)
+                        .scope(GitLabPipelineScopeEnum.RUNNING)
+                        .ref("x")
+                        .refType(GitLabRefType.HEADS)
+                        .sha("x")
+                        .source("x")
+                        .ids(List.of("x"))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .username("x")
+                        .build(),
+                GitLabPipelineSelector::active));
+        values.add(selector.policyStore(child -> child.actions(GitLabPolicyStoreActionSelector::id)));
+        values.add(selector.preReceiveSecretDetectionEnabled());
+        values.add(selector.preventMergeWithoutJiraIssueEnabled());
+        values.add(selector.printingMergeRequestLinkEnabled());
+        values.add(selector.projectMembers(
+                Paging.first(1),
+                GitLabProjectProjectMembersFilterBuilder.builder()
+                        .search("x")
+                        .sort(GitLabMemberSort.ACCESS_LEVEL_ASC)
+                        .relations(List.of(GitLabProjectMemberRelation.DIRECT))
+                        .accessLevels(List.of(GitLabAccessLevelEnum.NO_ACCESS))
+                        .ids(List.of("x"))
+                        .userTypes(List.of(GitLabUserType.HUMAN))
+                        .build(),
+                GitLabMemberInterfaceSelector::createdAt));
+        values.add(selector.projectPlanLimits(GitLabProjectPlanLimitsSelector::ciPipelineSchedules));
+        values.add(selector.protectableBranches());
+        values.add(selector.publicJobs());
+        values.add(selector.pushRules(GitLabPushRulesSelector::authorEmailRegex));
+        values.add(selector.recentIssueBoards(Paging.first(1), GitLabBoardSelector::createdAt));
+        values.add(selector.release("x", GitLabReleaseSelector::createdAt));
+        values.add(selector.releases(
+                Paging.first(1),
+                GitLabProjectReleasesFilterBuilder.builder()
+                        .sort(GitLabReleaseSort.CREATED_DESC)
+                        .build(),
+                GitLabReleaseSelector::createdAt));
+        values.add(selector.removeSourceBranchAfterMerge());
+        values.add(selector.repository(GitLabRepositorySelector::branchCount));
+        values.add(selector.repositorySizeExcess());
+        values.add(selector.requestAccessEnabled());
+        values.add(selector.requirement(
+                GitLabProjectRequirementFilterBuilder.builder()
+                        .sort(GitLabSort.UPDATED_DESC)
+                        .state(GitLabRequirementState.OPENED)
+                        .search("x")
+                        .authorUsername(List.of("x"))
+                        .iid("x")
+                        .iids(List.of("x"))
+                        .workItemIid("x")
+                        .workItemIids(List.of("x"))
+                        .lastTestReportState(GitLabRequirementStatusFilter.MISSING)
+                        .build(),
+                GitLabRequirementSelector::createdAt));
+        values.add(selector.requirementStatesCount(GitLabRequirementStatesCountSelector::archived));
+        values.add(selector.requirements(
+                Paging.first(1),
+                GitLabProjectRequirementsFilterBuilder.builder()
+                        .sort(GitLabSort.UPDATED_DESC)
+                        .state(GitLabRequirementState.OPENED)
+                        .search("x")
+                        .authorUsername(List.of("x"))
+                        .iid("x")
+                        .iids(List.of("x"))
+                        .workItemIid("x")
+                        .workItemIids(List.of("x"))
+                        .lastTestReportState(GitLabRequirementStatusFilter.MISSING)
+                        .build(),
+                GitLabRequirementSelector::createdAt));
+        values.add(selector.rootGroup(GitLabGroupSelector::achievementsPath));
+        values.add(selector.runnerCloudProvisioning(
+                GitLabCiRunnerCloudProvider.GOOGLE_CLOUD,
+                "x",
+                child -> child.on(
+                        GitLabCiRunnerGkeProvisioningSelector.class,
+                        GitLabCiRunnerGkeProvisioningSelector::projectSetupShellScript)));
+        values.add(selector.runners(
+                Paging.first(1),
+                GitLabProjectRunnersFilterBuilder.builder()
+                        .active(true)
+                        .paused(true)
+                        .status(GitLabCiRunnerStatus.ONLINE)
+                        .type(GitLabCiRunnerType.INSTANCE_TYPE)
+                        .tagList(List.of("x"))
+                        .search("x")
+                        .sort(GitLabCiRunnerSort.CONTACTED_ASC)
+                        .upgradeStatus(GitLabCiRunnerUpgradeStatus.INVALID)
+                        .creatorId("x")
+                        .creatorUsername("x")
+                        .versionPrefix("x")
+                        .ownerFullPath("x")
+                        .build(),
+                GitLabCiRunnerSelector::accessLevel));
+        values.add(selector.sastCiConfiguration(child ->
+                child.analyzers(Paging.first(1), GitLabSastCiConfigurationAnalyzersEntitySelector::description)));
+        values.add(selector.savedReplies(Paging.first(1), GitLabProjectSavedReplySelector::content));
+        values.add(selector.savedReply("x", GitLabProjectSavedReplySelector::content));
+        values.add(selector.scanExecutionPolicies(
+                Paging.first(1),
+                GitLabProjectScanExecutionPoliciesFilterBuilder.builder()
+                        .actionScanTypes(List.of(GitLabSecurityReportTypeEnum.SAST))
+                        .relationship(GitLabSecurityPolicyRelationType.DIRECT)
+                        .includeUnscoped(true)
+                        .deduplicatePolicies(true)
+                        .build(),
+                GitLabScanExecutionPolicySelector::csp));
+        values.add(selector.scanProfileStatuses(GitLabScanProfileProjectStatusSelector::buildId));
+        values.add(selector.scanResultPolicies(
+                Paging.first(1),
+                GitLabProjectScanResultPoliciesFilterBuilder.builder()
+                        .relationship(GitLabSecurityPolicyRelationType.DIRECT)
+                        .includeUnscoped(true)
+                        .deduplicatePolicies(true)
+                        .build(),
+                GitLabScanResultPolicySelector::csp));
+        values.add(selector.secretPushProtectionEnabled());
+        values.add(selector.securityAttributes(Paging.first(1), GitLabSecurityAttributeSelector::color));
+        values.add(selector.securityConfigurationPath());
+        values.add(selector.securityDashboardPath());
+        values.add(selector.securityExclusion(
+                "x",
+                GitLabProjectSecurityExclusionFilterBuilder.builder()
+                        .scanner(GitLabExclusionScannerEnum.SECRET_PUSH_PROTECTION)
+                        .type(GitLabExclusionTypeEnum.PATH)
+                        .active(true)
+                        .build(),
+                GitLabProjectSecurityExclusionSelector::active));
+        values.add(selector.securityExclusions(
+                Paging.first(1),
+                GitLabProjectSecurityExclusionsFilterBuilder.builder()
+                        .scanner(GitLabExclusionScannerEnum.SECRET_PUSH_PROTECTION)
+                        .type(GitLabExclusionTypeEnum.PATH)
+                        .active(true)
+                        .build(),
+                GitLabProjectSecurityExclusionSelector::active));
+        values.add(selector.securityMetrics(
+                GitLabProjectSecurityMetricsFilterBuilder.builder()
+                        .projectId(List.of("x"))
+                        .reportType(List.of(GitLabVulnerabilityReportType.SAST))
+                        .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
+                                .operator(GitLabAttributeFilterOperator.IS_ONE_OF)
+                                .attributes(List.of("x"))
+                                .build()))
+                        .trackedRefIds(List.of("x"))
+                        .build(),
+                child -> child.riskScore(GitLabRiskScoreSelector::projectCount)));
+        values.add(selector.securityPolicies(
+                Paging.first(1),
+                GitLabProjectSecurityPoliciesFilterBuilder.builder()
+                        .relationship(GitLabSecurityPolicyRelationType.DIRECT)
+                        .includeUnscoped(true)
+                        .type(GitLabPolicyType.APPROVAL_POLICY)
+                        .enabled(true)
+                        .build(),
+                GitLabSecurityPolicyTypeSelector::csp));
+        values.add(selector.securityPolicyEligibleProjects(
+                Paging.first(1),
+                GitLabProjectSecurityPolicyEligibleProjectsFilterBuilder.builder()
+                        .search("x")
+                        .ids(List.of("x"))
+                        .build(),
+                GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.securityPolicyPipelineMustSucceed());
+        values.add(selector.securityPolicyProject(GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.securityPolicyProjectLinkedGroups(
+                Paging.first(1),
+                GitLabProjectSecurityPolicyProjectLinkedGroupsFilterBuilder.builder()
+                        .ids(List.of("x"))
+                        .topLevelOnly(true)
+                        .search("x")
+                        .build(),
+                GitLabGroupSelector::achievementsPath));
+        values.add(selector.securityPolicyProjectLinkedNamespaces(
+                Paging.first(1), GitLabNamespaceSelector::achievementsPath));
+        values.add(selector.securityPolicyProjectLinkedProjects(
+                Paging.first(1), GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.securityPolicyProjectSuggestions(
+                "x",
+                Paging.first(1),
+                GitLabProjectSecurityPolicyProjectSuggestionsFilterBuilder.builder()
+                        .onlyLinked(true)
+                        .build(),
+                GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.securityScanProfiles(GitLabScanProfileTypeSelector::configuration));
+        values.add(selector.securityScanners(GitLabSecurityScannersSelector::available));
+        values.add(selector.securityTrackedRefs(
+                Paging.first(1),
+                GitLabProjectSecurityTrackedRefsFilterBuilder.builder()
+                        .state(GitLabSecurityTrackedRefState.TRACKED)
+                        .build(),
+                GitLabSecurityTrackedRefSelector::id));
+        values.add(selector.securityTrainingProviders(
+                GitLabProjectSecurityTrainingProvidersFilterBuilder.builder()
+                        .onlyEnabled(true)
+                        .build(),
+                GitLabProjectSecurityTrainingSelector::description));
+        values.add(selector.securityTrainingUrls(
+                List.of("x"),
+                GitLabProjectSecurityTrainingUrlsFilterBuilder.builder()
+                        .filename("x")
+                        .build(),
+                GitLabSecurityTrainingUrlSelector::identifier));
+        values.add(selector.sentryDetailedError("x", GitLabSentryDetailedErrorSelector::count));
+        values.add(selector.sentryErrors(GitLabSentryErrorCollectionSelector::externalUrl));
+        values.add(selector.serviceDeskAddress());
+        values.add(selector.serviceDeskEnabled());
+        values.add(selector.services(
+                Paging.first(1),
+                GitLabProjectServicesFilterBuilder.builder()
+                        .active(true)
+                        .type(GitLabServiceType.APPLE_APP_STORE_SERVICE)
+                        .build(),
+                GitLabServiceSelector::active));
+        values.add(selector.sharedRunnersEnabled());
+        values.add(selector.snippets(
+                Paging.first(1),
+                GitLabProjectSnippetsFilterBuilder.builder()
+                        .ids(List.of("x"))
+                        .visibility(GitLabVisibilityScopesEnum.PRIVATE)
+                        .build(),
+                GitLabSnippetSelector::createdAt));
+        values.add(selector.snippetsEnabled());
+        values.add(selector.sourcedMergeRequests(
+                List.of("x"),
+                Paging.first(1),
+                GitLabProjectSourcedMergeRequestsFilterBuilder.builder()
+                        .state(GitLabMergeRequestState.MERGED)
+                        .build(),
+                GitLabMergeRequestSelector::allowCollaboration));
+        values.add(selector.squashCommitTemplate());
+        values.add(selector.squashReadOnly());
+        values.add(selector.sshUrlToRepo());
+        values.add(selector.starCount());
+        values.add(selector.statistics(GitLabProjectStatisticsSelector::buildArtifactsSize));
+        values.add(selector.statisticsDetailsPaths(GitLabProjectStatisticsRedirectSelector::buildArtifacts));
+        values.add(selector.suggestionCommitMessage());
+        values.add(selector.tagList());
+        values.add(selector.targetBranchRules(Paging.first(1), GitLabProjectTargetBranchRuleSelector::createdAt));
+        values.add(selector.terraformState("x", GitLabTerraformStateSelector::createdAt));
+        values.add(selector.terraformStateProtectionRules(
+                Paging.first(1), GitLabTerraformStateProtectionRuleSelector::allowedFrom));
+        values.add(selector.terraformStates(Paging.first(1), GitLabTerraformStateSelector::createdAt));
+        values.add(selector.timelogCategories(Paging.first(1), GitLabTimeTrackingTimelogCategorySelector::billable));
+        values.add(selector.timelogs(
+                Paging.first(1),
+                GitLabProjectTimelogsFilterBuilder.builder()
+                        .startDate(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .endDate(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .startTime(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .endTime(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .projectId("x")
+                        .groupId("x")
+                        .username("x")
+                        .sort(GitLabTimelogSort.SPENT_AT_ASC)
+                        .build(),
+                GitLabTimelogSelector::id));
+        values.add(selector.topics());
+        values.add(selector.trackingKey());
+        values.add(selector.transferInProgress());
+        values.add(selector.triageAndRemediationCoverage(
+                child -> child.capabilities(GitLabTriageAndRemediationCapabilitySelector::enabled)));
+        values.add(selector.unprotectedBranches(
+                Paging.first(1),
+                GitLabProjectUnprotectedBranchesFilterBuilder.builder()
+                        .search("x")
+                        .build()));
+        values.add(selector.updatedAt());
+        values.add(selector.userAccessAuthorizedAgents(
+                Paging.first(1), GitLabClusterAgentAuthorizationUserAccessSelector::config));
+        values.add(selector.userPermissions(GitLabProjectPermissionsSelector::adminAiCatalogItem));
+        values.add(selector.valueStreamAnalytics(
+                child -> child.aggregationStatus(GitLabAggregationStatusSelector::enabled)));
+        values.add(selector.valueStreamDashboardUsageOverview(
+                GitLabTimeframeBuilder.builder()
+                        .start(LocalDate.of(2024, 5, 1))
+                        .end(LocalDate.of(2024, 5, 1))
+                        .build(),
+                GitLabValueStreamDashboardProjectLevelMetric.ISSUES,
+                GitLabValueStreamDashboardCountSelector::count));
+        values.add(selector.valueStreams(
+                Paging.first(1),
+                GitLabProjectValueStreamsFilterBuilder.builder().id("x").build(),
+                GitLabValueStreamSelector::id));
+        values.add(selector.visibility());
+        values.add(selector.visibleForks(
+                Paging.first(1),
+                GitLabProjectVisibleForksFilterBuilder.builder()
+                        .minimumAccessLevel(GitLabAccessLevelEnum.NO_ACCESS)
+                        .build(),
+                GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.vulnerabilities(
+                Paging.first(1),
+                GitLabProjectVulnerabilitiesFilterBuilder.builder()
+                        .projectId(List.of("x"))
+                        .reportType(List.of(GitLabVulnerabilityReportType.SAST))
+                        .severity(List.of(GitLabVulnerabilitySeverity.INFO))
+                        .state(List.of(GitLabVulnerabilityState.CONFIRMED))
+                        .owaspTopTen(List.of(GitLabVulnerabilityOwaspTop10.A1_2017))
+                        .owaspTopTen2021(List.of(GitLabVulnerabilityOwasp2021Top10.A1_2021))
+                        .owaspTopTen2025(List.of(GitLabVulnerabilityOwasp2025Top10.A01_2025))
+                        .identifierName("x")
+                        .scanner(List.of("x"))
+                        .scannerId(List.of("x"))
+                        .sort(GitLabVulnerabilitySort.SEVERITY_DESC)
+                        .hasResolution(true)
+                        .hasAiResolution(true)
+                        .hasIssues(true)
+                        .hasMergeRequest(true)
+                        .image(List.of("x"))
+                        .clusterId(List.of("x"))
+                        .clusterAgentId(List.of("x"))
+                        .dismissalReason(List.of(GitLabVulnerabilityDismissalReason.ACCEPTABLE_RISK))
+                        .hasRemediations(true)
+                        .reachability(GitLabReachabilityType.UNKNOWN)
+                        .validityCheck(List.of(GitLabVulnerabilityFindingTokenStatusState.UNKNOWN))
+                        .policyViolations(List.of(GitLabPolicyViolations.DISMISSED_IN_MR))
+                        .policyAutoDismissed(true)
+                        .falsePositive(true)
+                        .malware(true)
+                        .dueDateAfter(LocalDate.of(2024, 5, 1))
+                        .dueDateBefore(LocalDate.of(2024, 5, 1))
+                        .dueDateWildcard(GitLabVulnerabilityDueDateWildcardId.NONE)
+                        .trackedRefIds(List.of("x"))
+                        .trackedRefsScope(GitLabSecurityTrackedRefScope.DEFAULT_BRANCHES)
+                        .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
+                                .operator(GitLabAttributeFilterOperator.IS_ONE_OF)
+                                .attributes(List.of("x"))
+                                .build()))
+                        .securityBoundary(List.of(GitLabVulnerabilitySecurityBoundaryFilter.NETWORK_ACCESS))
+                        .authentication(List.of(GitLabVulnerabilityAuthenticationFilter.REQUIRED))
+                        .authorization(List.of(GitLabVulnerabilityAuthorizationFilter.ELEVATED))
+                        .sensitiveData(List.of(GitLabVulnerabilitySensitiveDataFilter.SENSITIVE))
+                        .build(),
+                GitLabVulnerabilitySelector::aiExplanationAvailable));
+        values.add(selector.vulnerabilitiesCountByDay(
+                LocalDate.of(2024, 5, 1),
+                LocalDate.of(2024, 5, 1),
+                Paging.first(1),
+                GitLabVulnerabilitiesCountByDaySelector::critical));
+        values.add(selector.vulnerabilityArchives(GitLabVulnerabilityArchiveSelector::archivedRecordsCount));
+        values.add(selector.vulnerabilityIdentifierSearch("x"));
+        values.add(selector.vulnerabilityImages(Paging.first(1), GitLabVulnerabilityContainerImageSelector::name));
+        values.add(selector.vulnerabilityManagementPolicies(
+                Paging.first(1),
+                GitLabProjectVulnerabilityManagementPoliciesFilterBuilder.builder()
+                        .relationship(GitLabSecurityPolicyRelationType.DIRECT)
+                        .includeUnscoped(true)
+                        .deduplicatePolicies(true)
+                        .build(),
+                GitLabVulnerabilityManagementPolicySelector::csp));
+        values.add(selector.vulnerabilityScanners(Paging.first(1), GitLabVulnerabilityScannerSelector::externalId));
+        values.add(selector.vulnerabilitySeveritiesCount(
+                GitLabProjectVulnerabilitySeveritiesCountFilterBuilder.builder()
+                        .projectId(List.of("x"))
+                        .reportType(List.of(GitLabVulnerabilityReportType.SAST))
+                        .severity(List.of(GitLabVulnerabilitySeverity.INFO))
+                        .state(List.of(GitLabVulnerabilityState.CONFIRMED))
+                        .owaspTopTen(List.of(GitLabVulnerabilityOwaspTop10.A1_2017))
+                        .owaspTopTen2021(List.of(GitLabVulnerabilityOwasp2021Top10.A1_2021))
+                        .owaspTopTen2025(List.of(GitLabVulnerabilityOwasp2025Top10.A01_2025))
+                        .scanner(List.of("x"))
+                        .scannerId(List.of("x"))
+                        .hasIssues(true)
+                        .hasResolution(true)
+                        .hasAiResolution(true)
+                        .image(List.of("x"))
+                        .clusterAgentId(List.of("x"))
+                        .hasMergeRequest(true)
+                        .dismissalReason(List.of(GitLabVulnerabilityDismissalReason.ACCEPTABLE_RISK))
+                        .hasRemediations(true)
+                        .capped(true)
+                        .identifierName("x")
+                        .reachability(GitLabReachabilityType.UNKNOWN)
+                        .validityCheck(List.of(GitLabVulnerabilityFindingTokenStatusState.UNKNOWN))
+                        .policyViolations(List.of(GitLabPolicyViolations.DISMISSED_IN_MR))
+                        .policyAutoDismissed(true)
+                        .falsePositive(true)
+                        .trackedRefIds(List.of("x"))
+                        .trackedRefsScope(GitLabSecurityTrackedRefScope.DEFAULT_BRANCHES)
+                        .malware(true)
+                        .dueDateAfter(LocalDate.of(2024, 5, 1))
+                        .dueDateBefore(LocalDate.of(2024, 5, 1))
+                        .dueDateWildcard(GitLabVulnerabilityDueDateWildcardId.NONE)
+                        .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
+                                .operator(GitLabAttributeFilterOperator.IS_ONE_OF)
+                                .attributes(List.of("x"))
+                                .build()))
+                        .securityBoundary(List.of(GitLabVulnerabilitySecurityBoundaryFilter.NETWORK_ACCESS))
+                        .authentication(List.of(GitLabVulnerabilityAuthenticationFilter.REQUIRED))
+                        .authorization(List.of(GitLabVulnerabilityAuthorizationFilter.ELEVATED))
+                        .sensitiveData(List.of(GitLabVulnerabilitySensitiveDataFilter.SENSITIVE))
+                        .build(),
+                GitLabVulnerabilitySeveritiesCountSelector::critical));
+        values.add(selector.vulnerabilityStatistic(GitLabVulnerabilityStatisticTypeSelector::critical));
+        values.add(selector.vulnerabilityWorkflowExecution(
+                GitLabVulnerabilityDuoWorkflow.SAST_FP_DETECTION_V1,
+                GitLabProjectVulnerabilityWorkflowExecutionFilterBuilder.builder()
+                        .executionId("x")
+                        .build(),
+                GitLabVulnerabilityWorkflowExecutionSelector::batchSize));
+        values.add(selector.webBasedCommitSigningEnabled());
+        values.add(selector.webPath());
+        values.add(selector.webUrl());
+        values.add(selector.webhook("x", GitLabProjectHookSelector::alertStatus));
+        values.add(selector.wikiEnabled());
+        values.add(selector.wikiPages(
+                Paging.first(1),
+                GitLabProjectWikiPagesFilterBuilder.builder()
+                        .sort(GitLabWikiPageSort.PATH_ASC)
+                        .filter(GitLabWikiPageFilter.ALL)
+                        .build(),
+                GitLabWikiPageSelector::content));
+        values.add(selector.workItemStateCounts(
+                GitLabProjectWorkItemStateCountsFilterBuilder.builder()
+                        .search("x")
+                        .in(List.of(GitLabIssuableSearchableField.TITLE))
+                        .ids(List.of("x"))
+                        .authorUsername("x")
+                        .confidential(true)
+                        .assigneeUsernames(List.of("x"))
+                        .assigneeWildcardId(GitLabAssigneeWildcardId.NONE)
+                        .labelName(List.of("x"))
+                        .milestoneTitle(List.of("x"))
+                        .milestoneWildcardId(GitLabMilestoneWildcardId.NONE)
+                        .myReactionEmoji("x")
+                        .iids(List.of("x"))
+                        .state(GitLabIssuableState.OPENED)
+                        .types(List.of(GitLabIssueType.ISSUE))
+                        .workItemTypeIds(List.of("x"))
+                        .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .dueBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .dueAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .closedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .closedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .relativeDateFilters(GitLabWorkItemRelativeDateFiltersInputBuilder.builder()
+                                .build())
+                        .subscribed(GitLabSubscriptionStatus.EXPLICITLY_SUBSCRIBED)
+                        .not(GitLabNegatedWorkItemFilterInputBuilder.builder().build())
+                        .or(GitLabUnionedWorkItemFilterInputBuilder.builder().build())
+                        .hierarchyFilters(
+                                GitLabHierarchyFilterInputBuilder.builder().build())
+                        .parentIds(List.of("x"))
+                        .parentWildcardId(GitLabWorkItemParentWildcardId.NONE)
+                        .includeDescendantWorkItems(true)
+                        .releaseTag(List.of("x"))
+                        .releaseTagWildcardId(GitLabReleaseTagWildcardId.NONE)
+                        .crmContactId("x")
+                        .crmOrganizationId("x")
+                        .iid("x")
+                        .sort(GitLabWorkItemSort.CLOSED_AT_ASC)
+                        .verificationStatusWidget(GitLabVerificationStatusFilterInputBuilder.builder()
+                                .verificationStatus(GitLabRequirementStatusFilter.MISSING)
+                                .build())
+                        .requirementLegacyWidget(GitLabRequirementLegacyFilterInputBuilder.builder()
+                                .legacyIids(List.of("x"))
+                                .build())
+                        .healthStatusFilter(GitLabHealthStatusFilter.NONE)
+                        .weight("x")
+                        .weightWildcardId(GitLabWeightWildcardId.NONE)
+                        .customField(List.of(GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder.builder()
+                                .build()))
+                        .status(GitLabWorkItemWidgetStatusFilterInputBuilder.builder()
+                                .build())
+                        .iterationId(List.of("x"))
+                        .iterationWildcardId(GitLabIterationWildcardId.NONE)
+                        .iterationCadenceId(List.of("x"))
+                        .build(),
+                GitLabWorkItemStateCountsTypeSelector::all));
+        values.add(selector.workItemTypes(
+                Paging.first(1),
+                GitLabProjectWorkItemTypesFilterBuilder.builder()
+                        .name(GitLabIssueType.ISSUE)
+                        .onlyAvailable(true)
+                        .build(),
+                GitLabWorkItemTypeSelector::archived));
+        values.add(selector.workItems(
+                Paging.first(1),
+                GitLabProjectWorkItemsFilterBuilder.builder()
+                        .search("x")
+                        .in(List.of(GitLabIssuableSearchableField.TITLE))
+                        .ids(List.of("x"))
+                        .authorUsername("x")
+                        .confidential(true)
+                        .assigneeUsernames(List.of("x"))
+                        .assigneeWildcardId(GitLabAssigneeWildcardId.NONE)
+                        .labelName(List.of("x"))
+                        .milestoneTitle(List.of("x"))
+                        .milestoneWildcardId(GitLabMilestoneWildcardId.NONE)
+                        .myReactionEmoji("x")
+                        .iids(List.of("x"))
+                        .state(GitLabIssuableState.OPENED)
+                        .types(List.of(GitLabIssueType.ISSUE))
+                        .workItemTypeIds(List.of("x"))
+                        .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .dueBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .dueAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .closedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .closedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .relativeDateFilters(GitLabWorkItemRelativeDateFiltersInputBuilder.builder()
+                                .build())
+                        .subscribed(GitLabSubscriptionStatus.EXPLICITLY_SUBSCRIBED)
+                        .not(GitLabNegatedWorkItemFilterInputBuilder.builder().build())
+                        .or(GitLabUnionedWorkItemFilterInputBuilder.builder().build())
+                        .hierarchyFilters(
+                                GitLabHierarchyFilterInputBuilder.builder().build())
+                        .parentIds(List.of("x"))
+                        .parentWildcardId(GitLabWorkItemParentWildcardId.NONE)
+                        .includeDescendantWorkItems(true)
+                        .releaseTag(List.of("x"))
+                        .releaseTagWildcardId(GitLabReleaseTagWildcardId.NONE)
+                        .crmContactId("x")
+                        .crmOrganizationId("x")
+                        .iid("x")
+                        .sort(GitLabWorkItemSort.CLOSED_AT_ASC)
+                        .verificationStatusWidget(GitLabVerificationStatusFilterInputBuilder.builder()
+                                .verificationStatus(GitLabRequirementStatusFilter.MISSING)
+                                .build())
+                        .requirementLegacyWidget(GitLabRequirementLegacyFilterInputBuilder.builder()
+                                .legacyIids(List.of("x"))
+                                .build())
+                        .healthStatusFilter(GitLabHealthStatusFilter.NONE)
+                        .weight("x")
+                        .weightWildcardId(GitLabWeightWildcardId.NONE)
+                        .customField(List.of(GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder.builder()
+                                .build()))
+                        .status(GitLabWorkItemWidgetStatusFilterInputBuilder.builder()
+                                .build())
+                        .iterationId(List.of("x"))
+                        .iterationWildcardId(GitLabIterationWildcardId.NONE)
+                        .iterationCadenceId(List.of("x"))
+                        .build(),
+                GitLabWorkItemSelector::archived));
+        return values;
+    }
+
+    @SuppressWarnings("PMD.NcssCount")
+    private static List<Object> readWithoutArguments(final GitLabProjectSelectorImpl selector) {
+        final List<Object> values = new ArrayList<>();
+        values.add(selector.aiAgentIdentities(Paging.first(1), GitLabAiAgentIdentitySelector::agentType));
+        values.add(selector.aiCatalogItem("x", GitLabAiCatalogItemSelector::createdAt));
+        values.add(selector.aiCatalogItemConsumerForItem("x", GitLabAiCatalogItemConsumerSelector::consumerKind));
+        values.add(selector.aiCatalogItems(Paging.first(1), GitLabAiCatalogItemSelector::createdAt));
+        values.add(selector.aiFlowTriggers(Paging.first(1), GitLabAiFlowTriggerTypeSelector::active));
+        values.add(selector.aiGovernanceMetrics(child -> child.agents(GitLabAiGovernanceKpiSelector::count)));
+        values.add(selector.aiGovernanceSessions(Paging.first(1), GitLabAiGovernanceSessionSelector::agentType));
+        values.add(selector.aiGovernanceToolCalls(GitLabAiGovernanceToolCallsReportSelector::approximate));
+        values.add(selector.aiMetrics(GitLabAiMetricsSelector::codeContributorsCount));
+        values.add(selector.aiUserMetrics(Paging.first(1), GitLabAiUserMetricsSelector::lastDuoActivityOn));
+        values.add(selector.alertManagementAlert(GitLabAlertManagementAlertSelector::createdAt));
+        values.add(selector.alertManagementAlertStatusCounts(
+                GitLabAlertManagementAlertStatusCountsTypeSelector::acknowledged));
+        values.add(selector.alertManagementAlerts(Paging.first(1), GitLabAlertManagementAlertSelector::createdAt));
+        values.add(selector.alertManagementHttpIntegrations(
+                Paging.first(1), GitLabAlertManagementHttpIntegrationSelector::active));
+        values.add(selector.alertManagementIntegrations(
+                Paging.first(1), GitLabAlertManagementIntegrationSelector::active));
+        values.add(selector.approvalPolicies(Paging.first(1), GitLabApprovalPolicySelector::csp));
+        values.add(selector.ascpComponents(Paging.first(1), GitLabAscpComponentSelector::createdAt));
+        values.add(selector.ascpScans(Paging.first(1), GitLabAscpScanSelector::baseCommitSha));
+        values.add(selector.autocompleteUsers(GitLabAutocompletedUserSelector::active));
+        values.add(selector.availableDeployKeys(Paging.first(1), GitLabAccessLevelDeployKeySelector::expiresAt));
+        values.add(selector.boards(Paging.first(1), GitLabBoardSelector::createdAt));
+        values.add(selector.branchRules(Paging.first(1), GitLabBranchRuleSelector::createdAt));
+        values.add(selector.ciConfigVariables("x", GitLabCiConfigVariableSelector::description));
+        values.add(selector.ciPipelineCreationInputs("x", GitLabCiInputsSpecSelector::defaultValue));
+        values.add(selector.ciVariables(Paging.first(1), GitLabCiProjectVariableSelector::description));
+        values.add(selector.clusterAgent("x", GitLabClusterAgentSelector::createdAt));
+        values.add(selector.clusterAgents(Paging.first(1), GitLabClusterAgentSelector::createdAt));
+        values.add(selector.complianceControlStatus(
+                Paging.first(1), GitLabProjectComplianceControlStatusTypeSelector::id));
+        values.add(selector.complianceFrameworks(Paging.first(1), GitLabComplianceFrameworkSelector::color));
+        values.add(selector.complianceRequirementStatuses(
+                Paging.first(1), GitLabProjectComplianceRequirementStatusSelector::failCount));
+        values.add(selector.complianceStandardsAdherence(
+                Paging.first(1), GitLabComplianceStandardsAdherenceSelector::checkName));
+        values.add(selector.components(GitLabComponentSelector::id));
+        values.add(selector.containerRepositories(Paging.first(1), GitLabContainerRepositorySelector::createdAt));
+        values.add(selector.customizableDashboardVisualizations(
+                Paging.first(1), GitLabCustomizableDashboardVisualizationSelector::data));
+        values.add(selector.customizableDashboards(Paging.first(1), GitLabCustomizableDashboardSelector::category));
+        values.add(selector.dastProfile("x", GitLabDastProfileSelector::description));
+        values.add(selector.dastProfiles(Paging.first(1), GitLabDastProfileSelector::description));
+        values.add(selector.dastSiteValidations(Paging.first(1), GitLabDastSiteValidationSelector::id));
+        values.add(selector.dataTransfer(GitLabProjectDataTransferSelector::totalEgress));
+        values.add(selector.dependencies(Paging.first(1), GitLabDependencySelector::hasDependencyPaths));
+        values.add(selector.dependencyFirewallActivitySummary(
+                GitLabDependencyFirewallActivitySummarySelector::activeRules));
+        values.add(
+                selector.dependencyFirewallRuleActivity(GitLabDependencyFirewallRuleActivitySelector::activityCount));
+        values.add(selector.dependencyPaths("x", child -> child.edges(GitLabDependencyPathEdgeSelector::cursor)));
+        values.add(selector.dependencyTrackedRefs("x", Paging.first(1), GitLabDependencyTrackedRefSelector::id));
+        values.add(selector.duoWorkflowSessionArtifacts(
+                Paging.first(1), GitLabDuoWorkflowSessionArtifactSelector::agentType));
+        values.add(selector.duoWorkflowWorkflows(Paging.first(1), GitLabDuoWorkflowSelector::agentName));
+        values.add(selector.environment(GitLabEnvironmentSelector::autoDeleteAt));
+        values.add(selector.environments(Paging.first(1), GitLabEnvironmentSelector::autoDeleteAt));
+        values.add(selector.forkDetails(GitLabForkDetailsSelector::ahead));
+        values.add(selector.forkTargets(Paging.first(1), GitLabNamespaceSelector::achievementsPath));
+        values.add(selector.gitlabSubscriptionsPreviewBillableUserChange(
+                GitLabSubscriptionsUserRole.GUEST, GitLabPreviewBillableUserChangeSelector::newBillableUserCount));
+        values.add(selector.incidentManagementEscalationPolicies(
+                Paging.first(1), GitLabEscalationPolicyTypeSelector::description));
+        values.add(selector.incidentManagementEscalationPolicy("x", GitLabEscalationPolicyTypeSelector::description));
+        values.add(selector.incidentManagementOncallSchedules(
+                Paging.first(1), GitLabIncidentManagementOncallScheduleSelector::description));
+        values.add(selector.inheritedCiVariables(Paging.first(1), GitLabInheritedCiVariableSelector::description));
+        values.add(selector.issue(GitLabIssueSelector::blocked));
+        values.add(selector.issueStatusCounts(GitLabIssueStatusCountsTypeSelector::all));
+        values.add(selector.issues(Paging.first(1), GitLabIssueSelector::blocked));
+        values.add(selector.iterationCadences(Paging.first(1), GitLabIterationCadenceSelector::active));
+        values.add(selector.iterations(Paging.first(1), GitLabIterationSelector::createdAt));
+        values.add(selector.jobAnalytics(Paging.first(1), GitLabCiJobAnalyticsSelector::name));
+        values.add(selector.jobs(Paging.first(1), GitLabCiJobSelector::active));
+        values.add(selector.labels(Paging.first(1), GitLabLabelSelector::archived));
+        values.add(selector.memberRoles(Paging.first(1), GitLabMemberRoleSelector::createdAt));
+        values.add(selector.mergeRequestViolations(Paging.first(1), GitLabComplianceViolationSelector::id));
+        values.add(selector.mergeRequests(Paging.first(1), GitLabMergeRequestSelector::allowCollaboration));
+        values.add(selector.mergeTrains(Paging.first(1), GitLabMergeTrainSelector::targetBranch));
+        values.add(selector.milestones(Paging.first(1), GitLabMilestoneSelector::createdAt));
+        values.add(selector.mlExperiments(Paging.first(1), GitLabMlExperimentSelector::candidateCount));
+        values.add(selector.mlModels(Paging.first(1), GitLabMlModelSelector::candidateCount));
+        values.add(selector.nestedEnvironments(Paging.first(1), GitLabNestedEnvironmentSelector::name));
+        values.add(selector.newMergeRequestPipelines("x", Paging.first(1), GitLabPipelineSelector::active));
+        values.add(selector.observabilityLogsLinks(Paging.first(1), GitLabObservabilityLogSelector::fingerprint));
+        values.add(selector.observabilityMetricsLinks(Paging.first(1), GitLabObservabilityMetricSelector::name));
+        values.add(
+                selector.observabilityTracesLinks(Paging.first(1), GitLabObservabilityTraceSelector::traceIdentifier));
+        values.add(selector.packages(Paging.first(1), GitLabPackageSelector::createdAt));
+        values.add(selector.pagesDeployments(Paging.first(1), GitLabPagesDeploymentSelector::active));
+        values.add(selector.pathLocks(Paging.first(1), GitLabPathLockSelector::createdAt));
+        values.add(selector.pipeline(GitLabPipelineSelector::active));
+        values.add(selector.pipelineAnalytics(GitLabPipelineAnalyticsSelector::monthPipelinesLabels));
+        values.add(selector.pipelineCounts(GitLabPipelineCountsSelector::all));
+        values.add(selector.pipelineExecutionPolicies(Paging.first(1), GitLabPipelineExecutionPolicySelector::csp));
+        values.add(selector.pipelineExecutionSchedulePolicies(
+                Paging.first(1), GitLabPipelineExecutionSchedulePolicySelector::csp));
+        values.add(selector.pipelineSchedules(Paging.first(1), GitLabPipelineScheduleSelector::active));
+        values.add(selector.pipelines(Paging.first(1), GitLabPipelineSelector::active));
+        values.add(selector.projectMembers(Paging.first(1), GitLabMemberInterfaceSelector::createdAt));
+        values.add(selector.releases(Paging.first(1), GitLabReleaseSelector::createdAt));
+        values.add(selector.requirement(GitLabRequirementSelector::createdAt));
+        values.add(selector.requirements(Paging.first(1), GitLabRequirementSelector::createdAt));
+        values.add(selector.runners(Paging.first(1), GitLabCiRunnerSelector::accessLevel));
+        values.add(selector.scanExecutionPolicies(Paging.first(1), GitLabScanExecutionPolicySelector::csp));
+        values.add(selector.scanResultPolicies(Paging.first(1), GitLabScanResultPolicySelector::csp));
+        values.add(selector.securityExclusion("x", GitLabProjectSecurityExclusionSelector::active));
+        values.add(selector.securityExclusions(Paging.first(1), GitLabProjectSecurityExclusionSelector::active));
+        values.add(selector.securityMetrics(child -> child.riskScore(GitLabRiskScoreSelector::projectCount)));
+        values.add(selector.securityPolicies(Paging.first(1), GitLabSecurityPolicyTypeSelector::csp));
+        values.add(selector.securityPolicyEligibleProjects(
+                Paging.first(1), GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.securityPolicyProjectLinkedGroups(Paging.first(1), GitLabGroupSelector::achievementsPath));
+        values.add(selector.securityPolicyProjectSuggestions(
+                "x", Paging.first(1), GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.securityTrackedRefs(Paging.first(1), GitLabSecurityTrackedRefSelector::id));
+        values.add(selector.securityTrainingProviders(GitLabProjectSecurityTrainingSelector::description));
+        values.add(selector.securityTrainingUrls(List.of("x"), GitLabSecurityTrainingUrlSelector::identifier));
+        values.add(selector.services(Paging.first(1), GitLabServiceSelector::active));
+        values.add(selector.snippets(Paging.first(1), GitLabSnippetSelector::createdAt));
+        values.add(selector.sourcedMergeRequests(
+                List.of("x"), Paging.first(1), GitLabMergeRequestSelector::allowCollaboration));
+        values.add(selector.timelogs(Paging.first(1), GitLabTimelogSelector::id));
+        values.add(selector.unprotectedBranches(Paging.first(1)));
+        values.add(selector.valueStreams(Paging.first(1), GitLabValueStreamSelector::id));
+        values.add(selector.visibleForks(Paging.first(1), GitLabProjectSelector::actualRepositorySizeLimit));
+        values.add(selector.vulnerabilities(Paging.first(1), GitLabVulnerabilitySelector::aiExplanationAvailable));
+        values.add(selector.vulnerabilityManagementPolicies(
+                Paging.first(1), GitLabVulnerabilityManagementPolicySelector::csp));
+        values.add(selector.vulnerabilitySeveritiesCount(GitLabVulnerabilitySeveritiesCountSelector::critical));
+        values.add(selector.vulnerabilityWorkflowExecution(
+                GitLabVulnerabilityDuoWorkflow.SAST_FP_DETECTION_V1,
+                GitLabVulnerabilityWorkflowExecutionSelector::batchSize));
+        values.add(selector.wikiPages(Paging.first(1), GitLabWikiPageSelector::content));
+        values.add(selector.workItemStateCounts(GitLabWorkItemStateCountsTypeSelector::all));
+        values.add(selector.workItemTypes(Paging.first(1), GitLabWorkItemTypeSelector::archived));
+        values.add(selector.workItems(Paging.first(1), GitLabWorkItemSelector::archived));
+        return values;
+    }
+
+    @Test
+    void read_shouldMapEveryField_whenTheResponseHasAllValues() {
+        final GitLabProjectSelectorImpl selector = SelectorReads.readMapped(
+                RESPONSE, GitLabProjectSelectorImpl::new, GitLabProjectSelectorImplTest::readWithArguments);
+
+        final List<Object> values = readWithArguments(selector);
+
+        assertThat(values)
+                .containsExactly(
+                        1.5,
+                        "x",
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(GitLabAiExternalAgentType.CLAUDE_CODE), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        GitLabAiCatalogItemConsumerKind.DIRECT,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        1,
+                        new Connection<>(List.of(GitLabAiUsageEventType.CODE_SUGGESTIONS_REQUESTED), false, null),
+                        new Connection<>(List.of(LocalDate.of(2024, 5, 1)), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        1,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        List.of("x"),
+                        true,
+                        true,
+                        true,
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        List.of(GitLabAnalyzerTypeForStatus.DEPENDENCY_SCANNING_POST_PROCESSING),
+                        List.of(GitLabApiFuzzingScanMode.HAR),
+                        new Connection<>(List.of(true), false, null),
+                        true,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        List.of(true),
+                        new Connection<>(List.of(LocalDate.of(2024, 5, 1)), false, null),
+                        "x",
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(GitLabJson.of(TEXT)), false, null),
+                        true,
+                        "x",
+                        List.of("x"),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        List.of("x"),
+                        new Connection<>(List.of(true), false, null),
+                        List.of(GitLabCiInputsValue.of(TEXT)),
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        1.5,
+                        List.of("x"),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(1), false, null),
+                        new Connection<>(
+                                List.of(
+                                        GitLabComplianceStandardsAdherenceCheckName
+                                                .PREVENT_APPROVAL_BY_MERGE_REQUEST_AUTHOR),
+                                false,
+                                null),
+                        new Connection<>(List.of(LocalDate.of(2024, 5, 1)), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        List.of("x"),
+                        GitLabContainerExpirationPolicyCadenceEnum.EVERY_DAY,
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        1,
+                        true,
+                        GitLabContainerExpirationPolicyCadenceEnum.EVERY_DAY,
+                        new Connection<>(List.of("x"), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        List.of("x"),
+                        new Connection<>(List.of(GitLabJson.of(TEXT)), false, null),
+                        new Connection<>(List.of(GitLabCustomizableDashboardCategory.ANALYTICS), false, null),
+                        "x",
+                        true,
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        BigInteger.ONE,
+                        1.5,
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        List.of(1),
+                        List.of("x"),
+                        true,
+                        new Connection<>(List.of("x"), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        "x",
+                        "x",
+                        "x",
+                        List.of(1.5),
+                        true,
+                        true,
+                        List.of("x"),
+                        true,
+                        true,
+                        List.of("x"),
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        "x",
+                        "x",
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        1.5,
+                        1,
+                        1,
+                        "x",
+                        1,
+                        "x",
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        "x",
+                        true,
+                        "x",
+                        "x",
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        List.of("x"),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        true,
+                        true,
+                        true,
+                        true,
+                        true,
+                        true,
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        true,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        "x",
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        true,
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        true,
+                        true,
+                        new Connection<>(List.of(true), false, null),
+                        List.of("x"),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        true,
+                        true,
+                        true,
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        "x",
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        "x",
+                        true,
+                        "x",
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        true,
+                        true,
+                        true,
+                        true,
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(1), false, null),
+                        new Connection<>(List.of(1), false, null),
+                        "x",
+                        "x",
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        true,
+                        true,
+                        1,
+                        1,
+                        true,
+                        "x",
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        true,
+                        true,
+                        "x",
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        "x",
+                        true,
+                        List.of("x"),
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        List.of("x"),
+                        true,
+                        true,
+                        true,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        1,
+                        List.of("x"),
+                        true,
+                        "x",
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        true,
+                        1,
+                        1.5,
+                        true,
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        1,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        "x",
+                        "x",
+                        new Connection<>(List.of(GitLabCiRunnerAccessLevel.NOT_PROTECTED), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        new Connection<>(List.of(true), false, null),
+                        List.of("x"),
+                        new Connection<>(List.of(true), false, null),
+                        true,
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        "x",
+                        true,
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(1.5), false, null),
+                        true,
+                        1.5,
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(1.5), false, null),
+                        new Connection<>(List.of(1.5), false, null),
+                        List.of(GitLabJson.of(TEXT)),
+                        List.of(GitLabSecurityScannerType.SAST),
+                        new Connection<>(List.of("x"), false, null),
+                        List.of("x"),
+                        List.of("x"),
+                        1,
+                        "x",
+                        "x",
+                        true,
+                        new Connection<>(List.of(true), false, null),
+                        true,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        true,
+                        new Connection<>(List.of(true), false, null),
+                        "x",
+                        true,
+                        "x",
+                        1,
+                        1.5,
+                        "x",
+                        "x",
+                        "x",
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(GitLabTerraformStateProtectionRuleAllowedFrom.ANYWHERE), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        List.of("x"),
+                        "x",
+                        true,
+                        List.of(true),
+                        new Connection<>(List.of("x"), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(GitLabJson.of(TEXT)), false, null),
+                        true,
+                        true,
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        new Connection<>(List.of(1.5), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(1), false, null),
+                        List.of(1),
+                        List.of("x"),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        1,
+                        1,
+                        1,
+                        true,
+                        "x",
+                        "x",
+                        GitLabWebhookAlertStatus.EXECUTABLE,
+                        true,
+                        new Connection<>(List.of("x"), false, null),
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null));
+    }
+
+    @Test
+    void read_shouldMapTheShortForms_whenTheResponseHasAllValues() {
+        final GitLabProjectSelectorImpl selector = SelectorReads.readMapped(
+                RESPONSE, GitLabProjectSelectorImpl::new, GitLabProjectSelectorImplTest::readWithoutArguments);
+
+        final List<Object> values = readWithoutArguments(selector);
+
+        assertThat(values)
+                .containsExactly(
+                        new Connection<>(List.of(GitLabAiExternalAgentType.CLAUDE_CODE), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        GitLabAiCatalogItemConsumerKind.DIRECT,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        1,
+                        new Connection<>(List.of(LocalDate.of(2024, 5, 1)), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        1,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        List.of(true),
+                        new Connection<>(List.of(LocalDate.of(2024, 5, 1)), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        List.of("x"),
+                        List.of(GitLabCiInputsValue.of(TEXT)),
+                        new Connection<>(List.of("x"), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(1), false, null),
+                        new Connection<>(
+                                List.of(
+                                        GitLabComplianceStandardsAdherenceCheckName
+                                                .PREVENT_APPROVAL_BY_MERGE_REQUEST_AUTHOR),
+                                false,
+                                null),
+                        List.of("x"),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(GitLabJson.of(TEXT)), false, null),
+                        new Connection<>(List.of(GitLabCustomizableDashboardCategory.ANALYTICS), false, null),
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        BigInteger.ONE,
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        List.of(1),
+                        List.of("x"),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        "x",
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        true,
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(1), false, null),
+                        new Connection<>(List.of(1), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        true,
+                        List.of("x"),
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(GitLabCiRunnerAccessLevel.NOT_PROTECTED), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        true,
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(1.5), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(1.5), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        List.of("x"),
+                        List.of("x"),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(1.5), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
+                        1,
+                        1,
+                        new Connection<>(List.of("x"), false, null),
+                        1,
+                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null));
+    }
+}

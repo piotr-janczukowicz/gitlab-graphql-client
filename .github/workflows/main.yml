@@ -1,0 +1,22 @@
+name: Main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    permissions:
+      contents: read
+      security-events: write
+    uses: piotr-janczukowicz/common-parent/.github/workflows/reusable-main.yml@14c30bdbfc282949b52964c0c65a28a6be6372db # v19
+    with:
+      coverage-report: target/site/jacoco/jacoco.xml
+    secrets: inherit
