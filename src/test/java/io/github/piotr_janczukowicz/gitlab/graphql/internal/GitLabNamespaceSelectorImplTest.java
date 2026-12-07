@@ -66,6 +66,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPagesDeploymentSe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionSchedulePolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProgressFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReleaseTagWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementLegacyFilterInputBuilder;
@@ -84,7 +85,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionHisto
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsAddOnType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserSort;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTargetedMessageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeTrackingTimelogCategorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeframeBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedWorkItemFilterInputBuilder;
@@ -173,7 +173,7 @@ class GitLabNamespaceSelectorImplTest {
             + "\"statuses\":{\"nodes\": [{\"category\": \"TRIAGE\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"storageSizeLimit\":1.5" + "," + "\"subscribedSavedViewLimit\":1" + ","
             + "\"subscriptionHistory\":{\"nodes\": [{\"changeType\": \"GITLAB_SUBSCRIPTION_UPDATED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"targetedMessages\":[{\"id\": \"x\"}]" + ","
+            + ","
             + "\"timelogCategories\":{\"nodes\": [{\"billable\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"totalRepositorySize\":1.5" + "," + "\"totalRepositorySizeExcess\":1.5" + ","
             + "\"userPermissions\":{\"adminIssue\": true}" + "," + "\"visibility\":\"x\"" + ","
@@ -377,7 +377,6 @@ class GitLabNamespaceSelectorImplTest {
         values.add(selector.storageSizeLimit());
         values.add(selector.subscribedSavedViewLimit());
         values.add(selector.subscriptionHistory(Paging.first(1), GitLabSubscriptionHistorySelector::changeType));
-        values.add(selector.targetedMessages(GitLabTargetedMessageSelector::id));
         values.add(selector.timelogCategories(Paging.first(1), GitLabTimeTrackingTimelogCategorySelector::billable));
         values.add(selector.totalRepositorySize());
         values.add(selector.totalRepositorySizeExcess());
@@ -448,6 +447,8 @@ class GitLabNamespaceSelectorImplTest {
                         .verificationStatusWidget(GitLabVerificationStatusFilterInputBuilder.builder()
                                 .verificationStatus(GitLabRequirementStatusFilter.MISSING)
                                 .build())
+                        .progressWidget(
+                                GitLabProgressFilterInputBuilder.builder().build())
                         .requirementLegacyWidget(GitLabRequirementLegacyFilterInputBuilder.builder()
                                 .legacyIids(List.of("x"))
                                 .build())
@@ -524,6 +525,8 @@ class GitLabNamespaceSelectorImplTest {
                         .verificationStatusWidget(GitLabVerificationStatusFilterInputBuilder.builder()
                                 .verificationStatus(GitLabRequirementStatusFilter.MISSING)
                                 .build())
+                        .progressWidget(
+                                GitLabProgressFilterInputBuilder.builder().build())
                         .requirementLegacyWidget(GitLabRequirementLegacyFilterInputBuilder.builder()
                                 .legacyIids(List.of("x"))
                                 .build())
@@ -657,7 +660,6 @@ class GitLabNamespaceSelectorImplTest {
                         1,
                         new Connection<>(
                                 List.of(GitLabSubscriptionHistoryChangeType.GITLAB_SUBSCRIPTION_UPDATED), false, null),
-                        List.of("x"),
                         new Connection<>(List.of(true), false, null),
                         1.5,
                         1.5,

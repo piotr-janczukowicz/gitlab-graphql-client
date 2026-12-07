@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAuditEventSelecto
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceRequirementsControlSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNotesFilterType;
@@ -34,7 +35,7 @@ class GitLabProjectComplianceViolationSelectorImplTest {
             + "," + "\"id\":\"x\"" + ","
             + "\"issues\":{\"nodes\": [{\"blocked\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"name\":\"x\"" + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"status\":\"DETECTED\"" + ","
             + "\"webUrl\":\"x\"" + "}";
 
@@ -53,7 +54,7 @@ class GitLabProjectComplianceViolationSelectorImplTest {
                 GitLabProjectComplianceViolationNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.project(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.status());
         values.add(selector.webUrl());
@@ -62,7 +63,7 @@ class GitLabProjectComplianceViolationSelectorImplTest {
 
     private static List<Object> readWithoutArguments(final GitLabProjectComplianceViolationSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         return values;
     }
 
@@ -85,7 +86,7 @@ class GitLabProjectComplianceViolationSelectorImplTest {
                         "x",
                         new Connection<>(List.of(true), false, null),
                         "x",
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         1.5,
                         GitLabComplianceViolationStatus.DETECTED,
                         "x");
@@ -100,6 +101,7 @@ class GitLabProjectComplianceViolationSelectorImplTest {
 
         final List<Object> values = readWithoutArguments(selector);
 
-        assertThat(values).containsExactly(new Connection<>(List.of(true), false, null));
+        assertThat(values)
+                .containsExactly(new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null));
     }
 }

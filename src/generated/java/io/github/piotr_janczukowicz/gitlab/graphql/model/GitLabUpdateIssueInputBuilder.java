@@ -16,6 +16,7 @@ public final class GitLabUpdateIssueInputBuilder {
     private Boolean confidential;
     private Boolean locked;
     private GitLabIssueType type;
+    private Integer lockVersion;
     private String title;
     private OptionalNull<String> milestoneId;
     private List<String> addLabelIds;
@@ -43,6 +44,7 @@ public final class GitLabUpdateIssueInputBuilder {
                 .confidential(from.confidential())
                 .locked(from.locked())
                 .type(from.type())
+                .lockVersion(from.lockVersion())
                 .title(from.title())
                 .milestoneId(from.milestoneId())
                 .addLabelIds(from.addLabelIds())
@@ -92,6 +94,11 @@ public final class GitLabUpdateIssueInputBuilder {
 
     public GitLabUpdateIssueInputBuilder type(final GitLabIssueType type) {
         this.type = type;
+        return this;
+    }
+
+    public GitLabUpdateIssueInputBuilder lockVersion(final Integer lockVersion) {
+        this.lockVersion = lockVersion;
         return this;
     }
 
@@ -146,6 +153,6 @@ public final class GitLabUpdateIssueInputBuilder {
     }
 
     public GitLabUpdateIssueInput build() {
-        return new GitLabUpdateIssueInput(clientMutationId, projectPath, iid, description, dueDate, confidential, locked, type, title, milestoneId, addLabelIds, removeLabelIds, labelIds, stateEvent, timeEstimate, healthStatus, weight, epicId);
+        return new GitLabUpdateIssueInput(clientMutationId, projectPath, iid, description, dueDate, confidential, locked, type, lockVersion, title, milestoneId, addLabelIds, removeLabelIds, labelIds, stateEvent, timeEstimate, healthStatus, weight, epicId);
     }
 }

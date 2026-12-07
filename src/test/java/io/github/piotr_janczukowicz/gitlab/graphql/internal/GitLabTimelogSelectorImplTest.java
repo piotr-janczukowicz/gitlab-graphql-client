@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
@@ -19,9 +20,9 @@ import org.junit.jupiter.api.Test;
 class GitLabTimelogSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"issue\":{\"blocked\": true}" + ","
-            + "\"mergeRequest\":{\"allowCollaboration\": true}" + "," + "\"note\":{\"authorIsContributor\": true}" + ","
-            + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"spentAt\":\"2024-05-01T10:15:30Z\"" + ","
-            + "\"summary\":\"x\"" + "," + "\"timeSpent\":1" + "," + "\"user\":{\"active\": true}" + ","
+            + "\"mergeRequest\":{\"allowCollaboration\": true}" + "," + "\"note\":{\"agentSessionAction\": \"STARTED\"}"
+            + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"spentAt\":\"2024-05-01T10:15:30Z\""
+            + "," + "\"summary\":\"x\"" + "," + "\"timeSpent\":1" + "," + "\"user\":{\"active\": true}" + ","
             + "\"userPermissions\":{\"adminTimelog\": true}" + "}";
 
     private static List<Object> readWithArguments(final GitLabTimelogSelectorImpl selector) {
@@ -29,7 +30,7 @@ class GitLabTimelogSelectorImplTest {
         values.add(selector.id());
         values.add(selector.issue(GitLabIssueSelector::blocked));
         values.add(selector.mergeRequest(GitLabMergeRequestSelector::allowCollaboration));
-        values.add(selector.note(GitLabNoteSelector::authorIsContributor));
+        values.add(selector.note(GitLabNoteSelector::agentSessionAction));
         values.add(selector.project(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.spentAt());
         values.add(selector.summary());
@@ -47,6 +48,16 @@ class GitLabTimelogSelectorImplTest {
         final List<Object> values = readWithArguments(selector);
 
         assertThat(values)
-                .containsExactly("x", true, true, true, 1.5, Instant.parse("2024-05-01T10:15:30Z"), "x", 1, true, true);
+                .containsExactly(
+                        "x",
+                        true,
+                        true,
+                        GitLabDuoWorkflowAgentSessionAction.STARTED,
+                        1.5,
+                        Instant.parse("2024-05-01T10:15:30Z"),
+                        "x",
+                        1,
+                        true,
+                        true);
     }
 }

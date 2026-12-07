@@ -11,6 +11,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardEpicNotesFil
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardEpicReferenceFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardEpicUserPreferencesSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicDescendantCountSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicDescendantWeightsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicHealthStatusSelector;
@@ -85,7 +86,7 @@ class GitLabBoardEpicSelectorImplTest {
             + ","
             + "\"linkedWorkItems\":{\"nodes\": [{\"linkCreatedAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"name\":\"x\"" + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"parent\":{\"blocked\": true}" + ","
             + "\"participants\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"reference\":\"x\"" + "," + "\"relationPath\":\"x\"" + "," + "\"relativePosition\":1" + ","
@@ -220,7 +221,7 @@ class GitLabBoardEpicSelectorImplTest {
                 GitLabBoardEpicNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.parent(GitLabEpicSelector::blocked));
         values.add(selector.participants(Paging.first(1), GitLabUserCoreSelector::active));
         values.add(selector.reference(
@@ -255,7 +256,7 @@ class GitLabBoardEpicSelectorImplTest {
         values.add(selector.children(Paging.first(1), GitLabEpicSelector::blocked));
         values.add(selector.currentUserTodos(Paging.first(1), GitLabTodoSelector::action));
         values.add(selector.linkedWorkItems(Paging.first(1), GitLabLinkedWorkItemTypeSelector::linkCreatedAt));
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         values.add(selector.reference());
         return values;
     }
@@ -308,7 +309,7 @@ class GitLabBoardEpicSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         "x",
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         true,
                         new Connection<>(List.of(true), false, null),
                         "x",
@@ -348,7 +349,7 @@ class GitLabBoardEpicSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(GitLabTodoActionEnum.ASSIGNED), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         "x");
     }
 }

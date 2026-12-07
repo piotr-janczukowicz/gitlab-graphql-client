@@ -25,6 +25,10 @@ public interface GitLabWorkItemSelector {
 
     <R extends @Nullable Object> List<R> availableQuickActions(Function<GitLabQuickActionCommandSelector, R> selection);
 
+    int blockedByCount();
+
+    int blockingCount();
+
     @Nullable Instant closedAt();
 
     <R extends @Nullable Object> @Nullable R closedBy(Function<GitLabUserCoreSelector, R> selection);
@@ -56,8 +60,6 @@ public interface GitLabWorkItemSelector {
     @Experimental
     @Nullable String externalAuthor();
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> R features(Function<GitLabWorkItemFeaturesSelector, R> selection);
 
     @Nullable Boolean hidden();
@@ -110,9 +112,13 @@ public interface GitLabWorkItemSelector {
 
     @Nullable String webUrl();
 
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated(since = "19.7")
     <R extends @Nullable Object> List<R> widgets(
             GitLabWorkItemWidgetsFilter filter, Function<GitLabWorkItemWidgetSelector, R> selection);
 
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated(since = "19.7")
     <R extends @Nullable Object> List<R> widgets(Function<GitLabWorkItemWidgetSelector, R> selection);
 
     <R extends @Nullable Object> R workItemType(Function<GitLabWorkItemTypeSelector, R> selection);

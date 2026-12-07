@@ -11,6 +11,7 @@ public final class GitLabWorkItemUpdateInputBuilder {
     private Boolean confidential;
     private GitLabWorkItemWidgetDescriptionInput descriptionWidget;
     private GitLabWorkItemWidgetMilestoneInput milestoneWidget;
+    private Integer lockVersion;
     private GitLabWorkItemWidgetAwardEmojiUpdateInput awardEmojiWidget;
     private GitLabWorkItemWidgetCrmContactsUpdateInput crmContactsWidget;
     private GitLabWorkItemWidgetCurrentUserTodosInput currentUserTodosWidget;
@@ -49,6 +50,7 @@ public final class GitLabWorkItemUpdateInputBuilder {
                 .confidential(from.confidential())
                 .descriptionWidget(from.descriptionWidget())
                 .milestoneWidget(from.milestoneWidget())
+                .lockVersion(from.lockVersion())
                 .awardEmojiWidget(from.awardEmojiWidget())
                 .crmContactsWidget(from.crmContactsWidget())
                 .currentUserTodosWidget(from.currentUserTodosWidget())
@@ -97,6 +99,11 @@ public final class GitLabWorkItemUpdateInputBuilder {
 
     public GitLabWorkItemUpdateInputBuilder milestoneWidget(final GitLabWorkItemWidgetMilestoneInput milestoneWidget) {
         this.milestoneWidget = milestoneWidget;
+        return this;
+    }
+
+    public GitLabWorkItemUpdateInputBuilder lockVersion(final Integer lockVersion) {
+        this.lockVersion = lockVersion;
         return this;
     }
 
@@ -221,6 +228,6 @@ public final class GitLabWorkItemUpdateInputBuilder {
     }
 
     public GitLabWorkItemUpdateInput build() {
-        return new GitLabWorkItemUpdateInput(clientMutationId, assigneesWidget, confidential, descriptionWidget, milestoneWidget, awardEmojiWidget, crmContactsWidget, currentUserTodosWidget, hierarchyWidget, id, labelsWidget, moveAfterId, moveBeforeId, notesWidget, notificationsWidget, severityWidget, startAndDueDateWidget, stateEvent, timeTrackingWidget, title, iterationWidget, weightWidget, progressWidget, verificationStatusWidget, healthStatusWidget, colorWidget, customFieldsWidget, statusWidget, agentPlanWidget);
+        return new GitLabWorkItemUpdateInput(clientMutationId, assigneesWidget, confidential, descriptionWidget, milestoneWidget, lockVersion, awardEmojiWidget, crmContactsWidget, currentUserTodosWidget, hierarchyWidget, id, labelsWidget, moveAfterId, moveBeforeId, notesWidget, notificationsWidget, severityWidget, startAndDueDateWidget, stateEvent, timeTrackingWidget, title, iterationWidget, weightWidget, progressWidget, verificationStatusWidget, healthStatusWidget, colorWidget, customFieldsWidget, statusWidget, agentPlanWidget);
     }
 }

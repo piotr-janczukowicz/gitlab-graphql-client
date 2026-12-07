@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomerRelations
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignCollectionCopyState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignCollectionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicIssueAlertManagementAlertsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicIssueCurrentUserTodosFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicIssueLinkedWorkItemsFilterBuilder;
@@ -90,10 +91,11 @@ class GitLabEpicIssueSelectorImplTest {
             + "\"labels\":{\"nodes\": [{\"archived\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"linkedWorkItems\":{\"nodes\": [{\"linkCreatedAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"mergeRequestsCount\":1" + "," + "\"metricImages\":[{\"fileName\": \"x\"}]" + ","
+            + "," + "\"lockVersion\":1" + "," + "\"mergeRequestsCount\":1" + ","
+            + "\"metricImages\":[{\"fileName\": \"x\"}]" + ","
             + "\"milestone\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"moved\":true" + ","
             + "\"movedTo\":{\"blocked\": true}" + "," + "\"name\":\"x\"" + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"participants\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"projectId\":1" + "," + "\"reference\":\"x\"" + ","
@@ -179,6 +181,7 @@ class GitLabEpicIssueSelectorImplTest {
                         .filter(GitLabWorkItemRelatedLinkType.RELATED)
                         .build(),
                 GitLabLinkedWorkItemTypeSelector::linkCreatedAt));
+        values.add(selector.lockVersion());
         values.add(selector.mergeRequestsCount());
         values.add(selector.metricImages(GitLabMetricImageSelector::fileName));
         values.add(selector.milestone(GitLabMilestoneSelector::createdAt));
@@ -190,7 +193,7 @@ class GitLabEpicIssueSelectorImplTest {
                 GitLabEpicIssueNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.participants(Paging.first(1), GitLabUserCoreSelector::active));
         values.add(selector.projectId());
         values.add(selector.reference(
@@ -232,7 +235,7 @@ class GitLabEpicIssueSelectorImplTest {
         values.add(selector.alertManagementAlerts(Paging.first(1), GitLabAlertManagementAlertSelector::createdAt));
         values.add(selector.currentUserTodos(Paging.first(1), GitLabTodoSelector::action));
         values.add(selector.linkedWorkItems(Paging.first(1), GitLabLinkedWorkItemTypeSelector::linkCreatedAt));
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         values.add(selector.reference());
         return values;
     }
@@ -290,12 +293,13 @@ class GitLabEpicIssueSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         1,
+                        1,
                         List.of("x"),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         true,
                         true,
                         "x",
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         new Connection<>(List.of(true), false, null),
                         1,
                         "x",
@@ -341,7 +345,7 @@ class GitLabEpicIssueSelectorImplTest {
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(GitLabTodoActionEnum.ASSIGNED), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         "x");
     }
 }

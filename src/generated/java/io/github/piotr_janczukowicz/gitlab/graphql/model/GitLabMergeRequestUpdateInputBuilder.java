@@ -10,6 +10,7 @@ public final class GitLabMergeRequestUpdateInputBuilder {
     private String clientMutationId;
     private String projectPath;
     private String iid;
+    private Integer lockVersion;
     private String title;
     private String targetBranch;
     private String description;
@@ -31,6 +32,7 @@ public final class GitLabMergeRequestUpdateInputBuilder {
                 .clientMutationId(from.clientMutationId())
                 .projectPath(from.projectPath())
                 .iid(from.iid())
+                .lockVersion(from.lockVersion())
                 .title(from.title())
                 .targetBranch(from.targetBranch())
                 .description(from.description())
@@ -54,6 +56,11 @@ public final class GitLabMergeRequestUpdateInputBuilder {
 
     public GitLabMergeRequestUpdateInputBuilder iid(final String iid) {
         this.iid = iid;
+        return this;
+    }
+
+    public GitLabMergeRequestUpdateInputBuilder lockVersion(final Integer lockVersion) {
+        this.lockVersion = lockVersion;
         return this;
     }
 
@@ -103,6 +110,6 @@ public final class GitLabMergeRequestUpdateInputBuilder {
     }
 
     public GitLabMergeRequestUpdateInput build() {
-        return new GitLabMergeRequestUpdateInput(clientMutationId, projectPath, iid, title, targetBranch, description, state, timeEstimate, mergeAfter, mergeBefore, removeSourceBranch, overrideRequestedChanges);
+        return new GitLabMergeRequestUpdateInput(clientMutationId, projectPath, iid, lockVersion, title, targetBranch, description, state, timeEstimate, mergeAfter, mergeBefore, removeSourceBranch, overrideRequestedChanges);
     }
 }

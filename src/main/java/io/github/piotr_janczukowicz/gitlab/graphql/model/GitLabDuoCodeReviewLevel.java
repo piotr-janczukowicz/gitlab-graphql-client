@@ -6,10 +6,11 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 @Experimental
 public enum GitLabDuoCodeReviewLevel {
     LITE("LITE"),
-    STANDARD("STANDARD");
+    STANDARD("STANDARD"),
+    UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabDuoCodeReviewLevel> VALUE_INDEX =
-            EnumUtils.index(GitLabDuoCodeReviewLevel.class, GitLabDuoCodeReviewLevel::value);
+            EnumUtils.index(GitLabDuoCodeReviewLevel.class, constant -> constant.value);
 
     private final String value;
 
@@ -17,7 +18,16 @@ public enum GitLabDuoCodeReviewLevel {
         this.value = value;
     }
 
+    /**
+     * Returns the value sent and expected in JSON.
+     *
+     * @return the value
+     * @throws IllegalArgumentException if this is {@link #UNRECOGNIZED}
+     */
     public String value() {
+        if (this == UNRECOGNIZED) {
+            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent");
+        }
         return value;
     }
 
@@ -25,11 +35,10 @@ public enum GitLabDuoCodeReviewLevel {
      * Resolves the constant that has {@code value}.
      *
      * @param value the value of a constant
-     * @return the matching constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
-     * @throws IllegalArgumentException if no constant has {@code value}
      */
     public static GitLabDuoCodeReviewLevel of(final String value) {
-        return VALUE_INDEX.require(value, "duo code review level");
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

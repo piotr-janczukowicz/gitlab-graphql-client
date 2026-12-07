@@ -105,6 +105,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDevopsAdoptionEna
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoAvailability;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoLicensedFeature;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowBranchSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowEventSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
@@ -155,6 +156,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestsReso
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMetadataSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlExperimentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlModelSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceSelector;
@@ -318,6 +320,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemTypeIconD
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetStatusFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkflowEnvironment;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceHierarchySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkspaceSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
@@ -468,11 +471,12 @@ class GitLabQuerySelectorImplTest {
             + "\"mergeRequests\":{\"nodes\": [{\"allowCollaboration\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"metadata\":{\"enterprise\": true}" + ","
             + "\"milestone\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"mlCandidate\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"mlExperiment\":{\"candidateCount\": 1}" + "," + "\"mlModel\":{\"candidateCount\": 1}" + ","
             + "\"namespace\":{\"achievementsPath\": \"x\"}" + ","
             + "\"namespaceSecretsManagerEnrollment\":{\"beta\": true}" + ","
             + "\"namespaceSecurityProjects\":{\"nodes\": [{\"actualRepositorySizeLimit\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"note\":{\"authorIsContributor\": true}" + "," + "\"openbaoHealth\":true" + ","
+            + "," + "\"note\":{\"agentSessionAction\": \"STARTED\"}" + "," + "\"openbaoHealth\":true" + ","
             + "\"orbit\":{\"access\": {\"reason\": \"FREE_PLAN\"}}" + "," + "\"organization\":{\"avatarUrl\": \"x\"}"
             + ","
             + "\"organizations\":{\"nodes\": [{\"avatarUrl\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -500,7 +504,7 @@ class GitLabQuerySelectorImplTest {
             + "," + "\"secretsManagerInstanceEntitlement\":{\"betaProgramEnded\": true}" + ","
             + "\"securityConfiguration\":{\"autoDevopsEnabled\": true}" + ","
             + "\"securityScanProfile\":{\"configuration\": \"text\"}" + ","
-            + "\"securityScanProfileVariables\":[{\"description\": \"x\"}]" + ","
+            + "\"securityScanProfileVariables\":[{\"ciKeyword\": \"x\"}]" + ","
             + "\"selfManagedAddOnEligibleUsers\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"selfManagedUsersQueuedForRolePromotion\":{\"nodes\": [{\"newAccessLevel\": {\"humanAccess\": \"x\"}}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -511,7 +515,7 @@ class GitLabQuerySelectorImplTest {
             + ","
             + "\"subscriptionFutureEntries\":{\"nodes\": [{\"company\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"subscriptionUsage\":{\"creditsUsed\": 1.5}" + ","
-            + "\"syntheticNote\":{\"authorIsContributor\": true}" + ","
+            + "\"syntheticNote\":{\"agentSessionAction\": \"STARTED\"}" + ","
             + "\"timelogs\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"todo\":{\"action\": \"assigned\"}" + ","
             + "\"topics\":{\"nodes\": [{\"avatarUrl\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -532,6 +536,8 @@ class GitLabQuerySelectorImplTest {
             + "," + "\"workItemDescriptionTemplateContent\":{\"category\": \"x\"}" + ","
             + "\"workItemTypeIconDefinitions\":[{\"label\": \"x\"}]" + ","
             + "\"workItemsByReference\":{\"nodes\": [{\"archived\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"workforceHierarchies\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"workspace\":{\"actualState\": \"x\"}" + ","
             + "\"workspaces\":{\"nodes\": [{\"actualState\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "}";
@@ -1132,6 +1138,7 @@ class GitLabQuerySelectorImplTest {
                 GitLabMergeRequestSelector::allowCollaboration));
         values.add(selector.metadata(GitLabMetadataSelector::enterprise));
         values.add(selector.milestone("x", GitLabMilestoneSelector::createdAt));
+        values.add(selector.mlCandidate("x", GitLabMlCandidateSelector::createdAt));
         values.add(selector.mlExperiment("x", GitLabMlExperimentSelector::candidateCount));
         values.add(selector.mlModel("x", GitLabMlModelSelector::candidateCount));
         values.add(selector.namespace("x", GitLabNamespaceSelector::achievementsPath));
@@ -1163,7 +1170,7 @@ class GitLabQuerySelectorImplTest {
                         .hasTriageCoverage(true)
                         .build(),
                 GitLabProjectSelector::actualRepositorySizeLimit));
-        values.add(selector.note("x", GitLabNoteSelector::authorIsContributor));
+        values.add(selector.note("x", GitLabNoteSelector::agentSessionAction));
         values.add(selector.openbaoHealth());
         values.add(selector.orbit(child -> child.access(GitLabOrbitAccessSelector::reason)));
         values.add(selector.organization(
@@ -1282,7 +1289,7 @@ class GitLabQuerySelectorImplTest {
         values.add(selector.securityConfiguration("x", GitLabSecurityConfigurationSelector::autoDevopsEnabled));
         values.add(selector.securityScanProfile("x", GitLabScanProfileTypeSelector::configuration));
         values.add(selector.securityScanProfileVariables(
-                GitLabSecurityScanProfileType.SAST, GitLabSecurityScanProfileVariableSelector::description));
+                GitLabSecurityScanProfileType.SAST, GitLabSecurityScanProfileVariableSelector::ciKeyword));
         values.add(selector.selfManagedAddOnEligibleUsers(
                 GitLabSubscriptionsAddOnType.DUO_CORE,
                 List.of("x"),
@@ -1328,7 +1335,7 @@ class GitLabQuerySelectorImplTest {
                         .flowTypes(List.of("x"))
                         .build(),
                 GitLabSubscriptionUsageSelector::creditsUsed));
-        values.add(selector.syntheticNote("x", "x", GitLabNoteSelector::authorIsContributor));
+        values.add(selector.syntheticNote("x", "x", GitLabNoteSelector::agentSessionAction));
         values.add(selector.timelogs(
                 Paging.first(1),
                 GitLabQueryTimelogsFilterBuilder.builder()
@@ -1466,6 +1473,7 @@ class GitLabQuerySelectorImplTest {
                         .contextNamespacePath("x")
                         .build(),
                 GitLabWorkItemSelector::archived));
+        values.add(selector.workforceHierarchies(Paging.first(1), GitLabWorkforceHierarchySelector::id));
         values.add(selector.workspace("x", GitLabWorkspaceSelector::actualState));
         values.add(selector.workspaces(
                 Paging.first(1),
@@ -1695,12 +1703,13 @@ class GitLabQuerySelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         true,
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         1,
                         1,
                         "x",
                         true,
                         new Connection<>(List.of(1.5), false, null),
-                        true,
+                        GitLabDuoWorkflowAgentSessionAction.STARTED,
                         true,
                         GitLabOrbitAccessReason.FREE_PLAN,
                         "x",
@@ -1738,7 +1747,7 @@ class GitLabQuerySelectorImplTest {
                         new Connection<>(List.of(1), false, null),
                         new Connection<>(List.of("x"), false, null),
                         1.5,
-                        true,
+                        GitLabDuoWorkflowAgentSessionAction.STARTED,
                         new Connection<>(List.of("x"), false, null),
                         GitLabTodoActionEnum.ASSIGNED,
                         new Connection<>(List.of("x"), false, null),
@@ -1759,6 +1768,7 @@ class GitLabQuerySelectorImplTest {
                         "x",
                         List.of("x"),
                         new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of("x"), false, null),
                         "x",
                         new Connection<>(List.of("x"), false, null));
     }

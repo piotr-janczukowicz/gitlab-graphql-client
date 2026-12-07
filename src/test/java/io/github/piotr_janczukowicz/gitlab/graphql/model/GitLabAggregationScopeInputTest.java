@@ -27,11 +27,15 @@ class GitLabAggregationScopeInputTest {
         final GitLabAggregationScopeInput input = GitLabAggregationScopeInputBuilder.builder()
                 .groupFullPaths(List.of("x"))
                 .projectFullPaths(List.of("x"))
+                .workforceUnitIds(List.of("x"))
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
-                .containsExactly(entry("groupFullPaths", List.of("x")), entry("projectFullPaths", List.of("x")));
+                .containsExactly(
+                        entry("groupFullPaths", List.of("x")),
+                        entry("projectFullPaths", List.of("x")),
+                        entry("workforceUnitIds", List.of("x")));
     }
 }

@@ -67,6 +67,16 @@ final class GitLabWorkItemSelectorImpl implements GitLabWorkItemSelector {
     }
 
     @Override
+    public int blockedByCount() {
+        return cursor.requiredScalar("blockedByCount", LeafType.INT);
+    }
+
+    @Override
+    public int blockingCount() {
+        return cursor.requiredScalar("blockingCount", LeafType.INT);
+    }
+
+    @Override
     public @Nullable Instant closedAt() {
         return cursor.scalar("closedAt", LeafType.INSTANT);
     }
@@ -264,6 +274,7 @@ final class GitLabWorkItemSelectorImpl implements GitLabWorkItemSelector {
         return cursor.scalar("webUrl", LeafType.STRING);
     }
 
+    @Deprecated(since = "19.7")
     @Override
     public <R extends @Nullable Object> List<R> widgets(
             final GitLabWorkItemWidgetsFilter filter, final Function<GitLabWorkItemWidgetSelector, R> selection) {
@@ -276,6 +287,7 @@ final class GitLabWorkItemSelectorImpl implements GitLabWorkItemSelector {
                 Argument.of("onlyTypes", "[WorkItemWidgetType!]", filter.onlyTypes(), GitLabWorkItemWidgetType::value));
     }
 
+    @Deprecated(since = "19.7")
     @Override
     public <R extends @Nullable Object> List<R> widgets(final Function<GitLabWorkItemWidgetSelector, R> selection) {
         return widgets(GitLabWorkItemWidgetsFilterBuilder.builder().build(), selection);

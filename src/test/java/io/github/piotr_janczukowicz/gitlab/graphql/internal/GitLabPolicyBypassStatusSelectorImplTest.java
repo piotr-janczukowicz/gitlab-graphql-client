@@ -11,12 +11,13 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabPolicyBypassStatusSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"allowBypass\":true" + "," + "\"bypassed\":true" + ","
-            + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "}";
+    private static final String RESPONSE = "{" + "\"allowBypass\":true" + "," + "\"automaticallyBypassed\":true" + ","
+            + "\"bypassed\":true" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabPolicyBypassStatusSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.allowBypass());
+        values.add(selector.automaticallyBypassed());
         values.add(selector.bypassed());
         values.add(selector.id());
         values.add(selector.name());
@@ -32,6 +33,6 @@ class GitLabPolicyBypassStatusSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(true, true, "x", "x");
+        assertThat(values).containsExactly(true, true, true, "x", "x");
     }
 }

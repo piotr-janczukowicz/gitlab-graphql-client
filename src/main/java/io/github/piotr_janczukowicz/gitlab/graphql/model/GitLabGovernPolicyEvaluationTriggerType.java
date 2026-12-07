@@ -12,6 +12,7 @@ public enum GitLabGovernPolicyEvaluationTriggerType {
     PROJECT_SCHEDULED_SETTINGS_DRIFT_CHECK("PROJECT_SCHEDULED_SETTINGS_DRIFT_CHECK"),
     PROJECT_AFTER_CREATE("PROJECT_AFTER_CREATE"),
     PROJECT_AFTER_TRANSFER("PROJECT_AFTER_TRANSFER"),
+    AI_AGENT_BEFORE_TOOL_CALL("AI_AGENT_BEFORE_TOOL_CALL"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabGovernPolicyEvaluationTriggerType> VALUE_INDEX = EnumUtils.index(

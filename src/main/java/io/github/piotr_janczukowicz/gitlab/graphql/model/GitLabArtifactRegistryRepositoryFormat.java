@@ -9,6 +9,10 @@ public enum GitLabArtifactRegistryRepositoryFormat {
     OCI("OCI"),
     MAVEN("MAVEN"),
     NPM("NPM"),
+    @Experimental
+    GO("GO"),
+    @Experimental
+    RPM("RPM"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabArtifactRegistryRepositoryFormat> VALUE_INDEX =

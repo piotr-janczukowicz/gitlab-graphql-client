@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryR
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistrySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryTrialSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBaseGroupsResolverNegatedParams;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCdApplicationSelector;
@@ -155,6 +156,13 @@ final class GitLabOrganizationSelectorImpl implements GitLabOrganizationSelector
                 "artifactRegistryRepository",
                 child -> selection.apply(new GitLabArtifactRegistryRepositoryDetailsSelectorImpl(child)),
                 Argument.of(PARAM_NAME, "String!", name));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactRegistryTrial(
+            final Function<GitLabArtifactRegistryTrialSelector, R> selection) {
+        return cursor.object(
+                "artifactRegistryTrial", child -> selection.apply(new GitLabArtifactRegistryTrialSelectorImpl(child)));
     }
 
     @Override

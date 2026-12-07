@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+@SuppressWarnings("deprecation")
 @UnitTest
 class GitLabWorkItemSelectorImplTest {
 
@@ -35,7 +36,8 @@ class GitLabWorkItemSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"agentPresence\":{\"agentCatalogWebPath\": \"x\"}" + ","
             + "\"archived\":true" + "," + "\"author\":{\"active\": true}" + ","
-            + "\"availableQuickActions\":[{\"aliases\": [\"x\"]}]" + "," + "\"closedAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"availableQuickActions\":[{\"aliases\": [\"x\"]}]" + "," + "\"blockedByCount\":1" + ","
+            + "\"blockingCount\":1" + "," + "\"closedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"closedBy\":{\"active\": true}" + "," + "\"commentTemplatesPaths\":[{\"href\": \"x\"}]" + ","
             + "\"confidential\":true" + "," + "\"createNoteEmail\":\"x\"" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"description\":\"x\"" + ","
@@ -59,6 +61,8 @@ class GitLabWorkItemSelectorImplTest {
         values.add(selector.archived());
         values.add(selector.author(GitLabUserCoreSelector::active));
         values.add(selector.availableQuickActions(GitLabQuickActionCommandSelector::aliases));
+        values.add(selector.blockedByCount());
+        values.add(selector.blockingCount());
         values.add(selector.closedAt());
         values.add(selector.closedBy(GitLabUserCoreSelector::active));
         values.add(selector.commentTemplatesPaths(GitLabCommentTemplatePathTypeSelector::href));
@@ -130,6 +134,8 @@ class GitLabWorkItemSelectorImplTest {
                         true,
                         true,
                         List.of(List.of("x")),
+                        1,
+                        1,
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         true,
                         List.of("x"),

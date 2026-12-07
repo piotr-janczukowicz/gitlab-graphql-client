@@ -20,7 +20,7 @@ public interface GitLabArtifactRegistryRepositoryDetailsSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> Connection<R> assignableUsers(
-            String search, Paging paging, Function<GitLabOrganizationUserSelector, R> selection);
+            String search, Paging paging, Function<GitLabArtifactRegistryAssignableUserSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -86,7 +86,19 @@ public interface GitLabArtifactRegistryRepositoryDetailsSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> Connection<R> packages(
+            Paging paging,
+            GitLabArtifactRegistryRepositoryDetailsPackagesFilter filter,
+            Function<GitLabArtifactRegistryPackageSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> packages(
             Paging paging, Function<GitLabArtifactRegistryPackageSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R rpmSettings(
+            Function<GitLabArtifactRegistryRpmSettingsSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

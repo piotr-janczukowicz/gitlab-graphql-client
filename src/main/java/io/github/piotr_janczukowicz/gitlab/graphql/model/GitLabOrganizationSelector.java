@@ -37,6 +37,11 @@ public interface GitLabOrganizationSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R artifactRegistryTrial(
+            Function<GitLabArtifactRegistryTrialSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable String avatarUrl();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

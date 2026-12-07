@@ -11,13 +11,16 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabDapFactoryAutoReviewSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"available\":true" + "," + "\"decisionsEnabled\":true" + ","
-            + "\"enabled\":true" + "," + "\"locked\":true" + "}";
+    private static final String RESPONSE =
+            "{" + "\"available\":true" + "," + "\"decisionsAvailable\":true" + "," + "\"decisionsEnabled\":true" + ","
+                    + "\"decisionsLocked\":true" + "," + "\"enabled\":true" + "," + "\"locked\":true" + "}";
 
     private static List<Object> readWithArguments(final GitLabDapFactoryAutoReviewSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.available());
+        values.add(selector.decisionsAvailable());
         values.add(selector.decisionsEnabled());
+        values.add(selector.decisionsLocked());
         values.add(selector.enabled());
         values.add(selector.locked());
         return values;
@@ -32,6 +35,6 @@ class GitLabDapFactoryAutoReviewSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(true, true, true, true);
+        assertThat(values).containsExactly(true, true, true, true, true, true);
     }
 }

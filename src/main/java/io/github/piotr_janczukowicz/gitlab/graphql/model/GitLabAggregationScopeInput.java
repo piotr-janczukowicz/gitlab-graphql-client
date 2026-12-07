@@ -9,16 +9,20 @@ import org.jspecify.annotations.Nullable;
 
 @Experimental
 public record GitLabAggregationScopeInput(
-        @Nullable List<String> groupFullPaths, @Nullable List<String> projectFullPaths) {
+        @Nullable List<String> groupFullPaths,
+        @Nullable List<String> projectFullPaths,
+        @Experimental @Nullable List<String> workforceUnitIds) {
     public GitLabAggregationScopeInput {
         groupFullPaths = ListUtils.copy(groupFullPaths);
         projectFullPaths = ListUtils.copy(projectFullPaths);
+        workforceUnitIds = ListUtils.copy(workforceUnitIds);
     }
 
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("groupFullPaths", groupFullPaths)
                 .value("projectFullPaths", projectFullPaths)
+                .value("workforceUnitIds", workforceUnitIds)
                 .build();
     }
 }

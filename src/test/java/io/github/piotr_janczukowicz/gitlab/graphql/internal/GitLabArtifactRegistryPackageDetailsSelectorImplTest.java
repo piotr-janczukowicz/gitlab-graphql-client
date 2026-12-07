@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryMavenPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryGoPackageDetailsSelector;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
@@ -13,13 +13,13 @@ import org.junit.jupiter.api.Test;
 class GitLabArtifactRegistryPackageDetailsSelectorImplTest {
 
     private static final String RESPONSE =
-            "{" + "\"artifactId\":\"x\"" + "," + "\"__typename\":\"ArtifactRegistryMavenPackageDetails\"" + "}";
+            "{" + "\"id\":\"x\"" + "," + "\"__typename\":\"ArtifactRegistryGoPackageDetails\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabArtifactRegistryPackageDetailsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.on(
-                GitLabArtifactRegistryMavenPackageDetailsSelector.class,
-                GitLabArtifactRegistryMavenPackageDetailsSelector::artifactId));
+                GitLabArtifactRegistryGoPackageDetailsSelector.class,
+                GitLabArtifactRegistryGoPackageDetailsSelector::id));
         return values;
     }
 

@@ -13,6 +13,18 @@ import org.junit.jupiter.api.Test;
 class GitLabContainerVirtualRegistryCreateInputTest {
 
     @Test
+    void constructor_shouldRefuseNull_whenGroupPathIsNull() {
+        final GitLabContainerVirtualRegistryCreateInputBuilder builder =
+                GitLabContainerVirtualRegistryCreateInputBuilder.builder(
+                                ModelCatalogFixtures.containerVirtualRegistryCreateInput())
+                        .groupPath(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("groupPath");
+    }
+
+    @Test
     void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitLabContainerVirtualRegistryCreateInputBuilder builder =
                 GitLabContainerVirtualRegistryCreateInputBuilder.builder(
@@ -28,12 +40,13 @@ class GitLabContainerVirtualRegistryCreateInputTest {
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final GitLabContainerVirtualRegistryCreateInput input =
                 GitLabContainerVirtualRegistryCreateInputBuilder.builder()
+                        .groupPath("x")
                         .name("x")
                         .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("name", "x"));
+        assertThat(variable).containsExactly(entry("groupPath", "x"), entry("name", "x"));
     }
 
     @Test

@@ -19,8 +19,9 @@ class GitLabAiFeatureSettingSelectorImplTest {
     private static final String RESPONSE = "{" + "\"allowList\":{\"enabled\": true}" + ","
             + "\"compatibleLlms\":[\"x\"]" + "," + "\"defaultGitlabModel\":{\"costIndicator\": \"x\"}" + ","
             + "\"feature\":\"x\"" + "," + "\"gitlabModel\":{\"costIndicator\": \"x\"}" + "," + "\"mainFeature\":\"x\""
-            + "," + "\"provider\":\"x\"" + "," + "\"releaseState\":\"x\"" + ","
-            + "\"selfHostedModel\":{\"apiToken\": \"x\"}" + "," + "\"title\":\"x\"" + ","
+            + "," + "\"pinnedGitlabModel\":{\"costIndicator\": \"x\"}" + "," + "\"provider\":\"x\"" + ","
+            + "\"releaseState\":\"x\"" + "," + "\"selfHostedModel\":{\"apiToken\": \"x\"}" + "," + "\"title\":\"x\""
+            + ","
             + "\"validGitlabModels\":{\"nodes\": [{\"costIndicator\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"validModels\":{\"nodes\": [{\"apiToken\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -34,6 +35,7 @@ class GitLabAiFeatureSettingSelectorImplTest {
         values.add(selector.feature());
         values.add(selector.gitlabModel(GitLabAiModelSelectionOfferedModelSelector::costIndicator));
         values.add(selector.mainFeature());
+        values.add(selector.pinnedGitlabModel(GitLabAiModelSelectionOfferedModelSelector::costIndicator));
         values.add(selector.provider());
         values.add(selector.releaseState());
         values.add(selector.selfHostedModel(GitLabAiSelfHostedModelSelector::apiToken));
@@ -57,6 +59,7 @@ class GitLabAiFeatureSettingSelectorImplTest {
                 .containsExactly(
                         true,
                         List.of("x"),
+                        "x",
                         "x",
                         "x",
                         "x",

@@ -10,10 +10,11 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabMavenVirtualRegistryCreateInput(
         @Nullable String clientMutationId,
-        @Nullable String groupPath,
+        String groupPath,
         String name,
         @Nullable String description) {
     public GitLabMavenVirtualRegistryCreateInput {
+        requireNonNull(groupPath, "groupPath");
         requireNonNull(name, "name");
     }
 

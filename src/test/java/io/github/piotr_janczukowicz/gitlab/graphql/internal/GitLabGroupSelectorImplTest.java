@@ -20,6 +20,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceKpiSe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsTimeframe;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNegatedFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiNamespaceSettingsSelector;
@@ -198,6 +199,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStandardRole
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupStatusesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTimelogsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTriageAndRemediationCoverageCountersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTriageAndRemediationCreditEstimateFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupValueStreamsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVirtualRegistriesContainerUpstreamsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupVirtualRegistriesPackagesMavenUpstreamsFilterBuilder;
@@ -211,6 +213,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemStat
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemTypesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsWidgetsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkforceSyncDefectsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatusFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHierarchyFilterInputBuilder;
@@ -280,6 +283,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreAction
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyViolations;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPreviewBillableUserChangeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProgressFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusOrderBy;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceViolationFilterInputBuilder;
@@ -307,6 +311,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRel
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPostureCountersSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileTriggerInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefScope;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSharedRunnersSetting;
@@ -321,12 +326,12 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionStatu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsAddOnType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserRole;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserSort;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTargetedMessageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeTrackingTimelogCategorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeframeBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelogSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelogSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationCoverageCountersSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationCreditEstimateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationTriggerFlowStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedEpicFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedIssueFilterInputBuilder;
@@ -381,6 +386,9 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemTypeSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetStatusFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemsSavedViewsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncDefectSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncDefectSubjectKind;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncStatusSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
@@ -412,6 +420,8 @@ class GitLabGroupSelectorImplTest {
             + "\"aiCatalogItems\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"aiDomainSettings\":{\"nodes\": [\"x\"], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"aiGovernanceDapDashboardEnabled\":true" + ","
+            + "\"aiGovernanceExternalAgentsDashboardEnabled\":true" + "," + "\"aiGovernanceMcpAuditingEnabled\":true"
             + "," + "\"aiGovernanceMetrics\":{\"agents\": {\"count\": 1}}" + ","
             + "\"aiGovernanceSessions\":{\"nodes\": [{\"agentType\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"aiGovernanceToolCalls\":{\"approximate\": true}" + ","
@@ -521,7 +531,9 @@ class GitLabGroupSelectorImplTest {
             + "\"lifecycleTemplates\":[{\"id\": \"x\"}]" + ","
             + "\"lifecycles\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"linkPaths\":{\"autocompleteAwardEmojisPath\": \"x\"}" + ","
-            + "\"lockAiAuditEventsStorageEnabled\":true" + "," + "\"lockBuiltInProjectTemplatesEnabled\":true" + ","
+            + "\"lockAiAuditEventsStorageEnabled\":true" + "," + "\"lockAiGovernanceDapDashboardEnabled\":true" + ","
+            + "\"lockAiGovernanceExternalAgentsDashboardEnabled\":true" + ","
+            + "\"lockAiGovernanceMcpAuditingEnabled\":true" + "," + "\"lockBuiltInProjectTemplatesEnabled\":true" + ","
             + "\"lockDuoAutoModeEnabled\":true" + "," + "\"lockDuoFeaturesEnabled\":true" + ","
             + "\"lockMathRenderingLimitsEnabled\":true" + "," + "\"lockToolApprovalForSessionEnabled\":true" + ","
             + "\"markdownPaths\":{\"autocompleteSourcesPath\": \"text\"}" + "," + "\"markedForDeletion\":true" + ","
@@ -597,13 +609,14 @@ class GitLabGroupSelectorImplTest {
             + "," + "\"storageSizeLimit\":1.5" + "," + "\"subgroupCreationLevel\":\"x\"" + ","
             + "\"subscribedSavedViewLimit\":1" + ","
             + "\"subscriptionHistory\":{\"nodes\": [{\"changeType\": \"GITLAB_SUBSCRIPTION_UPDATED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"targetedMessages\":[{\"id\": \"x\"}]" + ","
+            + ","
             + "\"timelogCategories\":{\"nodes\": [{\"billable\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"timelogs\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"toolApprovalForSessionEnabled\":true" + "," + "\"totalRepositorySize\":1.5" + ","
             + "\"totalRepositorySizeExcess\":1.5" + "," + "\"transferInProgress\":true" + ","
             + "\"triageAndRemediationCoverageCounters\":{\"autoCount\": 1}" + ","
+            + "\"triageAndRemediationCreditEstimate\":{\"sampled\": true}" + ","
             + "\"triageAndRemediationFlowStatuses\":[{\"flowName\": \"x\"}]" + "," + "\"twoFactorGracePeriod\":1" + ","
             + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"userPermissions\":{\"adminAiCatalogItemConsumer\": true}" + ","
@@ -639,6 +652,8 @@ class GitLabGroupSelectorImplTest {
             + ","
             + "\"workItems\":{\"nodes\": [{\"archived\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"workItemsWidgets\":[\"x\"]" + ","
+            + "\"workforceSyncDefects\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"workforceSyncStatus\":{\"lastSuccessfulSyncAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"workspacesClusterAgents\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "}";
 
@@ -687,6 +702,9 @@ class GitLabGroupSelectorImplTest {
                 GitLabAiDomainSettingType.ALLOWED,
                 Paging.first(1),
                 GitLabGroupAiDomainSettingsFilterBuilder.builder().search("x").build()));
+        values.add(selector.aiGovernanceDapDashboardEnabled());
+        values.add(selector.aiGovernanceExternalAgentsDashboardEnabled());
+        values.add(selector.aiGovernanceMcpAuditingEnabled());
         values.add(selector.aiGovernanceMetrics(
                 GitLabGroupAiGovernanceMetricsFilterBuilder.builder()
                         .timeframe(GitLabAiGovernanceMetricsTimeframe.LAST_24_HOURS)
@@ -703,6 +721,8 @@ class GitLabGroupSelectorImplTest {
                         .sessionStartedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .sessionStartedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .triggeredByUserId("x")
+                        .toolName("x")
+                        .triggerEventType(GitLabAiGovernanceSessionTriggerEventType.MENTION)
                         .not(GitLabAiGovernanceSessionNegatedFilterInputBuilder.builder()
                                 .build())
                         .projectPath("x")
@@ -1220,6 +1240,9 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.lifecycles(Paging.first(1), GitLabWorkItemLifecycleSelector::id));
         values.add(selector.linkPaths(GitLabNamespacesLinkPathsSelector::autocompleteAwardEmojisPath));
         values.add(selector.lockAiAuditEventsStorageEnabled());
+        values.add(selector.lockAiGovernanceDapDashboardEnabled());
+        values.add(selector.lockAiGovernanceExternalAgentsDashboardEnabled());
+        values.add(selector.lockAiGovernanceMcpAuditingEnabled());
         values.add(selector.lockBuiltInProjectTemplatesEnabled());
         values.add(selector.lockDuoAutoModeEnabled());
         values.add(selector.lockDuoFeaturesEnabled());
@@ -1578,7 +1601,6 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.subgroupCreationLevel());
         values.add(selector.subscribedSavedViewLimit());
         values.add(selector.subscriptionHistory(Paging.first(1), GitLabSubscriptionHistorySelector::changeType));
-        values.add(selector.targetedMessages(GitLabTargetedMessageSelector::id));
         values.add(selector.timelogCategories(Paging.first(1), GitLabTimeTrackingTimelogCategorySelector::billable));
         values.add(selector.timelogs(
                 Paging.first(1),
@@ -1602,6 +1624,14 @@ class GitLabGroupSelectorImplTest {
                         .triggerType(GitLabScanProfileTriggerType.DEFAULT_BRANCH_PIPELINE)
                         .build(),
                 GitLabTriageAndRemediationCoverageCountersSelector::autoCount));
+        values.add(selector.triageAndRemediationCreditEstimate(
+                List.of(GitLabSecurityScanProfileTriggerInputBuilder.builder()
+                        .triggerType(GitLabScanProfileTriggerType.DEFAULT_BRANCH_PIPELINE)
+                        .build()),
+                GitLabGroupTriageAndRemediationCreditEstimateFilterBuilder.builder()
+                        .projectIds(List.of("x"))
+                        .build(),
+                GitLabTriageAndRemediationCreditEstimateSelector::sampled));
         values.add(selector.triageAndRemediationFlowStatuses(
                 GitLabTriageAndRemediationTriggerFlowStatusSelector::flowName));
         values.add(selector.twoFactorGracePeriod());
@@ -1814,6 +1844,8 @@ class GitLabGroupSelectorImplTest {
                         .verificationStatusWidget(GitLabVerificationStatusFilterInputBuilder.builder()
                                 .verificationStatus(GitLabRequirementStatusFilter.MISSING)
                                 .build())
+                        .progressWidget(
+                                GitLabProgressFilterInputBuilder.builder().build())
                         .requirementLegacyWidget(GitLabRequirementLegacyFilterInputBuilder.builder()
                                 .legacyIids(List.of("x"))
                                 .build())
@@ -1890,6 +1922,8 @@ class GitLabGroupSelectorImplTest {
                         .verificationStatusWidget(GitLabVerificationStatusFilterInputBuilder.builder()
                                 .verificationStatus(GitLabRequirementStatusFilter.MISSING)
                                 .build())
+                        .progressWidget(
+                                GitLabProgressFilterInputBuilder.builder().build())
                         .requirementLegacyWidget(GitLabRequirementLegacyFilterInputBuilder.builder()
                                 .legacyIids(List.of("x"))
                                 .build())
@@ -1917,6 +1951,13 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.workItemsWidgets(
                 List.of("x"),
                 GitLabGroupWorkItemsWidgetsFilterBuilder.builder().union(true).build()));
+        values.add(selector.workforceSyncDefects(
+                Paging.first(1),
+                GitLabGroupWorkforceSyncDefectsFilterBuilder.builder()
+                        .subjectKind(GitLabWorkforceSyncDefectSubjectKind.PERSON)
+                        .build(),
+                GitLabWorkforceSyncDefectSelector::createdAt));
+        values.add(selector.workforceSyncStatus(GitLabWorkforceSyncStatusSelector::lastSuccessfulSyncAt));
         values.add(selector.workspacesClusterAgents(
                 GitLabNamespaceClusterAgentFilter.AVAILABLE, Paging.first(1), GitLabClusterAgentSelector::createdAt));
         return values;
@@ -2017,6 +2058,11 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.timelogs(Paging.first(1), GitLabTimelogSelector::id));
         values.add(selector.triageAndRemediationCoverageCounters(
                 GitLabTriageAndRemediationCoverageCountersSelector::autoCount));
+        values.add(selector.triageAndRemediationCreditEstimate(
+                List.of(GitLabSecurityScanProfileTriggerInputBuilder.builder()
+                        .triggerType(GitLabScanProfileTriggerType.DEFAULT_BRANCH_PIPELINE)
+                        .build()),
+                GitLabTriageAndRemediationCreditEstimateSelector::sampled));
         values.add(selector.valueStreams(Paging.first(1), GitLabValueStreamSelector::id));
         values.add(selector.virtualRegistriesContainerUpstreams(
                 Paging.first(1), GitLabContainerUpstreamSelector::cacheValidityHours));
@@ -2034,6 +2080,7 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.workItemTypes(Paging.first(1), GitLabWorkItemTypeSelector::archived));
         values.add(selector.workItems(Paging.first(1), GitLabWorkItemSelector::archived));
         values.add(selector.workItemsWidgets(List.of("x")));
+        values.add(selector.workforceSyncDefects(Paging.first(1), GitLabWorkforceSyncDefectSelector::createdAt));
         return values;
     }
 
@@ -2058,6 +2105,9 @@ class GitLabGroupSelectorImplTest {
                         true,
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of("x"), false, null),
+                        true,
+                        true,
+                        true,
                         1,
                         new Connection<>(List.of("x"), false, null),
                         true,
@@ -2182,6 +2232,9 @@ class GitLabGroupSelectorImplTest {
                         true,
                         true,
                         true,
+                        true,
+                        true,
+                        true,
                         GitLabJson.of(TEXT),
                         true,
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
@@ -2261,7 +2314,6 @@ class GitLabGroupSelectorImplTest {
                         1,
                         new Connection<>(
                                 List.of(GitLabSubscriptionHistoryChangeType.GITLAB_SUBSCRIPTION_UPDATED), false, null),
-                        List.of("x"),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of("x"), false, null),
                         true,
@@ -2269,6 +2321,7 @@ class GitLabGroupSelectorImplTest {
                         1.5,
                         true,
                         1,
+                        true,
                         List.of("x"),
                         1,
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
@@ -2304,6 +2357,8 @@ class GitLabGroupSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
                         List.of("x"),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null));
     }
 
@@ -2398,6 +2453,7 @@ class GitLabGroupSelectorImplTest {
                         new Connection<>(List.of(GitLabWorkItemStatusCategoryEnum.TRIAGE), false, null),
                         new Connection<>(List.of("x"), false, null),
                         1,
+                        true,
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(1), false, null),
                         new Connection<>(List.of(1), false, null),
@@ -2410,6 +2466,7 @@ class GitLabGroupSelectorImplTest {
                         1,
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
-                        List.of("x"));
+                        List.of("x"),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null));
     }
 }

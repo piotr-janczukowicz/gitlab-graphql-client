@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQuickActionsStatusSelector;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
@@ -14,14 +15,14 @@ import org.junit.jupiter.api.Test;
 class GitLabNoteConvertToThreadPayloadSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"errors\":[\"x\"]" + ","
-            + "\"note\":{\"authorIsContributor\": true}" + "," + "\"quickActionsStatus\":{\"commandNames\": [\"x\"]}"
-            + "}";
+            + "\"note\":{\"agentSessionAction\": \"STARTED\"}" + ","
+            + "\"quickActionsStatus\":{\"commandNames\": [\"x\"]}" + "}";
 
     private static List<Object> readWithArguments(final GitLabNoteConvertToThreadPayloadSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.clientMutationId());
         values.add(selector.errors());
-        values.add(selector.note(GitLabNoteSelector::authorIsContributor));
+        values.add(selector.note(GitLabNoteSelector::agentSessionAction));
         values.add(selector.quickActionsStatus(GitLabQuickActionsStatusSelector::commandNames));
         return values;
     }
@@ -35,6 +36,7 @@ class GitLabNoteConvertToThreadPayloadSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", List.of("x"), true, List.of("x"));
+        assertThat(values)
+                .containsExactly("x", List.of("x"), GitLabDuoWorkflowAgentSessionAction.STARTED, List.of("x"));
     }
 }

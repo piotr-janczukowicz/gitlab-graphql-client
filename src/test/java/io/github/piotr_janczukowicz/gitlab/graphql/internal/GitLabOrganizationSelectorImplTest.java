@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryR
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistrySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryTrialSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterOperator;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBaseGroupsResolverNegatedParamsBuilder;
@@ -68,7 +69,8 @@ class GitLabOrganizationSelectorImplTest {
             + "\"analytics\":{\"agentPlatformCreditsSyncedAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"artifactRegistry\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"artifactRegistryRepositories\":{\"nodes\": [{\"artifactsCount\": \"1\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"artifactRegistryRepository\":{\"artifactsCount\": \"1\"}" + "," + "\"avatarUrl\":\"x\"" + ","
+            + "," + "\"artifactRegistryRepository\":{\"artifactsCount\": \"1\"}" + ","
+            + "\"artifactRegistryTrial\":{\"expiresOn\": \"2024-05-01\"}" + "," + "\"avatarUrl\":\"x\"" + ","
             + "\"cdApplication\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"cdApplications\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
@@ -112,6 +114,7 @@ class GitLabOrganizationSelectorImplTest {
                 GitLabArtifactRegistryRepositorySelector::artifactsCount));
         values.add(selector.artifactRegistryRepository(
                 "x", GitLabArtifactRegistryRepositoryDetailsSelector::artifactsCount));
+        values.add(selector.artifactRegistryTrial(GitLabArtifactRegistryTrialSelector::expiresOn));
         values.add(selector.avatarUrl());
         values.add(selector.cdApplication("x", GitLabCdApplicationSelector::createdAt));
         values.add(selector.cdApplications(
@@ -260,6 +263,7 @@ class GitLabOrganizationSelectorImplTest {
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Connection<>(List.of(BigInteger.ONE), false, null),
                         BigInteger.ONE,
+                        LocalDate.of(2024, 5, 1),
                         "x",
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),

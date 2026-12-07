@@ -7,6 +7,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNoteLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSource;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionUsageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionWorkItemLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
@@ -114,8 +116,23 @@ final class GitLabAiGovernanceSessionSelectorImpl implements GitLabAiGovernanceS
     }
 
     @Override
+    public @Nullable GitLabAiGovernanceSessionTriggerEventType triggerEventType() {
+        return cursor.scalar(
+                "triggerEventType",
+                LeafType.ofEnum(
+                        GitLabAiGovernanceSessionTriggerEventType::of,
+                        GitLabAiGovernanceSessionTriggerEventType.MENTION));
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R triggeredBy(final Function<GitLabUserCoreSelector, R> selection) {
         return cursor.object("triggeredBy", child -> selection.apply(new GitLabUserCoreSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R usage(
+            final Function<GitLabAiGovernanceSessionUsageSelector, R> selection) {
+        return cursor.object("usage", child -> selection.apply(new GitLabAiGovernanceSessionUsageSelectorImpl(child)));
     }
 
     @Override

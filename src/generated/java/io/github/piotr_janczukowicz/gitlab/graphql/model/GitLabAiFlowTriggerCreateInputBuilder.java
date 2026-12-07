@@ -8,6 +8,7 @@ public final class GitLabAiFlowTriggerCreateInputBuilder {
 
     private String clientMutationId;
     private String projectPath;
+    private String groupPath;
     private String userId;
     private String description;
     private List<Integer> eventTypes;
@@ -29,6 +30,7 @@ public final class GitLabAiFlowTriggerCreateInputBuilder {
         return new GitLabAiFlowTriggerCreateInputBuilder()
                 .clientMutationId(from.clientMutationId())
                 .projectPath(from.projectPath())
+                .groupPath(from.groupPath())
                 .userId(from.userId())
                 .description(from.description())
                 .eventTypes(from.eventTypes())
@@ -48,6 +50,11 @@ public final class GitLabAiFlowTriggerCreateInputBuilder {
 
     public GitLabAiFlowTriggerCreateInputBuilder projectPath(final String projectPath) {
         this.projectPath = projectPath;
+        return this;
+    }
+
+    public GitLabAiFlowTriggerCreateInputBuilder groupPath(final String groupPath) {
+        this.groupPath = groupPath;
         return this;
     }
 
@@ -102,6 +109,6 @@ public final class GitLabAiFlowTriggerCreateInputBuilder {
     }
 
     public GitLabAiFlowTriggerCreateInput build() {
-        return new GitLabAiFlowTriggerCreateInput(clientMutationId, projectPath, userId, description, eventTypes, filter, goals, statusOnFinish, readyMergeRequestsOnFinish, configPath, aiCatalogItemConsumerId, active);
+        return new GitLabAiFlowTriggerCreateInput(clientMutationId, projectPath, groupPath, userId, description, eventTypes, filter, goals, statusOnFinish, readyMergeRequestsOnFinish, configPath, aiCatalogItemConsumerId, active);
     }
 }

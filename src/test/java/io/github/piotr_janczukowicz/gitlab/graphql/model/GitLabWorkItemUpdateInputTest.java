@@ -46,6 +46,7 @@ class GitLabWorkItemUpdateInputTest {
                         GitLabWorkItemWidgetDescriptionInputBuilder.builder().build())
                 .milestoneWidget(
                         GitLabWorkItemWidgetMilestoneInputBuilder.builder().build())
+                .lockVersion(1)
                 .awardEmojiWidget(GitLabWorkItemWidgetAwardEmojiUpdateInputBuilder.builder()
                         .action(GitLabWorkItemAwardEmojiUpdateAction.ADD)
                         .name("x")
@@ -109,6 +110,7 @@ class GitLabWorkItemUpdateInputTest {
                         entry("confidential", true),
                         entry("descriptionWidget", Map.ofEntries()),
                         entry("milestoneWidget", Map.ofEntries()),
+                        entry("lockVersion", 1),
                         entry("awardEmojiWidget", Map.ofEntries(entry("action", "ADD"), entry("name", "x"))),
                         entry("crmContactsWidget", Map.ofEntries(entry("contactIds", List.of("x")))),
                         entry("currentUserTodosWidget", Map.ofEntries(entry("action", "MARK_AS_DONE"))),

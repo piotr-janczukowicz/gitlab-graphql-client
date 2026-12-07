@@ -45,6 +45,7 @@ public record GitLabGroupWorkItemStateCountsFilter(
         @Nullable String iid,
         @Nullable GitLabWorkItemSort sort,
         @Nullable GitLabVerificationStatusFilterInput verificationStatusWidget,
+        @Experimental @Nullable GitLabProgressFilterInput progressWidget,
         @Deprecated(since = "15.9") @Nullable GitLabRequirementLegacyFilterInput requirementLegacyWidget,
         @Nullable GitLabHealthStatusFilter healthStatusFilter,
         @Nullable String weight,

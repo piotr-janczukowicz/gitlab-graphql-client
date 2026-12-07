@@ -18,6 +18,11 @@ final class GitLabSecurityScanProfileVariableSelectorImpl implements GitLabSecur
     }
 
     @Override
+    public @Nullable String ciKeyword() {
+        return cursor.scalar("ciKeyword", LeafType.STRING);
+    }
+
+    @Override
     public @Nullable String description() {
         return cursor.scalar("description", LeafType.STRING);
     }
@@ -25,6 +30,11 @@ final class GitLabSecurityScanProfileVariableSelectorImpl implements GitLabSecur
     @Override
     public @Nullable String envVar() {
         return cursor.scalar("envVar", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String inputName() {
+        return cursor.scalar("inputName", LeafType.STRING);
     }
 
     @Override

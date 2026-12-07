@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementAlertSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffLineSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionPermissionsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
@@ -23,7 +24,7 @@ class GitLabDiscussionSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"id\":\"x\"" + ","
             + "\"noteable\":{\"__typename\": \"AlertManagementAlert\", \"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"replyId\":\"x\"" + "," + "\"resolvable\":true" + "," + "\"resolved\":true" + ","
             + "\"resolvedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"resolvedBy\":{\"active\": true}" + ","
             + "\"truncatedDiffLines\":[{\"canReceiveSuggestion\": true}]" + ","
@@ -35,7 +36,7 @@ class GitLabDiscussionSelectorImplTest {
         values.add(selector.id());
         values.add(selector.noteable(child ->
                 child.on(GitLabAlertManagementAlertSelector.class, GitLabAlertManagementAlertSelector::createdAt)));
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         values.add(selector.replyId());
         values.add(selector.resolvable());
         values.add(selector.resolved());
@@ -58,7 +59,7 @@ class GitLabDiscussionSelectorImplTest {
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         "x",
                         true,
                         true,

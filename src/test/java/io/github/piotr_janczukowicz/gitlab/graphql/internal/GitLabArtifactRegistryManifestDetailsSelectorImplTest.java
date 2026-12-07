@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestAnnotationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestPlatformSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
@@ -24,9 +25,10 @@ class GitLabArtifactRegistryManifestDetailsSelectorImplTest {
             + "," + "\"artifactType\":\"x\"" + "," + "\"children\":[{\"architecture\": \"x\"}]" + ","
             + "\"childrenCount\":1" + "," + "\"commitPath\":\"x\"" + "," + "\"commitSha\":\"x\"" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"createdBy\":{\"active\": true}" + ","
-            + "\"digest\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"mediaType\":\"x\"" + "," + "\"os\":\"x\"" + ","
-            + "\"osVariant\":\"x\"" + "," + "\"parentDigests\":[\"x\"]" + "," + "\"parentsCount\":1" + ","
-            + "\"payload\":\"x\"" + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + ","
+            + "\"digest\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"job\":{\"active\": true}" + ","
+            + "\"mediaType\":\"x\"" + "," + "\"os\":\"x\"" + "," + "\"osVariant\":\"x\"" + ","
+            + "\"parentDigests\":[\"x\"]" + "," + "\"parentsCount\":1" + "," + "\"payload\":\"x\"" + ","
+            + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + ","
             + "\"referrers\":{\"nodes\": [{\"architecture\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"referrersCount\":1" + "," + "\"size\":\"1\"" + "," + "\"subjectDigest\":\"x\"" + ","
             + "\"tags\":[\"x\"]" + "," + "\"tagsCount\":1" + "}";
@@ -44,6 +46,7 @@ class GitLabArtifactRegistryManifestDetailsSelectorImplTest {
         values.add(selector.createdBy(GitLabUserCoreSelector::active));
         values.add(selector.digest());
         values.add(selector.id());
+        values.add(selector.job(GitLabCiJobSelector::active));
         values.add(selector.mediaType());
         values.add(selector.os());
         values.add(selector.osVariant());
@@ -82,6 +85,7 @@ class GitLabArtifactRegistryManifestDetailsSelectorImplTest {
                         true,
                         "x",
                         "x",
+                        true,
                         "x",
                         "x",
                         "x",

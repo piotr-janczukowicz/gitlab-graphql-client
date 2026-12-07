@@ -9,6 +9,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignVersionSele
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignVersionsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffRefsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabImportSource;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
@@ -42,7 +43,7 @@ class GitLabDesignSelectorImplTest {
             + "," + "\"event\":\"NONE\"" + "," + "\"filename\":\"x\"" + "," + "\"fullPath\":\"x\"" + ","
             + "\"id\":\"x\"" + "," + "\"image\":\"x\"" + "," + "\"imageV432x230\":\"x\"" + "," + "\"imported\":true"
             + "," + "\"importedFrom\":\"NONE\"" + "," + "\"issue\":{\"blocked\": true}" + "," + "\"name\":\"x\"" + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"notesCount\":1" + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + ","
             + "\"versions\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"webUrl\":\"x\"" + "}";
@@ -76,7 +77,7 @@ class GitLabDesignSelectorImplTest {
                 GitLabDesignNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.notesCount());
         values.add(selector.project(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.versions(
@@ -93,7 +94,7 @@ class GitLabDesignSelectorImplTest {
     private static List<Object> readWithoutArguments(final GitLabDesignSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.currentUserTodos(Paging.first(1), GitLabTodoSelector::action));
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         values.add(selector.versions(Paging.first(1), GitLabDesignVersionSelector::createdAt));
         return values;
     }
@@ -123,7 +124,7 @@ class GitLabDesignSelectorImplTest {
                         GitLabImportSource.NONE,
                         true,
                         "x",
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         1,
                         1.5,
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
@@ -140,7 +141,7 @@ class GitLabDesignSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         new Connection<>(List.of(GitLabTodoActionEnum.ASSIGNED), false, null),
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null));
     }
 }

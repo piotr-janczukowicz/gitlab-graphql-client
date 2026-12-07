@@ -16,6 +16,7 @@ public record GitLabWorkItemUpdateInput(
         @Nullable Boolean confidential,
         @Nullable GitLabWorkItemWidgetDescriptionInput descriptionWidget,
         @Nullable GitLabWorkItemWidgetMilestoneInput milestoneWidget,
+        @Experimental @Nullable Integer lockVersion,
         @Nullable GitLabWorkItemWidgetAwardEmojiUpdateInput awardEmojiWidget,
         @Nullable GitLabWorkItemWidgetCrmContactsUpdateInput crmContactsWidget,
         @Nullable GitLabWorkItemWidgetCurrentUserTodosInput currentUserTodosWidget,
@@ -52,6 +53,7 @@ public record GitLabWorkItemUpdateInput(
                 .value("confidential", confidential)
                 .value("descriptionWidget", descriptionWidget, GitLabWorkItemWidgetDescriptionInput::toVariable)
                 .value("milestoneWidget", milestoneWidget, GitLabWorkItemWidgetMilestoneInput::toVariable)
+                .value("lockVersion", lockVersion)
                 .value("awardEmojiWidget", awardEmojiWidget, GitLabWorkItemWidgetAwardEmojiUpdateInput::toVariable)
                 .value("crmContactsWidget", crmContactsWidget, GitLabWorkItemWidgetCrmContactsUpdateInput::toVariable)
                 .value(

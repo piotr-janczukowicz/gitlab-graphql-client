@@ -6,6 +6,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiAuditEventSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionMergeRequestLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNoteLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSource;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionUsageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionWorkItemLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
@@ -32,7 +34,8 @@ class GitLabAiGovernanceSessionSelectorImplTest {
             + "\"noteLinks\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"sessionId\":\"x\"" + ","
             + "\"sessionStartedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"source\":\"GITLAB_DUO\"" + ","
-            + "\"triggeredBy\":{\"active\": true}" + "," + "\"webPath\":\"x\"" + ","
+            + "\"triggerEventType\":\"MENTION\"" + "," + "\"triggeredBy\":{\"active\": true}" + ","
+            + "\"usage\":{\"credits\": 1.5}" + "," + "\"webPath\":\"x\"" + ","
             + "\"workItemLinks\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "}";
 
@@ -51,7 +54,9 @@ class GitLabAiGovernanceSessionSelectorImplTest {
         values.add(selector.sessionId());
         values.add(selector.sessionStartedAt());
         values.add(selector.source());
+        values.add(selector.triggerEventType());
         values.add(selector.triggeredBy(GitLabUserCoreSelector::active));
+        values.add(selector.usage(GitLabAiGovernanceSessionUsageSelector::credits));
         values.add(selector.webPath());
         values.add(selector.workItemLinks(Paging.first(1), GitLabAiGovernanceSessionWorkItemLinkSelector::createdAt));
         return values;
@@ -80,7 +85,9 @@ class GitLabAiGovernanceSessionSelectorImplTest {
                         "x",
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         GitLabAiGovernanceSessionSource.GITLAB_DUO,
+                        GitLabAiGovernanceSessionTriggerEventType.MENTION,
                         true,
+                        1.5,
                         "x",
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null));
     }

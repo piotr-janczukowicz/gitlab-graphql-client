@@ -8,6 +8,7 @@ public final class GitLabDuoWorkflowEventMessagesFilterBuilder {
 
     private Boolean includePendingRequests;
     private List<GitLabDuoMessageKind> kinds;
+    private String search;
 
     private GitLabDuoWorkflowEventMessagesFilterBuilder() {}
 
@@ -18,7 +19,8 @@ public final class GitLabDuoWorkflowEventMessagesFilterBuilder {
     public static GitLabDuoWorkflowEventMessagesFilterBuilder builder(final GitLabDuoWorkflowEventMessagesFilter from) {
         return new GitLabDuoWorkflowEventMessagesFilterBuilder()
                 .includePendingRequests(from.includePendingRequests())
-                .kinds(from.kinds());
+                .kinds(from.kinds())
+                .search(from.search());
     }
 
     public GitLabDuoWorkflowEventMessagesFilterBuilder includePendingRequests(final Boolean includePendingRequests) {
@@ -31,7 +33,12 @@ public final class GitLabDuoWorkflowEventMessagesFilterBuilder {
         return this;
     }
 
+    public GitLabDuoWorkflowEventMessagesFilterBuilder search(final String search) {
+        this.search = search;
+        return this;
+    }
+
     public GitLabDuoWorkflowEventMessagesFilter build() {
-        return new GitLabDuoWorkflowEventMessagesFilter(includePendingRequests, kinds);
+        return new GitLabDuoWorkflowEventMessagesFilter(includePendingRequests, kinds, search);
     }
 }

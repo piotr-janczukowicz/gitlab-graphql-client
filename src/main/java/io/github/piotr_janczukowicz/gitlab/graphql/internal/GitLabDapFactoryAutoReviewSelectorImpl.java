@@ -18,8 +18,18 @@ final class GitLabDapFactoryAutoReviewSelectorImpl implements GitLabDapFactoryAu
     }
 
     @Override
+    public boolean decisionsAvailable() {
+        return cursor.requiredScalar("decisionsAvailable", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean decisionsEnabled() {
         return cursor.requiredScalar("decisionsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean decisionsLocked() {
+        return cursor.requiredScalar("decisionsLocked", LeafType.BOOLEAN);
     }
 
     @Override

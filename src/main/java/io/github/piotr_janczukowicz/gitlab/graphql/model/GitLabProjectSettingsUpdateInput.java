@@ -17,6 +17,9 @@ public record GitLabProjectSettingsUpdateInput(
         @Nullable GitLabDuoContextExclusionSettingsInput duoContextExclusionSettings,
         @Experimental @Nullable Boolean webBasedCommitSigningEnabled,
         @Experimental @Nullable Boolean aiAuditEventsStorageEnabled,
+        @Experimental @Nullable Boolean aiGovernanceDapDashboardEnabled,
+        @Experimental @Nullable Boolean aiGovernanceExternalAgentsDashboardEnabled,
+        @Experimental @Nullable Boolean aiGovernanceMcpAuditingEnabled,
         @Nullable Boolean duoSastVrWorkflowEnabled,
         @Nullable Boolean duoSastFpDetectionEnabled,
         @Nullable Boolean duoSecretDetectionFpEnabled) {
@@ -37,6 +40,9 @@ public record GitLabProjectSettingsUpdateInput(
                         GitLabDuoContextExclusionSettingsInput::toVariable)
                 .value("webBasedCommitSigningEnabled", webBasedCommitSigningEnabled)
                 .value("aiAuditEventsStorageEnabled", aiAuditEventsStorageEnabled)
+                .value("aiGovernanceDapDashboardEnabled", aiGovernanceDapDashboardEnabled)
+                .value("aiGovernanceExternalAgentsDashboardEnabled", aiGovernanceExternalAgentsDashboardEnabled)
+                .value("aiGovernanceMcpAuditingEnabled", aiGovernanceMcpAuditingEnabled)
                 .value("duoSastVrWorkflowEnabled", duoSastVrWorkflowEnabled)
                 .value("duoSastFpDetectionEnabled", duoSastFpDetectionEnabled)
                 .value("duoSecretDetectionFpEnabled", duoSecretDetectionFpEnabled)

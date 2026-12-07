@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDescriptionVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemDecisionOptionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemDecisionState;
@@ -17,20 +18,22 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabWorkItemDecisionSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"archivedAt\":\"2024-05-01T10:15:30Z\"" + ","
-            + "\"author\":{\"active\": true}" + "," + "\"description\":\"x\"" + "," + "\"discussionId\":\"x\"" + ","
-            + "\"id\":\"x\"" + "," + "\"noteUrl\":\"x\"" + ","
-            + "\"options\":{\"nodes\": [{\"content\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"question\":\"x\"" + "," + "\"resolutionRationale\":\"x\"" + ","
-            + "\"resolvedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"resolvedBy\":{\"active\": true}" + ","
-            + "\"resolvingNoteId\":\"x\"" + "," + "\"sourceLink\":\"x\"" + "," + "\"state\":\"ACTIVE\"" + ","
-            + "\"title\":\"x\"" + "}";
+    private static final String RESPONSE =
+            "{" + "\"archivedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"author\":{\"active\": true}" + ","
+                    + "\"description\":\"x\"" + "," + "\"descriptionVersion\":{\"description\": \"x\"}" + ","
+                    + "\"discussionId\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"noteUrl\":\"x\"" + ","
+                    + "\"options\":{\"nodes\": [{\"content\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+                    + "," + "\"question\":\"x\"" + "," + "\"resolutionRationale\":\"x\"" + ","
+                    + "\"resolvedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"resolvedBy\":{\"active\": true}" + ","
+                    + "\"resolvingNoteId\":\"x\"" + "," + "\"sourceLink\":\"x\"" + "," + "\"state\":\"ACTIVE\"" + ","
+                    + "\"title\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabWorkItemDecisionSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.archivedAt());
         values.add(selector.author(GitLabUserCoreSelector::active));
         values.add(selector.description());
+        values.add(selector.descriptionVersion(GitLabDescriptionVersionSelector::description));
         values.add(selector.discussionId());
         values.add(selector.id());
         values.add(selector.noteUrl());
@@ -59,6 +62,7 @@ class GitLabWorkItemDecisionSelectorImplTest {
                 .containsExactly(
                         Instant.parse("2024-05-01T10:15:30Z"),
                         true,
+                        "x",
                         "x",
                         "x",
                         "x",

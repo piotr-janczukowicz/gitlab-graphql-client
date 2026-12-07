@@ -8,6 +8,10 @@ public interface GitLabPolicyBypassStatusSelector {
 
     boolean allowBypass();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean automaticallyBypassed();
+
     boolean bypassed();
 
     String id();

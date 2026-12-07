@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAwardEmojiSelecto
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffPositionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentPresenceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowNoteLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowNoteLinkType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
@@ -45,6 +46,18 @@ final class GitLabNoteSelectorImpl implements GitLabNoteSelector {
             final Function<GitLabDuoWorkflowAgentPresenceSelector, R> selection) {
         return cursor.object(
                 "agentPresence", child -> selection.apply(new GitLabDuoWorkflowAgentPresenceSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable GitLabDuoWorkflowAgentSessionAction agentSessionAction() {
+        return cursor.scalar(
+                "agentSessionAction",
+                LeafType.ofEnum(GitLabDuoWorkflowAgentSessionAction::of, GitLabDuoWorkflowAgentSessionAction.STARTED));
+    }
+
+    @Override
+    public @Nullable String agentSessionFailureReason() {
+        return cursor.scalar("agentSessionFailureReason", LeafType.STRING);
     }
 
     @Override

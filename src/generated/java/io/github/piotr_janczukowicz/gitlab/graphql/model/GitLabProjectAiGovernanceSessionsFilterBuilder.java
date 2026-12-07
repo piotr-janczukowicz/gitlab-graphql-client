@@ -13,6 +13,8 @@ public final class GitLabProjectAiGovernanceSessionsFilterBuilder {
     private Instant sessionStartedAfter;
     private Instant sessionStartedBefore;
     private String triggeredByUserId;
+    private String toolName;
+    private GitLabAiGovernanceSessionTriggerEventType triggerEventType;
     private GitLabAiGovernanceSessionNegatedFilterInput not;
 
     private GitLabProjectAiGovernanceSessionsFilterBuilder() {}
@@ -30,6 +32,8 @@ public final class GitLabProjectAiGovernanceSessionsFilterBuilder {
                 .sessionStartedAfter(from.sessionStartedAfter())
                 .sessionStartedBefore(from.sessionStartedBefore())
                 .triggeredByUserId(from.triggeredByUserId())
+                .toolName(from.toolName())
+                .triggerEventType(from.triggerEventType())
                 .not(from.not());
     }
 
@@ -68,12 +72,22 @@ public final class GitLabProjectAiGovernanceSessionsFilterBuilder {
         return this;
     }
 
+    public GitLabProjectAiGovernanceSessionsFilterBuilder toolName(final String toolName) {
+        this.toolName = toolName;
+        return this;
+    }
+
+    public GitLabProjectAiGovernanceSessionsFilterBuilder triggerEventType(final GitLabAiGovernanceSessionTriggerEventType triggerEventType) {
+        this.triggerEventType = triggerEventType;
+        return this;
+    }
+
     public GitLabProjectAiGovernanceSessionsFilterBuilder not(final GitLabAiGovernanceSessionNegatedFilterInput not) {
         this.not = not;
         return this;
     }
 
     public GitLabProjectAiGovernanceSessionsFilter build() {
-        return new GitLabProjectAiGovernanceSessionsFilter(id, flowType, agentClass, agentType, sessionStartedAfter, sessionStartedBefore, triggeredByUserId, not);
+        return new GitLabProjectAiGovernanceSessionsFilter(id, flowType, agentClass, agentType, sessionStartedAfter, sessionStartedBefore, triggeredByUserId, toolName, triggerEventType, not);
     }
 }

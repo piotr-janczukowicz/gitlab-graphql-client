@@ -3,9 +3,12 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateLatestMetricSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateLinksSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateMetadataSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateMetricSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateMetricsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateMetricsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateParamSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
@@ -68,6 +71,17 @@ final class GitLabMlCandidateSelectorImpl implements GitLabMlCandidateSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> Connection<R> latestMetrics(
+            final Paging paging, final Function<GitLabMlCandidateLatestMetricSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.requiredPage(
+                "latestMetrics",
+                child -> selection.apply(new GitLabMlCandidateLatestMetricSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> metadata(
             final Paging paging, final Function<GitLabMlCandidateMetadataSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
@@ -80,13 +94,23 @@ final class GitLabMlCandidateSelectorImpl implements GitLabMlCandidateSelector {
 
     @Override
     public <R extends @Nullable Object> Connection<R> metrics(
-            final Paging paging, final Function<GitLabMlCandidateMetricSelector, R> selection) {
+            final Paging paging,
+            final GitLabMlCandidateMetricsFilter filter,
+            final Function<GitLabMlCandidateMetricSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, "filter");
         return cursor.requiredPage(
                 "metrics",
                 child -> selection.apply(new GitLabMlCandidateMetricSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
-                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("name", TYPE_STRING, filter.name()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> metrics(
+            final Paging paging, final Function<GitLabMlCandidateMetricSelector, R> selection) {
+        return metrics(paging, GitLabMlCandidateMetricsFilterBuilder.builder().build(), selection);
     }
 
     @Override

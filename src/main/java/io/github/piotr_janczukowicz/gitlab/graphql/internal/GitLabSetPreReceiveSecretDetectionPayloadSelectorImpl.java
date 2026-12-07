@@ -34,4 +34,9 @@ final class GitLabSetPreReceiveSecretDetectionPayloadSelectorImpl
     public @Nullable Boolean secretPushProtectionEnabled() {
         return cursor.scalar("secretPushProtectionEnabled", LeafType.BOOLEAN);
     }
+
+    @Override
+    public List<String> warnings() {
+        return cursor.scalarList("warnings", LeafType.STRING);
+    }
 }

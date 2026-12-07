@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentPresenceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemAiSessionBuildState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetType;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
@@ -17,17 +19,22 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabWorkItemWidgetAiSessionSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"agentPresence\":{\"agentCatalogWebPath\": \"x\"}" + "," + "\"agentPresenceHumanStatus\":\"x\""
-                    + "," + "\"agentPresenceStatus\":\"CREATED\"" + "," + "\"canReadDuoWorkflows\":true" + ","
-                    + "\"duoWorkflows\":{\"nodes\": [{\"agentName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-                    + "," + "\"type\":\"AGENT_PLAN\"" + "}";
+    private static final String RESPONSE = "{" + "\"agentPresence\":{\"agentCatalogWebPath\": \"x\"}" + ","
+            + "\"agentPresenceHumanStatus\":\"x\"" + "," + "\"agentPresenceStatus\":\"CREATED\"" + ","
+            + "\"buildMergeRequests\":[{\"allowCollaboration\": true}]" + ","
+            + "\"buildSession\":{\"agentName\": \"x\"}" + "," + "\"buildState\":\"DEVELOPING\"" + ","
+            + "\"canReadDuoWorkflows\":true" + ","
+            + "\"duoWorkflows\":{\"nodes\": [{\"agentName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"type\":\"AGENT_PLAN\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabWorkItemWidgetAiSessionSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.agentPresence(GitLabDuoWorkflowAgentPresenceSelector::agentCatalogWebPath));
         values.add(selector.agentPresenceHumanStatus());
         values.add(selector.agentPresenceStatus());
+        values.add(selector.buildMergeRequests(GitLabMergeRequestSelector::allowCollaboration));
+        values.add(selector.buildSession(GitLabDuoWorkflowSelector::agentName));
+        values.add(selector.buildState());
         values.add(selector.canReadDuoWorkflows());
         values.add(selector.duoWorkflows(Paging.first(1), GitLabDuoWorkflowSelector::agentName));
         values.add(selector.type());
@@ -48,6 +55,9 @@ class GitLabWorkItemWidgetAiSessionSelectorImplTest {
                         "x",
                         "x",
                         GitLabDuoWorkflowStatus.CREATED,
+                        List.of(true),
+                        "x",
+                        GitLabWorkItemAiSessionBuildState.DEVELOPING,
                         true,
                         new Connection<>(List.of("x"), false, null),
                         GitLabWorkItemWidgetType.AGENT_PLAN);

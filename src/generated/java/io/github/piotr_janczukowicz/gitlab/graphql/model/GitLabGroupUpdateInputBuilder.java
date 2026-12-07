@@ -19,6 +19,12 @@ public final class GitLabGroupUpdateInputBuilder {
     private Boolean webBasedCommitSigningEnabled;
     private Boolean aiAuditEventsStorageEnabled;
     private Boolean lockAiAuditEventsStorageEnabled;
+    private Boolean aiGovernanceDapDashboardEnabled;
+    private Boolean lockAiGovernanceDapDashboardEnabled;
+    private Boolean aiGovernanceExternalAgentsDashboardEnabled;
+    private Boolean lockAiGovernanceExternalAgentsDashboardEnabled;
+    private Boolean aiGovernanceMcpAuditingEnabled;
+    private Boolean lockAiGovernanceMcpAuditingEnabled;
     private Boolean toolApprovalForSessionEnabled;
     private Boolean lockToolApprovalForSessionEnabled;
     private Boolean duoAutoModeEnabled;
@@ -48,6 +54,12 @@ public final class GitLabGroupUpdateInputBuilder {
                 .webBasedCommitSigningEnabled(from.webBasedCommitSigningEnabled())
                 .aiAuditEventsStorageEnabled(from.aiAuditEventsStorageEnabled())
                 .lockAiAuditEventsStorageEnabled(from.lockAiAuditEventsStorageEnabled())
+                .aiGovernanceDapDashboardEnabled(from.aiGovernanceDapDashboardEnabled())
+                .lockAiGovernanceDapDashboardEnabled(from.lockAiGovernanceDapDashboardEnabled())
+                .aiGovernanceExternalAgentsDashboardEnabled(from.aiGovernanceExternalAgentsDashboardEnabled())
+                .lockAiGovernanceExternalAgentsDashboardEnabled(from.lockAiGovernanceExternalAgentsDashboardEnabled())
+                .aiGovernanceMcpAuditingEnabled(from.aiGovernanceMcpAuditingEnabled())
+                .lockAiGovernanceMcpAuditingEnabled(from.lockAiGovernanceMcpAuditingEnabled())
                 .toolApprovalForSessionEnabled(from.toolApprovalForSessionEnabled())
                 .lockToolApprovalForSessionEnabled(from.lockToolApprovalForSessionEnabled())
                 .duoAutoModeEnabled(from.duoAutoModeEnabled())
@@ -126,6 +138,36 @@ public final class GitLabGroupUpdateInputBuilder {
         return this;
     }
 
+    public GitLabGroupUpdateInputBuilder aiGovernanceDapDashboardEnabled(final Boolean aiGovernanceDapDashboardEnabled) {
+        this.aiGovernanceDapDashboardEnabled = aiGovernanceDapDashboardEnabled;
+        return this;
+    }
+
+    public GitLabGroupUpdateInputBuilder lockAiGovernanceDapDashboardEnabled(final Boolean lockAiGovernanceDapDashboardEnabled) {
+        this.lockAiGovernanceDapDashboardEnabled = lockAiGovernanceDapDashboardEnabled;
+        return this;
+    }
+
+    public GitLabGroupUpdateInputBuilder aiGovernanceExternalAgentsDashboardEnabled(final Boolean aiGovernanceExternalAgentsDashboardEnabled) {
+        this.aiGovernanceExternalAgentsDashboardEnabled = aiGovernanceExternalAgentsDashboardEnabled;
+        return this;
+    }
+
+    public GitLabGroupUpdateInputBuilder lockAiGovernanceExternalAgentsDashboardEnabled(final Boolean lockAiGovernanceExternalAgentsDashboardEnabled) {
+        this.lockAiGovernanceExternalAgentsDashboardEnabled = lockAiGovernanceExternalAgentsDashboardEnabled;
+        return this;
+    }
+
+    public GitLabGroupUpdateInputBuilder aiGovernanceMcpAuditingEnabled(final Boolean aiGovernanceMcpAuditingEnabled) {
+        this.aiGovernanceMcpAuditingEnabled = aiGovernanceMcpAuditingEnabled;
+        return this;
+    }
+
+    public GitLabGroupUpdateInputBuilder lockAiGovernanceMcpAuditingEnabled(final Boolean lockAiGovernanceMcpAuditingEnabled) {
+        this.lockAiGovernanceMcpAuditingEnabled = lockAiGovernanceMcpAuditingEnabled;
+        return this;
+    }
+
     public GitLabGroupUpdateInputBuilder toolApprovalForSessionEnabled(final Boolean toolApprovalForSessionEnabled) {
         this.toolApprovalForSessionEnabled = toolApprovalForSessionEnabled;
         return this;
@@ -157,6 +199,6 @@ public final class GitLabGroupUpdateInputBuilder {
     }
 
     public GitLabGroupUpdateInput build() {
-        return new GitLabGroupUpdateInput(clientMutationId, fullPath, lockMathRenderingLimitsEnabled, mathRenderingLimitsEnabled, name, path, sharedRunnersSetting, stepUpAuthRequiredOauthProvider, visibility, duoFeaturesEnabled, lockDuoFeaturesEnabled, webBasedCommitSigningEnabled, aiAuditEventsStorageEnabled, lockAiAuditEventsStorageEnabled, toolApprovalForSessionEnabled, lockToolApprovalForSessionEnabled, duoAutoModeEnabled, lockDuoAutoModeEnabled, builtInProjectTemplatesEnabled, lockBuiltInProjectTemplatesEnabled);
+        return new GitLabGroupUpdateInput(clientMutationId, fullPath, lockMathRenderingLimitsEnabled, mathRenderingLimitsEnabled, name, path, sharedRunnersSetting, stepUpAuthRequiredOauthProvider, visibility, duoFeaturesEnabled, lockDuoFeaturesEnabled, webBasedCommitSigningEnabled, aiAuditEventsStorageEnabled, lockAiAuditEventsStorageEnabled, aiGovernanceDapDashboardEnabled, lockAiGovernanceDapDashboardEnabled, aiGovernanceExternalAgentsDashboardEnabled, lockAiGovernanceExternalAgentsDashboardEnabled, aiGovernanceMcpAuditingEnabled, lockAiGovernanceMcpAuditingEnabled, toolApprovalForSessionEnabled, lockToolApprovalForSessionEnabled, duoAutoModeEnabled, lockDuoAutoModeEnabled, builtInProjectTemplatesEnabled, lockBuiltInProjectTemplatesEnabled);
     }
 }

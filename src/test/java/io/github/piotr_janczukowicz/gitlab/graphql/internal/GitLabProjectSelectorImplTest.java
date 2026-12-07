@@ -25,6 +25,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceKpiSe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsTimeframe;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNegatedFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageEventSelector;
@@ -129,6 +130,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyTracked
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeploymentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDetailedImportStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraMetricSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeReviewLevel;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoContextExclusionSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowEnablementSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowEventSelector;
@@ -146,6 +148,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExclusionScannerE
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExclusionTypeEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabForkDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGoogleCloudArtifactRegistryRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernSettingsPreviewSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGrafanaIntegrationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatus;
@@ -224,6 +227,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreAction
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyViolations;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPreviewBillableUserChangeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProgressFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiAgentIdentitiesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiCatalogItemConsumerForItemFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiCatalogItemFilterBuilder;
@@ -588,7 +592,7 @@ class GitLabProjectSelectorImplTest {
             + "," + "\"deployment\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"description\":\"x\"" + ","
             + "\"descriptionHtml\":\"x\"" + "," + "\"detailedImportStatus\":{\"id\": \"x\"}" + ","
             + "\"dora\":{\"metrics\": [{\"changeFailureRate\": 1.5}]}" + "," + "\"duoAgenticChatAvailable\":true" + ","
-            + "\"duoCodeSuggestionsEnabled\":true" + ","
+            + "\"duoCodeReviewDefaultLevel\":\"LITE\"" + "," + "\"duoCodeSuggestionsEnabled\":true" + ","
             + "\"duoContextExclusionSettings\":{\"exclusionRules\": [\"x\"]}" + ","
             + "\"duoDependencyBumpBreakingChangesAvailable\":true" + "," + "\"duoFeaturesEnabled\":true" + ","
             + "\"duoMcpServerNames\":[\"x\"]" + "," + "\"duoMcpServersCount\":1" + ","
@@ -607,6 +611,7 @@ class GitLabProjectSelectorImplTest {
             + "\"forkingAccessLevel\":{\"integerValue\": 1}" + "," + "\"forksCount\":1" + "," + "\"fullPath\":\"x\""
             + "," + "\"gitlabSubscriptionsPreviewBillableUserChange\":{\"newBillableUserCount\": 1}" + ","
             + "\"googleCloudArtifactRegistryRepository\":{\"artifactRegistryRepositoryUrl\": \"x\"}" + ","
+            + "\"governSettingsPreview\":{\"error\": \"x\"}" + ","
             + "\"grafanaIntegration\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"group\":{\"achievementsPath\": \"x\"}" + "," + "\"hasJiraVulnerabilityIssueCreationEnabled\":true"
             + "," + "\"httpUrlToRepo\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"importStatus\":\"x\"" + ","
@@ -859,6 +864,8 @@ class GitLabProjectSelectorImplTest {
                         .sessionStartedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .sessionStartedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .triggeredByUserId("x")
+                        .toolName("x")
+                        .triggerEventType(GitLabAiGovernanceSessionTriggerEventType.MENTION)
                         .not(GitLabAiGovernanceSessionNegatedFilterInputBuilder.builder()
                                 .build())
                         .build(),
@@ -1177,6 +1184,7 @@ class GitLabProjectSelectorImplTest {
         values.add(selector.detailedImportStatus(GitLabDetailedImportStatusSelector::id));
         values.add(selector.dora(child -> child.metrics(GitLabDoraMetricSelector::changeFailureRate)));
         values.add(selector.duoAgenticChatAvailable());
+        values.add(selector.duoCodeReviewDefaultLevel());
         values.add(selector.duoCodeSuggestionsEnabled());
         values.add(selector.duoContextExclusionSettings(GitLabDuoContextExclusionSettingsSelector::exclusionRules));
         values.add(selector.duoDependencyBumpBreakingChangesAvailable());
@@ -1265,6 +1273,7 @@ class GitLabProjectSelectorImplTest {
                 GitLabPreviewBillableUserChangeSelector::newBillableUserCount));
         values.add(selector.googleCloudArtifactRegistryRepository(
                 GitLabGoogleCloudArtifactRegistryRepositorySelector::artifactRegistryRepositoryUrl));
+        values.add(selector.governSettingsPreview(GitLabGovernSettingsPreviewSelector::error));
         values.add(selector.grafanaIntegration(GitLabGrafanaIntegrationSelector::createdAt));
         values.add(selector.group(GitLabGroupSelector::achievementsPath));
         values.add(selector.hasJiraVulnerabilityIssueCreationEnabled());
@@ -1806,6 +1815,7 @@ class GitLabProjectSelectorImplTest {
                         .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .updatedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .username("x")
+                        .name("x")
                         .build(),
                 GitLabPipelineSelector::active));
         values.add(selector.policyStore(child -> child.actions(GitLabPolicyStoreActionSelector::id)));
@@ -2254,6 +2264,8 @@ class GitLabProjectSelectorImplTest {
                         .verificationStatusWidget(GitLabVerificationStatusFilterInputBuilder.builder()
                                 .verificationStatus(GitLabRequirementStatusFilter.MISSING)
                                 .build())
+                        .progressWidget(
+                                GitLabProgressFilterInputBuilder.builder().build())
                         .requirementLegacyWidget(GitLabRequirementLegacyFilterInputBuilder.builder()
                                 .legacyIids(List.of("x"))
                                 .build())
@@ -2321,6 +2333,8 @@ class GitLabProjectSelectorImplTest {
                         .verificationStatusWidget(GitLabVerificationStatusFilterInputBuilder.builder()
                                 .verificationStatus(GitLabRequirementStatusFilter.MISSING)
                                 .build())
+                        .progressWidget(
+                                GitLabProgressFilterInputBuilder.builder().build())
                         .requirementLegacyWidget(GitLabRequirementLegacyFilterInputBuilder.builder()
                                 .legacyIids(List.of("x"))
                                 .build())
@@ -2597,6 +2611,7 @@ class GitLabProjectSelectorImplTest {
                         "x",
                         List.of(1.5),
                         true,
+                        GitLabDuoCodeReviewLevel.LITE,
                         true,
                         List.of("x"),
                         true,
@@ -2621,6 +2636,7 @@ class GitLabProjectSelectorImplTest {
                         1,
                         "x",
                         1,
+                        "x",
                         "x",
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",

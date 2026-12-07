@@ -61,6 +61,14 @@ final class GitLabAiFeatureSettingSelectorImpl implements GitLabAiFeatureSetting
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R pinnedGitlabModel(
+            final Function<GitLabAiModelSelectionOfferedModelSelector, R> selection) {
+        return cursor.object(
+                "pinnedGitlabModel",
+                child -> selection.apply(new GitLabAiModelSelectionOfferedModelSelectorImpl(child)));
+    }
+
+    @Override
     public String provider() {
         return cursor.requiredScalar("provider", LeafType.STRING);
     }

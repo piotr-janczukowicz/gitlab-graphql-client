@@ -38,7 +38,13 @@ public interface GitLabAiGovernanceSessionSelector {
 
     GitLabAiGovernanceSessionSource source();
 
+    @Nullable GitLabAiGovernanceSessionTriggerEventType triggerEventType();
+
     <R extends @Nullable Object> @Nullable R triggeredBy(Function<GitLabUserCoreSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R usage(Function<GitLabAiGovernanceSessionUsageSelector, R> selection);
 
     @Nullable String webPath();
 

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
+import io.github.piotr_janczukowicz.annotation.Experimental;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
 import java.time.Instant;
@@ -22,8 +23,18 @@ public interface GitLabMlCandidateSelector {
 
     int iid();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> latestMetrics(
+            Paging paging, Function<GitLabMlCandidateLatestMetricSelector, R> selection);
+
     <R extends @Nullable Object> Connection<R> metadata(
             Paging paging, Function<GitLabMlCandidateMetadataSelector, R> selection);
+
+    <R extends @Nullable Object> Connection<R> metrics(
+            Paging paging,
+            GitLabMlCandidateMetricsFilter filter,
+            Function<GitLabMlCandidateMetricSelector, R> selection);
 
     <R extends @Nullable Object> Connection<R> metrics(
             Paging paging, Function<GitLabMlCandidateMetricSelector, R> selection);

@@ -2,6 +2,8 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationScanStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecretsManagerPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecretsManagerStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
@@ -15,12 +17,14 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabProjectSecretsManagerSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + ","
-            + "\"readOnly\":true" + "," + "\"status\":\"PROVISIONING\"" + ","
-            + "\"userPermissions\":{\"createSecrets\": true}" + "," + "\"writeDenialReason\":\"INELIGIBLE\"" + "}";
+    private static final String RESPONSE = "{" + "\"ciVariablesSecretsMigration\":{\"scanStatus\": \"SCANNING\"}" + ","
+            + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"readOnly\":true" + ","
+            + "\"status\":\"PROVISIONING\"" + "," + "\"userPermissions\":{\"createSecrets\": true}" + ","
+            + "\"writeDenialReason\":\"INELIGIBLE\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabProjectSecretsManagerSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.ciVariablesSecretsMigration(GitLabCiVariablesSecretsMigrationSelector::scanStatus));
         values.add(selector.project(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.readOnly());
         values.add(selector.status());
@@ -40,6 +44,7 @@ class GitLabProjectSecretsManagerSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        GitLabCiVariablesSecretsMigrationScanStatus.SCANNING,
                         1.5,
                         true,
                         GitLabProjectSecretsManagerStatus.PROVISIONING,

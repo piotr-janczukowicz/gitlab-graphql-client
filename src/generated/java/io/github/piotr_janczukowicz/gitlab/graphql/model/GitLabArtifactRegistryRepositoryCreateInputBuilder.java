@@ -9,6 +9,7 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
     private String clientMutationId;
     private GitLabArtifactRegistryRemoteSettingsInput settings;
     private List<String> upstreamRepositoryIds;
+    private GitLabArtifactRegistryRpmSettingsInput rpmSettings;
     private String name;
     private GitLabArtifactRegistryRepositoryFormat format;
     private GitLabArtifactRegistryRepositoryKind kind;
@@ -26,6 +27,7 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
                 .clientMutationId(from.clientMutationId())
                 .settings(from.settings())
                 .upstreamRepositoryIds(from.upstreamRepositoryIds())
+                .rpmSettings(from.rpmSettings())
                 .name(from.name())
                 .format(from.format())
                 .kind(from.kind())
@@ -45,6 +47,11 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
 
     public GitLabArtifactRegistryRepositoryCreateInputBuilder upstreamRepositoryIds(final List<String> upstreamRepositoryIds) {
         this.upstreamRepositoryIds = upstreamRepositoryIds;
+        return this;
+    }
+
+    public GitLabArtifactRegistryRepositoryCreateInputBuilder rpmSettings(final GitLabArtifactRegistryRpmSettingsInput rpmSettings) {
+        this.rpmSettings = rpmSettings;
         return this;
     }
 
@@ -74,6 +81,6 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
     }
 
     public GitLabArtifactRegistryRepositoryCreateInput build() {
-        return new GitLabArtifactRegistryRepositoryCreateInput(clientMutationId, settings, upstreamRepositoryIds, name, format, kind, visibility, description);
+        return new GitLabArtifactRegistryRepositoryCreateInput(clientMutationId, settings, upstreamRepositoryIds, rpmSettings, name, format, kind, visibility, description);
     }
 }

@@ -26,11 +26,33 @@ public interface GitLabArtifactRegistryNpmPackageDetailsSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R matchingVersionsCount(
+            GitLabArtifactRegistryNpmPackageDetailsMatchingVersionsCountFilter filter,
+            Function<GitLabArtifactRegistryListCountSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R matchingVersionsCount(
+            Function<GitLabArtifactRegistryListCountSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     String name();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     @Nullable String scope();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R versionSelection(
+            GitLabArtifactRegistryNpmPackageDetailsVersionSelectionFilter filter,
+            Function<GitLabArtifactRegistryVersionSelectionSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R versionSelection(
+            Function<GitLabArtifactRegistryVersionSelectionSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

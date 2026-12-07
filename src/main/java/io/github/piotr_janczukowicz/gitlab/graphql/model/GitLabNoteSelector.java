@@ -14,6 +14,14 @@ public interface GitLabNoteSelector {
     <R extends @Nullable Object> @Nullable R agentPresence(
             Function<GitLabDuoWorkflowAgentPresenceSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable GitLabDuoWorkflowAgentSessionAction agentSessionAction();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable String agentSessionFailureReason();
+
     <R extends @Nullable Object> @Nullable R author(Function<GitLabUserCoreSelector, R> selection);
 
     @Nullable Boolean authorIsContributor();

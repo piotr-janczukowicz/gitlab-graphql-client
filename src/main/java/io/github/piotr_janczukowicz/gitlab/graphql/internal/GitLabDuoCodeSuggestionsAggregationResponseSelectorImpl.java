@@ -1,7 +1,12 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
+
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeSuggestionsAggregationResponseDimensionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeSuggestionsAggregationResponseSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeSuggestionsAggregationResponseSuggestionSizeSumFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeSuggestionsAggregationResponseSuggestionSizeSumFilterBuilder;
+import io.github.piotr_janczukowicz.graphql.internal.Argument;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.util.function.Function;
@@ -45,8 +50,16 @@ final class GitLabDuoCodeSuggestionsAggregationResponseSelectorImpl
     }
 
     @Override
+    public @Nullable Integer suggestionSizeSum(
+            final GitLabDuoCodeSuggestionsAggregationResponseSuggestionSizeSumFilter filter) {
+        requireNonNull(filter, "filter");
+        return cursor.scalar("suggestionSizeSum", LeafType.INT, Argument.of("status", "[String!]", filter.status()));
+    }
+
+    @Override
     public @Nullable Integer suggestionSizeSum() {
-        return cursor.scalar("suggestionSizeSum", LeafType.INT);
+        return suggestionSizeSum(GitLabDuoCodeSuggestionsAggregationResponseSuggestionSizeSumFilterBuilder.builder()
+                .build());
     }
 
     @Override

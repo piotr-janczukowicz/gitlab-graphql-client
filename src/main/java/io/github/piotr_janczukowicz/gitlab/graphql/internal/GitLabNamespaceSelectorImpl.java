@@ -87,6 +87,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPagesDeploymentSe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionSchedulePolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProgressFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabReleaseTagWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementLegacyFilterInput;
@@ -103,7 +104,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionHisto
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsAddOnType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserSort;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTargetedMessageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeTrackingTimelogCategorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeframe;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedWorkItemFilterInput;
@@ -889,12 +889,6 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
     }
 
     @Override
-    public <R extends @Nullable Object> List<R> targetedMessages(
-            final Function<GitLabTargetedMessageSelector, R> selection) {
-        return cursor.list("targetedMessages", child -> selection.apply(new GitLabTargetedMessageSelectorImpl(child)));
-    }
-
-    @Override
     public <R extends @Nullable Object> Connection<R> timelogCategories(
             final Paging paging, final Function<GitLabTimeTrackingTimelogCategorySelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
@@ -1107,6 +1101,11 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
                         filter.verificationStatusWidget(),
                         GitLabVerificationStatusFilterInput::toVariable),
                 Argument.of(
+                        "progressWidget",
+                        "ProgressFilterInput",
+                        filter.progressWidget(),
+                        GitLabProgressFilterInput::toVariable),
+                Argument.of(
                         "requirementLegacyWidget",
                         "RequirementLegacyFilterInput",
                         filter.requirementLegacyWidget(),
@@ -1262,6 +1261,11 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
                         "VerificationStatusFilterInput",
                         filter.verificationStatusWidget(),
                         GitLabVerificationStatusFilterInput::toVariable),
+                Argument.of(
+                        "progressWidget",
+                        "ProgressFilterInput",
+                        filter.progressWidget(),
+                        GitLabProgressFilterInput::toVariable),
                 Argument.of(
                         "requirementLegacyWidget",
                         "RequirementLegacyFilterInput",

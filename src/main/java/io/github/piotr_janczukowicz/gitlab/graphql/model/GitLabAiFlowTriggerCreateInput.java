@@ -12,7 +12,8 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabAiFlowTriggerCreateInput(
         @Nullable String clientMutationId,
-        String projectPath,
+        @Nullable String projectPath,
+        @Experimental @Nullable String groupPath,
         @Nullable String userId,
         String description,
         @Nullable List<Integer> eventTypes,
@@ -24,7 +25,6 @@ public record GitLabAiFlowTriggerCreateInput(
         @Nullable String aiCatalogItemConsumerId,
         @Experimental @Nullable Boolean active) {
     public GitLabAiFlowTriggerCreateInput {
-        requireNonNull(projectPath, "projectPath");
         requireNonNull(description, "description");
         eventTypes = ListUtils.copy(eventTypes);
     }
@@ -33,6 +33,7 @@ public record GitLabAiFlowTriggerCreateInput(
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
                 .value("projectPath", projectPath)
+                .value("groupPath", groupPath)
                 .value("userId", userId)
                 .value("description", description)
                 .value("eventTypes", eventTypes)

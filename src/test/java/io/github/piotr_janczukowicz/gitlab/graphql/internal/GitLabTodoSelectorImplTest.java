@@ -2,8 +2,10 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTodoActionEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTodoStateEnum;
@@ -24,7 +26,7 @@ class GitLabTodoSelectorImplTest {
     private static final String RESPONSE = "{" + "\"action\":\"assigned\"" + "," + "\"author\":{\"active\": true}" + ","
             + "\"body\":\"x\"" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"group\":{\"achievementsPath\": \"x\"}" + "," + "\"id\":\"x\"" + "," + "\"memberAccessType\":\"x\""
-            + "," + "\"note\":{\"authorIsContributor\": true}" + ","
+            + "," + "\"note\":{\"agentSessionAction\": \"STARTED\"}" + "," + "\"pipeline\":{\"active\": true}" + ","
             + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"reviewId\":\"x\"" + ","
             + "\"snoozedUntil\":\"2024-05-01T10:15:30Z\"" + "," + "\"state\":\"pending\"" + ","
             + "\"target\":{\"name\": \"x\"}" + "," + "\"targetEntity\":{\"name\": \"x\"}" + ","
@@ -40,7 +42,8 @@ class GitLabTodoSelectorImplTest {
         values.add(selector.group(GitLabGroupSelector::achievementsPath));
         values.add(selector.id());
         values.add(selector.memberAccessType());
-        values.add(selector.note(GitLabNoteSelector::authorIsContributor));
+        values.add(selector.note(GitLabNoteSelector::agentSessionAction));
+        values.add(selector.pipeline(GitLabPipelineSelector::active));
         values.add(selector.project(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.reviewId());
         values.add(selector.snoozedUntil());
@@ -70,6 +73,7 @@ class GitLabTodoSelectorImplTest {
                         "x",
                         "x",
                         "x",
+                        GitLabDuoWorkflowAgentSessionAction.STARTED,
                         true,
                         1.5,
                         "x",

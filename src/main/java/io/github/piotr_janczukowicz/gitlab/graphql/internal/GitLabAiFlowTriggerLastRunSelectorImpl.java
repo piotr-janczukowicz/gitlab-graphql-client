@@ -26,6 +26,11 @@ final class GitLabAiFlowTriggerLastRunSelectorImpl implements GitLabAiFlowTrigge
     }
 
     @Override
+    public boolean fromSchedule() {
+        return cursor.requiredScalar("fromSchedule", LeafType.BOOLEAN);
+    }
+
+    @Override
     public Instant startedAt() {
         return cursor.requiredScalar("startedAt", LeafType.INSTANT);
     }

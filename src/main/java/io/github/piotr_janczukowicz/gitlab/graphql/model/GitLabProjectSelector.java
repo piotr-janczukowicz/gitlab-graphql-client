@@ -592,6 +592,10 @@ public interface GitLabProjectSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    @Nullable GitLabDuoCodeReviewLevel duoCodeReviewDefaultLevel();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable Boolean duoCodeSuggestionsEnabled();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -709,6 +713,11 @@ public interface GitLabProjectSelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R googleCloudArtifactRegistryRepository(
             Function<GitLabGoogleCloudArtifactRegistryRepositorySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R governSettingsPreview(
+            Function<GitLabGovernSettingsPreviewSelector, R> selection);
 
     /** @deprecated Deprecated in the API description. */
     @Deprecated(since = "18.3")

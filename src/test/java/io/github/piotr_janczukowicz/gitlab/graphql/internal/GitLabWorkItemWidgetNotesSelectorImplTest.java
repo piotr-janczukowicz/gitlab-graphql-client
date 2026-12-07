@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNotesFilterType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemDiscussionsSort;
@@ -24,7 +25,7 @@ class GitLabWorkItemWidgetNotesSelectorImplTest {
     private static final String RESPONSE = "{" + "\"discussionLocked\":true" + ","
             + "\"discussions\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"type\":\"AGENT_PLAN\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabWorkItemWidgetNotesSelectorImpl selector) {
@@ -42,7 +43,7 @@ class GitLabWorkItemWidgetNotesSelectorImplTest {
                 GitLabWorkItemWidgetNotesNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.type());
         return values;
     }
@@ -50,7 +51,7 @@ class GitLabWorkItemWidgetNotesSelectorImplTest {
     private static List<Object> readWithoutArguments(final GitLabWorkItemWidgetNotesSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.discussions(Paging.first(1), GitLabDiscussionSelector::createdAt));
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         return values;
     }
 
@@ -67,7 +68,7 @@ class GitLabWorkItemWidgetNotesSelectorImplTest {
                 .containsExactly(
                         true,
                         new Connection<>(List.of(Instant.parse("2024-05-01T10:15:30Z")), false, null),
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         GitLabWorkItemWidgetType.AGENT_PLAN);
     }
 
@@ -83,6 +84,6 @@ class GitLabWorkItemWidgetNotesSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         new Connection<>(List.of(Instant.parse("2024-05-01T10:15:30Z")), false, null),
-                        new Connection<>(List.of(true), false, null));
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null));
     }
 }

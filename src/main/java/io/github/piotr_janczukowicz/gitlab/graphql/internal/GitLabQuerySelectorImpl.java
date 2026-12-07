@@ -144,6 +144,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestsReso
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMetadataSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneWildcardId;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlCandidateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlExperimentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMlModelSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceSelector;
@@ -380,6 +381,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemTypeIconD
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetCustomFieldFilterInputType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetStatusFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkflowEnvironment;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceHierarchySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkspaceSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
@@ -2466,6 +2468,16 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R mlCandidate(
+            final String id, final Function<GitLabMlCandidateSelector, R> selection) {
+        requireNonNull(id, PARAM_ID);
+        return cursor.object(
+                "mlCandidate",
+                child -> selection.apply(new GitLabMlCandidateSelectorImpl(child)),
+                Argument.of(PARAM_ID, "MlCandidateID!", id));
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R mlExperiment(
             final String id, final Function<GitLabMlExperimentSelector, R> selection) {
         requireNonNull(id, PARAM_ID);
@@ -3617,6 +3629,17 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                 paging,
                 GitLabQueryWorkItemsByReferenceFilterBuilder.builder().build(),
                 selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> workforceHierarchies(
+            final Paging paging, final Function<GitLabWorkforceHierarchySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "workforceHierarchies",
+                child -> selection.apply(new GitLabWorkforceHierarchySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
     }
 
     @Override

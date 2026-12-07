@@ -19,6 +19,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetri
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsTimeframe;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNegatedFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiNamespaceSettingsSelector;
@@ -268,6 +269,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTimelogsFilt
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTimelogsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTriageAndRemediationCoverageCountersFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTriageAndRemediationCoverageCountersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTriageAndRemediationCreditEstimateFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupTriageAndRemediationCreditEstimateFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupValueStreamAnalyticsFlowMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupValueStreamsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupValueStreamsFilterBuilder;
@@ -295,6 +298,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsFil
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsWidgetsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkItemsWidgetsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkforceSyncDefectsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupWorkforceSyncDefectsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatusFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHierarchyFilterInput;
@@ -363,6 +368,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreSelect
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyViolations;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPreviewBillableUserChangeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProgressFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusOrderBy;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceRequirementStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceViolationFilterInput;
@@ -389,6 +395,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRel
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPostureCountersSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileTriggerInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefScope;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSharedRunnersSetting;
@@ -402,12 +409,12 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionStatu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsAddOnType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserRole;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionsUserSort;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTargetedMessageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeTrackingTimelogCategorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimeframe;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelogSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelogSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationCoverageCountersSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationCreditEstimateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTriageAndRemediationTriggerFlowStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedEpicFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUnionedIssueFilterInput;
@@ -461,6 +468,9 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemTypeSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetCustomFieldFilterInputType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetStatusFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemsSavedViewsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncDefectSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncDefectSubjectKind;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncStatusSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
 import io.github.piotr_janczukowicz.graphql.internal.Argument;
@@ -772,6 +782,21 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     }
 
     @Override
+    public @Nullable Boolean aiGovernanceDapDashboardEnabled() {
+        return cursor.scalar("aiGovernanceDapDashboardEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean aiGovernanceExternalAgentsDashboardEnabled() {
+        return cursor.scalar("aiGovernanceExternalAgentsDashboardEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean aiGovernanceMcpAuditingEnabled() {
+        return cursor.scalar("aiGovernanceMcpAuditingEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R aiGovernanceMetrics(
             final GitLabGroupAiGovernanceMetricsFilter filter,
             final Function<GitLabAiGovernanceMetricsSelector, R> selection) {
@@ -821,6 +846,12 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                 Argument.of("sessionStartedAfter", TYPE_TIME, filter.sessionStartedAfter()),
                 Argument.of("sessionStartedBefore", TYPE_TIME, filter.sessionStartedBefore()),
                 Argument.of("triggeredByUserId", TYPE_USER_ID, filter.triggeredByUserId()),
+                Argument.of("toolName", TYPE_STRING, filter.toolName()),
+                Argument.of(
+                        "triggerEventType",
+                        "AiGovernanceSessionTriggerEventType",
+                        filter.triggerEventType(),
+                        GitLabAiGovernanceSessionTriggerEventType::value),
                 Argument.of(
                         NOT,
                         "AiGovernanceSessionNegatedFilterInput",
@@ -2504,6 +2535,21 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     }
 
     @Override
+    public @Nullable Boolean lockAiGovernanceDapDashboardEnabled() {
+        return cursor.scalar("lockAiGovernanceDapDashboardEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean lockAiGovernanceExternalAgentsDashboardEnabled() {
+        return cursor.scalar("lockAiGovernanceExternalAgentsDashboardEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean lockAiGovernanceMcpAuditingEnabled() {
+        return cursor.scalar("lockAiGovernanceMcpAuditingEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
     public @Nullable Boolean lockBuiltInProjectTemplatesEnabled() {
         return cursor.scalar("lockBuiltInProjectTemplatesEnabled", LeafType.BOOLEAN);
     }
@@ -3692,12 +3738,6 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     }
 
     @Override
-    public <R extends @Nullable Object> List<R> targetedMessages(
-            final Function<GitLabTargetedMessageSelector, R> selection) {
-        return cursor.list("targetedMessages", child -> selection.apply(new GitLabTargetedMessageSelectorImpl(child)));
-    }
-
-    @Override
     public <R extends @Nullable Object> Connection<R> timelogCategories(
             final Paging paging, final Function<GitLabTimeTrackingTimelogCategorySelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
@@ -3776,6 +3816,35 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
             final Function<GitLabTriageAndRemediationCoverageCountersSelector, R> selection) {
         return triageAndRemediationCoverageCounters(
                 GitLabGroupTriageAndRemediationCoverageCountersFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R triageAndRemediationCreditEstimate(
+            final List<GitLabSecurityScanProfileTriggerInput> triggers,
+            final GitLabGroupTriageAndRemediationCreditEstimateFilter filter,
+            final Function<GitLabTriageAndRemediationCreditEstimateSelector, R> selection) {
+        requireNonNull(triggers, "triggers");
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "triageAndRemediationCreditEstimate",
+                child -> selection.apply(new GitLabTriageAndRemediationCreditEstimateSelectorImpl(child)),
+                Argument.of("projectIds", "[ProjectID!]", filter.projectIds()),
+                Argument.of(
+                        "triggers",
+                        "[SecurityScanProfileTriggerInput!]!",
+                        triggers,
+                        GitLabSecurityScanProfileTriggerInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R triageAndRemediationCreditEstimate(
+            final List<GitLabSecurityScanProfileTriggerInput> triggers,
+            final Function<GitLabTriageAndRemediationCreditEstimateSelector, R> selection) {
+        return triageAndRemediationCreditEstimate(
+                triggers,
+                GitLabGroupTriageAndRemediationCreditEstimateFilterBuilder.builder()
                         .build(),
                 selection);
     }
@@ -4454,6 +4523,11 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                         filter.verificationStatusWidget(),
                         GitLabVerificationStatusFilterInput::toVariable),
                 Argument.of(
+                        "progressWidget",
+                        "ProgressFilterInput",
+                        filter.progressWidget(),
+                        GitLabProgressFilterInput::toVariable),
+                Argument.of(
                         "requirementLegacyWidget",
                         "RequirementLegacyFilterInput",
                         filter.requirementLegacyWidget(),
@@ -4612,6 +4686,11 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                         filter.verificationStatusWidget(),
                         GitLabVerificationStatusFilterInput::toVariable),
                 Argument.of(
+                        "progressWidget",
+                        "ProgressFilterInput",
+                        filter.progressWidget(),
+                        GitLabProgressFilterInput::toVariable),
+                Argument.of(
                         "requirementLegacyWidget",
                         "RequirementLegacyFilterInput",
                         filter.requirementLegacyWidget(),
@@ -4674,6 +4753,39 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     public List<String> workItemsWidgets(final List<String> ids) {
         return workItemsWidgets(
                 ids, GitLabGroupWorkItemsWidgetsFilterBuilder.builder().build());
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> workforceSyncDefects(
+            final Paging paging,
+            final GitLabGroupWorkforceSyncDefectsFilter filter,
+            final Function<GitLabWorkforceSyncDefectSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "workforceSyncDefects",
+                child -> selection.apply(new GitLabWorkforceSyncDefectSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        "subjectKind",
+                        "WorkforceSyncDefectSubjectKind",
+                        filter.subjectKind(),
+                        GitLabWorkforceSyncDefectSubjectKind::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> workforceSyncDefects(
+            final Paging paging, final Function<GitLabWorkforceSyncDefectSelector, R> selection) {
+        return workforceSyncDefects(
+                paging, GitLabGroupWorkforceSyncDefectsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R workforceSyncStatus(
+            final Function<GitLabWorkforceSyncStatusSelector, R> selection) {
+        return cursor.object(
+                "workforceSyncStatus", child -> selection.apply(new GitLabWorkforceSyncStatusSelectorImpl(child)));
     }
 
     @Override

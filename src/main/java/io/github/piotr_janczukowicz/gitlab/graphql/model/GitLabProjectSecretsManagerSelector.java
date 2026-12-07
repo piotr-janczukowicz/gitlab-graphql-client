@@ -6,6 +6,11 @@ import org.jspecify.annotations.Nullable;
 
 public interface GitLabProjectSecretsManagerSelector {
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R ciVariablesSecretsMigration(
+            Function<GitLabCiVariablesSecretsMigrationSelector, R> selection);
+
     <R extends @Nullable Object> R project(Function<GitLabProjectSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

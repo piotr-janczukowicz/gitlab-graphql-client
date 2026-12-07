@@ -13,4 +13,6 @@ public record GitLabProjectAiGovernanceSessionsFilter(
         @Nullable Instant sessionStartedAfter,
         @Nullable Instant sessionStartedBefore,
         @Nullable String triggeredByUserId,
+        @Nullable String toolName,
+        @Nullable GitLabAiGovernanceSessionTriggerEventType triggerEventType,
         @Nullable GitLabAiGovernanceSessionNegatedFilterInput not) {}

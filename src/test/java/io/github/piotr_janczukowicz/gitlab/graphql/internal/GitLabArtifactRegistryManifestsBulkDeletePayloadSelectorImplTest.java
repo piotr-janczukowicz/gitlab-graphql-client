@@ -13,13 +13,14 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabArtifactRegistryManifestsBulkDeletePayloadSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"errors\":[\"x\"]" + ","
-            + "\"repository\":{\"artifactsCount\": \"1\"}" + "}";
+    private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"deletedCount\":1" + ","
+            + "\"errors\":[\"x\"]" + "," + "\"repository\":{\"artifactsCount\": \"1\"}" + "}";
 
     private static List<Object> readWithArguments(
             final GitLabArtifactRegistryManifestsBulkDeletePayloadSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.clientMutationId());
+        values.add(selector.deletedCount());
         values.add(selector.errors());
         values.add(selector.repository(GitLabArtifactRegistryRepositorySelector::artifactsCount));
         return values;
@@ -34,6 +35,6 @@ class GitLabArtifactRegistryManifestsBulkDeletePayloadSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", List.of("x"), BigInteger.ONE);
+        assertThat(values).containsExactly("x", 1, List.of("x"), BigInteger.ONE);
     }
 }

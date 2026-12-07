@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryVersionDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryVersionFileSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryVersionStatisticsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
@@ -27,6 +28,11 @@ final class GitLabArtifactRegistryVersionDetailsSelectorImpl implements GitLabAr
     }
 
     @Override
+    public @Nullable String architecture() {
+        return cursor.scalar("architecture", LeafType.STRING);
+    }
+
+    @Override
     public @Nullable String commitPath() {
         return cursor.scalar("commitPath", LeafType.STRING);
     }
@@ -34,6 +40,11 @@ final class GitLabArtifactRegistryVersionDetailsSelectorImpl implements GitLabAr
     @Override
     public @Nullable String commitSha() {
         return cursor.scalar("commitSha", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String component() {
+        return cursor.scalar("component", LeafType.STRING);
     }
 
     @Override
@@ -49,6 +60,16 @@ final class GitLabArtifactRegistryVersionDetailsSelectorImpl implements GitLabAr
     @Override
     public List<String> distTags() {
         return cursor.requiredScalarList("distTags", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable Integer epoch() {
+        return cursor.scalar("epoch", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable String fileName() {
+        return cursor.scalar("fileName", LeafType.STRING);
     }
 
     @Override
@@ -68,8 +89,28 @@ final class GitLabArtifactRegistryVersionDetailsSelectorImpl implements GitLabAr
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R job(final Function<GitLabCiJobSelector, R> selection) {
+        return cursor.object("job", child -> selection.apply(new GitLabCiJobSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable String modH1() {
+        return cursor.scalar("modH1", LeafType.STRING);
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R project(final Function<GitLabProjectSelector, R> selection) {
         return cursor.object("project", child -> selection.apply(new GitLabProjectSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable String release() {
+        return cursor.scalar("release", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String sha256() {
+        return cursor.scalar("sha256", LeafType.STRING);
     }
 
     @Override
@@ -85,7 +126,22 @@ final class GitLabArtifactRegistryVersionDetailsSelectorImpl implements GitLabAr
     }
 
     @Override
+    public @Nullable String suite() {
+        return cursor.scalar("suite", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String summary() {
+        return cursor.scalar("summary", LeafType.STRING);
+    }
+
+    @Override
     public String version() {
         return cursor.requiredScalar("version", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String zipH1() {
+        return cursor.scalar("zipH1", LeafType.STRING);
     }
 }

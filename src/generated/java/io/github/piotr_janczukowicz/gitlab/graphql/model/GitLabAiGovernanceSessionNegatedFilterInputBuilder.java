@@ -8,6 +8,7 @@ public final class GitLabAiGovernanceSessionNegatedFilterInputBuilder {
     private String flowType;
     private String projectPath;
     private String triggeredByUserId;
+    private GitLabAiGovernanceSessionTriggerEventType triggerEventType;
 
     private GitLabAiGovernanceSessionNegatedFilterInputBuilder() {}
 
@@ -19,7 +20,8 @@ public final class GitLabAiGovernanceSessionNegatedFilterInputBuilder {
         return new GitLabAiGovernanceSessionNegatedFilterInputBuilder()
                 .flowType(from.flowType())
                 .projectPath(from.projectPath())
-                .triggeredByUserId(from.triggeredByUserId());
+                .triggeredByUserId(from.triggeredByUserId())
+                .triggerEventType(from.triggerEventType());
     }
 
     public GitLabAiGovernanceSessionNegatedFilterInputBuilder flowType(final String flowType) {
@@ -37,7 +39,12 @@ public final class GitLabAiGovernanceSessionNegatedFilterInputBuilder {
         return this;
     }
 
+    public GitLabAiGovernanceSessionNegatedFilterInputBuilder triggerEventType(final GitLabAiGovernanceSessionTriggerEventType triggerEventType) {
+        this.triggerEventType = triggerEventType;
+        return this;
+    }
+
     public GitLabAiGovernanceSessionNegatedFilterInput build() {
-        return new GitLabAiGovernanceSessionNegatedFilterInput(flowType, projectPath, triggeredByUserId);
+        return new GitLabAiGovernanceSessionNegatedFilterInput(flowType, projectPath, triggeredByUserId, triggerEventType);
     }
 }

@@ -13,15 +13,17 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabSecurityScanProfileVariableSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"description\":\"x\"" + "," + "\"envVar\":\"x\"" + "," + "\"key\":\"x\"" + "," + "\"label\":\"x\""
-                    + "," + "\"max\":1" + "," + "\"min\":1" + "," + "\"options\":[{\"text\": \"x\"}]" + ","
-                    + "\"placeholder\":\"x\"" + "," + "\"valueType\":\"BOOLEAN\"" + "}";
+    private static final String RESPONSE = "{" + "\"ciKeyword\":\"x\"" + "," + "\"description\":\"x\"" + ","
+            + "\"envVar\":\"x\"" + "," + "\"inputName\":\"x\"" + "," + "\"key\":\"x\"" + "," + "\"label\":\"x\"" + ","
+            + "\"max\":1" + "," + "\"min\":1" + "," + "\"options\":[{\"text\": \"x\"}]" + "," + "\"placeholder\":\"x\""
+            + "," + "\"valueType\":\"BOOLEAN\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabSecurityScanProfileVariableSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.ciKeyword());
         values.add(selector.description());
         values.add(selector.envVar());
+        values.add(selector.inputName());
         values.add(selector.key());
         values.add(selector.label());
         values.add(selector.max());
@@ -43,6 +45,8 @@ class GitLabSecurityScanProfileVariableSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        "x",
+                        "x",
                         "x",
                         "x",
                         "x",

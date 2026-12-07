@@ -27,6 +27,11 @@ public interface GitLabAiFeatureSettingSelector {
 
     @Nullable String mainFeature();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R pinnedGitlabModel(
+            Function<GitLabAiModelSelectionOfferedModelSelector, R> selection);
+
     String provider();
 
     @Nullable String releaseState();

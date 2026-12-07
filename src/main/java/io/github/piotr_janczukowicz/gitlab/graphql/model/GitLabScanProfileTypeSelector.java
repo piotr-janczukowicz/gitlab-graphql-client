@@ -28,6 +28,10 @@ public interface GitLabScanProfileTypeSelector {
     @Experimental
     int projectCount();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Integer projectCountInNamespace();
+
     GitLabSecurityScanProfileType scanType();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

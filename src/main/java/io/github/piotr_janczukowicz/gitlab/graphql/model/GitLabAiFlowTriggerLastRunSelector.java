@@ -12,6 +12,8 @@ public interface GitLabAiFlowTriggerLastRunSelector {
 
     @Nullable Instant finishedAt();
 
+    boolean fromSchedule();
+
     Instant startedAt();
 
     GitLabAiFlowTriggerRunStatus status();

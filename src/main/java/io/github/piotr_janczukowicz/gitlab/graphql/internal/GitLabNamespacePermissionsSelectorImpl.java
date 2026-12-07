@@ -53,6 +53,11 @@ final class GitLabNamespacePermissionsSelectorImpl implements GitLabNamespacePer
     }
 
     @Override
+    public boolean createTestCase() {
+        return cursor.requiredScalar("createTestCase", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean createWorkItem() {
         return cursor.requiredScalar("createWorkItem", LeafType.BOOLEAN);
     }

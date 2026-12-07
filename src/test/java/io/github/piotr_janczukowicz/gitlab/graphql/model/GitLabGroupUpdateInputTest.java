@@ -50,6 +50,12 @@ class GitLabGroupUpdateInputTest {
                 .webBasedCommitSigningEnabled(true)
                 .aiAuditEventsStorageEnabled(true)
                 .lockAiAuditEventsStorageEnabled(true)
+                .aiGovernanceDapDashboardEnabled(true)
+                .lockAiGovernanceDapDashboardEnabled(true)
+                .aiGovernanceExternalAgentsDashboardEnabled(true)
+                .lockAiGovernanceExternalAgentsDashboardEnabled(true)
+                .aiGovernanceMcpAuditingEnabled(true)
+                .lockAiGovernanceMcpAuditingEnabled(true)
                 .toolApprovalForSessionEnabled(true)
                 .lockToolApprovalForSessionEnabled(true)
                 .duoAutoModeEnabled(true)
@@ -76,6 +82,12 @@ class GitLabGroupUpdateInputTest {
                         entry("webBasedCommitSigningEnabled", true),
                         entry("aiAuditEventsStorageEnabled", true),
                         entry("lockAiAuditEventsStorageEnabled", true),
+                        entry("aiGovernanceDapDashboardEnabled", true),
+                        entry("lockAiGovernanceDapDashboardEnabled", true),
+                        entry("aiGovernanceExternalAgentsDashboardEnabled", true),
+                        entry("lockAiGovernanceExternalAgentsDashboardEnabled", true),
+                        entry("aiGovernanceMcpAuditingEnabled", true),
+                        entry("lockAiGovernanceMcpAuditingEnabled", true),
                         entry("toolApprovalForSessionEnabled", true),
                         entry("lockToolApprovalForSessionEnabled", true),
                         entry("duoAutoModeEnabled", true),

@@ -124,6 +124,10 @@ public interface GitLabMergeRequestSelector {
     @Experimental
     <R extends @Nullable Object> Connection<R> diffs(Paging paging, Function<GitLabDiffSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean diffsOverflow();
+
     boolean discussionLocked();
 
     <R extends @Nullable Object> Connection<R> discussions(
@@ -216,6 +220,10 @@ public interface GitLabMergeRequestSelector {
     @Deprecated(since = "19.2")
     <R extends @Nullable Object> List<R> linkedWorkItems(
             Function<GitLabMergeRequestLinkedWorkItemSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    int lockVersion();
 
     @Nullable Instant mergeAfter();
 
@@ -395,6 +403,8 @@ public interface GitLabMergeRequestSelector {
     <R extends @Nullable Object> R taskCompletionStatus(Function<GitLabTaskCompletionStatusSelector, R> selection);
 
     int timeEstimate();
+
+    @Nullable Integer timeToMerge();
 
     <R extends @Nullable Object> Connection<R> timelogs(Paging paging, Function<GitLabTimelogSelector, R> selection);
 

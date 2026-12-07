@@ -35,6 +35,8 @@ public interface GitLabRepositoryBlobSelector {
 
     boolean canModifyBlobWithWebIde();
 
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated(since = "19.7")
     @Nullable String codeNavigationPath();
 
     <R extends @Nullable Object> List<R> codeOwners(Function<GitLabUserCoreSelector, R> selection);

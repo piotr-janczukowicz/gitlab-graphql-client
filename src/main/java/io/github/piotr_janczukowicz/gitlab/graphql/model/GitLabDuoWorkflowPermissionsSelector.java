@@ -10,5 +10,7 @@ public interface GitLabDuoWorkflowPermissionsSelector {
 
     boolean resumeDuoWorkflow();
 
+    boolean sendDuoWorkflowMessage();
+
     boolean updateDuoWorkflow();
 }

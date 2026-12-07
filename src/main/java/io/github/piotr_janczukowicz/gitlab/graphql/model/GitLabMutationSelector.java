@@ -404,6 +404,24 @@ public interface GitLabMutationSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R artifactRegistryRpmSigningKeyCreate(
+            GitLabArtifactRegistryRpmSigningKeyCreateInput input,
+            Function<GitLabArtifactRegistryRpmSigningKeyCreatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactRegistryRpmSigningKeyDelete(
+            GitLabArtifactRegistryRpmSigningKeyDeleteInput input,
+            Function<GitLabArtifactRegistryRpmSigningKeyDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactRegistryRpmSigningKeySetDefault(
+            GitLabArtifactRegistryRpmSigningKeySetDefaultInput input,
+            Function<GitLabArtifactRegistryRpmSigningKeySetDefaultPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R artifactRegistryUpstreamRepositoryDissociate(
             GitLabArtifactRegistryUpstreamRepositoryDissociateInput input,
             Function<GitLabArtifactRegistryUpstreamRepositoryDissociatePayloadSelector, R> selection);
@@ -1958,6 +1976,10 @@ public interface GitLabMutationSelector {
             GitLabMergeRequestDestroyWorkItemRelationsInput input,
             Function<GitLabMergeRequestDestroyWorkItemRelationsPayloadSelector, R> selection);
 
+    <R extends @Nullable Object> @Nullable R mergeRequestPipelineCreate(
+            GitLabMergeRequestPipelineCreateInput input,
+            Function<GitLabMergeRequestPipelineCreatePayloadSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R mergeRequestRequestChanges(
             GitLabMergeRequestRequestChangesInput input,
             Function<GitLabMergeRequestRequestChangesPayloadSelector, R> selection);
@@ -2806,6 +2828,27 @@ public interface GitLabMutationSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R spendProfileCreate(
+            GitLabSpendProfileCreateInput input, Function<GitLabSpendProfileCreatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R spendProfileDelete(
+            GitLabSpendProfileDeleteInput input, Function<GitLabSpendProfileDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R spendProfileMembersAdd(
+            GitLabSpendProfileMembersAddInput input,
+            Function<GitLabSpendProfileMembersAddPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R spendProfileUpdate(
+            GitLabSpendProfileUpdateInput input, Function<GitLabSpendProfileUpdatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R starProject(
             GitLabStarProjectInput input, Function<GitLabStarProjectPayloadSelector, R> selection);
 
@@ -2857,6 +2900,11 @@ public interface GitLabMutationSelector {
 
     <R extends @Nullable Object> @Nullable R timelineEventUpdate(
             GitLabTimelineEventUpdateInput input, Function<GitLabTimelineEventUpdatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R timelogCategoryCreate(
+            GitLabTimelogCategoryCreateInput input, Function<GitLabTimelogCategoryCreatePayloadSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R timelogCreate(
             GitLabTimelogCreateInput input, Function<GitLabTimelogCreatePayloadSelector, R> selection);
@@ -3230,8 +3278,23 @@ public interface GitLabMutationSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R wikiPageCreate(
+            GitLabWikiPageCreateInput input, Function<GitLabWikiPageCreatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R wikiPageDestroy(
+            GitLabWikiPageDestroyInput input, Function<GitLabWikiPageDestroyPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R wikiPageSubscribe(
             GitLabWikiPageSubscribeInput input, Function<GitLabWikiPageSubscribePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R wikiPageUpdate(
+            GitLabWikiPageUpdateInput input, Function<GitLabWikiPageUpdatePayloadSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -3391,6 +3454,12 @@ public interface GitLabMutationSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R workItemSendToSoftwareFactory(
+            GitLabWorkItemSendToSoftwareFactoryInput input,
+            Function<GitLabWorkItemSendToSoftwareFactoryPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R workItemSettingsUpdate(
             GitLabWorkItemSettingsUpdateInput input,
             Function<GitLabWorkItemSettingsUpdatePayloadSelector, R> selection);
@@ -3441,6 +3510,11 @@ public interface GitLabMutationSelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R workItemsReorder(
             GitLabWorkItemsReorderInput input, Function<GitLabWorkItemsReorderPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R workforceSyncCreate(
+            GitLabWorkforceSyncCreateInput input, Function<GitLabWorkforceSyncCreatePayloadSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R workspaceCreate(
             GitLabWorkspaceCreateInput input, Function<GitLabWorkspaceCreatePayloadSelector, R> selection);

@@ -13,13 +13,15 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabAiFlowTriggerLastRunSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"error\":\"x\"" + "," + "\"finishedAt\":\"2024-05-01T10:15:30Z\""
-            + "," + "\"startedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"status\":\"PENDING\"" + "}";
+    private static final String RESPONSE =
+            "{" + "\"error\":\"x\"" + "," + "\"finishedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"fromSchedule\":true"
+                    + "," + "\"startedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"status\":\"PENDING\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiFlowTriggerLastRunSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.error());
         values.add(selector.finishedAt());
+        values.add(selector.fromSchedule());
         values.add(selector.startedAt());
         values.add(selector.status());
         return values;
@@ -38,6 +40,7 @@ class GitLabAiFlowTriggerLastRunSelectorImplTest {
                 .containsExactly(
                         "x",
                         Instant.parse("2024-05-01T10:15:30Z"),
+                        true,
                         Instant.parse("2024-05-01T10:15:30Z"),
                         GitLabAiFlowTriggerRunStatus.PENDING);
     }

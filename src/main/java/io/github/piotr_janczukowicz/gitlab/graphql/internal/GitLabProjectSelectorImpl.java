@@ -23,6 +23,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetri
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsTimeframe;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNegatedFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageDataSelector;
@@ -119,6 +120,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyTracked
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeploymentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDetailedImportStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeReviewLevel;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoContextExclusionSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowEnablementSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowEventSelector;
@@ -136,6 +138,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExclusionScannerE
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExclusionTypeEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabForkDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGoogleCloudArtifactRegistryRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernSettingsPreviewSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGrafanaIntegrationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabHealthStatus;
@@ -213,6 +216,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreSelect
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyViolations;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPreviewBillableUserChangeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProgressFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiAgentIdentitiesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiAgentIdentitiesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiCatalogItemConsumerForItemFilter;
@@ -912,6 +916,12 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                 Argument.of("sessionStartedAfter", TYPE_TIME, filter.sessionStartedAfter()),
                 Argument.of("sessionStartedBefore", TYPE_TIME, filter.sessionStartedBefore()),
                 Argument.of("triggeredByUserId", TYPE_USER_ID, filter.triggeredByUserId()),
+                Argument.of("toolName", TYPE_STRING, filter.toolName()),
+                Argument.of(
+                        "triggerEventType",
+                        "AiGovernanceSessionTriggerEventType",
+                        filter.triggerEventType(),
+                        GitLabAiGovernanceSessionTriggerEventType::value),
                 Argument.of(
                         NOT,
                         "AiGovernanceSessionNegatedFilterInput",
@@ -2260,6 +2270,13 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     }
 
     @Override
+    public @Nullable GitLabDuoCodeReviewLevel duoCodeReviewDefaultLevel() {
+        return cursor.scalar(
+                "duoCodeReviewDefaultLevel",
+                LeafType.ofEnum(GitLabDuoCodeReviewLevel::of, GitLabDuoCodeReviewLevel.LITE));
+    }
+
+    @Override
     public @Nullable Boolean duoCodeSuggestionsEnabled() {
         return cursor.scalar("duoCodeSuggestionsEnabled", LeafType.BOOLEAN);
     }
@@ -2565,6 +2582,13 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
         return cursor.object(
                 "googleCloudArtifactRegistryRepository",
                 child -> selection.apply(new GitLabGoogleCloudArtifactRegistryRepositorySelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R governSettingsPreview(
+            final Function<GitLabGovernSettingsPreviewSelector, R> selection) {
+        return cursor.object(
+                "governSettingsPreview", child -> selection.apply(new GitLabGovernSettingsPreviewSelectorImpl(child)));
     }
 
     @Deprecated(since = "18.3")
@@ -4104,7 +4128,8 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                 Argument.of(IDS, TYPE_ID_NON_NULL_LIST, filter.ids()),
                 Argument.of(UPDATED_AFTER, TYPE_TIME, filter.updatedAfter()),
                 Argument.of(UPDATED_BEFORE, TYPE_TIME, filter.updatedBefore()),
-                Argument.of(USERNAME, TYPE_STRING, filter.username()));
+                Argument.of(USERNAME, TYPE_STRING, filter.username()),
+                Argument.of(PARAM_NAME, TYPE_STRING, filter.name()));
     }
 
     @Override
@@ -5667,6 +5692,11 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                         filter.verificationStatusWidget(),
                         GitLabVerificationStatusFilterInput::toVariable),
                 Argument.of(
+                        "progressWidget",
+                        "ProgressFilterInput",
+                        filter.progressWidget(),
+                        GitLabProgressFilterInput::toVariable),
+                Argument.of(
                         "requirementLegacyWidget",
                         "RequirementLegacyFilterInput",
                         filter.requirementLegacyWidget(),
@@ -5818,6 +5848,11 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                         "VerificationStatusFilterInput",
                         filter.verificationStatusWidget(),
                         GitLabVerificationStatusFilterInput::toVariable),
+                Argument.of(
+                        "progressWidget",
+                        "ProgressFilterInput",
+                        filter.progressWidget(),
+                        GitLabProgressFilterInput::toVariable),
                 Argument.of(
                         "requirementLegacyWidget",
                         "RequirementLegacyFilterInput",

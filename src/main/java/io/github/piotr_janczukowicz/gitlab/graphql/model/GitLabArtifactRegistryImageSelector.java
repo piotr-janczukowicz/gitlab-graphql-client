@@ -21,6 +21,17 @@ public interface GitLabArtifactRegistryImageSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R manifestSelection(
+            GitLabArtifactRegistryImageManifestSelectionFilter filter,
+            Function<GitLabArtifactRegistryManifestSelectionSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R manifestSelection(
+            Function<GitLabArtifactRegistryManifestSelectionSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> Connection<R> manifests(
             Paging paging,
             GitLabArtifactRegistryImageManifestsFilter filter,
@@ -30,6 +41,17 @@ public interface GitLabArtifactRegistryImageSelector {
     @Experimental
     <R extends @Nullable Object> Connection<R> manifests(
             Paging paging, Function<GitLabArtifactRegistryManifestSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R matchingManifestsCount(
+            GitLabArtifactRegistryImageMatchingManifestsCountFilter filter,
+            Function<GitLabArtifactRegistryListCountSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R matchingManifestsCount(
+            Function<GitLabArtifactRegistryListCountSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

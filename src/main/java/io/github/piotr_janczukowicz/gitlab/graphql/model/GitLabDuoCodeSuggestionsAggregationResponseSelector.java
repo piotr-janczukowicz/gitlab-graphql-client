@@ -19,6 +19,8 @@ public interface GitLabDuoCodeSuggestionsAggregationResponseSelector {
 
     @Nullable Integer shownCount();
 
+    @Nullable Integer suggestionSizeSum(GitLabDuoCodeSuggestionsAggregationResponseSuggestionSizeSumFilter filter);
+
     @Nullable Integer suggestionSizeSum();
 
     @Nullable Integer totalCount();
