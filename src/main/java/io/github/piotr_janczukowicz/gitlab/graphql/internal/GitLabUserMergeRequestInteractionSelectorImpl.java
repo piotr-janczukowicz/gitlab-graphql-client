@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalRuleSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeReviewLevel;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestReviewState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserMergeRequestInteractionSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
@@ -43,6 +44,12 @@ final class GitLabUserMergeRequestInteractionSelectorImpl implements GitLabUserM
     @Override
     public boolean canUpdate() {
         return cursor.requiredScalar("canUpdate", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable GitLabDuoCodeReviewLevel duoCodeReviewLastLevel() {
+        return cursor.scalar(
+                "duoCodeReviewLastLevel", LeafType.ofEnum(GitLabDuoCodeReviewLevel::of, GitLabDuoCodeReviewLevel.LITE));
     }
 
     @Override

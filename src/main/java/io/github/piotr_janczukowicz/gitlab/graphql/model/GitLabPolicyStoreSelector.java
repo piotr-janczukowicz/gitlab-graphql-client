@@ -17,6 +17,18 @@ public interface GitLabPolicyStoreSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R impact(
+            List<GitLabJson> rules,
+            GitLabPolicyStoreImpactFilter filter,
+            Function<GitLabGovernPolicyImpactSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R impact(
+            List<GitLabJson> rules, Function<GitLabGovernPolicyImpactSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> Connection<R> policies(
             Paging paging, GitLabPolicyStorePoliciesFilter filter, Function<GitLabGovernPolicySelector, R> selection);
 

@@ -19,7 +19,7 @@ class GitLabArtifactRegistryNpmPackageSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"lastDownloadedAt\":\"2024-05-01T10:15:30Z\""
             + "," + "\"name\":\"x\"" + "," + "\"scope\":\"x\"" + ","
-            + "\"versions\":{\"nodes\": [{\"commitPath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"versions\":{\"nodes\": [{\"architecture\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"versionsCount\":1" + "}";
 
     private static List<Object> readWithArguments(final GitLabArtifactRegistryNpmPackageSelectorImpl selector) {
@@ -33,14 +33,14 @@ class GitLabArtifactRegistryNpmPackageSelectorImplTest {
                 GitLabArtifactRegistryNpmPackageVersionsFilterBuilder.builder()
                         .sort(GitLabArtifactRegistryVersionSort.CREATED_AT_ASC)
                         .build(),
-                GitLabArtifactRegistryVersionSelector::commitPath));
+                GitLabArtifactRegistryVersionSelector::architecture));
         values.add(selector.versionsCount());
         return values;
     }
 
     private static List<Object> readWithoutArguments(final GitLabArtifactRegistryNpmPackageSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
-        values.add(selector.versions(Paging.first(1), GitLabArtifactRegistryVersionSelector::commitPath));
+        values.add(selector.versions(Paging.first(1), GitLabArtifactRegistryVersionSelector::architecture));
         return values;
     }
 

@@ -23,6 +23,11 @@ final class GitLabArtifactRegistryVersionsBulkDeletePayloadSelectorImpl
     }
 
     @Override
+    public @Nullable Integer deletedCount() {
+        return cursor.scalar("deletedCount", LeafType.INT);
+    }
+
+    @Override
     public List<String> errors() {
         return cursor.requiredScalarList("errors", LeafType.STRING);
     }

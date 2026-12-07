@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAwardEmojiSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNotesFilterType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
@@ -29,7 +30,7 @@ class GitLabWikiPageSelectorImplTest {
             + "," + "\"content\":\"x\"" + ","
             + "\"discussions\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"slug\":\"x\"" + "," + "\"subscribed\":true" + "," + "\"title\":\"x\"" + ","
             + "\"userPermissions\":{\"awardEmoji\": true}" + ","
             + "\"versions\":{\"nodes\": [{\"authorName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -48,7 +49,7 @@ class GitLabWikiPageSelectorImplTest {
                 GitLabWikiPageNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.slug());
         values.add(selector.subscribed());
         values.add(selector.title());
@@ -60,7 +61,7 @@ class GitLabWikiPageSelectorImplTest {
 
     private static List<Object> readWithoutArguments(final GitLabWikiPageSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         return values;
     }
 
@@ -79,7 +80,7 @@ class GitLabWikiPageSelectorImplTest {
                         new Connection<>(List.of(Instant.parse("2024-05-01T10:15:30Z")), false, null),
                         "x",
                         "x",
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         "x",
                         true,
                         "x",
@@ -95,6 +96,7 @@ class GitLabWikiPageSelectorImplTest {
 
         final List<Object> values = readWithoutArguments(selector);
 
-        assertThat(values).containsExactly(new Connection<>(List.of(true), false, null));
+        assertThat(values)
+                .containsExactly(new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null));
     }
 }

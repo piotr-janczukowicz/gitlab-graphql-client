@@ -18,6 +18,11 @@ final class GitLabPolicyBypassStatusSelectorImpl implements GitLabPolicyBypassSt
     }
 
     @Override
+    public boolean automaticallyBypassed() {
+        return cursor.requiredScalar("automaticallyBypassed", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean bypassed() {
         return cursor.requiredScalar("bypassed", LeafType.BOOLEAN);
     }

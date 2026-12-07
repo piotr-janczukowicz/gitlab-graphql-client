@@ -84,6 +84,18 @@ public interface GitLabGroupSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    @Nullable Boolean aiGovernanceDapDashboardEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean aiGovernanceExternalAgentsDashboardEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean aiGovernanceMcpAuditingEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R aiGovernanceMetrics(
             GitLabGroupAiGovernanceMetricsFilter filter, Function<GitLabAiGovernanceMetricsSelector, R> selection);
 
@@ -678,6 +690,18 @@ public interface GitLabGroupSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    @Nullable Boolean lockAiGovernanceDapDashboardEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean lockAiGovernanceExternalAgentsDashboardEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean lockAiGovernanceMcpAuditingEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable Boolean lockBuiltInProjectTemplatesEnabled();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -1069,10 +1093,6 @@ public interface GitLabGroupSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    <R extends @Nullable Object> List<R> targetedMessages(Function<GitLabTargetedMessageSelector, R> selection);
-
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> Connection<R> timelogCategories(
             Paging paging, Function<GitLabTimeTrackingTimelogCategorySelector, R> selection);
 
@@ -1103,6 +1123,19 @@ public interface GitLabGroupSelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R triageAndRemediationCoverageCounters(
             Function<GitLabTriageAndRemediationCoverageCountersSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R triageAndRemediationCreditEstimate(
+            List<GitLabSecurityScanProfileTriggerInput> triggers,
+            GitLabGroupTriageAndRemediationCreditEstimateFilter filter,
+            Function<GitLabTriageAndRemediationCreditEstimateSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R triageAndRemediationCreditEstimate(
+            List<GitLabSecurityScanProfileTriggerInput> triggers,
+            Function<GitLabTriageAndRemediationCreditEstimateSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -1291,6 +1324,23 @@ public interface GitLabGroupSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     List<String> workItemsWidgets(List<String> ids);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> workforceSyncDefects(
+            Paging paging,
+            GitLabGroupWorkforceSyncDefectsFilter filter,
+            Function<GitLabWorkforceSyncDefectSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> workforceSyncDefects(
+            Paging paging, Function<GitLabWorkforceSyncDefectSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R workforceSyncStatus(
+            Function<GitLabWorkforceSyncStatusSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

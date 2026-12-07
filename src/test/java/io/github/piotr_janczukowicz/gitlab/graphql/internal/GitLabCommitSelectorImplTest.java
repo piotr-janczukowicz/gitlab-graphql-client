@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffStatsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffStatsSummarySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNotesFilterType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScopeEnum;
@@ -44,7 +45,7 @@ class GitLabCommitSelectorImplTest {
                     + "," + "\"fullTitle\":\"x\"" + "," + "\"fullTitleHtml\":\"x\"" + "," + "\"hasAgentSession\":true"
                     + "," + "\"id\":\"x\"" + "," + "\"latestPipeline\":{\"active\": true}" + "," + "\"message\":\"x\""
                     + "," + "\"name\":\"x\"" + ","
-                    + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+                    + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
                     + "," + "\"parentSha\":\"x\"" + ","
                     + "\"pipelines\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
                     + "," + "\"sha\":\"x\"" + "," + "\"shortId\":\"x\"" + "," + "\"signature\":{\"commitSha\": \"x\"}"
@@ -81,7 +82,7 @@ class GitLabCommitSelectorImplTest {
                 GitLabCommitNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.parentSha());
         values.add(selector.pipelines(
                 Paging.first(1),
@@ -113,7 +114,7 @@ class GitLabCommitSelectorImplTest {
     private static List<Object> readWithoutArguments(final GitLabCommitSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.latestPipeline(GitLabPipelineSelector::active));
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         values.add(selector.pipelines(Paging.first(1), GitLabPipelineSelector::active));
         return values;
     }
@@ -149,7 +150,7 @@ class GitLabCommitSelectorImplTest {
                         true,
                         "x",
                         "x",
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         "x",
                         new Connection<>(List.of(true), false, null),
                         "x",
@@ -173,7 +174,7 @@ class GitLabCommitSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         true,
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         new Connection<>(List.of(true), false, null));
     }
 }

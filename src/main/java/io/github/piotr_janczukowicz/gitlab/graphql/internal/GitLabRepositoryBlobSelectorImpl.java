@@ -77,6 +77,7 @@ final class GitLabRepositoryBlobSelectorImpl implements GitLabRepositoryBlobSele
         return cursor.requiredScalar("canModifyBlobWithWebIde", LeafType.BOOLEAN);
     }
 
+    @Deprecated(since = "19.7")
     @Override
     public @Nullable String codeNavigationPath() {
         return cursor.scalar("codeNavigationPath", LeafType.STRING);

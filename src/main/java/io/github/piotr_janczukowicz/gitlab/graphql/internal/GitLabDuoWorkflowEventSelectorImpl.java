@@ -94,7 +94,8 @@ final class GitLabDuoWorkflowEventSelectorImpl implements GitLabDuoWorkflowEvent
                 Argument.of("first", "Int!", paging.count()),
                 Argument.of("after", "String", paging.cursor()),
                 Argument.of("includePendingRequests", "Boolean", filter.includePendingRequests()),
-                Argument.of("kinds", "[DuoMessageKind!]", filter.kinds(), GitLabDuoMessageKind::value));
+                Argument.of("kinds", "[DuoMessageKind!]", filter.kinds(), GitLabDuoMessageKind::value),
+                Argument.of("search", "String", filter.search()));
     }
 
     @Override

@@ -8,7 +8,11 @@ public interface GitLabDapFactoryAutoReviewSelector {
 
     boolean available();
 
+    boolean decisionsAvailable();
+
     boolean decisionsEnabled();
+
+    boolean decisionsLocked();
 
     boolean enabled();
 

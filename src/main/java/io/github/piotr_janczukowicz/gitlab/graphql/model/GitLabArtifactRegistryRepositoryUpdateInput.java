@@ -14,6 +14,7 @@ public record GitLabArtifactRegistryRepositoryUpdateInput(
         @Nullable String clientMutationId,
         @Experimental @Nullable GitLabArtifactRegistryRemoteSettingsInput settings,
         @Experimental @Nullable List<String> upstreamRepositoryIds,
+        @Experimental @Nullable GitLabArtifactRegistryRpmSettingsInput rpmSettings,
         String name,
         @Nullable GitLabArtifactRegistryRepositoryVisibility visibility,
         @Nullable String description) {
@@ -27,6 +28,7 @@ public record GitLabArtifactRegistryRepositoryUpdateInput(
                 .value("clientMutationId", clientMutationId)
                 .value("settings", settings, GitLabArtifactRegistryRemoteSettingsInput::toVariable)
                 .value("upstreamRepositoryIds", upstreamRepositoryIds)
+                .value("rpmSettings", rpmSettings, GitLabArtifactRegistryRpmSettingsInput::toVariable)
                 .value("name", name)
                 .value("visibility", visibility, GitLabArtifactRegistryRepositoryVisibility::value)
                 .value("description", description)

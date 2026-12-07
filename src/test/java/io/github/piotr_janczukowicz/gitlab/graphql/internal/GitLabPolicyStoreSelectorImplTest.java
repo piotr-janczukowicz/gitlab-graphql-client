@@ -5,9 +5,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationMode;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationVerdict;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyImpactSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabJson;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreActionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreImpactFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStorePoliciesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStorePolicyEvaluationsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreRuleSelector;
@@ -24,15 +26,25 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabPolicyStoreSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"actions\":[{\"id\": \"x\"}]" + ","
-            + "\"policies\":{\"nodes\": [{\"actions\": [\"text\"]}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + ","
-            + "\"policyEvaluations\":{\"nodes\": [{\"environmentId\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"rules\":[{\"id\": \"x\"}]" + "," + "\"triggers\":[{\"id\": \"x\"}]" + "}";
+    private static final String TEXT = "text";
+
+    private static final String RESPONSE =
+            "{" + "\"actions\":[{\"id\": \"x\"}]" + "," + "\"impact\":{\"complete\": true}" + ","
+                    + "\"policies\":{\"nodes\": [{\"actions\": [\"text\"]}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+                    + ","
+                    + "\"policyEvaluations\":{\"nodes\": [{\"environmentId\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+                    + "," + "\"rules\":[{\"id\": \"x\"}]" + "," + "\"triggers\":[{\"id\": \"x\"}]" + "}";
 
     private static List<Object> readWithArguments(final GitLabPolicyStoreSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.actions(GitLabPolicyStoreActionSelector::id));
+        values.add(selector.impact(
+                List.of(GitLabJson.of(TEXT)),
+                GitLabPolicyStoreImpactFilterBuilder.builder()
+                        .policyScope(GitLabJson.of(TEXT))
+                        .scopeRego("x")
+                        .build(),
+                GitLabGovernPolicyImpactSelector::complete));
         values.add(selector.policies(
                 Paging.first(1),
                 GitLabPolicyStorePoliciesFilterBuilder.builder()
@@ -57,6 +69,7 @@ class GitLabPolicyStoreSelectorImplTest {
 
     private static List<Object> readWithoutArguments(final GitLabPolicyStoreSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.impact(List.of(GitLabJson.of(TEXT)), GitLabGovernPolicyImpactSelector::complete));
         values.add(selector.policies(Paging.first(1), GitLabGovernPolicySelector::actions));
         values.add(selector.policyEvaluations(Paging.first(1), GitLabGovernPolicyEvaluationSelector::environmentId));
         return values;
@@ -72,7 +85,8 @@ class GitLabPolicyStoreSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         List.of("x"),
-                        new Connection<>(List.of(List.of(GitLabJson.of("text"))), false, null),
+                        true,
+                        new Connection<>(List.of(List.of(GitLabJson.of(TEXT))), false, null),
                         new Connection<>(List.of(1), false, null),
                         List.of("x"),
                         List.of("x"));
@@ -87,7 +101,8 @@ class GitLabPolicyStoreSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        new Connection<>(List.of(List.of(GitLabJson.of("text"))), false, null),
+                        true,
+                        new Connection<>(List.of(List.of(GitLabJson.of(TEXT))), false, null),
                         new Connection<>(List.of(1), false, null));
     }
 }

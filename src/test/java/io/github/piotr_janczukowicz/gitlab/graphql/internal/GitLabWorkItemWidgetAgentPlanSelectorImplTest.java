@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemAgentPlanGenerationStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemAgentPlanQuestionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemAgentPlanReadinessScoreStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSoftwareFactorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetType;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
@@ -24,7 +25,8 @@ class GitLabWorkItemWidgetAgentPlanSelectorImplTest {
             + "\"questions\":{\"nodes\": [{\"answered\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"readinessScore\":1" + "," + "\"readinessScoreFeedback\":\"x\"" + ","
             + "\"readinessScoreFeedbackHtml\":\"x\"" + "," + "\"readinessScoreStatus\":\"EVALUATED\"" + ","
-            + "\"type\":\"AGENT_PLAN\"" + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + "}";
+            + "\"softwareFactory\":{\"canSend\": true}" + "," + "\"type\":\"AGENT_PLAN\"" + ","
+            + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabWorkItemWidgetAgentPlanSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -40,6 +42,7 @@ class GitLabWorkItemWidgetAgentPlanSelectorImplTest {
         values.add(selector.readinessScoreFeedback());
         values.add(selector.readinessScoreFeedbackHtml());
         values.add(selector.readinessScoreStatus());
+        values.add(selector.softwareFactory(GitLabWorkItemSoftwareFactorySelector::canSend));
         values.add(selector.type());
         values.add(selector.updatedAt());
         return values;
@@ -68,6 +71,7 @@ class GitLabWorkItemWidgetAgentPlanSelectorImplTest {
                         "x",
                         "x",
                         GitLabWorkItemAgentPlanReadinessScoreStatus.EVALUATED,
+                        true,
                         GitLabWorkItemWidgetType.AGENT_PLAN,
                         Instant.parse("2024-05-01T10:15:30Z"));
     }

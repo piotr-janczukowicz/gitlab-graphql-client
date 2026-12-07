@@ -11,6 +11,10 @@ public interface GitLabArtifactRegistryVersionsBulkDeletePayloadSelector {
 
     @Nullable String clientMutationId();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Integer deletedCount();
+
     List<String> errors();
 
     <R extends @Nullable Object> @Nullable R repository(

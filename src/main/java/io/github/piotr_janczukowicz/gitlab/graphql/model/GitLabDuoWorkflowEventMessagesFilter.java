@@ -7,7 +7,8 @@ import org.jspecify.annotations.Nullable;
 
 public record GitLabDuoWorkflowEventMessagesFilter(
         @Experimental @Nullable Boolean includePendingRequests,
-        @Experimental @Nullable List<GitLabDuoMessageKind> kinds) {
+        @Experimental @Nullable List<GitLabDuoMessageKind> kinds,
+        @Experimental @Nullable String search) {
     public GitLabDuoWorkflowEventMessagesFilter {
         kinds = ListUtils.copy(kinds);
     }

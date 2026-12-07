@@ -5,11 +5,9 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 
 @Experimental
 public enum GitLabMergeRequestRiskAssessmentStatus {
-    PENDING("PENDING"),
-    QUEUED("QUEUED"),
-    COMPLETE("COMPLETE"),
+    RUNNING("RUNNING"),
+    COMPLETED("COMPLETED"),
     FAILED("FAILED"),
-    SCORING("SCORING"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabMergeRequestRiskAssessmentStatus> VALUE_INDEX = EnumUtils.index(

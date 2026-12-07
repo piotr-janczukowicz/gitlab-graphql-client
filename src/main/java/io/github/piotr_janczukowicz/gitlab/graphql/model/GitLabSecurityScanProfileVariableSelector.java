@@ -11,9 +11,17 @@ public interface GitLabSecurityScanProfileVariableSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    @Nullable String ciKeyword();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable String description();
 
     @Nullable String envVar();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable String inputName();
 
     String key();
 

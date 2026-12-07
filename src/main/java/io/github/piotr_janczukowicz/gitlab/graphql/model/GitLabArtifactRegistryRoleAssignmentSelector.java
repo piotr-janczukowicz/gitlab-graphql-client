@@ -20,6 +20,10 @@ public interface GitLabArtifactRegistryRoleAssignmentSelector {
 
     <R extends @Nullable Object> @Nullable R grantedBy(Function<GitLabUserCoreSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable GitLabArtifactRegistryRole inheritedRole();
+
     String resourceId();
 
     @Nullable GitLabArtifactRegistryRole role();

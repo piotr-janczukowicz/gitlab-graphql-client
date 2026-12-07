@@ -45,6 +45,7 @@ public final class GitLabNamespaceWorkItemStateCountsFilterBuilder {
     private String iid;
     private GitLabWorkItemSort sort;
     private GitLabVerificationStatusFilterInput verificationStatusWidget;
+    private GitLabProgressFilterInput progressWidget;
     private GitLabRequirementLegacyFilterInput requirementLegacyWidget;
     private GitLabHealthStatusFilter healthStatusFilter;
     private String weight;
@@ -107,6 +108,7 @@ public final class GitLabNamespaceWorkItemStateCountsFilterBuilder {
                 .iid(from.iid())
                 .sort(from.sort())
                 .verificationStatusWidget(from.verificationStatusWidget())
+                .progressWidget(from.progressWidget())
                 .requirementLegacyWidget(from.requirementLegacyWidget())
                 .healthStatusFilter(from.healthStatusFilter())
                 .weight(from.weight())
@@ -314,6 +316,11 @@ public final class GitLabNamespaceWorkItemStateCountsFilterBuilder {
         return this;
     }
 
+    public GitLabNamespaceWorkItemStateCountsFilterBuilder progressWidget(final GitLabProgressFilterInput progressWidget) {
+        this.progressWidget = progressWidget;
+        return this;
+    }
+
     public GitLabNamespaceWorkItemStateCountsFilterBuilder requirementLegacyWidget(final GitLabRequirementLegacyFilterInput requirementLegacyWidget) {
         this.requirementLegacyWidget = requirementLegacyWidget;
         return this;
@@ -390,6 +397,6 @@ public final class GitLabNamespaceWorkItemStateCountsFilterBuilder {
     }
 
     public GitLabNamespaceWorkItemStateCountsFilter build() {
-        return new GitLabNamespaceWorkItemStateCountsFilter(search, in, ids, authorUsername, confidential, assigneeUsernames, assigneeWildcardId, labelName, milestoneTitle, milestoneWildcardId, myReactionEmoji, iids, state, types, workItemTypeIds, createdBefore, createdAfter, updatedBefore, updatedAfter, dueBefore, dueAfter, closedBefore, closedAfter, relativeDateFilters, subscribed, not, or, hierarchyFilters, parentIds, parentWildcardId, includeDescendantWorkItems, releaseTag, releaseTagWildcardId, crmContactId, crmOrganizationId, iid, sort, verificationStatusWidget, requirementLegacyWidget, healthStatusFilter, weight, weightWildcardId, customField, status, iterationId, iterationWildcardId, iterationCadenceId, includeAncestors, includeDescendants, excludeProjects, excludeGroupWorkItems, includeArchived, timeframe);
+        return new GitLabNamespaceWorkItemStateCountsFilter(search, in, ids, authorUsername, confidential, assigneeUsernames, assigneeWildcardId, labelName, milestoneTitle, milestoneWildcardId, myReactionEmoji, iids, state, types, workItemTypeIds, createdBefore, createdAfter, updatedBefore, updatedAfter, dueBefore, dueAfter, closedBefore, closedAfter, relativeDateFilters, subscribed, not, or, hierarchyFilters, parentIds, parentWildcardId, includeDescendantWorkItems, releaseTag, releaseTagWildcardId, crmContactId, crmOrganizationId, iid, sort, verificationStatusWidget, progressWidget, requirementLegacyWidget, healthStatusFilter, weight, weightWildcardId, customField, status, iterationId, iterationWildcardId, iterationCadenceId, includeAncestors, includeDescendants, excludeProjects, excludeGroupWorkItems, includeArchived, timeframe);
     }
 }

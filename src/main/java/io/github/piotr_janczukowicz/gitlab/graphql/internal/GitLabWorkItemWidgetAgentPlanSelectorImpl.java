@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemAgentPlanGenerationStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemAgentPlanQuestionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemAgentPlanReadinessScoreStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSoftwareFactorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetAgentPlanSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetType;
 import io.github.piotr_janczukowicz.graphql.Connection;
@@ -96,6 +97,13 @@ final class GitLabWorkItemWidgetAgentPlanSelectorImpl implements GitLabWorkItemW
                 LeafType.ofEnum(
                         GitLabWorkItemAgentPlanReadinessScoreStatus::of,
                         GitLabWorkItemAgentPlanReadinessScoreStatus.EVALUATED));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R softwareFactory(
+            final Function<GitLabWorkItemSoftwareFactorySelector, R> selection) {
+        return cursor.object(
+                "softwareFactory", child -> selection.apply(new GitLabWorkItemSoftwareFactorySelectorImpl(child)));
     }
 
     @Override

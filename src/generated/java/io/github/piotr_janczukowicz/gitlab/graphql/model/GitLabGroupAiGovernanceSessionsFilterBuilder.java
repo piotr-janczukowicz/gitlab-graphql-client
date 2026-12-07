@@ -13,6 +13,8 @@ public final class GitLabGroupAiGovernanceSessionsFilterBuilder {
     private Instant sessionStartedAfter;
     private Instant sessionStartedBefore;
     private String triggeredByUserId;
+    private String toolName;
+    private GitLabAiGovernanceSessionTriggerEventType triggerEventType;
     private GitLabAiGovernanceSessionNegatedFilterInput not;
     private String projectPath;
 
@@ -31,6 +33,8 @@ public final class GitLabGroupAiGovernanceSessionsFilterBuilder {
                 .sessionStartedAfter(from.sessionStartedAfter())
                 .sessionStartedBefore(from.sessionStartedBefore())
                 .triggeredByUserId(from.triggeredByUserId())
+                .toolName(from.toolName())
+                .triggerEventType(from.triggerEventType())
                 .not(from.not())
                 .projectPath(from.projectPath());
     }
@@ -70,6 +74,16 @@ public final class GitLabGroupAiGovernanceSessionsFilterBuilder {
         return this;
     }
 
+    public GitLabGroupAiGovernanceSessionsFilterBuilder toolName(final String toolName) {
+        this.toolName = toolName;
+        return this;
+    }
+
+    public GitLabGroupAiGovernanceSessionsFilterBuilder triggerEventType(final GitLabAiGovernanceSessionTriggerEventType triggerEventType) {
+        this.triggerEventType = triggerEventType;
+        return this;
+    }
+
     public GitLabGroupAiGovernanceSessionsFilterBuilder not(final GitLabAiGovernanceSessionNegatedFilterInput not) {
         this.not = not;
         return this;
@@ -81,6 +95,6 @@ public final class GitLabGroupAiGovernanceSessionsFilterBuilder {
     }
 
     public GitLabGroupAiGovernanceSessionsFilter build() {
-        return new GitLabGroupAiGovernanceSessionsFilter(id, flowType, agentClass, agentType, sessionStartedAfter, sessionStartedBefore, triggeredByUserId, not, projectPath);
+        return new GitLabGroupAiGovernanceSessionsFilter(id, flowType, agentClass, agentType, sessionStartedAfter, sessionStartedBefore, triggeredByUserId, toolName, triggerEventType, not, projectPath);
     }
 }

@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAwardEmojiSelecto
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffPositionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentPresenceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowNoteLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowNoteLinkType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
@@ -30,6 +31,7 @@ class GitLabNoteSelectorImplTest {
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
 
     private static final String RESPONSE = "{" + "\"agentPresence\":{\"agentCatalogWebPath\": \"x\"}" + ","
+            + "\"agentSessionAction\":\"STARTED\"" + "," + "\"agentSessionFailureReason\":\"x\"" + ","
             + "\"author\":{\"active\": true}" + "," + "\"authorIsContributor\":true" + ","
             + "\"awardEmoji\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"body\":\"x\"" + "," + "\"bodyFirstLineHtml\":\"x\"" + "," + "\"bodyHtml\":\"x\"" + ","
@@ -53,6 +55,8 @@ class GitLabNoteSelectorImplTest {
     private static List<Object> readWithArguments(final GitLabNoteSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.agentPresence(GitLabDuoWorkflowAgentPresenceSelector::agentCatalogWebPath));
+        values.add(selector.agentSessionAction());
+        values.add(selector.agentSessionFailureReason());
         values.add(selector.author(GitLabUserCoreSelector::active));
         values.add(selector.authorIsContributor());
         values.add(selector.awardEmoji(Paging.first(1), GitLabAwardEmojiSelector::description));
@@ -110,6 +114,8 @@ class GitLabNoteSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        "x",
+                        GitLabDuoWorkflowAgentSessionAction.STARTED,
                         "x",
                         true,
                         true,

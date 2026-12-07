@@ -29,6 +29,28 @@ public interface GitLabArtifactRegistryMavenPackageDetailsSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R matchingVersionsCount(
+            GitLabArtifactRegistryMavenPackageDetailsMatchingVersionsCountFilter filter,
+            Function<GitLabArtifactRegistryListCountSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R matchingVersionsCount(
+            Function<GitLabArtifactRegistryListCountSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R versionSelection(
+            GitLabArtifactRegistryMavenPackageDetailsVersionSelectionFilter filter,
+            Function<GitLabArtifactRegistryVersionSelectionSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R versionSelection(
+            Function<GitLabArtifactRegistryVersionSelectionSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> Connection<R> versions(
             Paging paging,
             GitLabArtifactRegistryMavenPackageDetailsVersionsFilter filter,

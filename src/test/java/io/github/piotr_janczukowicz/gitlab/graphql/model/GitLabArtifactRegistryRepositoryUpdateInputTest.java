@@ -45,6 +45,8 @@ class GitLabArtifactRegistryRepositoryUpdateInputTest {
                         .settings(GitLabArtifactRegistryRemoteSettingsInputBuilder.builder()
                                 .build())
                         .upstreamRepositoryIds(List.of("x"))
+                        .rpmSettings(GitLabArtifactRegistryRpmSettingsInputBuilder.builder()
+                                .build())
                         .name("x")
                         .visibility(GitLabArtifactRegistryRepositoryVisibility.PRIVATE)
                         .description("x")
@@ -57,6 +59,7 @@ class GitLabArtifactRegistryRepositoryUpdateInputTest {
                         entry("clientMutationId", "x"),
                         entry("settings", Map.ofEntries()),
                         entry("upstreamRepositoryIds", List.of("x")),
+                        entry("rpmSettings", Map.ofEntries()),
                         entry("name", "x"),
                         entry("visibility", "PRIVATE"),
                         entry("description", "x"));

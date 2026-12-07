@@ -11,6 +11,7 @@ public enum GitLabAiFlowTriggerRunStatus {
     SUCCEEDED("SUCCEEDED"),
     FAILED("FAILED"),
     CANCELED("CANCELED"),
+    SKIPPED("SKIPPED"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabAiFlowTriggerRunStatus> VALUE_INDEX =

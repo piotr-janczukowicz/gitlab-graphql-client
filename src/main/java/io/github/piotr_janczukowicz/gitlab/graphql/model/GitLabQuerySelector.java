@@ -569,32 +569,20 @@ public interface GitLabQuerySelector {
 
     <R extends @Nullable Object> @Nullable R group(String fullPath, Function<GitLabGroupSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> @Nullable R groupSecret(
             String groupPath, String name, Function<GitLabGroupSecretSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> Connection<R> groupSecrets(
             String groupPath, Paging paging, Function<GitLabGroupSecretSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     @Nullable Integer groupSecretsCount(String groupPath);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> @Nullable R groupSecretsManager(
             String groupPath, Function<GitLabGroupSecretsManagerSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> Connection<R> groupSecretsNeedingRotation(
             String groupPath, Paging paging, Function<GitLabGroupSecretSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> Connection<R> groupSecretsPermissions(
             String groupPath, Paging paging, Function<GitLabGroupSecretsPermissionSelector, R> selection);
 
@@ -694,6 +682,10 @@ public interface GitLabQuerySelector {
 
     <R extends @Nullable Object> @Nullable R milestone(String id, Function<GitLabMilestoneSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R mlCandidate(String id, Function<GitLabMlCandidateSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R mlExperiment(String id, Function<GitLabMlExperimentSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -720,8 +712,6 @@ public interface GitLabQuerySelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R note(String id, Function<GitLabNoteSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     boolean openbaoHealth();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -784,32 +774,20 @@ public interface GitLabQuerySelector {
     <R extends @Nullable Object> @Nullable R projectComplianceViolation(
             String id, Function<GitLabProjectComplianceViolationSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> @Nullable R projectSecret(
             String projectPath, String name, Function<GitLabProjectSecretSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> Connection<R> projectSecrets(
             String projectPath, Paging paging, Function<GitLabProjectSecretSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     @Nullable Integer projectSecretsCount(String projectPath);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> @Nullable R projectSecretsManager(
             String projectPath, Function<GitLabProjectSecretsManagerSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> Connection<R> projectSecretsNeedingRotation(
             String projectPath, Paging paging, Function<GitLabProjectSecretSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> Connection<R> projectSecretsPermissions(
             String projectPath, Paging paging, Function<GitLabProjectSecretsPermissionSelector, R> selection);
 
@@ -1065,6 +1043,11 @@ public interface GitLabQuerySelector {
     @Experimental
     <R extends @Nullable Object> Connection<R> workItemsByReference(
             List<String> refs, Paging paging, Function<GitLabWorkItemSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> workforceHierarchies(
+            Paging paging, Function<GitLabWorkforceHierarchySelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R workspace(String id, Function<GitLabWorkspaceSelector, R> selection);
 

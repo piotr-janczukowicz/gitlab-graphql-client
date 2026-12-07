@@ -1,12 +1,10 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskAreaResultSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskAssessmentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskAssessmentStatus;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskConfidenceTier;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskContributingSignalSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskContributionSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskMissingSignalSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskTier;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskCriteriaFileSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskLevel;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.time.Instant;
@@ -23,40 +21,37 @@ final class GitLabMergeRequestRiskAssessmentSelectorImpl implements GitLabMergeR
     }
 
     @Override
-    public @Nullable Instant assessedAt() {
-        return cursor.scalar("assessedAt", LeafType.INSTANT);
-    }
-
-    @Override
-    public @Nullable Integer confidence() {
-        return cursor.scalar("confidence", LeafType.INT);
-    }
-
-    @Override
-    public @Nullable GitLabMergeRequestRiskConfidenceTier confidenceTier() {
-        return cursor.scalar(
-                "confidenceTier",
-                LeafType.ofEnum(GitLabMergeRequestRiskConfidenceTier::of, GitLabMergeRequestRiskConfidenceTier.LOW));
-    }
-
-    @Override
-    public <R extends @Nullable Object> List<R> contributingSignals(
-            final Function<GitLabMergeRequestRiskContributingSignalSelector, R> selection) {
+    public <R extends @Nullable Object> List<R> areaResults(
+            final Function<GitLabMergeRequestRiskAreaResultSelector, R> selection) {
         return cursor.requiredList(
-                "contributingSignals",
-                child -> selection.apply(new GitLabMergeRequestRiskContributingSignalSelectorImpl(child)));
+                "areaResults", child -> selection.apply(new GitLabMergeRequestRiskAreaResultSelectorImpl(child)));
     }
 
     @Override
-    public <R extends @Nullable Object> List<R> contributions(
-            final Function<GitLabMergeRequestRiskContributionSelector, R> selection) {
+    public @Nullable Integer assessedFilesCount() {
+        return cursor.scalar("assessedFilesCount", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable Integer changedFilesCount() {
+        return cursor.scalar("changedFilesCount", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable Instant completedAt() {
+        return cursor.scalar("completedAt", LeafType.INSTANT);
+    }
+
+    @Override
+    public Instant createdAt() {
+        return cursor.requiredScalar("createdAt", LeafType.INSTANT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> criteriaFiles(
+            final Function<GitLabMergeRequestRiskCriteriaFileSelector, R> selection) {
         return cursor.requiredList(
-                "contributions", child -> selection.apply(new GitLabMergeRequestRiskContributionSelectorImpl(child)));
-    }
-
-    @Override
-    public List<String> domainTags() {
-        return cursor.requiredScalarList("domainTags", LeafType.STRING);
+                "criteriaFiles", child -> selection.apply(new GitLabMergeRequestRiskCriteriaFileSelectorImpl(child)));
     }
 
     @Override
@@ -65,26 +60,19 @@ final class GitLabMergeRequestRiskAssessmentSelectorImpl implements GitLabMergeR
     }
 
     @Override
-    public <R extends @Nullable Object> List<R> missingSignals(
-            final Function<GitLabMergeRequestRiskMissingSignalSelector, R> selection) {
-        return cursor.requiredList(
-                "missingSignals", child -> selection.apply(new GitLabMergeRequestRiskMissingSignalSelectorImpl(child)));
+    public String headSha() {
+        return cursor.requiredScalar("headSha", LeafType.STRING);
     }
 
     @Override
-    public @Nullable String rationale() {
-        return cursor.scalar("rationale", LeafType.STRING);
+    public String id() {
+        return cursor.requiredScalar("id", LeafType.STRING);
     }
 
     @Override
-    public @Nullable Integer risk() {
-        return cursor.scalar("risk", LeafType.INT);
-    }
-
-    @Override
-    public @Nullable GitLabMergeRequestRiskTier riskTier() {
+    public @Nullable GitLabMergeRequestRiskLevel riskLevel() {
         return cursor.scalar(
-                "riskTier", LeafType.ofEnum(GitLabMergeRequestRiskTier::of, GitLabMergeRequestRiskTier.LOW));
+                "riskLevel", LeafType.ofEnum(GitLabMergeRequestRiskLevel::of, GitLabMergeRequestRiskLevel.LOW));
     }
 
     @Override
@@ -97,6 +85,6 @@ final class GitLabMergeRequestRiskAssessmentSelectorImpl implements GitLabMergeR
         return cursor.requiredScalar(
                 "status",
                 LeafType.ofEnum(
-                        GitLabMergeRequestRiskAssessmentStatus::of, GitLabMergeRequestRiskAssessmentStatus.PENDING));
+                        GitLabMergeRequestRiskAssessmentStatus::of, GitLabMergeRequestRiskAssessmentStatus.RUNNING));
     }
 }

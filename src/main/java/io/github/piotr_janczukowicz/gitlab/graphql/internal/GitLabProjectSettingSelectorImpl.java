@@ -22,6 +22,21 @@ final class GitLabProjectSettingSelectorImpl implements GitLabProjectSettingSele
     }
 
     @Override
+    public @Nullable Boolean aiGovernanceDapDashboardEnabled() {
+        return cursor.scalar("aiGovernanceDapDashboardEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean aiGovernanceExternalAgentsDashboardEnabled() {
+        return cursor.scalar("aiGovernanceExternalAgentsDashboardEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean aiGovernanceMcpAuditingEnabled() {
+        return cursor.scalar("aiGovernanceMcpAuditingEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
     public @Nullable Boolean duoAutoModeEnabled() {
         return cursor.scalar("duoAutoModeEnabled", LeafType.BOOLEAN);
     }

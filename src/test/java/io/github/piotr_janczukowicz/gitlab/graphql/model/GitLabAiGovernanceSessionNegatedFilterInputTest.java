@@ -28,11 +28,16 @@ class GitLabAiGovernanceSessionNegatedFilterInputTest {
                         .flowType("x")
                         .projectPath("x")
                         .triggeredByUserId("x")
+                        .triggerEventType(GitLabAiGovernanceSessionTriggerEventType.MENTION)
                         .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable)
-                .containsExactly(entry("flowType", "x"), entry("projectPath", "x"), entry("triggeredByUserId", "x"));
+                .containsExactly(
+                        entry("flowType", "x"),
+                        entry("projectPath", "x"),
+                        entry("triggeredByUserId", "x"),
+                        entry("triggerEventType", "MENTION"));
     }
 }

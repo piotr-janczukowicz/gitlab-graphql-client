@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTimelineEventTagTypeSelector;
@@ -23,8 +24,8 @@ class GitLabTimelineEventTypeSelectorImplTest {
     private static final String RESPONSE = "{" + "\"action\":\"x\"" + "," + "\"author\":{\"active\": true}" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"editable\":true" + "," + "\"id\":\"x\"" + ","
             + "\"incident\":{\"blocked\": true}" + "," + "\"note\":\"x\"" + "," + "\"noteHtml\":\"x\"" + ","
-            + "\"occurredAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"promotedFromNote\":{\"authorIsContributor\": true}"
-            + ","
+            + "\"occurredAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"promotedFromNote\":{\"agentSessionAction\": \"STARTED\"}" + ","
             + "\"timelineEventTags\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"updatedByUser\":{\"active\": true}" + "}";
 
@@ -39,7 +40,7 @@ class GitLabTimelineEventTypeSelectorImplTest {
         values.add(selector.note());
         values.add(selector.noteHtml());
         values.add(selector.occurredAt());
-        values.add(selector.promotedFromNote(GitLabNoteSelector::authorIsContributor));
+        values.add(selector.promotedFromNote(GitLabNoteSelector::agentSessionAction));
         values.add(selector.timelineEventTags(Paging.first(1), GitLabTimelineEventTagTypeSelector::id));
         values.add(selector.updatedAt());
         values.add(selector.updatedByUser(GitLabUserCoreSelector::active));
@@ -66,7 +67,7 @@ class GitLabTimelineEventTypeSelectorImplTest {
                         "x",
                         "x",
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
-                        true,
+                        GitLabDuoWorkflowAgentSessionAction.STARTED,
                         new Connection<>(List.of("x"), false, null),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         true);

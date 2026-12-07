@@ -10,6 +10,11 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public interface GitLabSubscriptionUserCreditsUsageSelector {
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R applicableCaps(
+            Function<GitLabSubscriptionUserCreditsUsageApplicableCapsSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R blockedStatus(
             Function<GitLabSubscriptionUsageBlockedStatusSelector, R> selection);
 

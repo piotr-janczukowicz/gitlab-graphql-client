@@ -289,10 +289,6 @@ public interface GitLabNamespaceSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    <R extends @Nullable Object> List<R> targetedMessages(Function<GitLabTargetedMessageSelector, R> selection);
-
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> Connection<R> timelogCategories(
             Paging paging, Function<GitLabTimeTrackingTimelogCategorySelector, R> selection);
 

@@ -130,6 +130,10 @@ public interface GitLabEpicIssueSelector {
     <R extends @Nullable Object> Connection<R> linkedWorkItems(
             Paging paging, Function<GitLabLinkedWorkItemTypeSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    int lockVersion();
+
     int mergeRequestsCount();
 
     <R extends @Nullable Object> List<R> metricImages(Function<GitLabMetricImageSelector, R> selection);

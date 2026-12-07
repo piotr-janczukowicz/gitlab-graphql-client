@@ -47,6 +47,9 @@ class GitLabProjectSettingsUpdateInputTest {
                         .build())
                 .webBasedCommitSigningEnabled(true)
                 .aiAuditEventsStorageEnabled(true)
+                .aiGovernanceDapDashboardEnabled(true)
+                .aiGovernanceExternalAgentsDashboardEnabled(true)
+                .aiGovernanceMcpAuditingEnabled(true)
                 .duoSastVrWorkflowEnabled(true)
                 .duoSastFpDetectionEnabled(true)
                 .duoSecretDetectionFpEnabled(true)
@@ -64,6 +67,9 @@ class GitLabProjectSettingsUpdateInputTest {
                         entry("duoContextExclusionSettings", Map.ofEntries(entry("exclusionRules", List.of("x")))),
                         entry("webBasedCommitSigningEnabled", true),
                         entry("aiAuditEventsStorageEnabled", true),
+                        entry("aiGovernanceDapDashboardEnabled", true),
+                        entry("aiGovernanceExternalAgentsDashboardEnabled", true),
+                        entry("aiGovernanceMcpAuditingEnabled", true),
                         entry("duoSastVrWorkflowEnabled", true),
                         entry("duoSastFpDetectionEnabled", true),
                         entry("duoSecretDetectionFpEnabled", true));

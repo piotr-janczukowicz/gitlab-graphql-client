@@ -56,6 +56,11 @@ final class GitLabScanProfileTypeSelectorImpl implements GitLabScanProfileTypeSe
     }
 
     @Override
+    public @Nullable Integer projectCountInNamespace() {
+        return cursor.scalar("projectCountInNamespace", LeafType.INT);
+    }
+
+    @Override
     public GitLabSecurityScanProfileType scanType() {
         return cursor.requiredScalar(
                 "scanType", LeafType.ofEnum(GitLabSecurityScanProfileType::of, GitLabSecurityScanProfileType.SAST));

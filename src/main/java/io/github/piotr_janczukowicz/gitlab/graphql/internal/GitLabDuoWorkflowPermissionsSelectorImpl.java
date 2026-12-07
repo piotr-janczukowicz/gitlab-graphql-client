@@ -33,6 +33,11 @@ final class GitLabDuoWorkflowPermissionsSelectorImpl implements GitLabDuoWorkflo
     }
 
     @Override
+    public boolean sendDuoWorkflowMessage() {
+        return cursor.requiredScalar("sendDuoWorkflowMessage", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean updateDuoWorkflow() {
         return cursor.requiredScalar("updateDuoWorkflow", LeafType.BOOLEAN);
     }

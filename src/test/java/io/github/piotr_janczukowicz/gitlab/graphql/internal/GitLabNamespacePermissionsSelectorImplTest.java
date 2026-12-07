@@ -14,9 +14,10 @@ class GitLabNamespacePermissionsSelectorImplTest {
     private static final String RESPONSE = "{" + "\"adminIssue\":true" + "," + "\"adminLabel\":true" + ","
             + "\"adminProject\":true" + "," + "\"bulkAdminEpic\":true" + "," + "\"createEpic\":true" + ","
             + "\"createLabel\":true" + "," + "\"createProjects\":true" + "," + "\"createSavedView\":true" + ","
-            + "\"createWorkItem\":true" + "," + "\"generateDescription\":true" + "," + "\"importIssues\":true" + ","
-            + "\"importWorkItems\":true" + "," + "\"readCrmContact\":true" + "," + "\"readCrmOrganization\":true" + ","
-            + "\"readNamespace\":true" + "," + "\"setNewWorkItemMetadata\":true" + "}";
+            + "\"createTestCase\":true" + "," + "\"createWorkItem\":true" + "," + "\"generateDescription\":true" + ","
+            + "\"importIssues\":true" + "," + "\"importWorkItems\":true" + "," + "\"readCrmContact\":true" + ","
+            + "\"readCrmOrganization\":true" + "," + "\"readNamespace\":true" + "," + "\"setNewWorkItemMetadata\":true"
+            + "}";
 
     private static List<Object> readWithArguments(final GitLabNamespacePermissionsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -28,6 +29,7 @@ class GitLabNamespacePermissionsSelectorImplTest {
         values.add(selector.createLabel());
         values.add(selector.createProjects());
         values.add(selector.createSavedView());
+        values.add(selector.createTestCase());
         values.add(selector.createWorkItem());
         values.add(selector.generateDescription());
         values.add(selector.importIssues());
@@ -50,6 +52,7 @@ class GitLabNamespacePermissionsSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true);
+                        true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
+                        true);
     }
 }

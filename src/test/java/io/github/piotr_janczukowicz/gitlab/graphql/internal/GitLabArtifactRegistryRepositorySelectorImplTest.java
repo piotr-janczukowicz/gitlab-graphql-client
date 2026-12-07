@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryR
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryVisibility;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -23,7 +24,8 @@ class GitLabArtifactRegistryRepositorySelectorImplTest {
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"createdBy\":{\"active\": true}" + ","
             + "\"description\":\"x\"" + "," + "\"downloadsCount\":\"1\"" + "," + "\"format\":\"DOCKER\"" + ","
             + "\"id\":\"x\"" + "," + "\"kind\":\"HOSTED\"" + "," + "\"lastUpdatedAt\":\"2024-05-01T10:15:30Z\"" + ","
-            + "\"name\":\"x\"" + "," + "\"settings\":{\"cacheValidityHours\": 1}" + "," + "\"sizeBytes\":\"1\"" + ","
+            + "\"name\":\"x\"" + "," + "\"rpmSettings\":{\"secondarySigningKeyFingerprint\": \"x\"}" + ","
+            + "\"settings\":{\"cacheValidityHours\": 1}" + "," + "\"sizeBytes\":\"1\"" + ","
             + "\"updatedBy\":{\"active\": true}" + "," + "\"userPermissions\":{\"createArtifact\": true}" + ","
             + "\"visibility\":\"PRIVATE\"" + "}";
 
@@ -39,6 +41,7 @@ class GitLabArtifactRegistryRepositorySelectorImplTest {
         values.add(selector.kind());
         values.add(selector.lastUpdatedAt());
         values.add(selector.name());
+        values.add(selector.rpmSettings(GitLabArtifactRegistryRpmSettingsSelector::secondarySigningKeyFingerprint));
         values.add(selector.settings(GitLabArtifactRegistryRemoteSettingsSelector::cacheValidityHours));
         values.add(selector.sizeBytes());
         values.add(selector.updatedBy(GitLabUserCoreSelector::active));
@@ -67,6 +70,7 @@ class GitLabArtifactRegistryRepositorySelectorImplTest {
                         "x",
                         GitLabArtifactRegistryRepositoryKind.HOSTED,
                         Instant.parse("2024-05-01T10:15:30Z"),
+                        "x",
                         "x",
                         1,
                         BigInteger.ONE,

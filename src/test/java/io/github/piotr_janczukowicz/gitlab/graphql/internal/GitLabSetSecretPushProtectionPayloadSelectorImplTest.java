@@ -12,7 +12,8 @@ import org.junit.jupiter.api.Test;
 class GitLabSetSecretPushProtectionPayloadSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"errors\":[\"x\"]" + ","
-            + "\"preReceiveSecretDetectionEnabled\":true" + "," + "\"secretPushProtectionEnabled\":true" + "}";
+            + "\"preReceiveSecretDetectionEnabled\":true" + "," + "\"secretPushProtectionEnabled\":true" + ","
+            + "\"warnings\":[\"x\"]" + "}";
 
     private static List<Object> readWithArguments(final GitLabSetSecretPushProtectionPayloadSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -20,6 +21,7 @@ class GitLabSetSecretPushProtectionPayloadSelectorImplTest {
         values.add(selector.errors());
         values.add(selector.preReceiveSecretDetectionEnabled());
         values.add(selector.secretPushProtectionEnabled());
+        values.add(selector.warnings());
         return values;
     }
 
@@ -32,6 +34,6 @@ class GitLabSetSecretPushProtectionPayloadSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", List.of("x"), true, true);
+        assertThat(values).containsExactly("x", List.of("x"), true, true, List.of("x"));
     }
 }

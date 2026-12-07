@@ -11,9 +11,9 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabDuoWorkflowPermissionsSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"deleteDuoWorkflow\":true" + "," + "\"readDuoWorkflow\":true" + "," + "\"restartDuoWorkflow\":true"
-                    + "," + "\"resumeDuoWorkflow\":true" + "," + "\"updateDuoWorkflow\":true" + "}";
+    private static final String RESPONSE = "{" + "\"deleteDuoWorkflow\":true" + "," + "\"readDuoWorkflow\":true" + ","
+            + "\"restartDuoWorkflow\":true" + "," + "\"resumeDuoWorkflow\":true" + ","
+            + "\"sendDuoWorkflowMessage\":true" + "," + "\"updateDuoWorkflow\":true" + "}";
 
     private static List<Object> readWithArguments(final GitLabDuoWorkflowPermissionsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -21,6 +21,7 @@ class GitLabDuoWorkflowPermissionsSelectorImplTest {
         values.add(selector.readDuoWorkflow());
         values.add(selector.restartDuoWorkflow());
         values.add(selector.resumeDuoWorkflow());
+        values.add(selector.sendDuoWorkflowMessage());
         values.add(selector.updateDuoWorkflow());
         return values;
     }
@@ -34,6 +35,6 @@ class GitLabDuoWorkflowPermissionsSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(true, true, true, true, true);
+        assertThat(values).containsExactly(true, true, true, true, true, true);
     }
 }

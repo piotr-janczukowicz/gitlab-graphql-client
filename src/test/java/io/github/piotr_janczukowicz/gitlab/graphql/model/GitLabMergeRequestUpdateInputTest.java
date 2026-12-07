@@ -54,6 +54,7 @@ class GitLabMergeRequestUpdateInputTest {
                 .clientMutationId("x")
                 .projectPath("x")
                 .iid("x")
+                .lockVersion(1)
                 .title("x")
                 .targetBranch("x")
                 .description("x")
@@ -72,6 +73,7 @@ class GitLabMergeRequestUpdateInputTest {
                         entry("clientMutationId", "x"),
                         entry("projectPath", "x"),
                         entry("iid", "x"),
+                        entry("lockVersion", 1),
                         entry("title", "x"),
                         entry("targetBranch", "x"),
                         entry("description", "x"),

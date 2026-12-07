@@ -60,6 +60,7 @@ class GitLabUpdateIssueInputTest {
                 .confidential(true)
                 .locked(true)
                 .type(GitLabIssueType.ISSUE)
+                .lockVersion(1)
                 .title("x")
                 .milestoneId(OptionalNull.of("x"))
                 .addLabelIds(List.of("x"))
@@ -84,6 +85,7 @@ class GitLabUpdateIssueInputTest {
                         entry("confidential", true),
                         entry("locked", true),
                         entry("type", "ISSUE"),
+                        entry("lockVersion", 1),
                         entry("title", "x"),
                         entry("milestoneId", "x"),
                         entry("addLabelIds", List.of("x")),

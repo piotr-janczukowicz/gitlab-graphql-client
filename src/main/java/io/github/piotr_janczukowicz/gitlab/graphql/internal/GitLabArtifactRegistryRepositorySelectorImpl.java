@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryR
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryVisibility;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
@@ -75,6 +76,13 @@ final class GitLabArtifactRegistryRepositorySelectorImpl implements GitLabArtifa
     @Override
     public String name() {
         return cursor.requiredScalar("name", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R rpmSettings(
+            final Function<GitLabArtifactRegistryRpmSettingsSelector, R> selection) {
+        return cursor.object(
+                "rpmSettings", child -> selection.apply(new GitLabArtifactRegistryRpmSettingsSelectorImpl(child)));
     }
 
     @Override

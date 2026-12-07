@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementAl
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementSeverity;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEnvironmentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabJson;
@@ -46,7 +47,7 @@ class GitLabAlertManagementAlertSelectorImplTest {
             + "\"hosts\":[\"x\"]" + "," + "\"id\":\"x\"" + "," + "\"iid\":\"x\"" + "," + "\"issue\":{\"blocked\": true}"
             + "," + "\"issueIid\":\"x\"" + "," + "\"metricsDashboardUrl\":\"x\"" + "," + "\"monitoringTool\":\"x\""
             + "," + "\"name\":\"x\"" + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"prometheusAlert\":{\"humanizedText\": \"x\"}" + "," + "\"runbook\":\"x\"" + ","
             + "\"service\":\"x\"" + "," + "\"severity\":\"CRITICAL\"" + "," + "\"startedAt\":\"2024-05-01T10:15:30Z\""
             + "," + "\"status\":\"TRIGGERED\"" + "," + "\"title\":\"x\"" + ","
@@ -78,7 +79,7 @@ class GitLabAlertManagementAlertSelectorImplTest {
                 GitLabAlertManagementAlertNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.prometheusAlert(GitLabPrometheusAlertSelector::humanizedText));
         values.add(selector.runbook());
         values.add(selector.service());
@@ -106,7 +107,7 @@ class GitLabAlertManagementAlertSelectorImplTest {
 
     private static List<Object> readWithoutArguments(final GitLabAlertManagementAlertSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         values.add(selector.todos(Paging.first(1), GitLabTodoSelector::action));
         return values;
     }
@@ -140,7 +141,7 @@ class GitLabAlertManagementAlertSelectorImplTest {
                         "x",
                         "x",
                         "x",
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         "x",
                         "x",
                         "x",
@@ -164,7 +165,7 @@ class GitLabAlertManagementAlertSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         new Connection<>(List.of(GitLabTodoActionEnum.ASSIGNED), false, null));
     }
 }

@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTodoActionEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabTodoSelector;
@@ -62,6 +63,11 @@ final class GitLabTodoSelectorImpl implements GitLabTodoSelector {
     @Override
     public <R extends @Nullable Object> @Nullable R note(final Function<GitLabNoteSelector, R> selection) {
         return cursor.object("note", child -> selection.apply(new GitLabNoteSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R pipeline(final Function<GitLabPipelineSelector, R> selection) {
+        return cursor.object("pipeline", child -> selection.apply(new GitLabPipelineSelectorImpl(child)));
     }
 
     @Override

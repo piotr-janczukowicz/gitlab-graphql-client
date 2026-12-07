@@ -437,6 +437,11 @@ final class GitLabMergeRequestSelectorImpl implements GitLabMergeRequestSelector
     }
 
     @Override
+    public boolean diffsOverflow() {
+        return cursor.requiredScalar("diffsOverflow", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean discussionLocked() {
         return cursor.requiredScalar("discussionLocked", LeafType.BOOLEAN);
     }
@@ -657,6 +662,11 @@ final class GitLabMergeRequestSelectorImpl implements GitLabMergeRequestSelector
             final Function<GitLabMergeRequestLinkedWorkItemSelector, R> selection) {
         return linkedWorkItems(
                 GitLabMergeRequestLinkedWorkItemsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public int lockVersion() {
+        return cursor.requiredScalar("lockVersion", LeafType.INT);
     }
 
     @Override
@@ -1095,6 +1105,11 @@ final class GitLabMergeRequestSelectorImpl implements GitLabMergeRequestSelector
     @Override
     public int timeEstimate() {
         return cursor.requiredScalar("timeEstimate", LeafType.INT);
+    }
+
+    @Override
+    public @Nullable Integer timeToMerge() {
+        return cursor.scalar("timeToMerge", LeafType.INT);
     }
 
     @Override

@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDescriptionVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemDecisionOptionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemDecisionSelector;
@@ -36,6 +37,13 @@ final class GitLabWorkItemDecisionSelectorImpl implements GitLabWorkItemDecision
     @Override
     public @Nullable String description() {
         return cursor.scalar("description", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R descriptionVersion(
+            final Function<GitLabDescriptionVersionSelector, R> selection) {
+        return cursor.object(
+                "descriptionVersion", child -> selection.apply(new GitLabDescriptionVersionSelectorImpl(child)));
     }
 
     @Override

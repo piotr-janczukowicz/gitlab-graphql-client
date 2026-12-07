@@ -12,6 +12,18 @@ public interface GitLabProjectSettingSelector {
     @Experimental
     @Nullable Boolean aiAuditEventsStorageEnabled();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean aiGovernanceDapDashboardEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean aiGovernanceExternalAgentsDashboardEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean aiGovernanceMcpAuditingEnabled();
+
     @Nullable Boolean duoAutoModeEnabled();
 
     <R extends @Nullable Object> @Nullable R duoContextExclusionSettings(

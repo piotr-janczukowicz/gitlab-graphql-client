@@ -5,6 +5,8 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentPresenceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemAiSessionBuildState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetAiSessionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetType;
 import io.github.piotr_janczukowicz.graphql.Connection;
@@ -12,6 +14,7 @@ import io.github.piotr_janczukowicz.graphql.Paging;
 import io.github.piotr_janczukowicz.graphql.internal.Argument;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
@@ -39,6 +42,25 @@ final class GitLabWorkItemWidgetAiSessionSelectorImpl implements GitLabWorkItemW
     public @Nullable GitLabDuoWorkflowStatus agentPresenceStatus() {
         return cursor.scalar(
                 "agentPresenceStatus", LeafType.ofEnum(GitLabDuoWorkflowStatus::of, GitLabDuoWorkflowStatus.CREATED));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> buildMergeRequests(
+            final Function<GitLabMergeRequestSelector, R> selection) {
+        return cursor.list("buildMergeRequests", child -> selection.apply(new GitLabMergeRequestSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R buildSession(
+            final Function<GitLabDuoWorkflowSelector, R> selection) {
+        return cursor.object("buildSession", child -> selection.apply(new GitLabDuoWorkflowSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable GitLabWorkItemAiSessionBuildState buildState() {
+        return cursor.scalar(
+                "buildState",
+                LeafType.ofEnum(GitLabWorkItemAiSessionBuildState::of, GitLabWorkItemAiSessionBuildState.DEVELOPING));
     }
 
     @Override

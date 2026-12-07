@@ -61,6 +61,10 @@ public interface GitLabArtifactRegistryManifestDetailsSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R job(Function<GitLabCiJobSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     String mediaType();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

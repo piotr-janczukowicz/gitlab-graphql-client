@@ -38,7 +38,7 @@ public record GitLabGroupVulnerabilitiesFilter(
         @Experimental @Nullable GitLabVulnerabilityDueDateWildcardId dueDateWildcard,
         @Experimental @Nullable List<String> trackedRefIds,
         @Experimental @Nullable GitLabSecurityTrackedRefScope trackedRefsScope,
-        @Experimental @Nullable List<GitLabAttributeFilterInput> securityAttributesFilters,
+        @Nullable List<GitLabAttributeFilterInput> securityAttributesFilters,
         @Experimental @Nullable List<GitLabVulnerabilitySecurityBoundaryFilter> securityBoundary,
         @Experimental @Nullable List<GitLabVulnerabilityAuthenticationFilter> authentication,
         @Experimental @Nullable List<GitLabVulnerabilityAuthorizationFilter> authorization,

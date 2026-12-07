@@ -14,6 +14,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemSele
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSkillSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSkillVersionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSoftwareFactorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSoftwareFactoryVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogThirdPartyFlowSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogThirdPartyFlowVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFoundationalChatAgentSelector;
@@ -24,6 +26,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementMe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementPrometheusIntegrationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAppearanceUploadRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalPolicyAttributesTypeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryGoPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryGoPackageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryMavenPackageDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryMavenPackageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryMavenVersionFileSelector;
@@ -32,6 +36,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryN
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryNpmVersionFileSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryPackageDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmPackageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryVersionFileSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAutoRemediationConfigurationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAutocompletedUserSelector;
@@ -324,6 +330,14 @@ public final class Selectors {
                             GitLabAiCatalogSkillVersionSelector.class,
                             new Branch("AiCatalogSkillVersion", GitLabAiCatalogSkillVersionSelectorImpl::new)),
                     Map.entry(
+                            GitLabAiCatalogSoftwareFactorySelector.class,
+                            new Branch("AiCatalogSoftwareFactory", GitLabAiCatalogSoftwareFactorySelectorImpl::new)),
+                    Map.entry(
+                            GitLabAiCatalogSoftwareFactoryVersionSelector.class,
+                            new Branch(
+                                    "AiCatalogSoftwareFactoryVersion",
+                                    GitLabAiCatalogSoftwareFactoryVersionSelectorImpl::new)),
+                    Map.entry(
                             GitLabAiCatalogThirdPartyFlowSelector.class,
                             new Branch("AiCatalogThirdPartyFlow", GitLabAiCatalogThirdPartyFlowSelectorImpl::new)),
                     Map.entry(
@@ -361,6 +375,14 @@ public final class Selectors {
                                     "ApprovalPolicyAttributesType",
                                     GitLabApprovalPolicyAttributesTypeSelectorImpl::new)),
                     Map.entry(
+                            GitLabArtifactRegistryGoPackageSelector.class,
+                            new Branch("ArtifactRegistryGoPackage", GitLabArtifactRegistryGoPackageSelectorImpl::new)),
+                    Map.entry(
+                            GitLabArtifactRegistryGoPackageDetailsSelector.class,
+                            new Branch(
+                                    "ArtifactRegistryGoPackageDetails",
+                                    GitLabArtifactRegistryGoPackageDetailsSelectorImpl::new)),
+                    Map.entry(
                             GitLabArtifactRegistryMavenPackageSelector.class,
                             new Branch(
                                     "ArtifactRegistryMavenPackage",
@@ -389,6 +411,15 @@ public final class Selectors {
                             new Branch(
                                     "ArtifactRegistryNpmVersionFile",
                                     GitLabArtifactRegistryNpmVersionFileSelectorImpl::new)),
+                    Map.entry(
+                            GitLabArtifactRegistryRpmPackageSelector.class,
+                            new Branch(
+                                    "ArtifactRegistryRpmPackage", GitLabArtifactRegistryRpmPackageSelectorImpl::new)),
+                    Map.entry(
+                            GitLabArtifactRegistryRpmPackageDetailsSelector.class,
+                            new Branch(
+                                    "ArtifactRegistryRpmPackageDetails",
+                                    GitLabArtifactRegistryRpmPackageDetailsSelectorImpl::new)),
                     Map.entry(
                             GitLabAutoRemediationConfigurationSelector.class,
                             new Branch(
@@ -1114,6 +1145,7 @@ public final class Selectors {
                                     GitLabAiCatalogAgentSelector.class,
                                     GitLabAiCatalogFlowSelector.class,
                                     GitLabAiCatalogSkillSelector.class,
+                                    GitLabAiCatalogSoftwareFactorySelector.class,
                                     GitLabAiCatalogThirdPartyFlowSelector.class,
                                     GitLabAiFoundationalChatAgentSelector.class)),
                     Map.entry(
@@ -1122,6 +1154,7 @@ public final class Selectors {
                                     GitLabAiCatalogAgentSelector.class,
                                     GitLabAiCatalogFlowSelector.class,
                                     GitLabAiCatalogSkillSelector.class,
+                                    GitLabAiCatalogSoftwareFactorySelector.class,
                                     GitLabAiCatalogThirdPartyFlowSelector.class)),
                     Map.entry(
                             GitLabAiCatalogItemVersionSelector.class,
@@ -1129,6 +1162,7 @@ public final class Selectors {
                                     GitLabAiCatalogAgentVersionSelector.class,
                                     GitLabAiCatalogFlowVersionSelector.class,
                                     GitLabAiCatalogSkillVersionSelector.class,
+                                    GitLabAiCatalogSoftwareFactoryVersionSelector.class,
                                     GitLabAiCatalogThirdPartyFlowVersionSelector.class)),
                     Map.entry(
                             GitLabAlertManagementIntegrationSelector.class,
@@ -1138,13 +1172,17 @@ public final class Selectors {
                     Map.entry(
                             GitLabArtifactRegistryPackageSelector.class,
                             Set.<Class<?>>of(
+                                    GitLabArtifactRegistryGoPackageSelector.class,
                                     GitLabArtifactRegistryMavenPackageSelector.class,
-                                    GitLabArtifactRegistryNpmPackageSelector.class)),
+                                    GitLabArtifactRegistryNpmPackageSelector.class,
+                                    GitLabArtifactRegistryRpmPackageSelector.class)),
                     Map.entry(
                             GitLabArtifactRegistryPackageDetailsSelector.class,
                             Set.<Class<?>>of(
+                                    GitLabArtifactRegistryGoPackageDetailsSelector.class,
                                     GitLabArtifactRegistryMavenPackageDetailsSelector.class,
-                                    GitLabArtifactRegistryNpmPackageDetailsSelector.class)),
+                                    GitLabArtifactRegistryNpmPackageDetailsSelector.class,
+                                    GitLabArtifactRegistryRpmPackageDetailsSelector.class)),
                     Map.entry(
                             GitLabArtifactRegistryVersionFileSelector.class,
                             Set.<Class<?>>of(

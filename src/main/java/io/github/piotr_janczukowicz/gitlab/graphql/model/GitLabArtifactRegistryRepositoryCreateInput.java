@@ -14,6 +14,7 @@ public record GitLabArtifactRegistryRepositoryCreateInput(
         @Nullable String clientMutationId,
         @Experimental @Nullable GitLabArtifactRegistryRemoteSettingsInput settings,
         @Experimental @Nullable List<String> upstreamRepositoryIds,
+        @Experimental @Nullable GitLabArtifactRegistryRpmSettingsInput rpmSettings,
         String name,
         GitLabArtifactRegistryRepositoryFormat format,
         @Nullable GitLabArtifactRegistryRepositoryKind kind,
@@ -30,6 +31,7 @@ public record GitLabArtifactRegistryRepositoryCreateInput(
                 .value("clientMutationId", clientMutationId)
                 .value("settings", settings, GitLabArtifactRegistryRemoteSettingsInput::toVariable)
                 .value("upstreamRepositoryIds", upstreamRepositoryIds)
+                .value("rpmSettings", rpmSettings, GitLabArtifactRegistryRpmSettingsInput::toVariable)
                 .value("name", name)
                 .value("format", format, GitLabArtifactRegistryRepositoryFormat::value)
                 .value("kind", kind, GitLabArtifactRegistryRepositoryKind::value)

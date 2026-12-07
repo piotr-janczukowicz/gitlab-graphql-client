@@ -46,6 +46,7 @@ class GitLabDuoWorkflowEventSelectorImplTest {
                 GitLabDuoWorkflowEventMessagesFilterBuilder.builder()
                         .includePendingRequests(true)
                         .kinds(List.of(GitLabDuoMessageKind.PROMPT))
+                        .search("x")
                         .build(),
                 GitLabDuoMessageSelector::alternativeCount));
         values.add(selector.metadata());

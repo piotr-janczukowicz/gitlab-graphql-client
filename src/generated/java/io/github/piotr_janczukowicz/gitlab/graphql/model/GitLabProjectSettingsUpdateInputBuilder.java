@@ -13,6 +13,9 @@ public final class GitLabProjectSettingsUpdateInputBuilder {
     private GitLabDuoContextExclusionSettingsInput duoContextExclusionSettings;
     private Boolean webBasedCommitSigningEnabled;
     private Boolean aiAuditEventsStorageEnabled;
+    private Boolean aiGovernanceDapDashboardEnabled;
+    private Boolean aiGovernanceExternalAgentsDashboardEnabled;
+    private Boolean aiGovernanceMcpAuditingEnabled;
     private Boolean duoSastVrWorkflowEnabled;
     private Boolean duoSastFpDetectionEnabled;
     private Boolean duoSecretDetectionFpEnabled;
@@ -33,6 +36,9 @@ public final class GitLabProjectSettingsUpdateInputBuilder {
                 .duoContextExclusionSettings(from.duoContextExclusionSettings())
                 .webBasedCommitSigningEnabled(from.webBasedCommitSigningEnabled())
                 .aiAuditEventsStorageEnabled(from.aiAuditEventsStorageEnabled())
+                .aiGovernanceDapDashboardEnabled(from.aiGovernanceDapDashboardEnabled())
+                .aiGovernanceExternalAgentsDashboardEnabled(from.aiGovernanceExternalAgentsDashboardEnabled())
+                .aiGovernanceMcpAuditingEnabled(from.aiGovernanceMcpAuditingEnabled())
                 .duoSastVrWorkflowEnabled(from.duoSastVrWorkflowEnabled())
                 .duoSastFpDetectionEnabled(from.duoSastFpDetectionEnabled())
                 .duoSecretDetectionFpEnabled(from.duoSecretDetectionFpEnabled());
@@ -78,6 +84,21 @@ public final class GitLabProjectSettingsUpdateInputBuilder {
         return this;
     }
 
+    public GitLabProjectSettingsUpdateInputBuilder aiGovernanceDapDashboardEnabled(final Boolean aiGovernanceDapDashboardEnabled) {
+        this.aiGovernanceDapDashboardEnabled = aiGovernanceDapDashboardEnabled;
+        return this;
+    }
+
+    public GitLabProjectSettingsUpdateInputBuilder aiGovernanceExternalAgentsDashboardEnabled(final Boolean aiGovernanceExternalAgentsDashboardEnabled) {
+        this.aiGovernanceExternalAgentsDashboardEnabled = aiGovernanceExternalAgentsDashboardEnabled;
+        return this;
+    }
+
+    public GitLabProjectSettingsUpdateInputBuilder aiGovernanceMcpAuditingEnabled(final Boolean aiGovernanceMcpAuditingEnabled) {
+        this.aiGovernanceMcpAuditingEnabled = aiGovernanceMcpAuditingEnabled;
+        return this;
+    }
+
     public GitLabProjectSettingsUpdateInputBuilder duoSastVrWorkflowEnabled(final Boolean duoSastVrWorkflowEnabled) {
         this.duoSastVrWorkflowEnabled = duoSastVrWorkflowEnabled;
         return this;
@@ -94,6 +115,6 @@ public final class GitLabProjectSettingsUpdateInputBuilder {
     }
 
     public GitLabProjectSettingsUpdateInput build() {
-        return new GitLabProjectSettingsUpdateInput(clientMutationId, fullPath, duoFeaturesEnabled, toolApprovalForSessionEnabled, duoAutoModeEnabled, duoContextExclusionSettings, webBasedCommitSigningEnabled, aiAuditEventsStorageEnabled, duoSastVrWorkflowEnabled, duoSastFpDetectionEnabled, duoSecretDetectionFpEnabled);
+        return new GitLabProjectSettingsUpdateInput(clientMutationId, fullPath, duoFeaturesEnabled, toolApprovalForSessionEnabled, duoAutoModeEnabled, duoContextExclusionSettings, webBasedCommitSigningEnabled, aiAuditEventsStorageEnabled, aiGovernanceDapDashboardEnabled, aiGovernanceExternalAgentsDashboardEnabled, aiGovernanceMcpAuditingEnabled, duoSastVrWorkflowEnabled, duoSastFpDetectionEnabled, duoSecretDetectionFpEnabled);
     }
 }

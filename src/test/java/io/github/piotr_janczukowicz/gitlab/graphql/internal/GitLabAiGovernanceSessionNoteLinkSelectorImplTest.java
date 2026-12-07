@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowNoteLinkType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
@@ -15,14 +16,14 @@ import org.junit.jupiter.api.Test;
 class GitLabAiGovernanceSessionNoteLinkSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"id\":\"x\"" + ","
-            + "\"linkType\":\"CREATED\"" + "," + "\"note\":{\"authorIsContributor\": true}" + "}";
+            + "\"linkType\":\"CREATED\"" + "," + "\"note\":{\"agentSessionAction\": \"STARTED\"}" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiGovernanceSessionNoteLinkSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.createdAt());
         values.add(selector.id());
         values.add(selector.linkType());
-        values.add(selector.note(GitLabNoteSelector::authorIsContributor));
+        values.add(selector.note(GitLabNoteSelector::agentSessionAction));
         return values;
     }
 
@@ -37,6 +38,9 @@ class GitLabAiGovernanceSessionNoteLinkSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        Instant.parse("2024-05-01T10:15:30Z"), "x", GitLabDuoWorkflowNoteLinkType.CREATED, true);
+                        Instant.parse("2024-05-01T10:15:30Z"),
+                        "x",
+                        GitLabDuoWorkflowNoteLinkType.CREATED,
+                        GitLabDuoWorkflowAgentSessionAction.STARTED);
     }
 }

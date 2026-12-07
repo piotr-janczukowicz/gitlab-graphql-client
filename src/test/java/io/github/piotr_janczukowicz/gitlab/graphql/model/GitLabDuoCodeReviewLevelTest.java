@@ -1,16 +1,28 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import io.github.piotr_janczukowicz.testsupport.enums.AbstractClosedStringEnumTest;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
+import org.junit.jupiter.api.Test;
 
 @UnitTest
-class GitLabDuoCodeReviewLevelTest extends AbstractClosedStringEnumTest<GitLabDuoCodeReviewLevel> {
+class GitLabDuoCodeReviewLevelTest extends AbstractOpenStringEnumTest<GitLabDuoCodeReviewLevel> {
 
     GitLabDuoCodeReviewLevelTest() {
         super(
                 GitLabDuoCodeReviewLevel.class,
                 GitLabDuoCodeReviewLevel::of,
                 GitLabDuoCodeReviewLevel::value,
-                "unknown-value");
+                "unknown-value",
+                GitLabDuoCodeReviewLevel.UNRECOGNIZED);
+    }
+
+    @Test
+    void value_shouldRefuse_whenTheConstantIsUnrecognized() {
+        final Throwable thrown = catchThrowable(GitLabDuoCodeReviewLevel.UNRECOGNIZED::value);
+
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("UNRECOGNIZED cannot be sent");
     }
 }

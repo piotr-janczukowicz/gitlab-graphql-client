@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestPlatformSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
@@ -71,6 +72,11 @@ final class GitLabArtifactRegistryManifestSelectorImpl implements GitLabArtifact
     @Override
     public String id() {
         return cursor.requiredScalar("id", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R job(final Function<GitLabCiJobSelector, R> selection) {
+        return cursor.object("job", child -> selection.apply(new GitLabCiJobSelectorImpl(child)));
     }
 
     @Override

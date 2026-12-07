@@ -17,6 +17,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffStatsSelector
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffStatsSummarySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentPresenceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowMergeRequestLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowMergeRequestLinkType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
@@ -125,7 +126,7 @@ class GitLabMergeRequestSelectorImplTest {
             + "\"diffRefs\":{\"baseSha\": \"x\"}" + "," + "\"diffStats\":[{\"additions\": 1}]" + ","
             + "\"diffStatsSummary\":{\"additions\": 1}" + ","
             + "\"diffs\":{\"nodes\": [{\"aMode\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"discussionLocked\":true" + ","
+            + "," + "\"diffsOverflow\":true" + "," + "\"discussionLocked\":true" + ","
             + "\"discussions\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"discussionsWithActivity\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -140,9 +141,9 @@ class GitLabMergeRequestSelectorImplTest {
             + "," + "\"humanTimeEstimate\":\"x\"" + "," + "\"humanTotalTimeSpent\":\"x\"" + "," + "\"id\":\"x\"" + ","
             + "\"iid\":\"x\"" + "," + "\"inProgressMergeCommitSha\":\"x\"" + ","
             + "\"labels\":{\"nodes\": [{\"archived\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"linkedWorkItems\":[{\"linkType\": \"CLOSES\"}]" + "," + "\"mergeAfter\":\"2024-05-01T10:15:30Z\""
-            + "," + "\"mergeBefore\":\"2024-05-01T10:15:30Z\"" + "," + "\"mergeCommitSha\":\"x\"" + ","
-            + "\"mergeError\":\"x\"" + "," + "\"mergeOngoing\":true" + ","
+            + "," + "\"linkedWorkItems\":[{\"linkType\": \"CLOSES\"}]" + "," + "\"lockVersion\":1" + ","
+            + "\"mergeAfter\":\"2024-05-01T10:15:30Z\"" + "," + "\"mergeBefore\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"mergeCommitSha\":\"x\"" + "," + "\"mergeError\":\"x\"" + "," + "\"mergeOngoing\":true" + ","
             + "\"mergeRequestDiffs\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"mergeSource\":{\"commitSha\": \"x\"}" + "," + "\"mergeStatus\":\"x\"" + ","
             + "\"mergeStatusEnum\":\"UNCHECKED\"" + "," + "\"mergeTrainCar\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}"
@@ -151,7 +152,7 @@ class GitLabMergeRequestSelectorImplTest {
             + "\"mergeabilityChecks\":[{\"identifier\": \"NOT_OPEN\"}]" + "," + "\"mergeable\":true" + ","
             + "\"mergeableDiscussionsState\":true" + "," + "\"mergedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"milestone\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"name\":\"x\"" + ","
-            + "\"notes\":{\"nodes\": [{\"authorIsContributor\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"participants\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"pipelineCreationRequests\":[{\"error\": \"x\"}]" + ","
@@ -165,8 +166,8 @@ class GitLabMergeRequestSelectorImplTest {
             + "\"resourceLabelEvents\":{\"nodes\": [{\"action\": \"ADD\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"retargeted\":true" + ","
             + "\"reviewers\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"riskAssessment\":{\"assessedAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"securityAutoFix\":true"
-            + "," + "\"securityReportsUpToDateOnTargetBranch\":true" + "," + "\"shouldBeRebased\":true" + ","
+            + "," + "\"riskAssessment\":{\"assessedFilesCount\": 1}" + "," + "\"securityAutoFix\":true" + ","
+            + "\"securityReportsUpToDateOnTargetBranch\":true" + "," + "\"shouldBeRebased\":true" + ","
             + "\"shouldRemoveSourceBranch\":true" + "," + "\"sourceBranch\":\"x\"" + "," + "\"sourceBranchExists\":true"
             + "," + "\"sourceBranchProtected\":true" + "," + "\"sourceProject\":{\"actualRepositorySizeLimit\": 1.5}"
             + "," + "\"sourceProjectId\":1" + "," + "\"squash\":true" + "," + "\"squashCommitMessage\":\"x\"" + ","
@@ -176,6 +177,7 @@ class GitLabMergeRequestSelectorImplTest {
             + "\"targetBranch\":\"x\"" + "," + "\"targetBranchExists\":true" + "," + "\"targetBranchPath\":\"x\"" + ","
             + "\"targetProject\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"targetProjectId\":1" + ","
             + "\"taskCompletionStatus\":{\"completedCount\": 1}" + "," + "\"timeEstimate\":1" + ","
+            + "\"timeToMerge\":1" + ","
             + "\"timelogs\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"title\":\"x\"" + "," + "\"titleHtml\":\"x\"" + "," + "\"totalTimeSpent\":1" + ","
             + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"upvotes\":1" + "," + "\"userDiscussionsCount\":1"
@@ -242,6 +244,7 @@ class GitLabMergeRequestSelectorImplTest {
                         .path("x")
                         .build(),
                 GitLabDiffSelector::aMode));
+        values.add(selector.diffsOverflow());
         values.add(selector.discussionLocked());
         values.add(selector.discussions(Paging.first(1), GitLabDiscussionSelector::createdAt));
         values.add(selector.discussionsWithActivity(
@@ -286,6 +289,7 @@ class GitLabMergeRequestSelectorImplTest {
                         .types(List.of(GitLabMergeRequestWorkItemLinkType.CLOSES))
                         .build(),
                 GitLabMergeRequestLinkedWorkItemSelector::linkType));
+        values.add(selector.lockVersion());
         values.add(selector.mergeAfter());
         values.add(selector.mergeBefore());
         values.add(selector.mergeCommitSha());
@@ -311,7 +315,7 @@ class GitLabMergeRequestSelectorImplTest {
                 GitLabMergeRequestNotesFilterBuilder.builder()
                         .filter(GitLabNotesFilterType.ALL_NOTES)
                         .build(),
-                GitLabNoteSelector::authorIsContributor));
+                GitLabNoteSelector::agentSessionAction));
         values.add(selector.participants(Paging.first(1), GitLabMergeRequestParticipantSelector::active));
         values.add(selector.pipelineCreationRequests(GitLabCiPipelineCreationRequestSelector::error));
         values.add(selector.pipelines(
@@ -350,7 +354,7 @@ class GitLabMergeRequestSelectorImplTest {
                 GitLabMergeRequestResourceLabelEventSelector::action));
         values.add(selector.retargeted());
         values.add(selector.reviewers(Paging.first(1), GitLabMergeRequestReviewerSelector::active));
-        values.add(selector.riskAssessment(GitLabMergeRequestRiskAssessmentSelector::assessedAt));
+        values.add(selector.riskAssessment(GitLabMergeRequestRiskAssessmentSelector::assessedFilesCount));
         values.add(selector.securityAutoFix());
         values.add(selector.securityReportsUpToDateOnTargetBranch());
         values.add(selector.shouldBeRebased());
@@ -376,6 +380,7 @@ class GitLabMergeRequestSelectorImplTest {
         values.add(selector.targetProjectId());
         values.add(selector.taskCompletionStatus(GitLabTaskCompletionStatusSelector::completedCount));
         values.add(selector.timeEstimate());
+        values.add(selector.timeToMerge());
         values.add(selector.timelogs(Paging.first(1), GitLabTimelogSelector::id));
         values.add(selector.title());
         values.add(selector.titleHtml());
@@ -406,7 +411,7 @@ class GitLabMergeRequestSelectorImplTest {
         values.add(selector.findingReportsComparer(
                 GitLabComparableSecurityReportType.SAST, GitLabFindingReportsComparerSelector::status));
         values.add(selector.linkedWorkItems(GitLabMergeRequestLinkedWorkItemSelector::linkType));
-        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::authorIsContributor));
+        values.add(selector.notes(Paging.first(1), GitLabNoteSelector::agentSessionAction));
         values.add(selector.pipelines(Paging.first(1), GitLabPipelineSelector::active));
         values.add(selector.reference());
         values.add(selector.resourceLabelEvents(Paging.first(1), GitLabMergeRequestResourceLabelEventSelector::action));
@@ -466,6 +471,7 @@ class GitLabMergeRequestSelectorImplTest {
                         1,
                         new Connection<>(List.of("x"), false, null),
                         true,
+                        true,
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         true,
@@ -489,6 +495,7 @@ class GitLabMergeRequestSelectorImplTest {
                         "x",
                         new Connection<>(List.of(true), false, null),
                         List.of(GitLabMergeRequestWorkItemLinkType.CLOSES),
+                        1,
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
@@ -509,7 +516,7 @@ class GitLabMergeRequestSelectorImplTest {
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         new Connection<>(List.of(true), false, null),
                         List.of("x"),
                         new Connection<>(List.of(true), false, null),
@@ -528,7 +535,7 @@ class GitLabMergeRequestSelectorImplTest {
                         new Connection<>(List.of(GitLabResourceLabelEventAction.ADD), false, null),
                         true,
                         new Connection<>(List.of(true), false, null),
-                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        1,
                         true,
                         true,
                         true,
@@ -551,6 +558,7 @@ class GitLabMergeRequestSelectorImplTest {
                         true,
                         "x",
                         1.5,
+                        1,
                         1,
                         1,
                         1,
@@ -586,7 +594,7 @@ class GitLabMergeRequestSelectorImplTest {
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         GitLabFindingReportsComparerStatus.PARSED,
                         List.of(GitLabMergeRequestWorkItemLinkType.CLOSES),
-                        new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         new Connection<>(List.of(true), false, null),
                         "x",
                         new Connection<>(List.of(GitLabResourceLabelEventAction.ADD), false, null),

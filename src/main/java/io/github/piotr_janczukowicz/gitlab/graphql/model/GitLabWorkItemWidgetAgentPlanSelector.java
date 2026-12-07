@@ -52,6 +52,11 @@ public interface GitLabWorkItemWidgetAgentPlanSelector {
     @Experimental
     @Nullable GitLabWorkItemAgentPlanReadinessScoreStatus readinessScoreStatus();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R softwareFactory(
+            Function<GitLabWorkItemSoftwareFactorySelector, R> selection);
+
     @Nullable GitLabWorkItemWidgetType type();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

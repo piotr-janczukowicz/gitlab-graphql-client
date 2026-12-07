@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.annotation.Experimental;
 import io.github.piotr_janczukowicz.graphql.Variables;
 import io.github.piotr_janczukowicz.json.OptionalNull;
 import io.github.piotr_janczukowicz.util.ListUtils;
@@ -19,6 +20,7 @@ public record GitLabUpdateIssueInput(
         @Nullable Boolean confidential,
         @Nullable Boolean locked,
         @Nullable GitLabIssueType type,
+        @Experimental @Nullable Integer lockVersion,
         @Nullable String title,
         @Nullable OptionalNull<String> milestoneId,
         @Nullable List<String> addLabelIds,
@@ -47,6 +49,7 @@ public record GitLabUpdateIssueInput(
                 .value("confidential", confidential)
                 .value("locked", locked)
                 .value("type", type, GitLabIssueType::value)
+                .value("lockVersion", lockVersion)
                 .value("title", title)
                 .clearable("milestoneId", milestoneId)
                 .value("addLabelIds", addLabelIds)

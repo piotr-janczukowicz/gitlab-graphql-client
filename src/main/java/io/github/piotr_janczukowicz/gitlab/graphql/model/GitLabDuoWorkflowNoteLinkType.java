@@ -5,6 +5,7 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 public enum GitLabDuoWorkflowNoteLinkType {
     CREATED("CREATED"),
     TRIGGERED("TRIGGERED"),
+    SESSION_EVENT("SESSION_EVENT"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabDuoWorkflowNoteLinkType> VALUE_INDEX =

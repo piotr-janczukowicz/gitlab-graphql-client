@@ -2,21 +2,24 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryAssignableUserSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryCurrentUserAccessSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryImageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryPackageDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryPackageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRemoteSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryDetailsPackagesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryDetailsPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryFormat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryStatisticsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryVisibility;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryUpstreamRepositoryAssociationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryVersionDetailsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationUserSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
@@ -35,6 +38,7 @@ final class GitLabArtifactRegistryRepositoryDetailsSelectorImpl
     private static final String TYPE_INT_NON_NULL = "Int!";
     private static final String TYPE_STRING = "String";
     private static final String TYPE_ID_NON_NULL = "ID!";
+    private static final String PARAM_SEARCH = "search";
     private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
     private static final String AFTER = "after";
@@ -54,15 +58,17 @@ final class GitLabArtifactRegistryRepositoryDetailsSelectorImpl
 
     @Override
     public <R extends @Nullable Object> Connection<R> assignableUsers(
-            final String search, final Paging paging, final Function<GitLabOrganizationUserSelector, R> selection) {
-        requireNonNull(search, "search");
+            final String search,
+            final Paging paging,
+            final Function<GitLabArtifactRegistryAssignableUserSelector, R> selection) {
+        requireNonNull(search, PARAM_SEARCH);
         requireNonNull(paging, PARAM_PAGING);
         return cursor.page(
                 "assignableUsers",
-                child -> selection.apply(new GitLabOrganizationUserSelectorImpl(child)),
+                child -> selection.apply(new GitLabArtifactRegistryAssignableUserSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
-                Argument.of("search", "String!", search));
+                Argument.of(PARAM_SEARCH, "String!", search));
     }
 
     @Override
@@ -170,13 +176,34 @@ final class GitLabArtifactRegistryRepositoryDetailsSelectorImpl
 
     @Override
     public <R extends @Nullable Object> Connection<R> packages(
-            final Paging paging, final Function<GitLabArtifactRegistryPackageSelector, R> selection) {
+            final Paging paging,
+            final GitLabArtifactRegistryRepositoryDetailsPackagesFilter filter,
+            final Function<GitLabArtifactRegistryPackageSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, "filter");
         return cursor.page(
                 "packages",
                 child -> selection.apply(new GitLabArtifactRegistryPackageSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
-                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> packages(
+            final Paging paging, final Function<GitLabArtifactRegistryPackageSelector, R> selection) {
+        return packages(
+                paging,
+                GitLabArtifactRegistryRepositoryDetailsPackagesFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R rpmSettings(
+            final Function<GitLabArtifactRegistryRpmSettingsSelector, R> selection) {
+        return cursor.object(
+                "rpmSettings", child -> selection.apply(new GitLabArtifactRegistryRpmSettingsSelectorImpl(child)));
     }
 
     @Override

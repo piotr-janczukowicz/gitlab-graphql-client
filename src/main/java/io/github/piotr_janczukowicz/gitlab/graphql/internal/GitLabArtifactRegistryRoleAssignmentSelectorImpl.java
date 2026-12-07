@@ -42,6 +42,13 @@ final class GitLabArtifactRegistryRoleAssignmentSelectorImpl implements GitLabAr
     }
 
     @Override
+    public @Nullable GitLabArtifactRegistryRole inheritedRole() {
+        return cursor.scalar(
+                "inheritedRole",
+                LeafType.ofEnum(GitLabArtifactRegistryRole::of, GitLabArtifactRegistryRole.ARTIFACT_VIEWER));
+    }
+
+    @Override
     public String resourceId() {
         return cursor.requiredScalar("resourceId", LeafType.STRING);
     }

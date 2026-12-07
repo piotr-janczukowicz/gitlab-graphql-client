@@ -13,6 +13,7 @@ public record GitLabMergeRequestUpdateInput(
         @Nullable String clientMutationId,
         String projectPath,
         String iid,
+        @Experimental @Nullable Integer lockVersion,
         @Nullable String title,
         @Nullable String targetBranch,
         @Nullable String description,
@@ -32,6 +33,7 @@ public record GitLabMergeRequestUpdateInput(
                 .value("clientMutationId", clientMutationId)
                 .value("projectPath", projectPath)
                 .value("iid", iid)
+                .value("lockVersion", lockVersion)
                 .value("title", title)
                 .value("targetBranch", targetBranch)
                 .value("description", description)

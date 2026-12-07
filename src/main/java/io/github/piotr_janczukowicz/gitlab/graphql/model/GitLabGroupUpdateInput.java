@@ -22,6 +22,12 @@ public record GitLabGroupUpdateInput(
         @Experimental @Nullable Boolean webBasedCommitSigningEnabled,
         @Experimental @Nullable Boolean aiAuditEventsStorageEnabled,
         @Experimental @Nullable Boolean lockAiAuditEventsStorageEnabled,
+        @Experimental @Nullable Boolean aiGovernanceDapDashboardEnabled,
+        @Experimental @Nullable Boolean lockAiGovernanceDapDashboardEnabled,
+        @Experimental @Nullable Boolean aiGovernanceExternalAgentsDashboardEnabled,
+        @Experimental @Nullable Boolean lockAiGovernanceExternalAgentsDashboardEnabled,
+        @Experimental @Nullable Boolean aiGovernanceMcpAuditingEnabled,
+        @Experimental @Nullable Boolean lockAiGovernanceMcpAuditingEnabled,
         @Experimental @Nullable Boolean toolApprovalForSessionEnabled,
         @Experimental @Nullable Boolean lockToolApprovalForSessionEnabled,
         @Experimental @Nullable Boolean duoAutoModeEnabled,
@@ -48,6 +54,12 @@ public record GitLabGroupUpdateInput(
                 .value("webBasedCommitSigningEnabled", webBasedCommitSigningEnabled)
                 .value("aiAuditEventsStorageEnabled", aiAuditEventsStorageEnabled)
                 .value("lockAiAuditEventsStorageEnabled", lockAiAuditEventsStorageEnabled)
+                .value("aiGovernanceDapDashboardEnabled", aiGovernanceDapDashboardEnabled)
+                .value("lockAiGovernanceDapDashboardEnabled", lockAiGovernanceDapDashboardEnabled)
+                .value("aiGovernanceExternalAgentsDashboardEnabled", aiGovernanceExternalAgentsDashboardEnabled)
+                .value("lockAiGovernanceExternalAgentsDashboardEnabled", lockAiGovernanceExternalAgentsDashboardEnabled)
+                .value("aiGovernanceMcpAuditingEnabled", aiGovernanceMcpAuditingEnabled)
+                .value("lockAiGovernanceMcpAuditingEnabled", lockAiGovernanceMcpAuditingEnabled)
                 .value("toolApprovalForSessionEnabled", toolApprovalForSessionEnabled)
                 .value("lockToolApprovalForSessionEnabled", lockToolApprovalForSessionEnabled)
                 .value("duoAutoModeEnabled", duoAutoModeEnabled)

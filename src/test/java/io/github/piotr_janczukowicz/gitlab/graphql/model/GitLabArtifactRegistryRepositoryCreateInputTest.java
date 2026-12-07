@@ -58,6 +58,8 @@ class GitLabArtifactRegistryRepositoryCreateInputTest {
                         .settings(GitLabArtifactRegistryRemoteSettingsInputBuilder.builder()
                                 .build())
                         .upstreamRepositoryIds(List.of("x"))
+                        .rpmSettings(GitLabArtifactRegistryRpmSettingsInputBuilder.builder()
+                                .build())
                         .name("x")
                         .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
                         .kind(GitLabArtifactRegistryRepositoryKind.HOSTED)
@@ -72,6 +74,7 @@ class GitLabArtifactRegistryRepositoryCreateInputTest {
                         entry("clientMutationId", "x"),
                         entry("settings", Map.ofEntries()),
                         entry("upstreamRepositoryIds", List.of("x")),
+                        entry("rpmSettings", Map.ofEntries()),
                         entry("name", "x"),
                         entry("format", "DOCKER"),
                         entry("kind", "HOSTED"),

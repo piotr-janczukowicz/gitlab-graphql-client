@@ -8,6 +8,7 @@ public final class GitLabAggregationScopeInputBuilder {
 
     private List<String> groupFullPaths;
     private List<String> projectFullPaths;
+    private List<String> workforceUnitIds;
 
     private GitLabAggregationScopeInputBuilder() {}
 
@@ -18,7 +19,8 @@ public final class GitLabAggregationScopeInputBuilder {
     public static GitLabAggregationScopeInputBuilder builder(final GitLabAggregationScopeInput from) {
         return new GitLabAggregationScopeInputBuilder()
                 .groupFullPaths(from.groupFullPaths())
-                .projectFullPaths(from.projectFullPaths());
+                .projectFullPaths(from.projectFullPaths())
+                .workforceUnitIds(from.workforceUnitIds());
     }
 
     public GitLabAggregationScopeInputBuilder groupFullPaths(final List<String> groupFullPaths) {
@@ -31,7 +33,12 @@ public final class GitLabAggregationScopeInputBuilder {
         return this;
     }
 
+    public GitLabAggregationScopeInputBuilder workforceUnitIds(final List<String> workforceUnitIds) {
+        this.workforceUnitIds = workforceUnitIds;
+        return this;
+    }
+
     public GitLabAggregationScopeInput build() {
-        return new GitLabAggregationScopeInput(groupFullPaths, projectFullPaths);
+        return new GitLabAggregationScopeInput(groupFullPaths, projectFullPaths, workforceUnitIds);
     }
 }

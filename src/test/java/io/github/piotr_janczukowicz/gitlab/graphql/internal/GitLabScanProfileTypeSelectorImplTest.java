@@ -19,7 +19,7 @@ class GitLabScanProfileTypeSelectorImplTest {
     private static final String RESPONSE = "{" + "\"configuration\":\"text\"" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"description\":\"x\"" + ","
             + "\"gitlabRecommended\":true" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"projectCount\":1"
-            + "," + "\"scanType\":\"SAST\"" + ","
+            + "," + "\"projectCountInNamespace\":1" + "," + "\"scanType\":\"SAST\"" + ","
             + "\"triggerSettings\":[{\"triggerType\": \"DEFAULT_BRANCH_PIPELINE\"}]" + ","
             + "\"triggers\":[\"DEFAULT_BRANCH_PIPELINE\"]" + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + "}";
 
@@ -32,6 +32,7 @@ class GitLabScanProfileTypeSelectorImplTest {
         values.add(selector.id());
         values.add(selector.name());
         values.add(selector.projectCount());
+        values.add(selector.projectCountInNamespace());
         values.add(selector.scanType());
         values.add(selector.triggerSettings(GitLabScanProfileTriggerSettingSelector::triggerType));
         values.add(selector.triggers());
@@ -56,6 +57,7 @@ class GitLabScanProfileTypeSelectorImplTest {
                         true,
                         "x",
                         "x",
+                        1,
                         1,
                         GitLabSecurityScanProfileType.SAST,
                         List.of(GitLabScanProfileTriggerType.DEFAULT_BRANCH_PIPELINE),

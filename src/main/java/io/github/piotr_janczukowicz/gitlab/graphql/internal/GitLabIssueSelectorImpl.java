@@ -409,6 +409,11 @@ final class GitLabIssueSelectorImpl implements GitLabIssueSelector {
     }
 
     @Override
+    public int lockVersion() {
+        return cursor.requiredScalar("lockVersion", LeafType.INT);
+    }
+
+    @Override
     public int mergeRequestsCount() {
         return cursor.requiredScalar("mergeRequestsCount", LeafType.INT);
     }

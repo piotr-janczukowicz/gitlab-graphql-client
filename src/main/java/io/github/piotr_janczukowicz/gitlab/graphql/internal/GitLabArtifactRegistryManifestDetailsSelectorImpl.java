@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryM
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestPlatformSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryManifestSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
@@ -85,6 +86,11 @@ final class GitLabArtifactRegistryManifestDetailsSelectorImpl implements GitLabA
     @Override
     public String id() {
         return cursor.requiredScalar("id", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R job(final Function<GitLabCiJobSelector, R> selection) {
+        return cursor.object("job", child -> selection.apply(new GitLabCiJobSelectorImpl(child)));
     }
 
     @Override

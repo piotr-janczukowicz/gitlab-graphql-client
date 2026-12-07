@@ -10,30 +10,26 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public interface GitLabMergeRequestRiskAssessmentSelector {
 
-    @Nullable Instant assessedAt();
+    <R extends @Nullable Object> List<R> areaResults(Function<GitLabMergeRequestRiskAreaResultSelector, R> selection);
 
-    @Nullable Integer confidence();
+    @Nullable Integer assessedFilesCount();
 
-    @Nullable GitLabMergeRequestRiskConfidenceTier confidenceTier();
+    @Nullable Integer changedFilesCount();
 
-    <R extends @Nullable Object> List<R> contributingSignals(
-            Function<GitLabMergeRequestRiskContributingSignalSelector, R> selection);
+    @Nullable Instant completedAt();
 
-    <R extends @Nullable Object> List<R> contributions(
-            Function<GitLabMergeRequestRiskContributionSelector, R> selection);
+    Instant createdAt();
 
-    List<String> domainTags();
+    <R extends @Nullable Object> List<R> criteriaFiles(
+            Function<GitLabMergeRequestRiskCriteriaFileSelector, R> selection);
 
     @Nullable Integer duoWorkflowId();
 
-    <R extends @Nullable Object> List<R> missingSignals(
-            Function<GitLabMergeRequestRiskMissingSignalSelector, R> selection);
+    String headSha();
 
-    @Nullable String rationale();
+    String id();
 
-    @Nullable Integer risk();
-
-    @Nullable GitLabMergeRequestRiskTier riskTier();
+    @Nullable GitLabMergeRequestRiskLevel riskLevel();
 
     boolean stale();
 

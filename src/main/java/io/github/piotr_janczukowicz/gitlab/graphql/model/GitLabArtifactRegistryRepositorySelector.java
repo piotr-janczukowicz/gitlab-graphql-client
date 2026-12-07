@@ -52,6 +52,11 @@ public interface GitLabArtifactRegistryRepositorySelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R rpmSettings(
+            Function<GitLabArtifactRegistryRpmSettingsSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R settings(
             Function<GitLabArtifactRegistryRemoteSettingsSelector, R> selection);
 

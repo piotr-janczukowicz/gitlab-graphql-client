@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowNoteLinkType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
@@ -15,15 +16,15 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabDuoWorkflowNoteLinkSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"linkType\":\"CREATED\"" + ","
-                    + "\"note\":{\"authorIsContributor\": true}" + "," + "\"workflow\":{\"agentName\": \"x\"}" + "}";
+    private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"linkType\":\"CREATED\"" + "," + "\"note\":{\"agentSessionAction\": \"STARTED\"}" + ","
+            + "\"workflow\":{\"agentName\": \"x\"}" + "}";
 
     private static List<Object> readWithArguments(final GitLabDuoWorkflowNoteLinkSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.createdAt());
         values.add(selector.linkType());
-        values.add(selector.note(GitLabNoteSelector::authorIsContributor));
+        values.add(selector.note(GitLabNoteSelector::agentSessionAction));
         values.add(selector.workflow(GitLabDuoWorkflowSelector::agentName));
         return values;
     }
@@ -39,6 +40,9 @@ class GitLabDuoWorkflowNoteLinkSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        Instant.parse("2024-05-01T10:15:30Z"), GitLabDuoWorkflowNoteLinkType.CREATED, true, "x");
+                        Instant.parse("2024-05-01T10:15:30Z"),
+                        GitLabDuoWorkflowNoteLinkType.CREATED,
+                        GitLabDuoWorkflowAgentSessionAction.STARTED,
+                        "x");
     }
 }

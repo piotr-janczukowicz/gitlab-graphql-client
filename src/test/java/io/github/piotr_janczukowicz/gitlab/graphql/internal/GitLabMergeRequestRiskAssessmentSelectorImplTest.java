@@ -2,12 +2,10 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskAreaResultSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskAssessmentStatus;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskConfidenceTier;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskContributingSignalSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskContributionSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskMissingSignalSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskTier;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskCriteriaFileSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestRiskLevel;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.Instant;
@@ -18,26 +16,25 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabMergeRequestRiskAssessmentSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"assessedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"confidence\":1"
-            + "," + "\"confidenceTier\":\"LOW\"" + "," + "\"contributingSignals\":[{\"contribution\": 1.5}]" + ","
-            + "\"contributions\":[{\"contribution\": 1.5}]" + "," + "\"domainTags\":[\"x\"]" + ","
-            + "\"duoWorkflowId\":1" + "," + "\"missingSignals\":[{\"label\": \"x\"}]" + "," + "\"rationale\":\"x\""
-            + "," + "\"risk\":1" + "," + "\"riskTier\":\"LOW\"" + "," + "\"stale\":true" + ","
-            + "\"status\":\"PENDING\"" + "}";
+    private static final String RESPONSE =
+            "{" + "\"areaResults\":[{\"assessedRiskLevel\": \"LOW\"}]" + "," + "\"assessedFilesCount\":1" + ","
+                    + "\"changedFilesCount\":1" + "," + "\"completedAt\":\"2024-05-01T10:15:30Z\"" + ","
+                    + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"criteriaFiles\":[{\"commitSha\": \"x\"}]"
+                    + "," + "\"duoWorkflowId\":1" + "," + "\"headSha\":\"x\"" + "," + "\"id\":\"x\"" + ","
+                    + "\"riskLevel\":\"LOW\"" + "," + "\"stale\":true" + "," + "\"status\":\"RUNNING\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabMergeRequestRiskAssessmentSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
-        values.add(selector.assessedAt());
-        values.add(selector.confidence());
-        values.add(selector.confidenceTier());
-        values.add(selector.contributingSignals(GitLabMergeRequestRiskContributingSignalSelector::contribution));
-        values.add(selector.contributions(GitLabMergeRequestRiskContributionSelector::contribution));
-        values.add(selector.domainTags());
+        values.add(selector.areaResults(GitLabMergeRequestRiskAreaResultSelector::assessedRiskLevel));
+        values.add(selector.assessedFilesCount());
+        values.add(selector.changedFilesCount());
+        values.add(selector.completedAt());
+        values.add(selector.createdAt());
+        values.add(selector.criteriaFiles(GitLabMergeRequestRiskCriteriaFileSelector::commitSha));
         values.add(selector.duoWorkflowId());
-        values.add(selector.missingSignals(GitLabMergeRequestRiskMissingSignalSelector::label));
-        values.add(selector.rationale());
-        values.add(selector.risk());
-        values.add(selector.riskTier());
+        values.add(selector.headSha());
+        values.add(selector.id());
+        values.add(selector.riskLevel());
         values.add(selector.stale());
         values.add(selector.status());
         return values;
@@ -54,18 +51,17 @@ class GitLabMergeRequestRiskAssessmentSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        List.of(GitLabMergeRequestRiskLevel.LOW),
+                        1,
+                        1,
                         Instant.parse("2024-05-01T10:15:30Z"),
-                        1,
-                        GitLabMergeRequestRiskConfidenceTier.LOW,
-                        List.of(1.5),
-                        List.of(1.5),
+                        Instant.parse("2024-05-01T10:15:30Z"),
                         List.of("x"),
                         1,
-                        List.of("x"),
                         "x",
-                        1,
-                        GitLabMergeRequestRiskTier.LOW,
+                        "x",
+                        GitLabMergeRequestRiskLevel.LOW,
                         true,
-                        GitLabMergeRequestRiskAssessmentStatus.PENDING);
+                        GitLabMergeRequestRiskAssessmentStatus.RUNNING);
     }
 }

@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUsageBlockedStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUsageFlowTypeInfoSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUserCreditsUsageApplicableCapsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUserCreditsUsageDailyUsageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUserCreditsUsageNonBillableUsageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUserCreditsUsageProductSelector;
@@ -19,6 +20,14 @@ final class GitLabSubscriptionUserCreditsUsageSelectorImpl implements GitLabSubs
 
     GitLabSubscriptionUserCreditsUsageSelectorImpl(final Cursor cursor) {
         this.cursor = cursor;
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R applicableCaps(
+            final Function<GitLabSubscriptionUserCreditsUsageApplicableCapsSelector, R> selection) {
+        return cursor.object(
+                "applicableCaps",
+                child -> selection.apply(new GitLabSubscriptionUserCreditsUsageApplicableCapsSelectorImpl(child)));
     }
 
     @Override

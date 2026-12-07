@@ -23,6 +23,10 @@ public interface GitLabTodoSelector {
 
     <R extends @Nullable Object> @Nullable R note(Function<GitLabNoteSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R pipeline(Function<GitLabPipelineSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R project(Function<GitLabProjectSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

@@ -14,13 +14,18 @@ import org.junit.jupiter.api.Test;
 class GitLabProjectSettingSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"aiAuditEventsStorageEnabled\":true" + ","
-            + "\"duoAutoModeEnabled\":true" + "," + "\"duoContextExclusionSettings\":{\"exclusionRules\": [\"x\"]}"
-            + "," + "\"duoFeaturesEnabled\":true" + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + ","
-            + "\"toolApprovalForSessionEnabled\":true" + "," + "\"webBasedCommitSigningEnabled\":true" + "}";
+            + "\"aiGovernanceDapDashboardEnabled\":true" + "," + "\"aiGovernanceExternalAgentsDashboardEnabled\":true"
+            + "," + "\"aiGovernanceMcpAuditingEnabled\":true" + "," + "\"duoAutoModeEnabled\":true" + ","
+            + "\"duoContextExclusionSettings\":{\"exclusionRules\": [\"x\"]}" + "," + "\"duoFeaturesEnabled\":true"
+            + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"toolApprovalForSessionEnabled\":true"
+            + "," + "\"webBasedCommitSigningEnabled\":true" + "}";
 
     private static List<Object> readWithArguments(final GitLabProjectSettingSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.aiAuditEventsStorageEnabled());
+        values.add(selector.aiGovernanceDapDashboardEnabled());
+        values.add(selector.aiGovernanceExternalAgentsDashboardEnabled());
+        values.add(selector.aiGovernanceMcpAuditingEnabled());
         values.add(selector.duoAutoModeEnabled());
         values.add(selector.duoContextExclusionSettings(GitLabDuoContextExclusionSettingsSelector::exclusionRules));
         values.add(selector.duoFeaturesEnabled());
@@ -39,6 +44,6 @@ class GitLabProjectSettingSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(true, true, List.of("x"), true, 1.5, true, true);
+        assertThat(values).containsExactly(true, true, true, true, true, List.of("x"), true, 1.5, true, true);
     }
 }

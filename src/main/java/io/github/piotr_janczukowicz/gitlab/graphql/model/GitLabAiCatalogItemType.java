@@ -10,6 +10,7 @@ public enum GitLabAiCatalogItemType {
     THIRD_PARTY_FLOW("THIRD_PARTY_FLOW"),
     FOUNDATIONAL_AGENT("FOUNDATIONAL_AGENT"),
     SKILL("SKILL"),
+    SOFTWARE_FACTORY("SOFTWARE_FACTORY"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabAiCatalogItemType> VALUE_INDEX =

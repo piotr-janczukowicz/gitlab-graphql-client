@@ -17,6 +17,7 @@ public final class GitLabProjectPipelinesFilterBuilder {
     private Instant updatedAfter;
     private Instant updatedBefore;
     private String username;
+    private String name;
 
     private GitLabProjectPipelinesFilterBuilder() {}
 
@@ -35,7 +36,8 @@ public final class GitLabProjectPipelinesFilterBuilder {
                 .ids(from.ids())
                 .updatedAfter(from.updatedAfter())
                 .updatedBefore(from.updatedBefore())
-                .username(from.username());
+                .username(from.username())
+                .name(from.name());
     }
 
     public GitLabProjectPipelinesFilterBuilder status(final GitLabPipelineStatusEnum status) {
@@ -88,7 +90,12 @@ public final class GitLabProjectPipelinesFilterBuilder {
         return this;
     }
 
+    public GitLabProjectPipelinesFilterBuilder name(final String name) {
+        this.name = name;
+        return this;
+    }
+
     public GitLabProjectPipelinesFilter build() {
-        return new GitLabProjectPipelinesFilter(status, scope, ref, refType, sha, source, ids, updatedAfter, updatedBefore, username);
+        return new GitLabProjectPipelinesFilter(status, scope, ref, refType, sha, source, ids, updatedAfter, updatedBefore, username, name);
     }
 }
