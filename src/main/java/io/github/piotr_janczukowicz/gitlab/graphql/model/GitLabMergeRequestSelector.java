@@ -239,6 +239,10 @@ public interface GitLabMergeRequestSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R mergePipeline(Function<GitLabPipelineSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> Connection<R> mergeRequestDiffs(
             Paging paging, Function<GitLabMergeRequestDiffSelector, R> selection);
 

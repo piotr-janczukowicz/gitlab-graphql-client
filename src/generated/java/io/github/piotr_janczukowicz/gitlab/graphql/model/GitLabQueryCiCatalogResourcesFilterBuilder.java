@@ -10,6 +10,7 @@ public final class GitLabQueryCiCatalogResourcesFilterBuilder {
     private String search;
     private GitLabCiCatalogResourceSort sort;
     private GitLabCiCatalogResourceVerificationLevel verificationLevel;
+    private GitLabCiCatalogResourceVerificationLevel excludeVerificationLevel;
     private List<String> topics;
     private GitLabAccessLevelEnum minAccessLevel;
     private List<String> groupIds;
@@ -26,6 +27,7 @@ public final class GitLabQueryCiCatalogResourcesFilterBuilder {
                 .search(from.search())
                 .sort(from.sort())
                 .verificationLevel(from.verificationLevel())
+                .excludeVerificationLevel(from.excludeVerificationLevel())
                 .topics(from.topics())
                 .minAccessLevel(from.minAccessLevel())
                 .groupIds(from.groupIds());
@@ -51,6 +53,11 @@ public final class GitLabQueryCiCatalogResourcesFilterBuilder {
         return this;
     }
 
+    public GitLabQueryCiCatalogResourcesFilterBuilder excludeVerificationLevel(final GitLabCiCatalogResourceVerificationLevel excludeVerificationLevel) {
+        this.excludeVerificationLevel = excludeVerificationLevel;
+        return this;
+    }
+
     public GitLabQueryCiCatalogResourcesFilterBuilder topics(final List<String> topics) {
         this.topics = topics;
         return this;
@@ -67,6 +74,6 @@ public final class GitLabQueryCiCatalogResourcesFilterBuilder {
     }
 
     public GitLabQueryCiCatalogResourcesFilter build() {
-        return new GitLabQueryCiCatalogResourcesFilter(scope, search, sort, verificationLevel, topics, minAccessLevel, groupIds);
+        return new GitLabQueryCiCatalogResourcesFilter(scope, search, sort, verificationLevel, excludeVerificationLevel, topics, minAccessLevel, groupIds);
     }
 }

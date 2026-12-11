@@ -42,10 +42,13 @@ class GitLabRefreshSecurityFindingTokenStatusInputTest {
                 GitLabRefreshSecurityFindingTokenStatusInputBuilder.builder()
                         .clientMutationId("x")
                         .securityFindingUuid("x")
+                        .projectPath("x")
                         .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("securityFindingUuid", "x"));
+        assertThat(variable)
+                .containsExactly(
+                        entry("clientMutationId", "x"), entry("securityFindingUuid", "x"), entry("projectPath", "x"));
     }
 }

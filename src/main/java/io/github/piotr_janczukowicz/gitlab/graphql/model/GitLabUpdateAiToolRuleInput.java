@@ -13,6 +13,7 @@ import org.jspecify.annotations.Nullable;
 public record GitLabUpdateAiToolRuleInput(
         @Nullable String clientMutationId,
         @Experimental @Nullable GitLabAiBackgroundToolPermission backgroundAccess,
+        @Experimental @Nullable GitLabAiToolPermission externalSurfaceAccess,
         String fullPath,
         @Nullable GitLabAiToolPermission localAccess,
         @Nullable String projectPath,
@@ -29,6 +30,7 @@ public record GitLabUpdateAiToolRuleInput(
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
                 .value("backgroundAccess", backgroundAccess, GitLabAiBackgroundToolPermission::value)
+                .value("externalSurfaceAccess", externalSurfaceAccess, GitLabAiToolPermission::value)
                 .value("fullPath", fullPath)
                 .value("localAccess", localAccess, GitLabAiToolPermission::value)
                 .value("projectPath", projectPath)

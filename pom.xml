@@ -19,7 +19,7 @@
 
   <properties>
     <common-core.version>11</common-core.version>
-    <gitlab-client.version>4</gitlab-client.version>
+    <gitlab-client.version>5</gitlab-client.version>
     <junit.parallel.enabled>true</junit.parallel.enabled>
     <test.module.args>--add-opens io.github.piotr_janczukowicz.gitlabgraphqlclient/io.github.piotr_janczukowicz.gitlab.graphql=org.junit.platform.commons,ALL-UNNAMED --add-opens io.github.piotr_janczukowicz.gitlabgraphqlclient/io.github.piotr_janczukowicz.gitlab.graphql.internal=org.junit.platform.commons,ALL-UNNAMED</test.module.args>
   </properties>

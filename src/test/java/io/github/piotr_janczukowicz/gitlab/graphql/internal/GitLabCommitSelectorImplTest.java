@@ -11,6 +11,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffStatsSelector
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffStatsSummarySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowAgentSessionAction;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNotesFilterType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScopeEnum;
@@ -33,27 +34,29 @@ class GitLabCommitSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
 
-    private static final String RESPONSE =
-            "{" + "\"author\":{\"active\": true}" + "," + "\"authorEmail\":\"x\"" + "," + "\"authorGravatar\":\"x\""
-                    + "," + "\"authorName\":\"x\"" + "," + "\"authoredDate\":\"2024-05-01T10:15:30Z\"" + ","
-                    + "\"commenters\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-                    + "," + "\"committedDate\":\"2024-05-01T10:15:30Z\"" + "," + "\"committerEmail\":\"x\"" + ","
-                    + "\"committerName\":\"x\"" + "," + "\"description\":\"x\"" + "," + "\"descriptionHtml\":\"x\""
-                    + "," + "\"diffStats\":[{\"additions\": 1}]" + "," + "\"diffStatsSummary\":{\"additions\": 1}" + ","
-                    + "\"diffs\":[{\"aMode\": \"x\"}]" + ","
-                    + "\"discussions\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-                    + "," + "\"fullTitle\":\"x\"" + "," + "\"fullTitleHtml\":\"x\"" + "," + "\"hasAgentSession\":true"
-                    + "," + "\"id\":\"x\"" + "," + "\"latestPipeline\":{\"active\": true}" + "," + "\"message\":\"x\""
-                    + "," + "\"name\":\"x\"" + ","
-                    + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-                    + "," + "\"parentSha\":\"x\"" + ","
-                    + "\"pipelines\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-                    + "," + "\"sha\":\"x\"" + "," + "\"shortId\":\"x\"" + "," + "\"signature\":{\"commitSha\": \"x\"}"
-                    + "," + "\"signatureHtml\":\"x\"" + "," + "\"tags\":[\"x\"]" + "," + "\"title\":\"x\"" + ","
-                    + "\"titleHtml\":\"x\"" + "," + "\"webPath\":\"x\"" + "," + "\"webUrl\":\"x\"" + "}";
+    private static final String RESPONSE = "{"
+            + "\"agentSessions\":{\"nodes\": [{\"agentName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"author\":{\"active\": true}" + "," + "\"authorEmail\":\"x\"" + "," + "\"authorGravatar\":\"x\""
+            + "," + "\"authorName\":\"x\"" + "," + "\"authoredDate\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"commenters\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"committedDate\":\"2024-05-01T10:15:30Z\"" + "," + "\"committerEmail\":\"x\"" + ","
+            + "\"committerName\":\"x\"" + "," + "\"description\":\"x\"" + "," + "\"descriptionHtml\":\"x\"" + ","
+            + "\"diffStats\":[{\"additions\": 1}]" + "," + "\"diffStatsSummary\":{\"additions\": 1}" + ","
+            + "\"diffs\":[{\"aMode\": \"x\"}]" + ","
+            + "\"discussions\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"fullTitle\":\"x\"" + "," + "\"fullTitleHtml\":\"x\"" + "," + "\"hasAgentSession\":true" + ","
+            + "\"id\":\"x\"" + "," + "\"latestPipeline\":{\"active\": true}" + "," + "\"message\":\"x\"" + ","
+            + "\"name\":\"x\"" + ","
+            + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"parentSha\":\"x\"" + ","
+            + "\"pipelines\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"sha\":\"x\"" + "," + "\"shortId\":\"x\"" + "," + "\"signature\":{\"commitSha\": \"x\"}" + ","
+            + "\"signatureHtml\":\"x\"" + "," + "\"tags\":[\"x\"]" + "," + "\"title\":\"x\"" + ","
+            + "\"titleHtml\":\"x\"" + "," + "\"webPath\":\"x\"" + "," + "\"webUrl\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabCommitSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.agentSessions(Paging.first(1), GitLabDuoWorkflowSelector::agentName));
         values.add(selector.author(GitLabUserCoreSelector::active));
         values.add(selector.authorEmail());
         values.add(selector.authorGravatar());
@@ -128,6 +131,7 @@ class GitLabCommitSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        new Connection<>(List.of("x"), false, null),
                         true,
                         "x",
                         "x",

@@ -42,7 +42,7 @@ class GitLabArtifactRegistryRoleGrantInputTest {
         final GitLabArtifactRegistryRoleGrantInput input = GitLabArtifactRegistryRoleGrantInputBuilder.builder()
                 .assigneeId("x")
                 .resourceId("x")
-                .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
+                .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -57,7 +57,7 @@ class GitLabArtifactRegistryRoleGrantInputTest {
                 .clientMutationId("x")
                 .assigneeId("x")
                 .resourceId("x")
-                .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
+                .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();

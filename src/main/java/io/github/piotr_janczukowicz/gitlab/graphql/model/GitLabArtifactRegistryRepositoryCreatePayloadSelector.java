@@ -17,6 +17,5 @@ public interface GitLabArtifactRegistryRepositoryCreatePayloadSelector {
     @Experimental
     @Nullable String refusedUpstreamRepositoryId();
 
-    <R extends @Nullable Object> @Nullable R repository(
-            Function<GitLabArtifactRegistryRepositorySelector, R> selection);
+    <R extends @Nullable Object> @Nullable R repository(Function<GitLabArtifactCentralRepositorySelector, R> selection);
 }

@@ -297,6 +297,161 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R approveDeployment(
             GitLabApproveDeploymentInput input, Function<GitLabApproveDeploymentPayloadSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralActivate(
+            GitLabArtifactCentralActivateInput input,
+            Function<GitLabArtifactCentralActivatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralArtifactDelete(
+            GitLabArtifactCentralArtifactDeleteInput input,
+            Function<GitLabArtifactCentralArtifactDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralContainerTagDelete(
+            GitLabArtifactCentralContainerTagDeleteInput input,
+            Function<GitLabArtifactCentralContainerTagDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralDebianSigningKeyCreate(
+            GitLabArtifactCentralDebianSigningKeyCreateInput input,
+            Function<GitLabArtifactCentralDebianSigningKeyCreatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralDisable(
+            GitLabArtifactCentralDisableInput input,
+            Function<GitLabArtifactCentralDisablePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralEnable(
+            GitLabArtifactCentralEnableInput input, Function<GitLabArtifactCentralEnablePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralManifestDelete(
+            GitLabArtifactCentralManifestDeleteInput input,
+            Function<GitLabArtifactCentralManifestDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralManifestsBulkDelete(
+            GitLabArtifactCentralManifestsBulkDeleteInput input,
+            Function<GitLabArtifactCentralManifestsBulkDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralNpmDistTagDelete(
+            GitLabArtifactCentralNpmDistTagDeleteInput input,
+            Function<GitLabArtifactCentralNpmDistTagDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRepositoryArtifactsDelete(
+            GitLabArtifactCentralRepositoryArtifactsDeleteInput input,
+            Function<GitLabArtifactCentralRepositoryArtifactsDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRepositoryCreate(
+            GitLabArtifactCentralRepositoryCreateInput input,
+            Function<GitLabArtifactCentralRepositoryCreatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRepositoryDelete(
+            GitLabArtifactCentralRepositoryDeleteInput input,
+            Function<GitLabArtifactCentralRepositoryDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRepositoryTestConnection(
+            GitLabArtifactCentralRepositoryTestConnectionInput input,
+            Function<GitLabArtifactCentralRepositoryTestConnectionPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRepositoryUpdate(
+            GitLabArtifactCentralRepositoryUpdateInput input,
+            Function<GitLabArtifactCentralRepositoryUpdatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRoleBulkGrant(
+            GitLabArtifactCentralRoleBulkGrantInput input,
+            Function<GitLabArtifactCentralRoleBulkGrantPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRoleBulkRevoke(
+            GitLabArtifactCentralRoleBulkRevokeInput input,
+            Function<GitLabArtifactCentralRoleBulkRevokePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRoleGrant(
+            GitLabArtifactCentralRoleGrantInput input,
+            Function<GitLabArtifactCentralRoleGrantPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRoleRevoke(
+            GitLabArtifactCentralRoleRevokeInput input,
+            Function<GitLabArtifactCentralRoleRevokePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRpmSigningKeyCreate(
+            GitLabArtifactCentralRpmSigningKeyCreateInput input,
+            Function<GitLabArtifactCentralRpmSigningKeyCreatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRpmSigningKeyDelete(
+            GitLabArtifactCentralRpmSigningKeyDeleteInput input,
+            Function<GitLabArtifactCentralRpmSigningKeyDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRpmSigningKeySetDefault(
+            GitLabArtifactCentralRpmSigningKeySetDefaultInput input,
+            Function<GitLabArtifactCentralRpmSigningKeySetDefaultPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralStartTrial(
+            GitLabArtifactCentralStartTrialInput input,
+            Function<GitLabArtifactCentralStartTrialPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralUpstreamRepositoryDissociate(
+            GitLabArtifactCentralUpstreamRepositoryDissociateInput input,
+            Function<GitLabArtifactCentralUpstreamRepositoryDissociatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralUpstreamTestConnection(
+            GitLabArtifactCentralUpstreamTestConnectionInput input,
+            Function<GitLabArtifactCentralUpstreamTestConnectionPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralVersionDelete(
+            GitLabArtifactCentralVersionDeleteInput input,
+            Function<GitLabArtifactCentralVersionDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralVersionsBulkDelete(
+            GitLabArtifactCentralVersionsBulkDeleteInput input,
+            Function<GitLabArtifactCentralVersionsBulkDeletePayloadSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R artifactDestroy(
             GitLabArtifactDestroyInput input, Function<GitLabArtifactDestroyPayloadSelector, R> selection);
 
@@ -317,6 +472,12 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R artifactRegistryContainerTagDelete(
             GitLabArtifactRegistryContainerTagDeleteInput input,
             Function<GitLabArtifactRegistryContainerTagDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactRegistryDebianSigningKeyCreate(
+            GitLabArtifactRegistryDebianSigningKeyCreateInput input,
+            Function<GitLabArtifactRegistryDebianSigningKeyCreatePayloadSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -419,6 +580,12 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R artifactRegistryRpmSigningKeySetDefault(
             GitLabArtifactRegistryRpmSigningKeySetDefaultInput input,
             Function<GitLabArtifactRegistryRpmSigningKeySetDefaultPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactRegistryStartTrial(
+            GitLabArtifactRegistryStartTrialInput input,
+            Function<GitLabArtifactRegistryStartTrialPayloadSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -736,6 +903,12 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R bulkRunnerDelete(
             GitLabBulkRunnerDeleteInput input, Function<GitLabBulkRunnerDeletePayloadSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R bulkSetVulnerabilityFindingsCustomRiskScores(
+            GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInput input,
+            Function<GitLabFindingCustomRiskScoresSetPayloadSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R bulkSetVulnerabilityFindingsDueDates(
             GitLabBulkSetVulnerabilityFindingsDueDatesInput input,
             Function<GitLabFindingDueDatesSetPayloadSelector, R> selection);
@@ -875,6 +1048,24 @@ public interface GitLabMutationSelector {
 
     <R extends @Nullable Object> @Nullable R ciLint(
             GitLabCiLintInput input, Function<GitLabCiLintPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R ciVariablesSecretsMigrationRetryDuoSession(
+            GitLabCiVariablesSecretsMigrationRetryDuoSessionInput input,
+            Function<GitLabCiVariablesSecretsMigrationRetryDuoSessionPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R ciVariablesSecretsMigrationStart(
+            GitLabCiVariablesSecretsMigrationStartInput input,
+            Function<GitLabCiVariablesSecretsMigrationStartPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R ciVariablesSecretsMigrationStartWithDuo(
+            GitLabCiVariablesSecretsMigrationStartWithDuoInput input,
+            Function<GitLabCiVariablesSecretsMigrationStartWithDuoPayloadSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R clusterAgentDelete(
             GitLabClusterAgentDeleteInput input, Function<GitLabClusterAgentDeletePayloadSelector, R> selection);
@@ -2756,6 +2947,12 @@ public interface GitLabMutationSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R securityScanProfileRun(
+            GitLabSecurityScanProfileRunInput input,
+            Function<GitLabSecurityScanProfileRunPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R securityScanProfileUpdate(
             GitLabSecurityScanProfileUpdateInput input,
             Function<GitLabSecurityScanProfileUpdatePayloadSelector, R> selection);
@@ -2841,6 +3038,12 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R spendProfileMembersAdd(
             GitLabSpendProfileMembersAddInput input,
             Function<GitLabSpendProfileMembersAddPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R spendProfileMembersRemove(
+            GitLabSpendProfileMembersRemoveInput input,
+            Function<GitLabSpendProfileMembersRemovePayloadSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

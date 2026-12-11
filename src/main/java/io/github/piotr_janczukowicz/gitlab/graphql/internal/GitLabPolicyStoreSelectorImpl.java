@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvalu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationVerdict;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyImpactSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicySelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabJson;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreActionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreImpactFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreImpactFilterBuilder;
@@ -17,6 +16,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStorePolicy
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStorePolicyEvaluationsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreRuleSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreToolCallPresetSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreTriggerSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
@@ -29,7 +29,6 @@ import org.jspecify.annotations.Nullable;
 final class GitLabPolicyStoreSelectorImpl implements GitLabPolicyStoreSelector {
 
     private static final String TYPE_STRING = "String";
-    private static final String PARAM_RULES = "rules";
     private static final String PARAM_FILTER = "filter";
 
     private final Cursor cursor;
@@ -45,23 +44,18 @@ final class GitLabPolicyStoreSelectorImpl implements GitLabPolicyStoreSelector {
 
     @Override
     public <R extends @Nullable Object> @Nullable R impact(
-            final List<GitLabJson> rules,
-            final GitLabPolicyStoreImpactFilter filter,
-            final Function<GitLabGovernPolicyImpactSelector, R> selection) {
-        requireNonNull(rules, PARAM_RULES);
+            final GitLabPolicyStoreImpactFilter filter, final Function<GitLabGovernPolicyImpactSelector, R> selection) {
         requireNonNull(filter, PARAM_FILTER);
         return cursor.object(
                 "impact",
                 child -> selection.apply(new GitLabGovernPolicyImpactSelectorImpl(child)),
-                Argument.of(PARAM_RULES, "[JSON!]!", rules),
-                Argument.of("policyScope", "JSON", filter.policyScope()),
-                Argument.of("scopeRego", TYPE_STRING, filter.scopeRego()));
+                Argument.of("policyId", TYPE_STRING, filter.policyId()));
     }
 
     @Override
     public <R extends @Nullable Object> @Nullable R impact(
-            final List<GitLabJson> rules, final Function<GitLabGovernPolicyImpactSelector, R> selection) {
-        return impact(rules, GitLabPolicyStoreImpactFilterBuilder.builder().build(), selection);
+            final Function<GitLabGovernPolicyImpactSelector, R> selection) {
+        return impact(GitLabPolicyStoreImpactFilterBuilder.builder().build(), selection);
     }
 
     @Override
@@ -121,7 +115,14 @@ final class GitLabPolicyStoreSelectorImpl implements GitLabPolicyStoreSelector {
 
     @Override
     public <R extends @Nullable Object> List<R> rules(final Function<GitLabPolicyStoreRuleSelector, R> selection) {
-        return cursor.requiredList(PARAM_RULES, child -> selection.apply(new GitLabPolicyStoreRuleSelectorImpl(child)));
+        return cursor.requiredList("rules", child -> selection.apply(new GitLabPolicyStoreRuleSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> toolCallPresets(
+            final Function<GitLabPolicyStoreToolCallPresetSelector, R> selection) {
+        return cursor.requiredList(
+                "toolCallPresets", child -> selection.apply(new GitLabPolicyStoreToolCallPresetSelectorImpl(child)));
     }
 
     @Override

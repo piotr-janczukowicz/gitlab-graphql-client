@@ -4,13 +4,13 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAccessLevelEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryDetailsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryFormat;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryKind;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySort;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistrySelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryTrialSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryFormat;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryKind;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositorySort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralTrialSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBaseGroupsResolverNegatedParams;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCdApplicationSelector;
@@ -25,6 +25,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoLicensedFeature;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationArtifactCentralRepositoriesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationArtifactCentralRepositoriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationArtifactRegistryRepositoriesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationCdApplicationsFilter;
@@ -93,54 +95,126 @@ final class GitLabOrganizationSelectorImpl implements GitLabOrganizationSelector
     }
 
     @Override
-    public <R extends @Nullable Object> @Nullable R artifactRegistry(
-            final Function<GitLabArtifactRegistrySelector, R> selection) {
+    public <R extends @Nullable Object> @Nullable R artifactCentral(
+            final Function<GitLabArtifactCentralSelector, R> selection) {
+        return cursor.object("artifactCentral", child -> selection.apply(new GitLabArtifactCentralSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> artifactCentralRepositories(
+            final Paging paging,
+            final GitLabOrganizationArtifactCentralRepositoriesFilter filter,
+            final Function<GitLabArtifactCentralRepositorySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "artifactCentralRepositories",
+                child -> selection.apply(new GitLabArtifactCentralRepositorySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(
+                        "format",
+                        "ArtifactCentralRepositoryFormat",
+                        filter.format(),
+                        GitLabArtifactCentralRepositoryFormat::value),
+                Argument.of(
+                        "formats",
+                        "[ArtifactCentralRepositoryFormat!]",
+                        filter.formats(),
+                        GitLabArtifactCentralRepositoryFormat::value),
+                Argument.of(
+                        "kind",
+                        "ArtifactCentralRepositoryKind",
+                        filter.kind(),
+                        GitLabArtifactCentralRepositoryKind::value),
+                Argument.of(
+                        "kinds",
+                        "[ArtifactCentralRepositoryKind!]",
+                        filter.kinds(),
+                        GitLabArtifactCentralRepositoryKind::value),
+                Argument.of(
+                        SORT,
+                        "ArtifactCentralRepositorySort",
+                        filter.sort(),
+                        GitLabArtifactCentralRepositorySort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> artifactCentralRepositories(
+            final Paging paging, final Function<GitLabArtifactCentralRepositorySelector, R> selection) {
+        return artifactCentralRepositories(
+                paging,
+                GitLabOrganizationArtifactCentralRepositoriesFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRepository(
+            final String name, final Function<GitLabArtifactCentralRepositoryDetailsSelector, R> selection) {
+        requireNonNull(name, PARAM_NAME);
         return cursor.object(
-                "artifactRegistry", child -> selection.apply(new GitLabArtifactRegistrySelectorImpl(child)));
+                "artifactCentralRepository",
+                child -> selection.apply(new GitLabArtifactCentralRepositoryDetailsSelectorImpl(child)),
+                Argument.of(PARAM_NAME, "String!", name));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralTrial(
+            final Function<GitLabArtifactCentralTrialSelector, R> selection) {
+        return cursor.object(
+                "artifactCentralTrial", child -> selection.apply(new GitLabArtifactCentralTrialSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactRegistry(
+            final Function<GitLabArtifactCentralSelector, R> selection) {
+        return cursor.object(
+                "artifactRegistry", child -> selection.apply(new GitLabArtifactCentralSelectorImpl(child)));
     }
 
     @Override
     public <R extends @Nullable Object> Connection<R> artifactRegistryRepositories(
             final Paging paging,
             final GitLabOrganizationArtifactRegistryRepositoriesFilter filter,
-            final Function<GitLabArtifactRegistryRepositorySelector, R> selection) {
+            final Function<GitLabArtifactCentralRepositorySelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
         requireNonNull(filter, PARAM_FILTER);
         return cursor.page(
                 "artifactRegistryRepositories",
-                child -> selection.apply(new GitLabArtifactRegistryRepositorySelectorImpl(child)),
+                child -> selection.apply(new GitLabArtifactCentralRepositorySelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of(
                         "format",
-                        "ArtifactRegistryRepositoryFormat",
+                        "ArtifactCentralRepositoryFormat",
                         filter.format(),
-                        GitLabArtifactRegistryRepositoryFormat::value),
+                        GitLabArtifactCentralRepositoryFormat::value),
                 Argument.of(
                         "formats",
-                        "[ArtifactRegistryRepositoryFormat!]",
+                        "[ArtifactCentralRepositoryFormat!]",
                         filter.formats(),
-                        GitLabArtifactRegistryRepositoryFormat::value),
+                        GitLabArtifactCentralRepositoryFormat::value),
                 Argument.of(
                         "kind",
-                        "ArtifactRegistryRepositoryKind",
+                        "ArtifactCentralRepositoryKind",
                         filter.kind(),
-                        GitLabArtifactRegistryRepositoryKind::value),
+                        GitLabArtifactCentralRepositoryKind::value),
                 Argument.of(
                         "kinds",
-                        "[ArtifactRegistryRepositoryKind!]",
+                        "[ArtifactCentralRepositoryKind!]",
                         filter.kinds(),
-                        GitLabArtifactRegistryRepositoryKind::value),
+                        GitLabArtifactCentralRepositoryKind::value),
                 Argument.of(
                         SORT,
-                        "ArtifactRegistryRepositorySort",
+                        "ArtifactCentralRepositorySort",
                         filter.sort(),
-                        GitLabArtifactRegistryRepositorySort::value));
+                        GitLabArtifactCentralRepositorySort::value));
     }
 
     @Override
     public <R extends @Nullable Object> Connection<R> artifactRegistryRepositories(
-            final Paging paging, final Function<GitLabArtifactRegistryRepositorySelector, R> selection) {
+            final Paging paging, final Function<GitLabArtifactCentralRepositorySelector, R> selection) {
         return artifactRegistryRepositories(
                 paging,
                 GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder.builder()
@@ -150,19 +224,19 @@ final class GitLabOrganizationSelectorImpl implements GitLabOrganizationSelector
 
     @Override
     public <R extends @Nullable Object> @Nullable R artifactRegistryRepository(
-            final String name, final Function<GitLabArtifactRegistryRepositoryDetailsSelector, R> selection) {
+            final String name, final Function<GitLabArtifactCentralRepositoryDetailsSelector, R> selection) {
         requireNonNull(name, PARAM_NAME);
         return cursor.object(
                 "artifactRegistryRepository",
-                child -> selection.apply(new GitLabArtifactRegistryRepositoryDetailsSelectorImpl(child)),
+                child -> selection.apply(new GitLabArtifactCentralRepositoryDetailsSelectorImpl(child)),
                 Argument.of(PARAM_NAME, "String!", name));
     }
 
     @Override
     public <R extends @Nullable Object> @Nullable R artifactRegistryTrial(
-            final Function<GitLabArtifactRegistryTrialSelector, R> selection) {
+            final Function<GitLabArtifactCentralTrialSelector, R> selection) {
         return cursor.object(
-                "artifactRegistryTrial", child -> selection.apply(new GitLabArtifactRegistryTrialSelectorImpl(child)));
+                "artifactRegistryTrial", child -> selection.apply(new GitLabArtifactCentralTrialSelectorImpl(child)));
     }
 
     @Override

@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabTriageAndRemediationCoverageCountersSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"autoCount\":1" + "," + "\"enabledCount\":1" + "," + "\"flowMissingCount\":1" + "}";
+    private static final String RESPONSE = "{" + "\"autoCount\":1" + "," + "\"enabledCount\":1" + ","
+            + "\"flowMissingCount\":1" + "," + "\"needsAttentionCount\":1" + "," + "\"notEnabledCount\":1" + "}";
 
     private static List<Object> readWithArguments(
             final GitLabTriageAndRemediationCoverageCountersSelectorImpl selector) {
@@ -20,6 +20,8 @@ class GitLabTriageAndRemediationCoverageCountersSelectorImplTest {
         values.add(selector.autoCount());
         values.add(selector.enabledCount());
         values.add(selector.flowMissingCount());
+        values.add(selector.needsAttentionCount());
+        values.add(selector.notEnabledCount());
         return values;
     }
 
@@ -32,6 +34,6 @@ class GitLabTriageAndRemediationCoverageCountersSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(1, 1, 1);
+        assertThat(values).containsExactly(1, 1, 1, 1, 1);
     }
 }

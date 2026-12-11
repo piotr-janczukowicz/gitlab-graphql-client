@@ -1,6 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeySetDefaultPayloadSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
@@ -29,8 +29,8 @@ final class GitLabArtifactRegistryRpmSigningKeySetDefaultPayloadSelectorImpl
 
     @Override
     public <R extends @Nullable Object> @Nullable R signingKey(
-            final Function<GitLabArtifactRegistryRpmSigningKeySelector, R> selection) {
+            final Function<GitLabArtifactCentralRpmSigningKeySelector, R> selection) {
         return cursor.object(
-                "signingKey", child -> selection.apply(new GitLabArtifactRegistryRpmSigningKeySelectorImpl(child)));
+                "signingKey", child -> selection.apply(new GitLabArtifactCentralRpmSigningKeySelectorImpl(child)));
     }
 }

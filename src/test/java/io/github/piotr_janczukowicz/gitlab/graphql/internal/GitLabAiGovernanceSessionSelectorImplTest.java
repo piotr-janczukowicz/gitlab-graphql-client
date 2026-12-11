@@ -35,7 +35,7 @@ class GitLabAiGovernanceSessionSelectorImplTest {
             + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"sessionId\":\"x\"" + ","
             + "\"sessionStartedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"source\":\"GITLAB_DUO\"" + ","
             + "\"triggerEventType\":\"MENTION\"" + "," + "\"triggeredBy\":{\"active\": true}" + ","
-            + "\"usage\":{\"credits\": 1.5}" + "," + "\"webPath\":\"x\"" + ","
+            + "\"usage\":{\"credits\": 1.5}" + "," + "\"violationsCount\":1" + "," + "\"webPath\":\"x\"" + ","
             + "\"workItemLinks\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "}";
 
@@ -57,6 +57,7 @@ class GitLabAiGovernanceSessionSelectorImplTest {
         values.add(selector.triggerEventType());
         values.add(selector.triggeredBy(GitLabUserCoreSelector::active));
         values.add(selector.usage(GitLabAiGovernanceSessionUsageSelector::credits));
+        values.add(selector.violationsCount());
         values.add(selector.webPath());
         values.add(selector.workItemLinks(Paging.first(1), GitLabAiGovernanceSessionWorkItemLinkSelector::createdAt));
         return values;
@@ -88,6 +89,7 @@ class GitLabAiGovernanceSessionSelectorImplTest {
                         GitLabAiGovernanceSessionTriggerEventType.MENTION,
                         true,
                         1.5,
+                        1,
                         "x",
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null));
     }

@@ -12,6 +12,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemCons
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogProjectItemEnabledBy;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSoftwareFactoryConfigurationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiExternalAgentType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerKind;
@@ -25,6 +27,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolRisk;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageDataSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUserMetricsSelector;
@@ -492,6 +495,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanProfileProjec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanProfileTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanResultPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityAttributeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityCategorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
@@ -808,6 +812,7 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public <R extends @Nullable Object> Connection<R> aiCatalogItems(
             final Paging paging,
             final GitLabProjectAiCatalogItemsFilter filter,
@@ -821,7 +826,13 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of("itemTypes", "[AiCatalogItemType!]", filter.itemTypes(), GitLabAiCatalogItemType::value),
                 Argument.of("enabled", TYPE_BOOLEAN, filter.enabled()),
+                Argument.of(
+                        "enabledBy",
+                        "[AiCatalogProjectItemEnabledBy!]",
+                        filter.enabledBy(),
+                        GitLabAiCatalogProjectItemEnabledBy::value),
                 Argument.of("allAvailable", TYPE_BOOLEAN, filter.allAvailable()),
+                Argument.of("managed", TYPE_BOOLEAN, filter.managed()),
                 Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
                 Argument.of(SORT, "AiCatalogItemsSort", filter.sort(), GitLabAiCatalogItemsSort::value));
     }
@@ -917,11 +928,13 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                 Argument.of("sessionStartedBefore", TYPE_TIME, filter.sessionStartedBefore()),
                 Argument.of("triggeredByUserId", TYPE_USER_ID, filter.triggeredByUserId()),
                 Argument.of("toolName", TYPE_STRING, filter.toolName()),
+                Argument.of("toolRisk", "AiGovernanceToolRisk", filter.toolRisk(), GitLabAiGovernanceToolRisk::value),
                 Argument.of(
                         "triggerEventType",
                         "AiGovernanceSessionTriggerEventType",
                         filter.triggerEventType(),
                         GitLabAiGovernanceSessionTriggerEventType::value),
+                Argument.of("hasViolation", TYPE_BOOLEAN, filter.hasViolation()),
                 Argument.of(
                         NOT,
                         "AiGovernanceSessionNegatedFilterInput",
@@ -1762,7 +1775,7 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
             final Function<GitLabComponentVersionSelector, R> selection) {
         requireNonNull(componentName, "componentName");
         requireNonNull(paging, PARAM_PAGING);
-        return cursor.requiredPage(
+        return cursor.page(
                 "componentVersions",
                 child -> selection.apply(new GitLabComponentVersionSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
@@ -3821,11 +3834,6 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     }
 
     @Override
-    public @Nullable String organizationEditPath() {
-        return cursor.scalar("organizationEditPath", LeafType.STRING);
-    }
-
-    @Override
     public <R extends @Nullable Object> Connection<R> packages(
             final Paging paging,
             final GitLabProjectPackagesFilter filter,
@@ -4519,6 +4527,13 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> List<R> securityCategories(
+            final Function<GitLabSecurityCategorySelector, R> selection) {
+        return cursor.list(
+                "securityCategories", child -> selection.apply(new GitLabSecurityCategorySelectorImpl(child)));
+    }
+
+    @Override
     public @Nullable String securityConfigurationPath() {
         return cursor.scalar("securityConfigurationPath", LeafType.STRING);
     }
@@ -4909,6 +4924,14 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     @Override
     public @Nullable Boolean snippetsEnabled() {
         return cursor.scalar("snippetsEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R softwareFactoryConfiguration(
+            final Function<GitLabAiCatalogSoftwareFactoryConfigurationSelector, R> selection) {
+        return cursor.object(
+                "softwareFactoryConfiguration",
+                child -> selection.apply(new GitLabAiCatalogSoftwareFactoryConfigurationSelectorImpl(child)));
     }
 
     @Override

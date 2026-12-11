@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 class GitLabAccessLevelGroupSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\""
-            + "," + "\"parent\":{\"avatarUrl\": \"x\"}" + "," + "\"webUrl\":\"x\"" + "}";
+            + "," + "\"parent\":{\"avatarUrl\": \"x\"}" + "," + "\"webPath\":\"x\"" + "," + "\"webUrl\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabAccessLevelGroupSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -21,6 +21,7 @@ class GitLabAccessLevelGroupSelectorImplTest {
         values.add(selector.id());
         values.add(selector.name());
         values.add(selector.parent(GitLabAccessLevelGroupSelector::avatarUrl));
+        values.add(selector.webPath());
         values.add(selector.webUrl());
         return values;
     }
@@ -34,6 +35,6 @@ class GitLabAccessLevelGroupSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", "x", "x", "x");
+        assertThat(values).containsExactly("x", "x", "x", "x", "x", "x");
     }
 }

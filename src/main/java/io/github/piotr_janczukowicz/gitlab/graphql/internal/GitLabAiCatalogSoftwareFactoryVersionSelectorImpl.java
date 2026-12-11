@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSoftwareFactoryConfigurationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSoftwareFactoryVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
@@ -15,6 +16,14 @@ final class GitLabAiCatalogSoftwareFactoryVersionSelectorImpl implements GitLabA
 
     GitLabAiCatalogSoftwareFactoryVersionSelectorImpl(final Cursor cursor) {
         this.cursor = cursor;
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R configuration(
+            final Function<GitLabAiCatalogSoftwareFactoryConfigurationSelector, R> selection) {
+        return cursor.object(
+                "configuration",
+                child -> selection.apply(new GitLabAiCatalogSoftwareFactoryConfigurationSelectorImpl(child)));
     }
 
     @Override

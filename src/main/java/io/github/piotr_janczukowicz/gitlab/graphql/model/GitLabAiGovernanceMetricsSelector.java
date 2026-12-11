@@ -40,4 +40,8 @@ public interface GitLabAiGovernanceMetricsSelector {
             Function<GitLabAiGovernanceUserActivitySelector, R> selection);
 
     <R extends @Nullable Object> List<R> topUsers(Function<GitLabAiGovernanceUserActivitySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Integer violationsCount();
 }

@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallActivitySummarySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallEnforcementStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallSeverityCountSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
@@ -35,6 +36,14 @@ final class GitLabDependencyFirewallActivitySummarySelectorImpl
     @Override
     public int blockingRules() {
         return cursor.requiredScalar("blockingRules", LeafType.INT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R enforcementStatus(
+            final Function<GitLabDependencyFirewallEnforcementStatusSelector, R> selection) {
+        return cursor.object(
+                "enforcementStatus",
+                child -> selection.apply(new GitLabDependencyFirewallEnforcementStatusSelectorImpl(child)));
     }
 
     @Override

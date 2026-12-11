@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.entry;
 
+import io.github.piotr_janczukowicz.graphql.Upload;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
@@ -49,6 +50,7 @@ class GitLabCommitActionTest {
         final GitLabCommitAction input = GitLabCommitActionBuilder.builder()
                 .action(GitLabCommitActionMode.CREATE)
                 .content("x")
+                .contentFile(Upload.of("a.txt", "text/plain", new byte[] {1}))
                 .encoding(GitLabCommitEncoding.TEXT)
                 .executeFilemode(true)
                 .filePath("x")
@@ -62,6 +64,7 @@ class GitLabCommitActionTest {
                 .containsExactly(
                         entry("action", "CREATE"),
                         entry("content", "x"),
+                        entry("contentFile", Upload.of("a.txt", "text/plain", new byte[] {1})),
                         entry("encoding", "TEXT"),
                         entry("executeFilemode", true),
                         entry("filePath", "x"),

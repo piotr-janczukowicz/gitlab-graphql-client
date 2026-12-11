@@ -38,6 +38,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAc
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPolicyFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolCallApprovalMatchSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolCallGovernanceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowTriggerSource;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowWorkItemLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowWorkItemLinkType;
@@ -531,6 +532,20 @@ final class GitLabDuoWorkflowSelectorImpl implements GitLabDuoWorkflowSelector {
         return cursor.requiredScalar(
                 "toolCallApproved",
                 LeafType.BOOLEAN,
+                Argument.of(PARAM_TOOL_CALL_ARGS, TYPE_STRING_NON_NULL, toolCallArgs),
+                Argument.of(PARAM_TOOL_NAME, TYPE_STRING_NON_NULL, toolName));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R toolCallGovernance(
+            final String toolCallArgs,
+            final String toolName,
+            final Function<GitLabDuoWorkflowToolCallGovernanceSelector, R> selection) {
+        requireNonNull(toolCallArgs, PARAM_TOOL_CALL_ARGS);
+        requireNonNull(toolName, PARAM_TOOL_NAME);
+        return cursor.object(
+                "toolCallGovernance",
+                child -> selection.apply(new GitLabDuoWorkflowToolCallGovernanceSelectorImpl(child)),
                 Argument.of(PARAM_TOOL_CALL_ARGS, TYPE_STRING_NON_NULL, toolCallArgs),
                 Argument.of(PARAM_TOOL_NAME, TYPE_STRING_NON_NULL, toolName));
     }

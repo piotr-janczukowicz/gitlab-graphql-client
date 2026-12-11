@@ -42,7 +42,7 @@ class GitLabArtifactRegistryUpstreamRepositoryDissociateInputTest {
         final GitLabArtifactRegistryUpstreamRepositoryDissociateInput input =
                 GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilder.builder()
                         .name("x")
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                         .associationId("x")
                         .build();
 
@@ -58,7 +58,7 @@ class GitLabArtifactRegistryUpstreamRepositoryDissociateInputTest {
                 GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilder.builder()
                         .clientMutationId("x")
                         .name("x")
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                         .associationId("x")
                         .build();
 

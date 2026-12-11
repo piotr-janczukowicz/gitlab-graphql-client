@@ -195,6 +195,10 @@ public interface GitLabNamespaceSelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R plan(Function<GitLabNamespacePlanSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R policyStore(Function<GitLabPolicyStoreSelector, R> selection);
+
     <R extends @Nullable Object> Connection<R> projects(
             Paging paging, GitLabNamespaceProjectsFilter filter, Function<GitLabProjectSelector, R> selection);
 
@@ -257,6 +261,11 @@ public interface GitLabNamespaceSelector {
     @Experimental
     <R extends @Nullable Object> Connection<R> securityPolicies(
             Paging paging, Function<GitLabSecurityPolicyTypeSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R securityPolicyLimits(
+            Function<GitLabSecurityPolicyLimitsSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R securityPolicyProject(Function<GitLabProjectSelector, R> selection);
 

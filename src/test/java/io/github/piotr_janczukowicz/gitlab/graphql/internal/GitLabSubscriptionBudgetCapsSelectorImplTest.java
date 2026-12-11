@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionBudgetCapUserOverrideSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionBudgetCapsUserOverridesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionSpendProfileSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
@@ -16,7 +17,8 @@ import org.junit.jupiter.api.Test;
 class GitLabSubscriptionBudgetCapsSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"dailyCap\":1.5" + "," + "\"dailyCapEnabled\":true" + ","
-            + "\"flatUserCap\":1.5" + "," + "\"flatUserCapEnabled\":true" + "," + "\"subscriptionCap\":1.5" + ","
+            + "\"flatUserCap\":1.5" + "," + "\"flatUserCapEnabled\":true" + "," + "\"spendProfile\":{\"id\": \"x\"}"
+            + "," + "\"spendProfiles\":[{\"id\": \"x\"}]" + "," + "\"subscriptionCap\":1.5" + ","
             + "\"subscriptionCapEnabled\":true" + ","
             + "\"userOverrides\":{\"nodes\": [{\"cap\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "}";
@@ -27,6 +29,8 @@ class GitLabSubscriptionBudgetCapsSelectorImplTest {
         values.add(selector.dailyCapEnabled());
         values.add(selector.flatUserCap());
         values.add(selector.flatUserCapEnabled());
+        values.add(selector.spendProfile("x", GitLabSubscriptionSpendProfileSelector::id));
+        values.add(selector.spendProfiles(GitLabSubscriptionSpendProfileSelector::id));
         values.add(selector.subscriptionCap());
         values.add(selector.subscriptionCapEnabled());
         values.add(selector.userOverrides(
@@ -54,7 +58,16 @@ class GitLabSubscriptionBudgetCapsSelectorImplTest {
         final List<Object> values = readWithArguments(selector);
 
         assertThat(values)
-                .containsExactly(1.5, true, 1.5, true, 1.5, true, new Connection<>(List.of(1.5), false, null));
+                .containsExactly(
+                        1.5,
+                        true,
+                        1.5,
+                        true,
+                        "x",
+                        List.of("x"),
+                        1.5,
+                        true,
+                        new Connection<>(List.of(1.5), false, null));
     }
 
     @Test

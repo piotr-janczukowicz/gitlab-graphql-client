@@ -7,6 +7,7 @@ public final class GitLabRefreshSecurityFindingTokenStatusInputBuilder {
 
     private String clientMutationId;
     private String securityFindingUuid;
+    private String projectPath;
 
     private GitLabRefreshSecurityFindingTokenStatusInputBuilder() {}
 
@@ -17,7 +18,8 @@ public final class GitLabRefreshSecurityFindingTokenStatusInputBuilder {
     public static GitLabRefreshSecurityFindingTokenStatusInputBuilder builder(final GitLabRefreshSecurityFindingTokenStatusInput from) {
         return new GitLabRefreshSecurityFindingTokenStatusInputBuilder()
                 .clientMutationId(from.clientMutationId())
-                .securityFindingUuid(from.securityFindingUuid());
+                .securityFindingUuid(from.securityFindingUuid())
+                .projectPath(from.projectPath());
     }
 
     public GitLabRefreshSecurityFindingTokenStatusInputBuilder clientMutationId(final String clientMutationId) {
@@ -30,7 +32,12 @@ public final class GitLabRefreshSecurityFindingTokenStatusInputBuilder {
         return this;
     }
 
+    public GitLabRefreshSecurityFindingTokenStatusInputBuilder projectPath(final String projectPath) {
+        this.projectPath = projectPath;
+        return this;
+    }
+
     public GitLabRefreshSecurityFindingTokenStatusInput build() {
-        return new GitLabRefreshSecurityFindingTokenStatusInput(clientMutationId, securityFindingUuid);
+        return new GitLabRefreshSecurityFindingTokenStatusInput(clientMutationId, securityFindingUuid, projectPath);
     }
 }

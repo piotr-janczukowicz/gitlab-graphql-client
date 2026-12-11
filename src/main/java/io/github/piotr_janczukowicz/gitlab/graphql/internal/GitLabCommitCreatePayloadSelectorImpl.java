@@ -31,6 +31,7 @@ final class GitLabCommitCreatePayloadSelectorImpl implements GitLabCommitCreateP
         return cursor.scalar("commitPipelinePath", LeafType.STRING);
     }
 
+    @Deprecated(since = "19.7")
     @Override
     public List<String> content() {
         return cursor.scalarList("content", LeafType.STRING);

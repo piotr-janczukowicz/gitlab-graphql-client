@@ -9,7 +9,7 @@ import org.jspecify.annotations.Nullable;
 
 @Experimental
 public record GitLabArtifactRegistryRoleBulkRevokeInput(
-        @Nullable String clientMutationId, List<GitLabArtifactRegistryRoleRevocationInput> revocations) {
+        @Nullable String clientMutationId, List<GitLabArtifactCentralRoleRevocationInput> revocations) {
     public GitLabArtifactRegistryRoleBulkRevokeInput {
         revocations = ListUtils.copyOf(revocations, "revocations");
     }
@@ -17,7 +17,7 @@ public record GitLabArtifactRegistryRoleBulkRevokeInput(
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
-                .values("revocations", revocations, GitLabArtifactRegistryRoleRevocationInput::toVariable)
+                .values("revocations", revocations, GitLabArtifactCentralRoleRevocationInput::toVariable)
                 .build();
     }
 }

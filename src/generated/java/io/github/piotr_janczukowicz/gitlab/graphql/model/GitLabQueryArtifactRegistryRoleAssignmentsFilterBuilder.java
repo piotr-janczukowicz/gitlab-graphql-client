@@ -7,7 +7,7 @@ import java.util.List;
 public final class GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder {
 
     private List<String> resourceIds;
-    private List<GitLabArtifactRegistryRole> roles;
+    private List<GitLabArtifactCentralRole> roles;
     private List<String> assigneeIds;
 
     private GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder() {}
@@ -28,7 +28,7 @@ public final class GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder {
         return this;
     }
 
-    public GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder roles(final List<GitLabArtifactRegistryRole> roles) {
+    public GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder roles(final List<GitLabArtifactCentralRole> roles) {
         this.roles = roles;
         return this;
     }

@@ -52,6 +52,7 @@ class GitLabUpdateAiToolRuleInputTest {
         final GitLabUpdateAiToolRuleInput input = GitLabUpdateAiToolRuleInputBuilder.builder()
                 .clientMutationId("x")
                 .backgroundAccess(GitLabAiBackgroundToolPermission.ALLOW)
+                .externalSurfaceAccess(GitLabAiToolPermission.ALLOW)
                 .fullPath("x")
                 .localAccess(GitLabAiToolPermission.ALLOW)
                 .projectPath("x")
@@ -66,6 +67,7 @@ class GitLabUpdateAiToolRuleInputTest {
                 .containsExactly(
                         entry("clientMutationId", "x"),
                         entry("backgroundAccess", "ALLOW"),
+                        entry("externalSurfaceAccess", "ALLOW"),
                         entry("fullPath", "x"),
                         entry("localAccess", "ALLOW"),
                         entry("projectPath", "x"),

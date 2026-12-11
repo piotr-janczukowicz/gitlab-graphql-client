@@ -16,6 +16,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceUserActivitySelector;
 import io.github.piotr_janczukowicz.graphql.internal.Argument;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
@@ -108,5 +109,10 @@ final class GitLabAiGovernanceMetricsSelectorImpl implements GitLabAiGovernanceM
     public <R extends @Nullable Object> List<R> topUsers(
             final Function<GitLabAiGovernanceUserActivitySelector, R> selection) {
         return topUsers(GitLabAiGovernanceMetricsTopUsersFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public @Nullable Integer violationsCount() {
+        return cursor.scalar("violationsCount", LeafType.INT);
     }
 }

@@ -14,6 +14,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffStatsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiffStatsSummarySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDiscussionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNoteSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNotesFilterType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineScopeEnum;
@@ -44,6 +45,17 @@ final class GitLabCommitSelectorImpl implements GitLabCommitSelector {
 
     GitLabCommitSelectorImpl(final Cursor cursor) {
         this.cursor = cursor;
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> agentSessions(
+            final Paging paging, final Function<GitLabDuoWorkflowSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "agentSessions",
+                child -> selection.apply(new GitLabDuoWorkflowSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
     }
 
     @Override

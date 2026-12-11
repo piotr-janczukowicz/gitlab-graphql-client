@@ -13,6 +13,9 @@ public interface GitLabPackageMetadataAdvisorySelector {
 
     String advisoryXid();
 
+    <R extends @Nullable Object> List<R> affectedPackages(
+            Function<GitLabPackageMetadataAffectedPackageSelector, R> selection);
+
     Instant createdAt();
 
     @Nullable String cve();
@@ -20,6 +23,8 @@ public interface GitLabPackageMetadataAdvisorySelector {
     @Nullable String cvssV2();
 
     @Nullable String cvssV3();
+
+    @Nullable String cvssV4();
 
     @Nullable String description();
 

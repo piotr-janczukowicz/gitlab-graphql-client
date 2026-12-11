@@ -65,6 +65,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageSettingsSe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPagesDeploymentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionSchedulePolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreActionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProgressFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
@@ -75,6 +76,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRootStorageStatis
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanExecutionPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanResultPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeLimitsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSharedRunnersSetting;
@@ -153,7 +155,7 @@ class GitLabNamespaceSelectorImplTest {
             + "\"pipelineExecutionPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"pipelineExecutionSchedulePolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"plan\":{\"isPaid\": true}" + ","
+            + "," + "\"plan\":{\"isPaid\": true}" + "," + "\"policyStore\":{\"actions\": [{\"id\": \"x\"}]}" + ","
             + "\"projects\":{\"nodes\": [{\"actualRepositorySizeLimit\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"remoteDevelopmentClusterAgents\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -167,7 +169,8 @@ class GitLabNamespaceSelectorImplTest {
             + "\"scanResultPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"securityPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"securityPolicyProject\":{\"actualRepositorySizeLimit\": 1.5}" + ","
+            + "," + "\"securityPolicyLimits\":{\"approval\": {\"maxActiveReached\": true}}" + ","
+            + "\"securityPolicyProject\":{\"actualRepositorySizeLimit\": 1.5}" + ","
             + "\"sharedRunnersSetting\":\"DISABLED_AND_UNOVERRIDABLE\"" + "," + "\"sidebar\":{\"openEpicsCount\": 1}"
             + ","
             + "\"statuses\":{\"nodes\": [{\"category\": \"TRIAGE\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -305,6 +308,7 @@ class GitLabNamespaceSelectorImplTest {
                         .build(),
                 GitLabPipelineExecutionSchedulePolicySelector::csp));
         values.add(selector.plan(GitLabNamespacePlanSelector::isPaid));
+        values.add(selector.policyStore(child -> child.actions(GitLabPolicyStoreActionSelector::id)));
         values.add(selector.projects(
                 Paging.first(1),
                 GitLabNamespaceProjectsFilterBuilder.builder()
@@ -367,6 +371,8 @@ class GitLabNamespaceSelectorImplTest {
                         .enabled(true)
                         .build(),
                 GitLabSecurityPolicyTypeSelector::csp));
+        values.add(selector.securityPolicyLimits(
+                child -> child.approval(GitLabSecurityPolicyTypeLimitsSelector::maxActiveReached)));
         values.add(selector.securityPolicyProject(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.sharedRunnersSetting());
         values.add(selector.sidebar(GitLabNamespaceSidebarSelector::openEpicsCount));
@@ -642,6 +648,7 @@ class GitLabNamespaceSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
                         true,
+                        List.of("x"),
                         new Connection<>(List.of(1.5), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         1,
@@ -652,6 +659,7 @@ class GitLabNamespaceSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
+                        true,
                         1.5,
                         GitLabSharedRunnersSetting.DISABLED_AND_UNOVERRIDABLE,
                         1,

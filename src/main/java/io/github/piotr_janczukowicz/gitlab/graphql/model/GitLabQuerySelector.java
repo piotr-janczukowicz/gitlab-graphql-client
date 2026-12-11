@@ -305,15 +305,27 @@ public interface GitLabQuerySelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    <R extends @Nullable Object> Connection<R> artifactRegistryRoleAssignments(
+    <R extends @Nullable Object> Connection<R> artifactCentralRoleAssignments(
             Paging paging,
-            GitLabQueryArtifactRegistryRoleAssignmentsFilter filter,
-            Function<GitLabArtifactRegistryRoleAssignmentSelector, R> selection);
+            GitLabQueryArtifactCentralRoleAssignmentsFilter filter,
+            Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> artifactCentralRoleAssignments(
+            Paging paging, Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> Connection<R> artifactRegistryRoleAssignments(
-            Paging paging, Function<GitLabArtifactRegistryRoleAssignmentSelector, R> selection);
+            Paging paging,
+            GitLabQueryArtifactRegistryRoleAssignmentsFilter filter,
+            Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> artifactRegistryRoleAssignments(
+            Paging paging, Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection);
 
     <R extends @Nullable Object> Connection<R> auditEventDefinitions(
             Paging paging, Function<GitLabAuditEventDefinitionSelector, R> selection);
@@ -344,6 +356,18 @@ public interface GitLabQuerySelector {
 
     <R extends @Nullable Object> @Nullable R ciApplicationSettings(
             Function<GitLabCiApplicationSettingsSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R ciCatalogBundledResource(
+            String serverFqdn, String fullPath, Function<GitLabCiCatalogBundledResourceSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> ciCatalogBundledResources(
+            Paging paging,
+            GitLabQueryCiCatalogBundledResourcesFilter filter,
+            Function<GitLabCiCatalogBundledResourceSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -555,6 +579,11 @@ public interface GitLabQuerySelector {
     @Experimental
     @Nullable GitLabAiCreditsDenialReason gitlabCreditsUnavailableReason();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R gitlabIntelligenceConfig(
+            Function<GitLabIntelligenceConfigSelector, R> selection);
+
     @Nullable Boolean gitpodEnabled();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -763,6 +792,11 @@ public interface GitLabQuerySelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R packageMetadataAdvisory(
             Function<GitLabPackageMetadataAdvisorySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R packageMetadataAdvisorySyncStatus(
+            Function<GitLabPackageMetadataAdvisorySyncStatusSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

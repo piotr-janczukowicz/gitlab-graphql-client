@@ -41,8 +41,17 @@ public interface GitLabAiCatalogItemConsumerSelector {
 
     <R extends @Nullable Object> @Nullable R serviceAccount(Function<GitLabUserCoreSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R softwareFactoryUpdate(
+            Function<GitLabAiCatalogSoftwareFactoryUpdateSelector, R> selection);
+
     <R extends @Nullable Object> R userPermissions(
             Function<GitLabAiCatalogItemConsumerPermissionsSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> List<R> variables(Function<GitLabAiCatalogItemConsumerVariableSelector, R> selection);
 
     @Nullable String webPath();
 }

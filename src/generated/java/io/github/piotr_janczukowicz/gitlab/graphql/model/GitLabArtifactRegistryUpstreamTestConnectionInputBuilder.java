@@ -6,9 +6,9 @@ import io.github.piotr_janczukowicz.annotation.Generated;
 public final class GitLabArtifactRegistryUpstreamTestConnectionInputBuilder {
 
     private String clientMutationId;
-    private GitLabArtifactRegistryRepositoryFormat format;
+    private GitLabArtifactCentralRepositoryFormat format;
     private String url;
-    private GitLabArtifactRegistryRemoteCredentialsInput credentials;
+    private GitLabArtifactCentralRemoteCredentialsInput credentials;
 
     private GitLabArtifactRegistryUpstreamTestConnectionInputBuilder() {}
 
@@ -29,7 +29,7 @@ public final class GitLabArtifactRegistryUpstreamTestConnectionInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryUpstreamTestConnectionInputBuilder format(final GitLabArtifactRegistryRepositoryFormat format) {
+    public GitLabArtifactRegistryUpstreamTestConnectionInputBuilder format(final GitLabArtifactCentralRepositoryFormat format) {
         this.format = format;
         return this;
     }
@@ -39,7 +39,7 @@ public final class GitLabArtifactRegistryUpstreamTestConnectionInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryUpstreamTestConnectionInputBuilder credentials(final GitLabArtifactRegistryRemoteCredentialsInput credentials) {
+    public GitLabArtifactRegistryUpstreamTestConnectionInputBuilder credentials(final GitLabArtifactCentralRemoteCredentialsInput credentials) {
         this.credentials = credentials;
         return this;
     }

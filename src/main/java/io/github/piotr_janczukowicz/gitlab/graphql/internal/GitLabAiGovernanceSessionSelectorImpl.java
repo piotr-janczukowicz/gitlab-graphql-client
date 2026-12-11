@@ -136,6 +136,11 @@ final class GitLabAiGovernanceSessionSelectorImpl implements GitLabAiGovernanceS
     }
 
     @Override
+    public @Nullable Integer violationsCount() {
+        return cursor.scalar("violationsCount", LeafType.INT);
+    }
+
+    @Override
     public @Nullable String webPath() {
         return cursor.scalar("webPath", LeafType.STRING);
     }

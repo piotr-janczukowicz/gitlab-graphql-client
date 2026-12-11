@@ -8,6 +8,7 @@ public final class GitLabUpdateAiToolRuleInputBuilder {
 
     private String clientMutationId;
     private GitLabAiBackgroundToolPermission backgroundAccess;
+    private GitLabAiToolPermission externalSurfaceAccess;
     private String fullPath;
     private GitLabAiToolPermission localAccess;
     private String projectPath;
@@ -25,6 +26,7 @@ public final class GitLabUpdateAiToolRuleInputBuilder {
         return new GitLabUpdateAiToolRuleInputBuilder()
                 .clientMutationId(from.clientMutationId())
                 .backgroundAccess(from.backgroundAccess())
+                .externalSurfaceAccess(from.externalSurfaceAccess())
                 .fullPath(from.fullPath())
                 .localAccess(from.localAccess())
                 .projectPath(from.projectPath())
@@ -40,6 +42,11 @@ public final class GitLabUpdateAiToolRuleInputBuilder {
 
     public GitLabUpdateAiToolRuleInputBuilder backgroundAccess(final GitLabAiBackgroundToolPermission backgroundAccess) {
         this.backgroundAccess = backgroundAccess;
+        return this;
+    }
+
+    public GitLabUpdateAiToolRuleInputBuilder externalSurfaceAccess(final GitLabAiToolPermission externalSurfaceAccess) {
+        this.externalSurfaceAccess = externalSurfaceAccess;
         return this;
     }
 
@@ -74,6 +81,6 @@ public final class GitLabUpdateAiToolRuleInputBuilder {
     }
 
     public GitLabUpdateAiToolRuleInput build() {
-        return new GitLabUpdateAiToolRuleInput(clientMutationId, backgroundAccess, fullPath, localAccess, projectPath, toolId, unsetAccessTypes, webAccess);
+        return new GitLabUpdateAiToolRuleInput(clientMutationId, backgroundAccess, externalSurfaceAccess, fullPath, localAccess, projectPath, toolId, unsetAccessTypes, webAccess);
     }
 }

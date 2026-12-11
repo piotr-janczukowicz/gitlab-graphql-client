@@ -7,7 +7,7 @@ import java.util.List;
 public final class GitLabArtifactRegistryRoleBulkRevokeInputBuilder {
 
     private String clientMutationId;
-    private List<GitLabArtifactRegistryRoleRevocationInput> revocations;
+    private List<GitLabArtifactCentralRoleRevocationInput> revocations;
 
     private GitLabArtifactRegistryRoleBulkRevokeInputBuilder() {}
 
@@ -26,7 +26,7 @@ public final class GitLabArtifactRegistryRoleBulkRevokeInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRoleBulkRevokeInputBuilder revocations(final List<GitLabArtifactRegistryRoleRevocationInput> revocations) {
+    public GitLabArtifactRegistryRoleBulkRevokeInputBuilder revocations(final List<GitLabArtifactCentralRoleRevocationInput> revocations) {
         this.revocations = revocations;
         return this;
     }

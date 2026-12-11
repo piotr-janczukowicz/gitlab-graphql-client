@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
 import io.github.piotr_janczukowicz.annotation.Generated;
+import io.github.piotr_janczukowicz.graphql.Upload;
 
 @Generated
 public final class GitLabSnippetBlobActionInputTypeBuilder {
@@ -9,6 +10,7 @@ public final class GitLabSnippetBlobActionInputTypeBuilder {
     private String previousPath;
     private String filePath;
     private String content;
+    private Upload contentFile;
 
     private GitLabSnippetBlobActionInputTypeBuilder() {}
 
@@ -21,7 +23,8 @@ public final class GitLabSnippetBlobActionInputTypeBuilder {
                 .action(from.action())
                 .previousPath(from.previousPath())
                 .filePath(from.filePath())
-                .content(from.content());
+                .content(from.content())
+                .contentFile(from.contentFile());
     }
 
     public GitLabSnippetBlobActionInputTypeBuilder action(final GitLabSnippetBlobActionEnum action) {
@@ -44,7 +47,12 @@ public final class GitLabSnippetBlobActionInputTypeBuilder {
         return this;
     }
 
+    public GitLabSnippetBlobActionInputTypeBuilder contentFile(final Upload contentFile) {
+        this.contentFile = contentFile;
+        return this;
+    }
+
     public GitLabSnippetBlobActionInputType build() {
-        return new GitLabSnippetBlobActionInputType(action, previousPath, filePath, content);
+        return new GitLabSnippetBlobActionInputType(action, previousPath, filePath, content, contentFile);
     }
 }

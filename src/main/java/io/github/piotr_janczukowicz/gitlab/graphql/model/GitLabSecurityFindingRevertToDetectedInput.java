@@ -9,7 +9,8 @@ import org.jspecify.annotations.Nullable;
 public record GitLabSecurityFindingRevertToDetectedInput(
         @Nullable String clientMutationId,
         String uuid,
-        @Nullable String comment) {
+        @Nullable String comment,
+        @Nullable String projectPath) {
     public GitLabSecurityFindingRevertToDetectedInput {
         requireNonNull(uuid, "uuid");
     }
@@ -19,6 +20,7 @@ public record GitLabSecurityFindingRevertToDetectedInput(
                 .value("clientMutationId", clientMutationId)
                 .value("uuid", uuid)
                 .value("comment", comment)
+                .value("projectPath", projectPath)
                 .build();
     }
 }

@@ -7,7 +7,9 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 public record GitLabRefreshSecurityFindingTokenStatusInput(
-        @Nullable String clientMutationId, String securityFindingUuid) {
+        @Nullable String clientMutationId,
+        String securityFindingUuid,
+        @Nullable String projectPath) {
     public GitLabRefreshSecurityFindingTokenStatusInput {
         requireNonNull(securityFindingUuid, "securityFindingUuid");
     }
@@ -16,6 +18,7 @@ public record GitLabRefreshSecurityFindingTokenStatusInput(
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
                 .value("securityFindingUuid", securityFindingUuid)
+                .value("projectPath", projectPath)
                 .build();
     }
 }

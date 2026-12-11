@@ -51,7 +51,7 @@ class GitLabWorkItemSelectorImplTest {
             + "," + "\"promotedToEpicUrl\":\"x\"" + "," + "\"reference\":\"x\"" + ","
             + "\"showPlanUpgradePromotion\":true" + "," + "\"state\":\"OPEN\"" + "," + "\"title\":\"x\"" + ","
             + "\"titleHtml\":\"x\"" + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + ","
-            + "\"userDiscussionsCount\":1" + "," + "\"userPermissions\":{\"adminParentLink\": true}" + ","
+            + "\"userDiscussionsCount\":1" + "," + "\"userPermissions\":{\"adminWorkItem\": true}" + ","
             + "\"webPath\":\"x\"" + "," + "\"webUrl\":\"x\"" + "," + "\"widgets\":[{\"type\": \"AGENT_PLAN\"}]" + ","
             + "\"workItemType\":{\"archived\": true}" + "}";
 
@@ -100,7 +100,7 @@ class GitLabWorkItemSelectorImplTest {
         values.add(selector.titleHtml());
         values.add(selector.updatedAt());
         values.add(selector.userDiscussionsCount());
-        values.add(selector.userPermissions(GitLabWorkItemPermissionsSelector::adminParentLink));
+        values.add(selector.userPermissions(GitLabWorkItemPermissionsSelector::adminWorkItem));
         values.add(selector.webPath());
         values.add(selector.webUrl());
         values.add(selector.widgets(

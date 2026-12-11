@@ -72,6 +72,9 @@ class GitLabWorkItemCreateInputTest {
                 .discussionsToResolve(GitLabWorkItemResolveDiscussionsInputBuilder.builder()
                         .noteableId("x")
                         .build())
+                .escalationStatusWidget(GitLabWorkItemWidgetEscalationStatusInputBuilder.builder()
+                        .escalationStatus(GitLabIssueEscalationStatus.TRIGGERED)
+                        .build())
                 .hierarchyWidget(GitLabWorkItemWidgetHierarchyCreateInputBuilder.builder()
                         .build())
                 .labelsWidget(GitLabWorkItemWidgetLabelsCreateInputBuilder.builder()
@@ -121,6 +124,7 @@ class GitLabWorkItemCreateInputTest {
                         entry("description", "x"),
                         entry("developmentWidget", Map.ofEntries(entry("mergeRequestIds", List.of("x")))),
                         entry("discussionsToResolve", Map.ofEntries(entry("noteableId", "x"))),
+                        entry("escalationStatusWidget", Map.ofEntries(entry("escalationStatus", "TRIGGERED"))),
                         entry("hierarchyWidget", Map.ofEntries()),
                         entry("labelsWidget", Map.ofEntries(entry("labelIds", List.of("x")))),
                         entry("linkedItemsWidget", Map.ofEntries(entry("workItemsIds", List.of("x")))),

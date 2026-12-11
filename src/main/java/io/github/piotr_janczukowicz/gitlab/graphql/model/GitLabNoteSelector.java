@@ -71,6 +71,10 @@ public interface GitLabNoteSelector {
 
     <R extends @Nullable Object> @Nullable R position(Function<GitLabDiffPositionSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R postingUser(Function<GitLabUserCoreSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R project(Function<GitLabProjectSelector, R> selection);
 
     boolean resolvable();

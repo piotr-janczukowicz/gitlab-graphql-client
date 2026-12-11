@@ -7,11 +7,12 @@ import java.util.List;
 public final class GitLabArtifactRegistryRepositoryUpdateInputBuilder {
 
     private String clientMutationId;
-    private GitLabArtifactRegistryRemoteSettingsInput settings;
+    private GitLabArtifactCentralRemoteSettingsInput settings;
     private List<String> upstreamRepositoryIds;
-    private GitLabArtifactRegistryRpmSettingsInput rpmSettings;
+    private GitLabArtifactCentralRpmSettingsInput rpmSettings;
+    private GitLabArtifactCentralDebianSettingsInput debianSettings;
     private String name;
-    private GitLabArtifactRegistryRepositoryVisibility visibility;
+    private GitLabArtifactCentralRepositoryVisibility visibility;
     private String description;
 
     private GitLabArtifactRegistryRepositoryUpdateInputBuilder() {}
@@ -26,6 +27,7 @@ public final class GitLabArtifactRegistryRepositoryUpdateInputBuilder {
                 .settings(from.settings())
                 .upstreamRepositoryIds(from.upstreamRepositoryIds())
                 .rpmSettings(from.rpmSettings())
+                .debianSettings(from.debianSettings())
                 .name(from.name())
                 .visibility(from.visibility())
                 .description(from.description());
@@ -36,7 +38,7 @@ public final class GitLabArtifactRegistryRepositoryUpdateInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRepositoryUpdateInputBuilder settings(final GitLabArtifactRegistryRemoteSettingsInput settings) {
+    public GitLabArtifactRegistryRepositoryUpdateInputBuilder settings(final GitLabArtifactCentralRemoteSettingsInput settings) {
         this.settings = settings;
         return this;
     }
@@ -46,8 +48,13 @@ public final class GitLabArtifactRegistryRepositoryUpdateInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRepositoryUpdateInputBuilder rpmSettings(final GitLabArtifactRegistryRpmSettingsInput rpmSettings) {
+    public GitLabArtifactRegistryRepositoryUpdateInputBuilder rpmSettings(final GitLabArtifactCentralRpmSettingsInput rpmSettings) {
         this.rpmSettings = rpmSettings;
+        return this;
+    }
+
+    public GitLabArtifactRegistryRepositoryUpdateInputBuilder debianSettings(final GitLabArtifactCentralDebianSettingsInput debianSettings) {
+        this.debianSettings = debianSettings;
         return this;
     }
 
@@ -56,7 +63,7 @@ public final class GitLabArtifactRegistryRepositoryUpdateInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRepositoryUpdateInputBuilder visibility(final GitLabArtifactRegistryRepositoryVisibility visibility) {
+    public GitLabArtifactRegistryRepositoryUpdateInputBuilder visibility(final GitLabArtifactCentralRepositoryVisibility visibility) {
         this.visibility = visibility;
         return this;
     }
@@ -67,6 +74,6 @@ public final class GitLabArtifactRegistryRepositoryUpdateInputBuilder {
     }
 
     public GitLabArtifactRegistryRepositoryUpdateInput build() {
-        return new GitLabArtifactRegistryRepositoryUpdateInput(clientMutationId, settings, upstreamRepositoryIds, rpmSettings, name, visibility, description);
+        return new GitLabArtifactRegistryRepositoryUpdateInput(clientMutationId, settings, upstreamRepositoryIds, rpmSettings, debianSettings, name, visibility, description);
     }
 }

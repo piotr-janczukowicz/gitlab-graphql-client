@@ -26,19 +26,21 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementMe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAlertManagementPrometheusIntegrationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAppearanceUploadRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalPolicyAttributesTypeSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryGoPackageDetailsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryGoPackageSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryMavenPackageDetailsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryMavenPackageSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryMavenVersionFileSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryNpmPackageDetailsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryNpmPackageSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryNpmVersionFileSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryPackageDetailsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryPackageSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmPackageDetailsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmPackageSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryVersionFileSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralGoPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralGoPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralMavenPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralMavenPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralMavenVersionFileSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralNpmPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralNpmPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralNpmVersionFileSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmPackageDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmPackageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionFileSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAutoRemediationConfigurationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAutocompletedUserSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBaseServiceSelector;
@@ -375,51 +377,58 @@ public final class Selectors {
                                     "ApprovalPolicyAttributesType",
                                     GitLabApprovalPolicyAttributesTypeSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryGoPackageSelector.class,
-                            new Branch("ArtifactRegistryGoPackage", GitLabArtifactRegistryGoPackageSelectorImpl::new)),
-                    Map.entry(
-                            GitLabArtifactRegistryGoPackageDetailsSelector.class,
+                            GitLabArtifactCentralDebianPackageSelector.class,
                             new Branch(
-                                    "ArtifactRegistryGoPackageDetails",
-                                    GitLabArtifactRegistryGoPackageDetailsSelectorImpl::new)),
+                                    "ArtifactCentralDebianPackage",
+                                    GitLabArtifactCentralDebianPackageSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryMavenPackageSelector.class,
+                            GitLabArtifactCentralDebianPackageDetailsSelector.class,
                             new Branch(
-                                    "ArtifactRegistryMavenPackage",
-                                    GitLabArtifactRegistryMavenPackageSelectorImpl::new)),
+                                    "ArtifactCentralDebianPackageDetails",
+                                    GitLabArtifactCentralDebianPackageDetailsSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryMavenPackageDetailsSelector.class,
-                            new Branch(
-                                    "ArtifactRegistryMavenPackageDetails",
-                                    GitLabArtifactRegistryMavenPackageDetailsSelectorImpl::new)),
+                            GitLabArtifactCentralGoPackageSelector.class,
+                            new Branch("ArtifactCentralGoPackage", GitLabArtifactCentralGoPackageSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryMavenVersionFileSelector.class,
+                            GitLabArtifactCentralGoPackageDetailsSelector.class,
                             new Branch(
-                                    "ArtifactRegistryMavenVersionFile",
-                                    GitLabArtifactRegistryMavenVersionFileSelectorImpl::new)),
+                                    "ArtifactCentralGoPackageDetails",
+                                    GitLabArtifactCentralGoPackageDetailsSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryNpmPackageSelector.class,
+                            GitLabArtifactCentralMavenPackageSelector.class,
                             new Branch(
-                                    "ArtifactRegistryNpmPackage", GitLabArtifactRegistryNpmPackageSelectorImpl::new)),
+                                    "ArtifactCentralMavenPackage", GitLabArtifactCentralMavenPackageSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryNpmPackageDetailsSelector.class,
+                            GitLabArtifactCentralMavenPackageDetailsSelector.class,
                             new Branch(
-                                    "ArtifactRegistryNpmPackageDetails",
-                                    GitLabArtifactRegistryNpmPackageDetailsSelectorImpl::new)),
+                                    "ArtifactCentralMavenPackageDetails",
+                                    GitLabArtifactCentralMavenPackageDetailsSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryNpmVersionFileSelector.class,
+                            GitLabArtifactCentralMavenVersionFileSelector.class,
                             new Branch(
-                                    "ArtifactRegistryNpmVersionFile",
-                                    GitLabArtifactRegistryNpmVersionFileSelectorImpl::new)),
+                                    "ArtifactCentralMavenVersionFile",
+                                    GitLabArtifactCentralMavenVersionFileSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryRpmPackageSelector.class,
-                            new Branch(
-                                    "ArtifactRegistryRpmPackage", GitLabArtifactRegistryRpmPackageSelectorImpl::new)),
+                            GitLabArtifactCentralNpmPackageSelector.class,
+                            new Branch("ArtifactCentralNpmPackage", GitLabArtifactCentralNpmPackageSelectorImpl::new)),
                     Map.entry(
-                            GitLabArtifactRegistryRpmPackageDetailsSelector.class,
+                            GitLabArtifactCentralNpmPackageDetailsSelector.class,
                             new Branch(
-                                    "ArtifactRegistryRpmPackageDetails",
-                                    GitLabArtifactRegistryRpmPackageDetailsSelectorImpl::new)),
+                                    "ArtifactCentralNpmPackageDetails",
+                                    GitLabArtifactCentralNpmPackageDetailsSelectorImpl::new)),
+                    Map.entry(
+                            GitLabArtifactCentralNpmVersionFileSelector.class,
+                            new Branch(
+                                    "ArtifactCentralNpmVersionFile",
+                                    GitLabArtifactCentralNpmVersionFileSelectorImpl::new)),
+                    Map.entry(
+                            GitLabArtifactCentralRpmPackageSelector.class,
+                            new Branch("ArtifactCentralRpmPackage", GitLabArtifactCentralRpmPackageSelectorImpl::new)),
+                    Map.entry(
+                            GitLabArtifactCentralRpmPackageDetailsSelector.class,
+                            new Branch(
+                                    "ArtifactCentralRpmPackageDetails",
+                                    GitLabArtifactCentralRpmPackageDetailsSelectorImpl::new)),
                     Map.entry(
                             GitLabAutoRemediationConfigurationSelector.class,
                             new Branch(
@@ -1170,24 +1179,26 @@ public final class Selectors {
                                     GitLabAlertManagementHttpIntegrationSelector.class,
                                     GitLabAlertManagementPrometheusIntegrationSelector.class)),
                     Map.entry(
-                            GitLabArtifactRegistryPackageSelector.class,
+                            GitLabArtifactCentralPackageSelector.class,
                             Set.<Class<?>>of(
-                                    GitLabArtifactRegistryGoPackageSelector.class,
-                                    GitLabArtifactRegistryMavenPackageSelector.class,
-                                    GitLabArtifactRegistryNpmPackageSelector.class,
-                                    GitLabArtifactRegistryRpmPackageSelector.class)),
+                                    GitLabArtifactCentralDebianPackageSelector.class,
+                                    GitLabArtifactCentralGoPackageSelector.class,
+                                    GitLabArtifactCentralMavenPackageSelector.class,
+                                    GitLabArtifactCentralNpmPackageSelector.class,
+                                    GitLabArtifactCentralRpmPackageSelector.class)),
                     Map.entry(
-                            GitLabArtifactRegistryPackageDetailsSelector.class,
+                            GitLabArtifactCentralPackageDetailsSelector.class,
                             Set.<Class<?>>of(
-                                    GitLabArtifactRegistryGoPackageDetailsSelector.class,
-                                    GitLabArtifactRegistryMavenPackageDetailsSelector.class,
-                                    GitLabArtifactRegistryNpmPackageDetailsSelector.class,
-                                    GitLabArtifactRegistryRpmPackageDetailsSelector.class)),
+                                    GitLabArtifactCentralDebianPackageDetailsSelector.class,
+                                    GitLabArtifactCentralGoPackageDetailsSelector.class,
+                                    GitLabArtifactCentralMavenPackageDetailsSelector.class,
+                                    GitLabArtifactCentralNpmPackageDetailsSelector.class,
+                                    GitLabArtifactCentralRpmPackageDetailsSelector.class)),
                     Map.entry(
-                            GitLabArtifactRegistryVersionFileSelector.class,
+                            GitLabArtifactCentralVersionFileSelector.class,
                             Set.<Class<?>>of(
-                                    GitLabArtifactRegistryMavenVersionFileSelector.class,
-                                    GitLabArtifactRegistryNpmVersionFileSelector.class)),
+                                    GitLabArtifactCentralMavenVersionFileSelector.class,
+                                    GitLabArtifactCentralNpmVersionFileSelector.class)),
                     Map.entry(
                             GitLabCiJobInterfaceSelector.class,
                             Set.<Class<?>>of(GitLabCiJobSelector.class, GitLabCiJobMinimalAccessSelector.class)),

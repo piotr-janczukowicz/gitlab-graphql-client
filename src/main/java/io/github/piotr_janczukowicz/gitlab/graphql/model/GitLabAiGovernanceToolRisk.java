@@ -12,7 +12,7 @@ public enum GitLabAiGovernanceToolRisk {
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabAiGovernanceToolRisk> VALUE_INDEX =
-            EnumUtils.index(GitLabAiGovernanceToolRisk.class, GitLabAiGovernanceToolRisk::value);
+            EnumUtils.index(GitLabAiGovernanceToolRisk.class, constant -> constant.value);
 
     private final String value;
 
@@ -20,7 +20,16 @@ public enum GitLabAiGovernanceToolRisk {
         this.value = value;
     }
 
+    /**
+     * Returns the value sent and expected in JSON.
+     *
+     * @return the value
+     * @throws IllegalArgumentException if this is {@link #UNRECOGNIZED}
+     */
     public String value() {
+        if (this == UNRECOGNIZED) {
+            throw new IllegalArgumentException("UNRECOGNIZED cannot be sent");
+        }
         return value;
     }
 

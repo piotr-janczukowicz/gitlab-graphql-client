@@ -266,6 +266,10 @@ final class ModelCatalogFixtures {
         return GitLabAiCatalogItemConsumerUpdateInputBuilder.builder().id("x").build();
     }
 
+    static GitLabAiCatalogItemConsumerVariableInput aiCatalogItemConsumerVariableInput() {
+        return GitLabAiCatalogItemConsumerVariableInputBuilder.builder().build();
+    }
+
     static GitLabAiCatalogItemEffectiveVersionFilter aiCatalogItemEffectiveVersionFilter() {
         return GitLabAiCatalogItemEffectiveVersionFilterBuilder.builder().build();
     }
@@ -627,6 +631,10 @@ final class ModelCatalogFixtures {
         return GitLabAnalyticsDeploymentsFilterBuilder.builder().build();
     }
 
+    static GitLabAnalyticsDoraMetricsFilter analyticsDoraMetricsFilter() {
+        return GitLabAnalyticsDoraMetricsFilterBuilder.builder().build();
+    }
+
     static GitLabAnalyticsDuoCodeSuggestionsFilter analyticsDuoCodeSuggestionsFilter() {
         return GitLabAnalyticsDuoCodeSuggestionsFilterBuilder.builder().build();
     }
@@ -696,6 +704,298 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabArtifactCentralActivateInput artifactCentralActivateInput() {
+        return GitLabArtifactCentralActivateInputBuilder.builder().slug("x").build();
+    }
+
+    static GitLabArtifactCentralArtifactDeleteInput artifactCentralArtifactDeleteInput() {
+        return GitLabArtifactCentralArtifactDeleteInputBuilder.builder()
+                .name("x")
+                .id("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralContainerTagDeleteInput artifactCentralContainerTagDeleteInput() {
+        return GitLabArtifactCentralContainerTagDeleteInputBuilder.builder()
+                .name("x")
+                .imageId("x")
+                .tagName("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralDebianPackageDetailsVersionsFilter artifactCentralDebianPackageDetailsVersionsFilter() {
+        return GitLabArtifactCentralDebianPackageDetailsVersionsFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralDebianPackageVersionsFilter artifactCentralDebianPackageVersionsFilter() {
+        return GitLabArtifactCentralDebianPackageVersionsFilterBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralDebianSettingsInput artifactCentralDebianSettingsInput() {
+        return GitLabArtifactCentralDebianSettingsInputBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralDebianSigningKeyCreateInput artifactCentralDebianSigningKeyCreateInput() {
+        return GitLabArtifactCentralDebianSigningKeyCreateInputBuilder.builder()
+                .name("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralDisableInput artifactCentralDisableInput() {
+        return GitLabArtifactCentralDisableInputBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralEnableInput artifactCentralEnableInput() {
+        return GitLabArtifactCentralEnableInputBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralGoPackageDetailsVersionsFilter artifactCentralGoPackageDetailsVersionsFilter() {
+        return GitLabArtifactCentralGoPackageDetailsVersionsFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralGoPackageVersionsFilter artifactCentralGoPackageVersionsFilter() {
+        return GitLabArtifactCentralGoPackageVersionsFilterBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralImageManifestSelectionFilter artifactCentralImageManifestSelectionFilter() {
+        return GitLabArtifactCentralImageManifestSelectionFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralImageManifestsFilter artifactCentralImageManifestsFilter() {
+        return GitLabArtifactCentralImageManifestsFilterBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralImageMatchingManifestsCountFilter artifactCentralImageMatchingManifestsCountFilter() {
+        return GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralManifestDeleteInput artifactCentralManifestDeleteInput() {
+        return GitLabArtifactCentralManifestDeleteInputBuilder.builder()
+                .name("x")
+                .imageId("x")
+                .digest("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralManifestsBulkDeleteInput artifactCentralManifestsBulkDeleteInput() {
+        return GitLabArtifactCentralManifestsBulkDeleteInputBuilder.builder()
+                .name("x")
+                .imageId("x")
+                .ids(List.of("x"))
+                .build();
+    }
+
+    static GitLabArtifactCentralMavenPackageDetailsMatchingVersionsCountFilter
+            artifactCentralMavenPackageDetailsMatchingVersionsCountFilter() {
+        return GitLabArtifactCentralMavenPackageDetailsMatchingVersionsCountFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralMavenPackageDetailsVersionSelectionFilter
+            artifactCentralMavenPackageDetailsVersionSelectionFilter() {
+        return GitLabArtifactCentralMavenPackageDetailsVersionSelectionFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralMavenPackageDetailsVersionsFilter artifactCentralMavenPackageDetailsVersionsFilter() {
+        return GitLabArtifactCentralMavenPackageDetailsVersionsFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralMavenPackageVersionsFilter artifactCentralMavenPackageVersionsFilter() {
+        return GitLabArtifactCentralMavenPackageVersionsFilterBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralNpmDistTagDeleteInput artifactCentralNpmDistTagDeleteInput() {
+        return GitLabArtifactCentralNpmDistTagDeleteInputBuilder.builder()
+                .name("x")
+                .id("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralNpmPackageDetailsMatchingVersionsCountFilter
+            artifactCentralNpmPackageDetailsMatchingVersionsCountFilter() {
+        return GitLabArtifactCentralNpmPackageDetailsMatchingVersionsCountFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralNpmPackageDetailsVersionSelectionFilter
+            artifactCentralNpmPackageDetailsVersionSelectionFilter() {
+        return GitLabArtifactCentralNpmPackageDetailsVersionSelectionFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralNpmPackageDetailsVersionsFilter artifactCentralNpmPackageDetailsVersionsFilter() {
+        return GitLabArtifactCentralNpmPackageDetailsVersionsFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralNpmPackageVersionsFilter artifactCentralNpmPackageVersionsFilter() {
+        return GitLabArtifactCentralNpmPackageVersionsFilterBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralRemoteCredentialsInput artifactCentralRemoteCredentialsInput() {
+        return GitLabArtifactCentralRemoteCredentialsInputBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralRemoteSettingsInput artifactCentralRemoteSettingsInput() {
+        return GitLabArtifactCentralRemoteSettingsInputBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralRepositoryArtifactsDeleteInput artifactCentralRepositoryArtifactsDeleteInput() {
+        return GitLabArtifactCentralRepositoryArtifactsDeleteInputBuilder.builder()
+                .name("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRepositoryCreateInput artifactCentralRepositoryCreateInput() {
+        return GitLabArtifactCentralRepositoryCreateInputBuilder.builder()
+                .name("x")
+                .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                .build();
+    }
+
+    static GitLabArtifactCentralRepositoryDeleteInput artifactCentralRepositoryDeleteInput() {
+        return GitLabArtifactCentralRepositoryDeleteInputBuilder.builder()
+                .name("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRepositoryDetailsPackagesFilter artifactCentralRepositoryDetailsPackagesFilter() {
+        return GitLabArtifactCentralRepositoryDetailsPackagesFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralRepositoryTestConnectionInput artifactCentralRepositoryTestConnectionInput() {
+        return GitLabArtifactCentralRepositoryTestConnectionInputBuilder.builder()
+                .name("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRepositoryUpdateInput artifactCentralRepositoryUpdateInput() {
+        return GitLabArtifactCentralRepositoryUpdateInputBuilder.builder()
+                .name("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRoleAssignmentInput artifactCentralRoleAssignmentInput() {
+        return GitLabArtifactCentralRoleAssignmentInputBuilder.builder()
+                .assigneeId("x")
+                .resourceId("x")
+                .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
+                .build();
+    }
+
+    static GitLabArtifactCentralRoleBulkGrantInput artifactCentralRoleBulkGrantInput() {
+        return GitLabArtifactCentralRoleBulkGrantInputBuilder.builder()
+                .assignments(List.of(GitLabArtifactCentralRoleAssignmentInputBuilder.builder()
+                        .assigneeId("x")
+                        .resourceId("x")
+                        .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
+                        .build()))
+                .build();
+    }
+
+    static GitLabArtifactCentralRoleBulkRevokeInput artifactCentralRoleBulkRevokeInput() {
+        return GitLabArtifactCentralRoleBulkRevokeInputBuilder.builder()
+                .revocations(List.of(GitLabArtifactCentralRoleRevocationInputBuilder.builder()
+                        .assigneeId("x")
+                        .resourceId("x")
+                        .build()))
+                .build();
+    }
+
+    static GitLabArtifactCentralRoleGrantInput artifactCentralRoleGrantInput() {
+        return GitLabArtifactCentralRoleGrantInputBuilder.builder()
+                .assigneeId("x")
+                .resourceId("x")
+                .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
+                .build();
+    }
+
+    static GitLabArtifactCentralRoleRevocationInput artifactCentralRoleRevocationInput() {
+        return GitLabArtifactCentralRoleRevocationInputBuilder.builder()
+                .assigneeId("x")
+                .resourceId("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRoleRevokeInput artifactCentralRoleRevokeInput() {
+        return GitLabArtifactCentralRoleRevokeInputBuilder.builder()
+                .assigneeId("x")
+                .resourceId("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRpmPackageDetailsVersionsFilter artifactCentralRpmPackageDetailsVersionsFilter() {
+        return GitLabArtifactCentralRpmPackageDetailsVersionsFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabArtifactCentralRpmPackageVersionsFilter artifactCentralRpmPackageVersionsFilter() {
+        return GitLabArtifactCentralRpmPackageVersionsFilterBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralRpmSettingsInput artifactCentralRpmSettingsInput() {
+        return GitLabArtifactCentralRpmSettingsInputBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralRpmSigningKeyCreateInput artifactCentralRpmSigningKeyCreateInput() {
+        return GitLabArtifactCentralRpmSigningKeyCreateInputBuilder.builder()
+                .name("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRpmSigningKeyDeleteInput artifactCentralRpmSigningKeyDeleteInput() {
+        return GitLabArtifactCentralRpmSigningKeyDeleteInputBuilder.builder()
+                .id("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRpmSigningKeySetDefaultInput artifactCentralRpmSigningKeySetDefaultInput() {
+        return GitLabArtifactCentralRpmSigningKeySetDefaultInputBuilder.builder()
+                .id("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralStartTrialInput artifactCentralStartTrialInput() {
+        return GitLabArtifactCentralStartTrialInputBuilder.builder().build();
+    }
+
+    static GitLabArtifactCentralUpstreamRepositoryDissociateInput artifactCentralUpstreamRepositoryDissociateInput() {
+        return GitLabArtifactCentralUpstreamRepositoryDissociateInputBuilder.builder()
+                .name("x")
+                .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                .associationId("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralUpstreamTestConnectionInput artifactCentralUpstreamTestConnectionInput() {
+        return GitLabArtifactCentralUpstreamTestConnectionInputBuilder.builder()
+                .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                .url("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralVersionDeleteInput artifactCentralVersionDeleteInput() {
+        return GitLabArtifactCentralVersionDeleteInputBuilder.builder()
+                .name("x")
+                .id("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralVersionsBulkDeleteInput artifactCentralVersionsBulkDeleteInput() {
+        return GitLabArtifactCentralVersionsBulkDeleteInputBuilder.builder()
+                .name("x")
+                .packageId("x")
+                .ids(List.of("x"))
+                .build();
+    }
+
     static GitLabArtifactDestroyInput artifactDestroyInput() {
         return GitLabArtifactDestroyInputBuilder.builder().id("x").build();
     }
@@ -719,35 +1019,18 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabArtifactRegistryDebianSigningKeyCreateInput artifactRegistryDebianSigningKeyCreateInput() {
+        return GitLabArtifactRegistryDebianSigningKeyCreateInputBuilder.builder()
+                .name("x")
+                .build();
+    }
+
     static GitLabArtifactRegistryDisableInput artifactRegistryDisableInput() {
         return GitLabArtifactRegistryDisableInputBuilder.builder().build();
     }
 
     static GitLabArtifactRegistryEnableInput artifactRegistryEnableInput() {
         return GitLabArtifactRegistryEnableInputBuilder.builder().build();
-    }
-
-    static GitLabArtifactRegistryGoPackageDetailsVersionsFilter artifactRegistryGoPackageDetailsVersionsFilter() {
-        return GitLabArtifactRegistryGoPackageDetailsVersionsFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryGoPackageVersionsFilter artifactRegistryGoPackageVersionsFilter() {
-        return GitLabArtifactRegistryGoPackageVersionsFilterBuilder.builder().build();
-    }
-
-    static GitLabArtifactRegistryImageManifestSelectionFilter artifactRegistryImageManifestSelectionFilter() {
-        return GitLabArtifactRegistryImageManifestSelectionFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryImageManifestsFilter artifactRegistryImageManifestsFilter() {
-        return GitLabArtifactRegistryImageManifestsFilterBuilder.builder().build();
-    }
-
-    static GitLabArtifactRegistryImageMatchingManifestsCountFilter artifactRegistryImageMatchingManifestsCountFilter() {
-        return GitLabArtifactRegistryImageMatchingManifestsCountFilterBuilder.builder()
-                .build();
     }
 
     static GitLabArtifactRegistryManifestDeleteInput artifactRegistryManifestDeleteInput() {
@@ -766,61 +1049,11 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static GitLabArtifactRegistryMavenPackageDetailsMatchingVersionsCountFilter
-            artifactRegistryMavenPackageDetailsMatchingVersionsCountFilter() {
-        return GitLabArtifactRegistryMavenPackageDetailsMatchingVersionsCountFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryMavenPackageDetailsVersionSelectionFilter
-            artifactRegistryMavenPackageDetailsVersionSelectionFilter() {
-        return GitLabArtifactRegistryMavenPackageDetailsVersionSelectionFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryMavenPackageDetailsVersionsFilter artifactRegistryMavenPackageDetailsVersionsFilter() {
-        return GitLabArtifactRegistryMavenPackageDetailsVersionsFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryMavenPackageVersionsFilter artifactRegistryMavenPackageVersionsFilter() {
-        return GitLabArtifactRegistryMavenPackageVersionsFilterBuilder.builder().build();
-    }
-
     static GitLabArtifactRegistryNpmDistTagDeleteInput artifactRegistryNpmDistTagDeleteInput() {
         return GitLabArtifactRegistryNpmDistTagDeleteInputBuilder.builder()
                 .name("x")
                 .id("x")
                 .build();
-    }
-
-    static GitLabArtifactRegistryNpmPackageDetailsMatchingVersionsCountFilter
-            artifactRegistryNpmPackageDetailsMatchingVersionsCountFilter() {
-        return GitLabArtifactRegistryNpmPackageDetailsMatchingVersionsCountFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryNpmPackageDetailsVersionSelectionFilter
-            artifactRegistryNpmPackageDetailsVersionSelectionFilter() {
-        return GitLabArtifactRegistryNpmPackageDetailsVersionSelectionFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryNpmPackageDetailsVersionsFilter artifactRegistryNpmPackageDetailsVersionsFilter() {
-        return GitLabArtifactRegistryNpmPackageDetailsVersionsFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryNpmPackageVersionsFilter artifactRegistryNpmPackageVersionsFilter() {
-        return GitLabArtifactRegistryNpmPackageVersionsFilterBuilder.builder().build();
-    }
-
-    static GitLabArtifactRegistryRemoteCredentialsInput artifactRegistryRemoteCredentialsInput() {
-        return GitLabArtifactRegistryRemoteCredentialsInputBuilder.builder().build();
-    }
-
-    static GitLabArtifactRegistryRemoteSettingsInput artifactRegistryRemoteSettingsInput() {
-        return GitLabArtifactRegistryRemoteSettingsInputBuilder.builder().build();
     }
 
     static GitLabArtifactRegistryRepositoryArtifactsDeleteInput artifactRegistryRepositoryArtifactsDeleteInput() {
@@ -832,18 +1065,13 @@ final class ModelCatalogFixtures {
     static GitLabArtifactRegistryRepositoryCreateInput artifactRegistryRepositoryCreateInput() {
         return GitLabArtifactRegistryRepositoryCreateInputBuilder.builder()
                 .name("x")
-                .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                 .build();
     }
 
     static GitLabArtifactRegistryRepositoryDeleteInput artifactRegistryRepositoryDeleteInput() {
         return GitLabArtifactRegistryRepositoryDeleteInputBuilder.builder()
                 .name("x")
-                .build();
-    }
-
-    static GitLabArtifactRegistryRepositoryDetailsPackagesFilter artifactRegistryRepositoryDetailsPackagesFilter() {
-        return GitLabArtifactRegistryRepositoryDetailsPackagesFilterBuilder.builder()
                 .build();
     }
 
@@ -859,27 +1087,19 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static GitLabArtifactRegistryRoleAssignmentInput artifactRegistryRoleAssignmentInput() {
-        return GitLabArtifactRegistryRoleAssignmentInputBuilder.builder()
-                .assigneeId("x")
-                .resourceId("x")
-                .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
-                .build();
-    }
-
     static GitLabArtifactRegistryRoleBulkGrantInput artifactRegistryRoleBulkGrantInput() {
         return GitLabArtifactRegistryRoleBulkGrantInputBuilder.builder()
-                .assignments(List.of(GitLabArtifactRegistryRoleAssignmentInputBuilder.builder()
+                .assignments(List.of(GitLabArtifactCentralRoleAssignmentInputBuilder.builder()
                         .assigneeId("x")
                         .resourceId("x")
-                        .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
+                        .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
                         .build()))
                 .build();
     }
 
     static GitLabArtifactRegistryRoleBulkRevokeInput artifactRegistryRoleBulkRevokeInput() {
         return GitLabArtifactRegistryRoleBulkRevokeInputBuilder.builder()
-                .revocations(List.of(GitLabArtifactRegistryRoleRevocationInputBuilder.builder()
+                .revocations(List.of(GitLabArtifactCentralRoleRevocationInputBuilder.builder()
                         .assigneeId("x")
                         .resourceId("x")
                         .build()))
@@ -890,14 +1110,7 @@ final class ModelCatalogFixtures {
         return GitLabArtifactRegistryRoleGrantInputBuilder.builder()
                 .assigneeId("x")
                 .resourceId("x")
-                .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
-                .build();
-    }
-
-    static GitLabArtifactRegistryRoleRevocationInput artifactRegistryRoleRevocationInput() {
-        return GitLabArtifactRegistryRoleRevocationInputBuilder.builder()
-                .assigneeId("x")
-                .resourceId("x")
+                .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
                 .build();
     }
 
@@ -906,19 +1119,6 @@ final class ModelCatalogFixtures {
                 .assigneeId("x")
                 .resourceId("x")
                 .build();
-    }
-
-    static GitLabArtifactRegistryRpmPackageDetailsVersionsFilter artifactRegistryRpmPackageDetailsVersionsFilter() {
-        return GitLabArtifactRegistryRpmPackageDetailsVersionsFilterBuilder.builder()
-                .build();
-    }
-
-    static GitLabArtifactRegistryRpmPackageVersionsFilter artifactRegistryRpmPackageVersionsFilter() {
-        return GitLabArtifactRegistryRpmPackageVersionsFilterBuilder.builder().build();
-    }
-
-    static GitLabArtifactRegistryRpmSettingsInput artifactRegistryRpmSettingsInput() {
-        return GitLabArtifactRegistryRpmSettingsInputBuilder.builder().build();
     }
 
     static GitLabArtifactRegistryRpmSigningKeyCreateInput artifactRegistryRpmSigningKeyCreateInput() {
@@ -939,17 +1139,21 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabArtifactRegistryStartTrialInput artifactRegistryStartTrialInput() {
+        return GitLabArtifactRegistryStartTrialInputBuilder.builder().build();
+    }
+
     static GitLabArtifactRegistryUpstreamRepositoryDissociateInput artifactRegistryUpstreamRepositoryDissociateInput() {
         return GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilder.builder()
                 .name("x")
-                .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                 .associationId("x")
                 .build();
     }
 
     static GitLabArtifactRegistryUpstreamTestConnectionInput artifactRegistryUpstreamTestConnectionInput() {
         return GitLabArtifactRegistryUpstreamTestConnectionInputBuilder.builder()
-                .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                 .url("x")
                 .build();
     }
@@ -1479,6 +1683,15 @@ final class ModelCatalogFixtures {
         return GitLabBulkRunnerDeleteInputBuilder.builder().build();
     }
 
+    static GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInput bulkSetVulnerabilityFindingsCustomRiskScoresInput() {
+        return GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInputBuilder.builder()
+                .updates(List.of(GitLabFindingCustomRiskScoresSetInputBuilder.builder()
+                        .findingUuid("x")
+                        .build()))
+                .projectPath("x")
+                .build();
+    }
+
     static GitLabBulkSetVulnerabilityFindingsDueDatesInput bulkSetVulnerabilityFindingsDueDatesInput() {
         return GitLabBulkSetVulnerabilityFindingsDueDatesInputBuilder.builder()
                 .updates(List.of(GitLabFindingDueDatesSetInputBuilder.builder()
@@ -1670,6 +1883,10 @@ final class ModelCatalogFixtures {
         return GitLabCdVersionSetRolloutsFilterBuilder.builder().build();
     }
 
+    static GitLabCiCatalogBundledResourceVersionsFilter ciCatalogBundledResourceVersionsFilter() {
+        return GitLabCiCatalogBundledResourceVersionsFilterBuilder.builder().build();
+    }
+
     static GitLabCiCatalogResourceProjectComponentUsagesFilter ciCatalogResourceProjectComponentUsagesFilter() {
         return GitLabCiCatalogResourceProjectComponentUsagesFilterBuilder.builder()
                 .build();
@@ -1768,6 +1985,40 @@ final class ModelCatalogFixtures {
 
     static GitLabCiVariableInput ciVariableInput() {
         return GitLabCiVariableInputBuilder.builder().key("x").value("x").build();
+    }
+
+    static GitLabCiVariablesSecretsMigrationRetryDuoSessionInput ciVariablesSecretsMigrationRetryDuoSessionInput() {
+        return GitLabCiVariablesSecretsMigrationRetryDuoSessionInputBuilder.builder()
+                .projectPath("x")
+                .sessionId("x")
+                .build();
+    }
+
+    static GitLabCiVariablesSecretsMigrationStartInput ciVariablesSecretsMigrationStartInput() {
+        return GitLabCiVariablesSecretsMigrationStartInputBuilder.builder()
+                .projectPath("x")
+                .variables(List.of(GitLabCiVariablesSecretsMigrationVariableInputBuilder.builder()
+                        .variableId("x")
+                        .secretName("x")
+                        .build()))
+                .build();
+    }
+
+    static GitLabCiVariablesSecretsMigrationStartWithDuoInput ciVariablesSecretsMigrationStartWithDuoInput() {
+        return GitLabCiVariablesSecretsMigrationStartWithDuoInputBuilder.builder()
+                .projectPath("x")
+                .variables(List.of(GitLabCiVariablesSecretsMigrationVariableInputBuilder.builder()
+                        .variableId("x")
+                        .secretName("x")
+                        .build()))
+                .build();
+    }
+
+    static GitLabCiVariablesSecretsMigrationVariableInput ciVariablesSecretsMigrationVariableInput() {
+        return GitLabCiVariablesSecretsMigrationVariableInputBuilder.builder()
+                .variableId("x")
+                .secretName("x")
+                .build();
     }
 
     static GitLabClusterAgentDeleteInput clusterAgentDeleteInput() {
@@ -2760,6 +3011,35 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabDoraMetricsAggregationResponseDimensionsDateFilter
+            doraMetricsAggregationResponseDimensionsDateFilter() {
+        return GitLabDoraMetricsAggregationResponseDimensionsDateFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabDoraMetricsAggregationResponseDimensionsGroupFilter
+            doraMetricsAggregationResponseDimensionsGroupFilter() {
+        return GitLabDoraMetricsAggregationResponseDimensionsGroupFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabDoraMetricsAggregationResponseLeadTimeForChangesQuantileFilter
+            doraMetricsAggregationResponseLeadTimeForChangesQuantileFilter() {
+        return GitLabDoraMetricsAggregationResponseLeadTimeForChangesQuantileFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabDoraMetricsAggregationResponseTimeToRestoreServiceQuantileFilter
+            doraMetricsAggregationResponseTimeToRestoreServiceQuantileFilter() {
+        return GitLabDoraMetricsAggregationResponseTimeToRestoreServiceQuantileFilterBuilder.builder()
+                .build();
+    }
+
+    static GitLabDoraMetricsAggregationScopeAggregatedFilter doraMetricsAggregationScopeAggregatedFilter() {
+        return GitLabDoraMetricsAggregationScopeAggregatedFilterBuilder.builder()
+                .build();
+    }
+
     static GitLabDoraMetricsFilter doraMetricsFilter() {
         return GitLabDoraMetricsFilterBuilder.builder().build();
     }
@@ -3142,6 +3422,12 @@ final class ModelCatalogFixtures {
     static GitLabExternalAuditEventDestinationUpdateInput externalAuditEventDestinationUpdateInput() {
         return GitLabExternalAuditEventDestinationUpdateInputBuilder.builder()
                 .id("x")
+                .build();
+    }
+
+    static GitLabFindingCustomRiskScoresSetInput findingCustomRiskScoresSetInput() {
+        return GitLabFindingCustomRiskScoresSetInputBuilder.builder()
+                .findingUuid("x")
                 .build();
     }
 
@@ -3618,6 +3904,10 @@ final class ModelCatalogFixtures {
             groupGitlabSubscriptionsPreviewBillableUserChangeFilter() {
         return GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilterBuilder.builder()
                 .build();
+    }
+
+    static GitLabGroupGroupMembersCountFilter groupGroupMembersCountFilter() {
+        return GitLabGroupGroupMembersCountFilterBuilder.builder().build();
     }
 
     static GitLabGroupGroupMembersFilter groupGroupMembersFilter() {
@@ -5522,6 +5812,11 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabOrganizationArtifactCentralRepositoriesFilter organizationArtifactCentralRepositoriesFilter() {
+        return GitLabOrganizationArtifactCentralRepositoriesFilterBuilder.builder()
+                .build();
+    }
+
     static GitLabOrganizationArtifactRegistryRepositoriesFilter organizationArtifactRegistryRepositoriesFilter() {
         return GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder.builder()
                 .build();
@@ -5609,6 +5904,11 @@ final class ModelCatalogFixtures {
 
     static GitLabOrganizationWorkItemTypesFilter organizationWorkItemTypesFilter() {
         return GitLabOrganizationWorkItemTypesFilterBuilder.builder().build();
+    }
+
+    static GitLabPackageMetadataAdvisorySyncStatusPurlTypesFilter packageMetadataAdvisorySyncStatusPurlTypesFilter() {
+        return GitLabPackageMetadataAdvisorySyncStatusPurlTypesFilterBuilder.builder()
+                .build();
     }
 
     static GitLabPagesMarkOnboardingCompleteInput pagesMarkOnboardingCompleteInput() {
@@ -6694,6 +6994,10 @@ final class ModelCatalogFixtures {
         return GitLabQueryAiToolRulesFilterBuilder.builder().build();
     }
 
+    static GitLabQueryArtifactCentralRoleAssignmentsFilter queryArtifactCentralRoleAssignmentsFilter() {
+        return GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder.builder().build();
+    }
+
     static GitLabQueryArtifactRegistryRoleAssignmentsFilter queryArtifactRegistryRoleAssignmentsFilter() {
         return GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder.builder().build();
     }
@@ -6704,6 +7008,10 @@ final class ModelCatalogFixtures {
 
     static GitLabQueryBoardListFilter queryBoardListFilter() {
         return GitLabQueryBoardListFilterBuilder.builder().build();
+    }
+
+    static GitLabQueryCiCatalogBundledResourcesFilter queryCiCatalogBundledResourcesFilter() {
+        return GitLabQueryCiCatalogBundledResourcesFilterBuilder.builder().build();
     }
 
     static GitLabQueryCiCatalogResourceFilter queryCiCatalogResourceFilter() {
@@ -7414,6 +7722,12 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabSecurityScanProfileRunInput securityScanProfileRunInput() {
+        return GitLabSecurityScanProfileRunInputBuilder.builder()
+                .projectPath("x")
+                .build();
+    }
+
     static GitLabSecurityScanProfileSastConfigurationInput securityScanProfileSastConfigurationInput() {
         return GitLabSecurityScanProfileSastConfigurationInputBuilder.builder().build();
     }
@@ -7605,6 +7919,13 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabSpendProfileMembersRemoveInput spendProfileMembersRemoveInput() {
+        return GitLabSpendProfileMembersRemoveInputBuilder.builder()
+                .id("x")
+                .userIds(List.of("x"))
+                .build();
+    }
+
     static GitLabSpendProfileUpdateInput spendProfileUpdateInput() {
         return GitLabSpendProfileUpdateInputBuilder.builder().id("x").build();
     }
@@ -7638,6 +7959,10 @@ final class ModelCatalogFixtures {
 
     static GitLabSubscriptionBudgetCapsUserOverridesFilter subscriptionBudgetCapsUserOverridesFilter() {
         return GitLabSubscriptionBudgetCapsUserOverridesFilterBuilder.builder().build();
+    }
+
+    static GitLabSubscriptionSpendProfileMembersFilter subscriptionSpendProfileMembersFilter() {
+        return GitLabSubscriptionSpendProfileMembersFilterBuilder.builder().build();
     }
 
     static GitLabSubscriptionUsageDailyUsageFilter subscriptionUsageDailyUsageFilter() {
@@ -8800,6 +9125,12 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabWorkItemWidgetEscalationStatusInput workItemWidgetEscalationStatusInput() {
+        return GitLabWorkItemWidgetEscalationStatusInputBuilder.builder()
+                .escalationStatus(GitLabIssueEscalationStatus.TRIGGERED)
+                .build();
+    }
+
     static GitLabWorkItemWidgetHealthStatusInput workItemWidgetHealthStatusInput() {
         return GitLabWorkItemWidgetHealthStatusInputBuilder.builder().build();
     }
@@ -8923,6 +9254,10 @@ final class ModelCatalogFixtures {
 
     static GitLabWorkItemsReorderInput workItemsReorderInput() {
         return GitLabWorkItemsReorderInputBuilder.builder().id("x").build();
+    }
+
+    static GitLabWorkforceHierarchyUnitsFilter workforceHierarchyUnitsFilter() {
+        return GitLabWorkforceHierarchyUnitsFilterBuilder.builder().build();
     }
 
     static GitLabWorkforceSyncCreateInput workforceSyncCreateInput() {

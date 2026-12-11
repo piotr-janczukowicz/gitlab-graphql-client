@@ -12,11 +12,12 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabArtifactRegistryRepositoryUpdateInput(
         @Nullable String clientMutationId,
-        @Experimental @Nullable GitLabArtifactRegistryRemoteSettingsInput settings,
+        @Experimental @Nullable GitLabArtifactCentralRemoteSettingsInput settings,
         @Experimental @Nullable List<String> upstreamRepositoryIds,
-        @Experimental @Nullable GitLabArtifactRegistryRpmSettingsInput rpmSettings,
+        @Experimental @Nullable GitLabArtifactCentralRpmSettingsInput rpmSettings,
+        @Experimental @Nullable GitLabArtifactCentralDebianSettingsInput debianSettings,
         String name,
-        @Nullable GitLabArtifactRegistryRepositoryVisibility visibility,
+        @Nullable GitLabArtifactCentralRepositoryVisibility visibility,
         @Nullable String description) {
     public GitLabArtifactRegistryRepositoryUpdateInput {
         upstreamRepositoryIds = ListUtils.copy(upstreamRepositoryIds);
@@ -26,11 +27,12 @@ public record GitLabArtifactRegistryRepositoryUpdateInput(
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
-                .value("settings", settings, GitLabArtifactRegistryRemoteSettingsInput::toVariable)
+                .value("settings", settings, GitLabArtifactCentralRemoteSettingsInput::toVariable)
                 .value("upstreamRepositoryIds", upstreamRepositoryIds)
-                .value("rpmSettings", rpmSettings, GitLabArtifactRegistryRpmSettingsInput::toVariable)
+                .value("rpmSettings", rpmSettings, GitLabArtifactCentralRpmSettingsInput::toVariable)
+                .value("debianSettings", debianSettings, GitLabArtifactCentralDebianSettingsInput::toVariable)
                 .value("name", name)
-                .value("visibility", visibility, GitLabArtifactRegistryRepositoryVisibility::value)
+                .value("visibility", visibility, GitLabArtifactCentralRepositoryVisibility::value)
                 .value("description", description)
                 .build();
     }

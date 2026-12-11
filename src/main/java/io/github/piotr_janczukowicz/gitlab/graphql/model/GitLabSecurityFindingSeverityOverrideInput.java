@@ -7,7 +7,10 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 public record GitLabSecurityFindingSeverityOverrideInput(
-        @Nullable String clientMutationId, String uuid, GitLabVulnerabilitySeverity severity) {
+        @Nullable String clientMutationId,
+        String uuid,
+        GitLabVulnerabilitySeverity severity,
+        @Nullable String projectPath) {
     public GitLabSecurityFindingSeverityOverrideInput {
         requireNonNull(uuid, "uuid");
         requireNonNull(severity, "severity");
@@ -18,6 +21,7 @@ public record GitLabSecurityFindingSeverityOverrideInput(
                 .value("clientMutationId", clientMutationId)
                 .value("uuid", uuid)
                 .value("severity", severity, GitLabVulnerabilitySeverity::value)
+                .value("projectPath", projectPath)
                 .build();
     }
 }

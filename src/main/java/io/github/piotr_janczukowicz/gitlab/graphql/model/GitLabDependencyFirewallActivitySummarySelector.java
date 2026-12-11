@@ -19,6 +19,11 @@ public interface GitLabDependencyFirewallActivitySummarySelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R enforcementStatus(
+            Function<GitLabDependencyFirewallEnforcementStatusSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable Integer licenseRisksPrevented();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

@@ -78,6 +78,12 @@ final class GitLabWikiPageSelectorImpl implements GitLabWikiPageSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R lastVersion(
+            final Function<GitLabWikiPageVersionSelector, R> selection) {
+        return cursor.object("lastVersion", child -> selection.apply(new GitLabWikiPageVersionSelectorImpl(child)));
+    }
+
+    @Override
     public @Nullable String name() {
         return cursor.scalar("name", LeafType.STRING);
     }
@@ -116,6 +122,11 @@ final class GitLabWikiPageSelectorImpl implements GitLabWikiPageSelector {
     @Override
     public String title() {
         return cursor.requiredScalar("title", LeafType.STRING);
+    }
+
+    @Override
+    public int userNotesCount() {
+        return cursor.requiredScalar("userNotesCount", LeafType.INT);
     }
 
     @Override

@@ -126,6 +126,62 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalProjectRu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalProjectRuleUpdatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApproveDeploymentInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApproveDeploymentPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralActivateInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralActivatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralContainerTagDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralContainerTagDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyCreateInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyCreatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDisableInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDisablePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralEnableInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralEnablePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestsBulkDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestsBulkDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralNpmDistTagDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralNpmDistTagDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryArtifactsDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryArtifactsDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryCreateInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryCreatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryFormat;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryTestConnectionInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryTestConnectionPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryUpdateInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRole;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleAssignmentInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleBulkGrantInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleBulkGrantPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleBulkRevokeInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleBulkRevokePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleGrantInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleGrantPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleRevocationInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleRevokeInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleRevokePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyCreateInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyCreatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeySetDefaultInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeySetDefaultPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralStartTrialInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralStartTrialPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamRepositoryDissociateInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamRepositoryDissociatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamTestConnectionInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamTestConnectionPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionsBulkDeleteInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionsBulkDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactDestroyInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactDestroyPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryActivateInputBuilder;
@@ -134,6 +190,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryA
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryArtifactDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryContainerTagDeleteInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryContainerTagDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDebianSigningKeyCreateInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDebianSigningKeyCreatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDisableInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDisablePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryEnableInputBuilder;
@@ -150,20 +208,16 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryR
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryCreatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryDeleteInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryDeletePayloadSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryFormat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryTestConnectionInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryTestConnectionPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryUpdateInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryUpdatePayloadSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRole;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleAssignmentInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleBulkGrantInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleBulkGrantPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleBulkRevokeInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleBulkRevokePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleGrantInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleGrantPayloadSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleRevocationInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleRevokeInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleRevokePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeyCreateInputBuilder;
@@ -172,6 +226,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryR
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeyDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeySetDefaultInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeySetDefaultPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryStartTrialInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryStartTrialPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryUpstreamRepositoryDissociatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryUpstreamTestConnectionInputBuilder;
@@ -288,6 +344,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkEnableDevopsA
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkEnableDevopsAdoptionNamespacesPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkRunnerDeleteInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkRunnerDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkSetVulnerabilityFindingsDueDatesInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkToolRuleInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkUpdateAiToolRulesInputBuilder;
@@ -351,6 +408,13 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobTokenScopeUp
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiLintInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiLintPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationRetryDuoSessionInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationRetryDuoSessionPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationStartInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationStartPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationStartWithDuoInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationStartWithDuoPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationVariableInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentDeleteInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentTokenCreateInputBuilder;
@@ -633,6 +697,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEven
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEventDestinationDestroyPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEventDestinationUpdateInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEventDestinationUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFindingCustomRiskScoresSetInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFindingCustomRiskScoresSetPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFindingDueDatesSetInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFindingDueDatesSetPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFunctionalVerificationCheckType;
@@ -1237,6 +1303,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileDetachInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileDetachPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileRunInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileRunPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileTriggerInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileUpdateInputBuilder;
@@ -1278,6 +1346,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileDelet
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileMembersAddInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileMembersAddPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileMembersRemoveInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileMembersRemovePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileUpdateInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileUpdatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSquashOptionSetting;
@@ -1667,10 +1737,37 @@ class GitLabMutationSelectorImplTest {
             + "\"approvalProjectRuleDelete\":{\"clientMutationId\": \"x\"}" + ","
             + "\"approvalProjectRuleUpdate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"approveDeployment\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralActivate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralArtifactDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralContainerTagDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralDebianSigningKeyCreate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralDisable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralEnable\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralManifestDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralManifestsBulkDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralNpmDistTagDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRepositoryArtifactsDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRepositoryCreate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRepositoryDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRepositoryTestConnection\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRepositoryUpdate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRoleBulkGrant\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRoleBulkRevoke\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRoleGrant\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRoleRevoke\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRpmSigningKeyCreate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRpmSigningKeyDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralRpmSigningKeySetDefault\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralStartTrial\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralUpstreamRepositoryDissociate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralUpstreamTestConnection\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralVersionDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactCentralVersionsBulkDelete\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactDestroy\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryActivate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryArtifactDelete\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryContainerTagDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactRegistryDebianSigningKeyCreate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryDisable\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryEnable\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryManifestDelete\":{\"clientMutationId\": \"x\"}" + ","
@@ -1688,6 +1785,7 @@ class GitLabMutationSelectorImplTest {
             + "\"artifactRegistryRpmSigningKeyCreate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryRpmSigningKeyDelete\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryRpmSigningKeySetDefault\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"artifactRegistryStartTrial\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryUpstreamRepositoryDissociate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryUpstreamTestConnection\":{\"clientMutationId\": \"x\"}" + ","
             + "\"artifactRegistryVersionDelete\":{\"clientMutationId\": \"x\"}" + ","
@@ -1745,6 +1843,7 @@ class GitLabMutationSelectorImplTest {
             + "\"bulkDestroyJobArtifacts\":{\"clientMutationId\": \"x\"}" + ","
             + "\"bulkEnableDevopsAdoptionNamespaces\":{\"clientMutationId\": \"x\"}" + ","
             + "\"bulkRunnerDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"bulkSetVulnerabilityFindingsCustomRiskScores\":{\"assigned\": 1}" + ","
             + "\"bulkSetVulnerabilityFindingsDueDates\":{\"assigned\": 1}" + ","
             + "\"bulkUpdateAiToolRules\":{\"clientMutationId\": \"x\"}" + ","
             + "\"bulkUpdateSecurityAttributes\":{\"clientMutationId\": \"x\"}" + ","
@@ -1772,8 +1871,12 @@ class GitLabMutationSelectorImplTest {
             + "\"ciJobTokenScopeRemoveGroup\":{\"clientMutationId\": \"x\"}" + ","
             + "\"ciJobTokenScopeRemoveProject\":{\"clientMutationId\": \"x\"}" + ","
             + "\"ciJobTokenScopeUpdatePolicies\":{\"clientMutationId\": \"x\"}" + ","
-            + "\"ciLint\":{\"clientMutationId\": \"x\"}" + "," + "\"clusterAgentDelete\":{\"clientMutationId\": \"x\"}"
-            + "," + "\"clusterAgentTokenCreate\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"ciLint\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"ciVariablesSecretsMigrationRetryDuoSession\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"ciVariablesSecretsMigrationStart\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"ciVariablesSecretsMigrationStartWithDuo\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"clusterAgentDelete\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"clusterAgentTokenCreate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"clusterAgentTokenRevoke\":{\"clientMutationId\": \"x\"}" + ","
             + "\"clusterAgentUrlConfigurationCreate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"clusterAgentUrlConfigurationDelete\":{\"clientMutationId\": \"x\"}" + ","
@@ -2181,6 +2284,7 @@ class GitLabMutationSelectorImplTest {
             + "\"securityScanProfileCreate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"securityScanProfileDelete\":{\"clientMutationId\": \"x\"}" + ","
             + "\"securityScanProfileDetach\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"securityScanProfileRun\":{\"clientMutationId\": \"x\"}" + ","
             + "\"securityScanProfileUpdate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"securityTrainingUpdate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"securityUpdateTrackedContextQuota\":{\"clientMutationId\": \"x\"}" + ","
@@ -2200,6 +2304,7 @@ class GitLabMutationSelectorImplTest {
             + "\"spendProfileCreate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"spendProfileDelete\":{\"clientMutationId\": \"x\"}" + ","
             + "\"spendProfileMembersAdd\":{\"clientMutationId\": \"x\"}" + ","
+            + "\"spendProfileMembersRemove\":{\"clientMutationId\": \"x\"}" + ","
             + "\"spendProfileUpdate\":{\"clientMutationId\": \"x\"}" + ","
             + "\"starProject\":{\"clientMutationId\": \"x\"}" + ","
             + "\"startVulnerabilityWorkflow\":{\"clientMutationId\": \"x\"}" + ","
@@ -2637,6 +2742,153 @@ class GitLabMutationSelectorImplTest {
                         .status(GitLabDeploymentsApprovalStatus.APPROVED)
                         .build(),
                 GitLabApproveDeploymentPayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralActivate(
+                GitLabArtifactCentralActivateInputBuilder.builder().slug("x").build(),
+                GitLabArtifactCentralActivatePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralArtifactDelete(
+                GitLabArtifactCentralArtifactDeleteInputBuilder.builder()
+                        .name("x")
+                        .id("x")
+                        .build(),
+                GitLabArtifactCentralArtifactDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralContainerTagDelete(
+                GitLabArtifactCentralContainerTagDeleteInputBuilder.builder()
+                        .name("x")
+                        .imageId("x")
+                        .tagName("x")
+                        .build(),
+                GitLabArtifactCentralContainerTagDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralDebianSigningKeyCreate(
+                GitLabArtifactCentralDebianSigningKeyCreateInputBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabArtifactCentralDebianSigningKeyCreatePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralDisable(
+                GitLabArtifactCentralDisableInputBuilder.builder().build(),
+                GitLabArtifactCentralDisablePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralEnable(
+                GitLabArtifactCentralEnableInputBuilder.builder().build(),
+                GitLabArtifactCentralEnablePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralManifestDelete(
+                GitLabArtifactCentralManifestDeleteInputBuilder.builder()
+                        .name("x")
+                        .imageId("x")
+                        .digest("x")
+                        .build(),
+                GitLabArtifactCentralManifestDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralManifestsBulkDelete(
+                GitLabArtifactCentralManifestsBulkDeleteInputBuilder.builder()
+                        .name("x")
+                        .imageId("x")
+                        .ids(List.of("x"))
+                        .build(),
+                GitLabArtifactCentralManifestsBulkDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralNpmDistTagDelete(
+                GitLabArtifactCentralNpmDistTagDeleteInputBuilder.builder()
+                        .name("x")
+                        .id("x")
+                        .build(),
+                GitLabArtifactCentralNpmDistTagDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRepositoryArtifactsDelete(
+                GitLabArtifactCentralRepositoryArtifactsDeleteInputBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabArtifactCentralRepositoryArtifactsDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRepositoryCreate(
+                GitLabArtifactCentralRepositoryCreateInputBuilder.builder()
+                        .name("x")
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                        .build(),
+                GitLabArtifactCentralRepositoryCreatePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRepositoryDelete(
+                GitLabArtifactCentralRepositoryDeleteInputBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabArtifactCentralRepositoryDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRepositoryTestConnection(
+                GitLabArtifactCentralRepositoryTestConnectionInputBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabArtifactCentralRepositoryTestConnectionPayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRepositoryUpdate(
+                GitLabArtifactCentralRepositoryUpdateInputBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabArtifactCentralRepositoryUpdatePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRoleBulkGrant(
+                GitLabArtifactCentralRoleBulkGrantInputBuilder.builder()
+                        .assignments(List.of(GitLabArtifactCentralRoleAssignmentInputBuilder.builder()
+                                .assigneeId("x")
+                                .resourceId("x")
+                                .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
+                                .build()))
+                        .build(),
+                GitLabArtifactCentralRoleBulkGrantPayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRoleBulkRevoke(
+                GitLabArtifactCentralRoleBulkRevokeInputBuilder.builder()
+                        .revocations(List.of(GitLabArtifactCentralRoleRevocationInputBuilder.builder()
+                                .assigneeId("x")
+                                .resourceId("x")
+                                .build()))
+                        .build(),
+                GitLabArtifactCentralRoleBulkRevokePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRoleGrant(
+                GitLabArtifactCentralRoleGrantInputBuilder.builder()
+                        .assigneeId("x")
+                        .resourceId("x")
+                        .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
+                        .build(),
+                GitLabArtifactCentralRoleGrantPayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRoleRevoke(
+                GitLabArtifactCentralRoleRevokeInputBuilder.builder()
+                        .assigneeId("x")
+                        .resourceId("x")
+                        .build(),
+                GitLabArtifactCentralRoleRevokePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRpmSigningKeyCreate(
+                GitLabArtifactCentralRpmSigningKeyCreateInputBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabArtifactCentralRpmSigningKeyCreatePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRpmSigningKeyDelete(
+                GitLabArtifactCentralRpmSigningKeyDeleteInputBuilder.builder()
+                        .id("x")
+                        .build(),
+                GitLabArtifactCentralRpmSigningKeyDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralRpmSigningKeySetDefault(
+                GitLabArtifactCentralRpmSigningKeySetDefaultInputBuilder.builder()
+                        .id("x")
+                        .build(),
+                GitLabArtifactCentralRpmSigningKeySetDefaultPayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralStartTrial(
+                GitLabArtifactCentralStartTrialInputBuilder.builder().build(),
+                GitLabArtifactCentralStartTrialPayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralUpstreamRepositoryDissociate(
+                GitLabArtifactCentralUpstreamRepositoryDissociateInputBuilder.builder()
+                        .name("x")
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                        .associationId("x")
+                        .build(),
+                GitLabArtifactCentralUpstreamRepositoryDissociatePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralUpstreamTestConnection(
+                GitLabArtifactCentralUpstreamTestConnectionInputBuilder.builder()
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                        .url("x")
+                        .build(),
+                GitLabArtifactCentralUpstreamTestConnectionPayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralVersionDelete(
+                GitLabArtifactCentralVersionDeleteInputBuilder.builder()
+                        .name("x")
+                        .id("x")
+                        .build(),
+                GitLabArtifactCentralVersionDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactCentralVersionsBulkDelete(
+                GitLabArtifactCentralVersionsBulkDeleteInputBuilder.builder()
+                        .name("x")
+                        .packageId("x")
+                        .ids(List.of("x"))
+                        .build(),
+                GitLabArtifactCentralVersionsBulkDeletePayloadSelector::clientMutationId));
         values.add(selector.artifactDestroy(
                 GitLabArtifactDestroyInputBuilder.builder().id("x").build(),
                 GitLabArtifactDestroyPayloadSelector::clientMutationId));
@@ -2656,6 +2908,11 @@ class GitLabMutationSelectorImplTest {
                         .tagName("x")
                         .build(),
                 GitLabArtifactRegistryContainerTagDeletePayloadSelector::clientMutationId));
+        values.add(selector.artifactRegistryDebianSigningKeyCreate(
+                GitLabArtifactRegistryDebianSigningKeyCreateInputBuilder.builder()
+                        .name("x")
+                        .build(),
+                GitLabArtifactRegistryDebianSigningKeyCreatePayloadSelector::clientMutationId));
         values.add(selector.artifactRegistryDisable(
                 GitLabArtifactRegistryDisableInputBuilder.builder().build(),
                 GitLabArtifactRegistryDisablePayloadSelector::clientMutationId));
@@ -2690,7 +2947,7 @@ class GitLabMutationSelectorImplTest {
         values.add(selector.artifactRegistryRepositoryCreate(
                 GitLabArtifactRegistryRepositoryCreateInputBuilder.builder()
                         .name("x")
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                         .build(),
                 GitLabArtifactRegistryRepositoryCreatePayloadSelector::clientMutationId));
         values.add(selector.artifactRegistryRepositoryDelete(
@@ -2710,16 +2967,16 @@ class GitLabMutationSelectorImplTest {
                 GitLabArtifactRegistryRepositoryUpdatePayloadSelector::clientMutationId));
         values.add(selector.artifactRegistryRoleBulkGrant(
                 GitLabArtifactRegistryRoleBulkGrantInputBuilder.builder()
-                        .assignments(List.of(GitLabArtifactRegistryRoleAssignmentInputBuilder.builder()
+                        .assignments(List.of(GitLabArtifactCentralRoleAssignmentInputBuilder.builder()
                                 .assigneeId("x")
                                 .resourceId("x")
-                                .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
+                                .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
                                 .build()))
                         .build(),
                 GitLabArtifactRegistryRoleBulkGrantPayloadSelector::clientMutationId));
         values.add(selector.artifactRegistryRoleBulkRevoke(
                 GitLabArtifactRegistryRoleBulkRevokeInputBuilder.builder()
-                        .revocations(List.of(GitLabArtifactRegistryRoleRevocationInputBuilder.builder()
+                        .revocations(List.of(GitLabArtifactCentralRoleRevocationInputBuilder.builder()
                                 .assigneeId("x")
                                 .resourceId("x")
                                 .build()))
@@ -2729,7 +2986,7 @@ class GitLabMutationSelectorImplTest {
                 GitLabArtifactRegistryRoleGrantInputBuilder.builder()
                         .assigneeId("x")
                         .resourceId("x")
-                        .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
+                        .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
                         .build(),
                 GitLabArtifactRegistryRoleGrantPayloadSelector::clientMutationId));
         values.add(selector.artifactRegistryRoleRevoke(
@@ -2753,16 +3010,19 @@ class GitLabMutationSelectorImplTest {
                         .id("x")
                         .build(),
                 GitLabArtifactRegistryRpmSigningKeySetDefaultPayloadSelector::clientMutationId));
+        values.add(selector.artifactRegistryStartTrial(
+                GitLabArtifactRegistryStartTrialInputBuilder.builder().build(),
+                GitLabArtifactRegistryStartTrialPayloadSelector::clientMutationId));
         values.add(selector.artifactRegistryUpstreamRepositoryDissociate(
                 GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilder.builder()
                         .name("x")
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                         .associationId("x")
                         .build(),
                 GitLabArtifactRegistryUpstreamRepositoryDissociatePayloadSelector::clientMutationId));
         values.add(selector.artifactRegistryUpstreamTestConnection(
                 GitLabArtifactRegistryUpstreamTestConnectionInputBuilder.builder()
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                         .url("x")
                         .build(),
                 GitLabArtifactRegistryUpstreamTestConnectionPayloadSelector::clientMutationId));
@@ -3088,6 +3348,14 @@ class GitLabMutationSelectorImplTest {
         values.add(selector.bulkRunnerDelete(
                 GitLabBulkRunnerDeleteInputBuilder.builder().build(),
                 GitLabBulkRunnerDeletePayloadSelector::clientMutationId));
+        values.add(selector.bulkSetVulnerabilityFindingsCustomRiskScores(
+                GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInputBuilder.builder()
+                        .updates(List.of(GitLabFindingCustomRiskScoresSetInputBuilder.builder()
+                                .findingUuid("x")
+                                .build()))
+                        .projectPath("x")
+                        .build(),
+                GitLabFindingCustomRiskScoresSetPayloadSelector::assigned));
         values.add(selector.bulkSetVulnerabilityFindingsDueDates(
                 GitLabBulkSetVulnerabilityFindingsDueDatesInputBuilder.builder()
                         .updates(List.of(GitLabFindingDueDatesSetInputBuilder.builder()
@@ -3255,6 +3523,30 @@ class GitLabMutationSelectorImplTest {
         values.add(selector.ciLint(
                 GitLabCiLintInputBuilder.builder().projectPath("x").content("x").build(),
                 GitLabCiLintPayloadSelector::clientMutationId));
+        values.add(selector.ciVariablesSecretsMigrationRetryDuoSession(
+                GitLabCiVariablesSecretsMigrationRetryDuoSessionInputBuilder.builder()
+                        .projectPath("x")
+                        .sessionId("x")
+                        .build(),
+                GitLabCiVariablesSecretsMigrationRetryDuoSessionPayloadSelector::clientMutationId));
+        values.add(selector.ciVariablesSecretsMigrationStart(
+                GitLabCiVariablesSecretsMigrationStartInputBuilder.builder()
+                        .projectPath("x")
+                        .variables(List.of(GitLabCiVariablesSecretsMigrationVariableInputBuilder.builder()
+                                .variableId("x")
+                                .secretName("x")
+                                .build()))
+                        .build(),
+                GitLabCiVariablesSecretsMigrationStartPayloadSelector::clientMutationId));
+        values.add(selector.ciVariablesSecretsMigrationStartWithDuo(
+                GitLabCiVariablesSecretsMigrationStartWithDuoInputBuilder.builder()
+                        .projectPath("x")
+                        .variables(List.of(GitLabCiVariablesSecretsMigrationVariableInputBuilder.builder()
+                                .variableId("x")
+                                .secretName("x")
+                                .build()))
+                        .build(),
+                GitLabCiVariablesSecretsMigrationStartWithDuoPayloadSelector::clientMutationId));
         values.add(selector.clusterAgentDelete(
                 GitLabClusterAgentDeleteInputBuilder.builder().id("x").build(),
                 GitLabClusterAgentDeletePayloadSelector::clientMutationId));
@@ -5439,6 +5731,11 @@ class GitLabMutationSelectorImplTest {
                         .securityScanProfileId("x")
                         .build(),
                 GitLabSecurityScanProfileDetachPayloadSelector::clientMutationId));
+        values.add(selector.securityScanProfileRun(
+                GitLabSecurityScanProfileRunInputBuilder.builder()
+                        .projectPath("x")
+                        .build(),
+                GitLabSecurityScanProfileRunPayloadSelector::clientMutationId));
         values.add(selector.securityScanProfileUpdate(
                 GitLabSecurityScanProfileUpdateInputBuilder.builder().id("x").build(),
                 GitLabSecurityScanProfileUpdatePayloadSelector::clientMutationId));
@@ -5549,6 +5846,12 @@ class GitLabMutationSelectorImplTest {
                         .userIds(List.of("x"))
                         .build(),
                 GitLabSpendProfileMembersAddPayloadSelector::clientMutationId));
+        values.add(selector.spendProfileMembersRemove(
+                GitLabSpendProfileMembersRemoveInputBuilder.builder()
+                        .id("x")
+                        .userIds(List.of("x"))
+                        .build(),
+                GitLabSpendProfileMembersRemovePayloadSelector::clientMutationId));
         values.add(selector.spendProfileUpdate(
                 GitLabSpendProfileUpdateInputBuilder.builder().id("x").build(),
                 GitLabSpendProfileUpdatePayloadSelector::clientMutationId));
@@ -6402,6 +6705,35 @@ class GitLabMutationSelectorImplTest {
                         "x",
                         "x",
                         "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        "x",
+                        1,
                         1,
                         "x",
                         "x",
@@ -6824,7 +7156,12 @@ class GitLabMutationSelectorImplTest {
                         "x",
                         "x",
                         "x",
+                        "x",
+                        "x",
+                        "x",
                         1,
+                        "x",
+                        "x",
                         "x",
                         "x",
                         "x",

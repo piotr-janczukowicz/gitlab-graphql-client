@@ -12,6 +12,8 @@ public interface GitLabCommitCreatePayloadSelector {
 
     @Nullable String commitPipelinePath();
 
+    /** @deprecated Deprecated in the API description. */
+    @Deprecated(since = "19.7")
     List<String> content();
 
     List<String> errors();

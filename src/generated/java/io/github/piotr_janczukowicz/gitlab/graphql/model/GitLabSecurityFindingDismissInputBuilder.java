@@ -9,6 +9,7 @@ public final class GitLabSecurityFindingDismissInputBuilder {
     private String uuid;
     private String comment;
     private GitLabVulnerabilityDismissalReason dismissalReason;
+    private String projectPath;
 
     private GitLabSecurityFindingDismissInputBuilder() {}
 
@@ -21,7 +22,8 @@ public final class GitLabSecurityFindingDismissInputBuilder {
                 .clientMutationId(from.clientMutationId())
                 .uuid(from.uuid())
                 .comment(from.comment())
-                .dismissalReason(from.dismissalReason());
+                .dismissalReason(from.dismissalReason())
+                .projectPath(from.projectPath());
     }
 
     public GitLabSecurityFindingDismissInputBuilder clientMutationId(final String clientMutationId) {
@@ -44,7 +46,12 @@ public final class GitLabSecurityFindingDismissInputBuilder {
         return this;
     }
 
+    public GitLabSecurityFindingDismissInputBuilder projectPath(final String projectPath) {
+        this.projectPath = projectPath;
+        return this;
+    }
+
     public GitLabSecurityFindingDismissInput build() {
-        return new GitLabSecurityFindingDismissInput(clientMutationId, uuid, comment, dismissalReason);
+        return new GitLabSecurityFindingDismissInput(clientMutationId, uuid, comment, dismissalReason, projectPath);
     }
 }

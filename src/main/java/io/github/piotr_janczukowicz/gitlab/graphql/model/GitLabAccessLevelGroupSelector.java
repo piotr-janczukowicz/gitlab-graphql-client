@@ -13,5 +13,7 @@ public interface GitLabAccessLevelGroupSelector {
 
     <R extends @Nullable Object> @Nullable R parent(Function<GitLabAccessLevelGroupSelector, R> selection);
 
+    String webPath();
+
     String webUrl();
 }

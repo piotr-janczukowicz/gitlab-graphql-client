@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanProfileTriggerType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileVariableOptionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileVariableSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileVariableValueType;
@@ -67,6 +68,14 @@ final class GitLabSecurityScanProfileVariableSelectorImpl implements GitLabSecur
     @Override
     public @Nullable String placeholder() {
         return cursor.scalar("placeholder", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable GitLabScanProfileTriggerType triggerType() {
+        return cursor.scalar(
+                "triggerType",
+                LeafType.ofEnum(
+                        GitLabScanProfileTriggerType::of, GitLabScanProfileTriggerType.DEFAULT_BRANCH_PIPELINE));
     }
 
     @Override

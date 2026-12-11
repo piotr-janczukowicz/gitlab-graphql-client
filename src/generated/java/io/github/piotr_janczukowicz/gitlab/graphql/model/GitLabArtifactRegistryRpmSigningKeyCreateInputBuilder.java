@@ -7,7 +7,7 @@ public final class GitLabArtifactRegistryRpmSigningKeyCreateInputBuilder {
 
     private String clientMutationId;
     private String name;
-    private GitLabArtifactRegistryRpmSigningKeyAlgorithm algorithm;
+    private GitLabArtifactCentralRpmSigningKeyAlgorithm algorithm;
 
     private GitLabArtifactRegistryRpmSigningKeyCreateInputBuilder() {}
 
@@ -32,7 +32,7 @@ public final class GitLabArtifactRegistryRpmSigningKeyCreateInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRpmSigningKeyCreateInputBuilder algorithm(final GitLabArtifactRegistryRpmSigningKeyAlgorithm algorithm) {
+    public GitLabArtifactRegistryRpmSigningKeyCreateInputBuilder algorithm(final GitLabArtifactCentralRpmSigningKeyAlgorithm algorithm) {
         this.algorithm = algorithm;
         return this;
     }

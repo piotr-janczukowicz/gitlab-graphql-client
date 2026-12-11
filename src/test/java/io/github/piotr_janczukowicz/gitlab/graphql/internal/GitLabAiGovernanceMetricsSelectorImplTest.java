@@ -19,10 +19,11 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabAiGovernanceMetricsSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"agents\":{\"count\": 1}" + ","
-            + "\"connectedAgents\":[{\"activeCount\": 1}]" + "," + "\"sessionDistribution\":{\"totalDevelopers\": 1}"
-            + "," + "\"sessions\":{\"count\": 1}" + "," + "\"toolCalls\":{\"count\": 1}" + ","
-            + "\"topProjects\":[{\"sessionCount\": 1}]" + "," + "\"topUsers\":[{\"sessionCount\": 1}]" + "}";
+    private static final String RESPONSE =
+            "{" + "\"agents\":{\"count\": 1}" + "," + "\"connectedAgents\":[{\"activeCount\": 1}]" + ","
+                    + "\"sessionDistribution\":{\"totalDevelopers\": 1}" + "," + "\"sessions\":{\"count\": 1}" + ","
+                    + "\"toolCalls\":{\"count\": 1}" + "," + "\"topProjects\":[{\"sessionCount\": 1}]" + ","
+                    + "\"topUsers\":[{\"sessionCount\": 1}]" + "," + "\"violationsCount\":1" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiGovernanceMetricsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -45,6 +46,7 @@ class GitLabAiGovernanceMetricsSelectorImplTest {
                         .limit(1)
                         .build(),
                 GitLabAiGovernanceUserActivitySelector::sessionCount));
+        values.add(selector.violationsCount());
         return values;
     }
 
@@ -65,7 +67,7 @@ class GitLabAiGovernanceMetricsSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(1, List.of(1), 1, 1, 1, List.of(1), List.of(1));
+        assertThat(values).containsExactly(1, List.of(1), 1, 1, 1, List.of(1), List.of(1), 1);
     }
 
     @Test

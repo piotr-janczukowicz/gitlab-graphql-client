@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationRunSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecretsManagerPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecretsManagerSelector;
@@ -25,6 +26,14 @@ final class GitLabProjectSecretsManagerSelectorImpl implements GitLabProjectSecr
         return cursor.object(
                 "ciVariablesSecretsMigration",
                 child -> selection.apply(new GitLabCiVariablesSecretsMigrationSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R ciVariablesSecretsMigrationRun(
+            final Function<GitLabCiVariablesSecretsMigrationRunSelector, R> selection) {
+        return cursor.object(
+                "ciVariablesSecretsMigrationRun",
+                child -> selection.apply(new GitLabCiVariablesSecretsMigrationRunSelectorImpl(child)));
     }
 
     @Override

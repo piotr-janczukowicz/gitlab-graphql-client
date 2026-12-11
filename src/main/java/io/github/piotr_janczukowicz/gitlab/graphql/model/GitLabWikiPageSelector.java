@@ -20,6 +20,10 @@ public interface GitLabWikiPageSelector {
 
     String id();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R lastVersion(Function<GitLabWikiPageVersionSelector, R> selection);
+
     @Nullable String name();
 
     <R extends @Nullable Object> Connection<R> notes(
@@ -32,6 +36,10 @@ public interface GitLabWikiPageSelector {
     boolean subscribed();
 
     String title();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    int userNotesCount();
 
     <R extends @Nullable Object> R userPermissions(Function<GitLabWikiPagePermissionsSelector, R> selection);
 

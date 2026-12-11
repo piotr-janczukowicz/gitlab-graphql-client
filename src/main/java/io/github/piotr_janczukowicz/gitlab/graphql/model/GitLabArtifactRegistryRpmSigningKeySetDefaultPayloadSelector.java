@@ -14,5 +14,5 @@ public interface GitLabArtifactRegistryRpmSigningKeySetDefaultPayloadSelector {
     List<String> errors();
 
     <R extends @Nullable Object> @Nullable R signingKey(
-            Function<GitLabArtifactRegistryRpmSigningKeySelector, R> selection);
+            Function<GitLabArtifactCentralRpmSigningKeySelector, R> selection);
 }

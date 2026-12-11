@@ -14,11 +14,19 @@ public interface GitLabNamespacePermissionsSelector {
 
     boolean createEpic();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean createGovernPolicy();
+
     boolean createLabel();
 
     boolean createProjects();
 
     boolean createSavedView();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean createSecurityPolicy();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -32,6 +40,10 @@ public interface GitLabNamespacePermissionsSelector {
 
     boolean importWorkItems();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean modifySecurityPolicy();
+
     boolean readCrmContact();
 
     boolean readCrmOrganization();
@@ -40,4 +52,8 @@ public interface GitLabNamespacePermissionsSelector {
 
     @SuppressWarnings("PMD.LinguisticNaming")
     boolean setNewWorkItemMetadata();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean updateSecurityOrchestrationPolicyProject();
 }

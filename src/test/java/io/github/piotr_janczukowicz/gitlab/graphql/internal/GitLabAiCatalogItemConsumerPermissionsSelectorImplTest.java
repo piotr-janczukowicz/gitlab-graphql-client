@@ -12,13 +12,16 @@ import org.junit.jupiter.api.Test;
 class GitLabAiCatalogItemConsumerPermissionsSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"adminAiCatalogItemConsumer\":true" + ","
-            + "\"executeAiCatalogItem\":true" + "," + "\"readAiCatalogItemConsumer\":true" + "}";
+            + "\"executeAiCatalogItem\":true" + "," + "\"readAiCatalogItemConsumer\":true" + ","
+            + "\"readAiCatalogItemConsumerVariable\":true" + "," + "\"updateAiCatalogItemConsumerVariable\":true" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiCatalogItemConsumerPermissionsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.adminAiCatalogItemConsumer());
         values.add(selector.executeAiCatalogItem());
         values.add(selector.readAiCatalogItemConsumer());
+        values.add(selector.readAiCatalogItemConsumerVariable());
+        values.add(selector.updateAiCatalogItemConsumerVariable());
         return values;
     }
 
@@ -31,6 +34,6 @@ class GitLabAiCatalogItemConsumerPermissionsSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(true, true, true);
+        assertThat(values).containsExactly(true, true, true, true, true);
     }
 }

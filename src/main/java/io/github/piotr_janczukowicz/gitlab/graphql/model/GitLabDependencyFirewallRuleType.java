@@ -7,6 +7,8 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 public enum GitLabDependencyFirewallRuleType {
     LICENSE("LICENSE"),
     MALICIOUS("MALICIOUS"),
+    @Experimental
+    AGE("AGE"),
     RISK_SEVERITY("RISK_SEVERITY"),
     PACKAGE_VERSION("PACKAGE_VERSION"),
     UNRECOGNIZED("unrecognized");

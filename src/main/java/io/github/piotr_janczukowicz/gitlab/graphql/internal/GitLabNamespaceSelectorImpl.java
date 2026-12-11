@@ -86,6 +86,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageSettingsSe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPagesDeploymentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelineExecutionSchedulePolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProgressFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
@@ -94,6 +95,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRequirementLegacy
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRootStorageStatisticsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanExecutionPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanResultPolicySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyLimitsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
@@ -628,6 +630,12 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R policyStore(
+            final Function<GitLabPolicyStoreSelector, R> selection) {
+        return cursor.object("policyStore", child -> selection.apply(new GitLabPolicyStoreSelectorImpl(child)));
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> projects(
             final Paging paging,
             final GitLabNamespaceProjectsFilter filter,
@@ -825,6 +833,13 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
             final Paging paging, final Function<GitLabSecurityPolicyTypeSelector, R> selection) {
         return securityPolicies(
                 paging, GitLabNamespaceSecurityPoliciesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R securityPolicyLimits(
+            final Function<GitLabSecurityPolicyLimitsSelector, R> selection) {
+        return cursor.object(
+                "securityPolicyLimits", child -> selection.apply(new GitLabSecurityPolicyLimitsSelectorImpl(child)));
     }
 
     @Override

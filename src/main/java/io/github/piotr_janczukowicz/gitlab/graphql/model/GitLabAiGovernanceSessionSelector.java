@@ -46,6 +46,10 @@ public interface GitLabAiGovernanceSessionSelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R usage(Function<GitLabAiGovernanceSessionUsageSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Integer violationsCount();
+
     @Nullable String webPath();
 
     <R extends @Nullable Object> Connection<R> workItemLinks(

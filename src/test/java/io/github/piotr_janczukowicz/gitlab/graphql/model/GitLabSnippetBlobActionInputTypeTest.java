@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.entry;
 
+import io.github.piotr_janczukowicz.graphql.Upload;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
@@ -53,6 +54,7 @@ class GitLabSnippetBlobActionInputTypeTest {
                 .previousPath("x")
                 .filePath("x")
                 .content("x")
+                .contentFile(Upload.of("a.txt", "text/plain", new byte[] {1}))
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -62,6 +64,7 @@ class GitLabSnippetBlobActionInputTypeTest {
                         entry("action", "create"),
                         entry("previousPath", "x"),
                         entry("filePath", "x"),
-                        entry("content", "x"));
+                        entry("content", "x"),
+                        entry("contentFile", Upload.of("a.txt", "text/plain", new byte[] {1})));
     }
 }

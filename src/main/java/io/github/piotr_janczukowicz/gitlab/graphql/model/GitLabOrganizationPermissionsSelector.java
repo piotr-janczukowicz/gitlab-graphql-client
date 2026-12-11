@@ -21,4 +21,8 @@ public interface GitLabOrganizationPermissionsSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     boolean readProAiAnalytics();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean startArtifactCentralTrial();
 }

@@ -4,13 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAccessLevelEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryDetailsSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryFormat;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryKind;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySort;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistrySelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryTrialSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryFormat;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryKind;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositorySort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralTrialSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterOperator;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBaseGroupsResolverNegatedParamsBuilder;
@@ -26,6 +26,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoLicensedFeature;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationArtifactCentralRepositoriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationCdApplicationsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationCdEnvironmentsFilterBuilder;
@@ -67,6 +68,10 @@ class GitLabOrganizationSelectorImplTest {
 
     private static final String RESPONSE = "{"
             + "\"analytics\":{\"agentPlatformCreditsSyncedAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"artifactCentral\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"artifactCentralRepositories\":{\"nodes\": [{\"artifactsCount\": \"1\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"artifactCentralRepository\":{\"artifactsCount\": \"1\"}" + ","
+            + "\"artifactCentralTrial\":{\"expiresOn\": \"2024-05-01\"}" + ","
             + "\"artifactRegistry\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"artifactRegistryRepositories\":{\"nodes\": [{\"artifactsCount\": \"1\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"artifactRegistryRepository\":{\"artifactsCount\": \"1\"}" + ","
@@ -101,20 +106,34 @@ class GitLabOrganizationSelectorImplTest {
     private static List<Object> readWithArguments(final GitLabOrganizationSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.analytics(GitLabAnalyticsSelector::agentPlatformCreditsSyncedAt));
-        values.add(selector.artifactRegistry(GitLabArtifactRegistrySelector::createdAt));
+        values.add(selector.artifactCentral(GitLabArtifactCentralSelector::createdAt));
+        values.add(selector.artifactCentralRepositories(
+                Paging.first(1),
+                GitLabOrganizationArtifactCentralRepositoriesFilterBuilder.builder()
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                        .formats(List.of(GitLabArtifactCentralRepositoryFormat.DOCKER))
+                        .kind(GitLabArtifactCentralRepositoryKind.HOSTED)
+                        .kinds(List.of(GitLabArtifactCentralRepositoryKind.HOSTED))
+                        .sort(GitLabArtifactCentralRepositorySort.NAME_ASC)
+                        .build(),
+                GitLabArtifactCentralRepositorySelector::artifactsCount));
+        values.add(selector.artifactCentralRepository(
+                "x", GitLabArtifactCentralRepositoryDetailsSelector::artifactsCount));
+        values.add(selector.artifactCentralTrial(GitLabArtifactCentralTrialSelector::expiresOn));
+        values.add(selector.artifactRegistry(GitLabArtifactCentralSelector::createdAt));
         values.add(selector.artifactRegistryRepositories(
                 Paging.first(1),
                 GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder.builder()
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
-                        .formats(List.of(GitLabArtifactRegistryRepositoryFormat.DOCKER))
-                        .kind(GitLabArtifactRegistryRepositoryKind.HOSTED)
-                        .kinds(List.of(GitLabArtifactRegistryRepositoryKind.HOSTED))
-                        .sort(GitLabArtifactRegistryRepositorySort.NAME_ASC)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                        .formats(List.of(GitLabArtifactCentralRepositoryFormat.DOCKER))
+                        .kind(GitLabArtifactCentralRepositoryKind.HOSTED)
+                        .kinds(List.of(GitLabArtifactCentralRepositoryKind.HOSTED))
+                        .sort(GitLabArtifactCentralRepositorySort.NAME_ASC)
                         .build(),
-                GitLabArtifactRegistryRepositorySelector::artifactsCount));
+                GitLabArtifactCentralRepositorySelector::artifactsCount));
         values.add(selector.artifactRegistryRepository(
-                "x", GitLabArtifactRegistryRepositoryDetailsSelector::artifactsCount));
-        values.add(selector.artifactRegistryTrial(GitLabArtifactRegistryTrialSelector::expiresOn));
+                "x", GitLabArtifactCentralRepositoryDetailsSelector::artifactsCount));
+        values.add(selector.artifactRegistryTrial(GitLabArtifactCentralTrialSelector::expiresOn));
         values.add(selector.avatarUrl());
         values.add(selector.cdApplication("x", GitLabCdApplicationSelector::createdAt));
         values.add(selector.cdApplications(
@@ -238,8 +257,10 @@ class GitLabOrganizationSelectorImplTest {
 
     private static List<Object> readWithoutArguments(final GitLabOrganizationSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.artifactCentralRepositories(
+                Paging.first(1), GitLabArtifactCentralRepositorySelector::artifactsCount));
         values.add(selector.artifactRegistryRepositories(
-                Paging.first(1), GitLabArtifactRegistryRepositorySelector::artifactsCount));
+                Paging.first(1), GitLabArtifactCentralRepositorySelector::artifactsCount));
         values.add(selector.cdApplications(Paging.first(1), GitLabCdApplicationSelector::createdAt));
         values.add(selector.cdEnvironments(Paging.first(1), GitLabCdEnvironmentSelector::applicationsCount));
         values.add(selector.groups(Paging.first(1), GitLabGroupSelector::achievementsPath));
@@ -260,6 +281,10 @@ class GitLabOrganizationSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        new Connection<>(List.of(BigInteger.ONE), false, null),
+                        BigInteger.ONE,
+                        LocalDate.of(2024, 5, 1),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Connection<>(List.of(BigInteger.ONE), false, null),
                         BigInteger.ONE,
@@ -310,6 +335,7 @@ class GitLabOrganizationSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        new Connection<>(List.of(BigInteger.ONE), false, null),
                         new Connection<>(List.of(BigInteger.ONE), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(1), false, null),

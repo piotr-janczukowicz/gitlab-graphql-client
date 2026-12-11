@@ -9,6 +9,11 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public interface GitLabAiCatalogSoftwareFactoryVersionSelector {
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R configuration(
+            Function<GitLabAiCatalogSoftwareFactoryConfigurationSelector, R> selection);
+
     Instant createdAt();
 
     <R extends @Nullable Object> @Nullable R createdBy(Function<GitLabUserCoreSelector, R> selection);

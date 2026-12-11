@@ -1,12 +1,14 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
 import io.github.piotr_janczukowicz.annotation.Generated;
+import io.github.piotr_janczukowicz.graphql.Upload;
 
 @Generated
 public final class GitLabCommitActionBuilder {
 
     private GitLabCommitActionMode action;
     private String content;
+    private Upload contentFile;
     private GitLabCommitEncoding encoding;
     private Boolean executeFilemode;
     private String filePath;
@@ -23,6 +25,7 @@ public final class GitLabCommitActionBuilder {
         return new GitLabCommitActionBuilder()
                 .action(from.action())
                 .content(from.content())
+                .contentFile(from.contentFile())
                 .encoding(from.encoding())
                 .executeFilemode(from.executeFilemode())
                 .filePath(from.filePath())
@@ -37,6 +40,11 @@ public final class GitLabCommitActionBuilder {
 
     public GitLabCommitActionBuilder content(final String content) {
         this.content = content;
+        return this;
+    }
+
+    public GitLabCommitActionBuilder contentFile(final Upload contentFile) {
+        this.contentFile = contentFile;
         return this;
     }
 
@@ -66,6 +74,6 @@ public final class GitLabCommitActionBuilder {
     }
 
     public GitLabCommitAction build() {
-        return new GitLabCommitAction(action, content, encoding, executeFilemode, filePath, lastCommitId, previousPath);
+        return new GitLabCommitAction(action, content, contentFile, encoding, executeFilemode, filePath, lastCommitId, previousPath);
     }
 }

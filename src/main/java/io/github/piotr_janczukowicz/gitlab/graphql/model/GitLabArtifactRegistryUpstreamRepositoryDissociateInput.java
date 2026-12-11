@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 public record GitLabArtifactRegistryUpstreamRepositoryDissociateInput(
         @Nullable String clientMutationId,
         String name,
-        GitLabArtifactRegistryRepositoryFormat format,
+        GitLabArtifactCentralRepositoryFormat format,
         String associationId) {
     public GitLabArtifactRegistryUpstreamRepositoryDissociateInput {
         requireNonNull(name, "name");
@@ -23,7 +23,7 @@ public record GitLabArtifactRegistryUpstreamRepositoryDissociateInput(
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
                 .value("name", name)
-                .value("format", format, GitLabArtifactRegistryRepositoryFormat::value)
+                .value("format", format, GitLabArtifactCentralRepositoryFormat::value)
                 .value("associationId", associationId)
                 .build();
     }

@@ -5,8 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerVariableSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemVersionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSoftwareFactoryUpdateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationSelector;
@@ -23,6 +25,8 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabAiCatalogItemConsumerSelectorImplTest {
 
+    private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
+
     private static final String RESPONSE = "{" + "\"consumerKind\":\"DIRECT\"" + "," + "\"enabled\":true" + ","
             + "\"flowTrigger\":{\"active\": true}" + "," + "\"flowTriggers\":[{\"active\": true}]" + ","
             + "\"group\":{\"achievementsPath\": \"x\"}" + "," + "\"id\":\"x\"" + ","
@@ -30,7 +34,9 @@ class GitLabAiCatalogItemConsumerSelectorImplTest {
             + "," + "\"parentItemConsumer\":{\"consumerKind\": \"DIRECT\"}" + ","
             + "\"pinnedItemVersion\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"pinnedVersionPrefix\":\"x\""
             + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"serviceAccount\":{\"active\": true}"
-            + "," + "\"userPermissions\":{\"adminAiCatalogItemConsumer\": true}" + "," + "\"webPath\":\"x\"" + "}";
+            + "," + "\"softwareFactoryUpdate\":{\"newerVersionAvailable\": true}" + ","
+            + "\"userPermissions\":{\"adminAiCatalogItemConsumer\": true}" + ","
+            + "\"variables\":[{\"createdAt\": \"2024-05-01T10:15:30Z\"}]" + "," + "\"webPath\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiCatalogItemConsumerSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -47,8 +53,10 @@ class GitLabAiCatalogItemConsumerSelectorImplTest {
         values.add(selector.pinnedVersionPrefix());
         values.add(selector.project(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.serviceAccount(GitLabUserCoreSelector::active));
+        values.add(selector.softwareFactoryUpdate(GitLabAiCatalogSoftwareFactoryUpdateSelector::newerVersionAvailable));
         values.add(
                 selector.userPermissions(GitLabAiCatalogItemConsumerPermissionsSelector::adminAiCatalogItemConsumer));
+        values.add(selector.variables(GitLabAiCatalogItemConsumerVariableSelector::createdAt));
         values.add(selector.webPath());
         return values;
     }
@@ -70,14 +78,16 @@ class GitLabAiCatalogItemConsumerSelectorImplTest {
                         List.of(true),
                         "x",
                         "x",
-                        Instant.parse("2024-05-01T10:15:30Z"),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
                         GitLabAiCatalogItemConsumerKind.DIRECT,
-                        Instant.parse("2024-05-01T10:15:30Z"),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
                         1.5,
                         true,
                         true,
+                        true,
+                        List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)),
                         "x");
     }
 }

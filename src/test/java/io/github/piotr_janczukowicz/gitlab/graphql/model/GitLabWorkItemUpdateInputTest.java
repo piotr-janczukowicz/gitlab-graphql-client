@@ -57,6 +57,9 @@ class GitLabWorkItemUpdateInputTest {
                 .currentUserTodosWidget(GitLabWorkItemWidgetCurrentUserTodosInputBuilder.builder()
                         .action(GitLabWorkItemTodoUpdateAction.MARK_AS_DONE)
                         .build())
+                .escalationStatusWidget(GitLabWorkItemWidgetEscalationStatusInputBuilder.builder()
+                        .escalationStatus(GitLabIssueEscalationStatus.TRIGGERED)
+                        .build())
                 .hierarchyWidget(GitLabWorkItemWidgetHierarchyUpdateInputBuilder.builder()
                         .build())
                 .id("x")
@@ -114,6 +117,7 @@ class GitLabWorkItemUpdateInputTest {
                         entry("awardEmojiWidget", Map.ofEntries(entry("action", "ADD"), entry("name", "x"))),
                         entry("crmContactsWidget", Map.ofEntries(entry("contactIds", List.of("x")))),
                         entry("currentUserTodosWidget", Map.ofEntries(entry("action", "MARK_AS_DONE"))),
+                        entry("escalationStatusWidget", Map.ofEntries(entry("escalationStatus", "TRIGGERED"))),
                         entry("hierarchyWidget", Map.ofEntries()),
                         entry("id", "x"),
                         entry("labelsWidget", Map.ofEntries()),

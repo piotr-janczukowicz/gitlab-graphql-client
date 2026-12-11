@@ -1,6 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryHealthStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralHealthStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositoryTestConnectionPayloadSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
@@ -38,10 +38,10 @@ final class GitLabArtifactRegistryRepositoryTestConnectionPayloadSelectorImpl
     }
 
     @Override
-    public @Nullable GitLabArtifactRegistryHealthStatus lastHealthStatus() {
+    public @Nullable GitLabArtifactCentralHealthStatus lastHealthStatus() {
         return cursor.scalar(
                 "lastHealthStatus",
-                LeafType.ofEnum(GitLabArtifactRegistryHealthStatus::of, GitLabArtifactRegistryHealthStatus.UNKNOWN));
+                LeafType.ofEnum(GitLabArtifactCentralHealthStatus::of, GitLabArtifactCentralHealthStatus.UNKNOWN));
     }
 
     @Override

@@ -45,6 +45,16 @@ public interface GitLabAnalyticsSelector {
     <R extends @Nullable Object> @Nullable R deployments(
             Function<GitLabDeploymentsAggregationScopeSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R doraMetrics(
+            GitLabAnalyticsDoraMetricsFilter filter, Function<GitLabDoraMetricsAggregationScopeSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R doraMetrics(
+            Function<GitLabDoraMetricsAggregationScopeSelector, R> selection);
+
     <R extends @Nullable Object> @Nullable R duoCodeSuggestions(
             GitLabAnalyticsDuoCodeSuggestionsFilter filter,
             Function<GitLabDuoCodeSuggestionsAggregationScopeSelector, R> selection);

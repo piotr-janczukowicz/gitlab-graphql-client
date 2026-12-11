@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositorySelector;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.math.BigInteger;
@@ -21,7 +21,7 @@ class GitLabArtifactRegistryRepositoryArtifactsDeletePayloadSelectorImplTest {
         final List<Object> values = new ArrayList<>();
         values.add(selector.clientMutationId());
         values.add(selector.errors());
-        values.add(selector.repository(GitLabArtifactRegistryRepositorySelector::artifactsCount));
+        values.add(selector.repository(GitLabArtifactCentralRepositorySelector::artifactsCount));
         return values;
     }
 

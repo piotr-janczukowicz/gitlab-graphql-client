@@ -8,9 +8,13 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public interface GitLabUserMemberRoleSelector {
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R adminRole(Function<GitLabAdminMemberRoleSelector, R> selection);
+
     String id();
 
-    <R extends @Nullable Object> R memberRole(Function<GitLabMemberRoleSelector, R> selection);
+    <R extends @Nullable Object> @Nullable R memberRole(Function<GitLabMemberRoleSelector, R> selection);
 
     <R extends @Nullable Object> R user(Function<GitLabUserCoreSelector, R> selection);
 }

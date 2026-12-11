@@ -7,13 +7,14 @@ import java.util.List;
 public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
 
     private String clientMutationId;
-    private GitLabArtifactRegistryRemoteSettingsInput settings;
+    private GitLabArtifactCentralRemoteSettingsInput settings;
     private List<String> upstreamRepositoryIds;
-    private GitLabArtifactRegistryRpmSettingsInput rpmSettings;
+    private GitLabArtifactCentralRpmSettingsInput rpmSettings;
+    private GitLabArtifactCentralDebianSettingsInput debianSettings;
     private String name;
-    private GitLabArtifactRegistryRepositoryFormat format;
-    private GitLabArtifactRegistryRepositoryKind kind;
-    private GitLabArtifactRegistryRepositoryVisibility visibility;
+    private GitLabArtifactCentralRepositoryFormat format;
+    private GitLabArtifactCentralRepositoryKind kind;
+    private GitLabArtifactCentralRepositoryVisibility visibility;
     private String description;
 
     private GitLabArtifactRegistryRepositoryCreateInputBuilder() {}
@@ -28,6 +29,7 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
                 .settings(from.settings())
                 .upstreamRepositoryIds(from.upstreamRepositoryIds())
                 .rpmSettings(from.rpmSettings())
+                .debianSettings(from.debianSettings())
                 .name(from.name())
                 .format(from.format())
                 .kind(from.kind())
@@ -40,7 +42,7 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRepositoryCreateInputBuilder settings(final GitLabArtifactRegistryRemoteSettingsInput settings) {
+    public GitLabArtifactRegistryRepositoryCreateInputBuilder settings(final GitLabArtifactCentralRemoteSettingsInput settings) {
         this.settings = settings;
         return this;
     }
@@ -50,8 +52,13 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRepositoryCreateInputBuilder rpmSettings(final GitLabArtifactRegistryRpmSettingsInput rpmSettings) {
+    public GitLabArtifactRegistryRepositoryCreateInputBuilder rpmSettings(final GitLabArtifactCentralRpmSettingsInput rpmSettings) {
         this.rpmSettings = rpmSettings;
+        return this;
+    }
+
+    public GitLabArtifactRegistryRepositoryCreateInputBuilder debianSettings(final GitLabArtifactCentralDebianSettingsInput debianSettings) {
+        this.debianSettings = debianSettings;
         return this;
     }
 
@@ -60,17 +67,17 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRepositoryCreateInputBuilder format(final GitLabArtifactRegistryRepositoryFormat format) {
+    public GitLabArtifactRegistryRepositoryCreateInputBuilder format(final GitLabArtifactCentralRepositoryFormat format) {
         this.format = format;
         return this;
     }
 
-    public GitLabArtifactRegistryRepositoryCreateInputBuilder kind(final GitLabArtifactRegistryRepositoryKind kind) {
+    public GitLabArtifactRegistryRepositoryCreateInputBuilder kind(final GitLabArtifactCentralRepositoryKind kind) {
         this.kind = kind;
         return this;
     }
 
-    public GitLabArtifactRegistryRepositoryCreateInputBuilder visibility(final GitLabArtifactRegistryRepositoryVisibility visibility) {
+    public GitLabArtifactRegistryRepositoryCreateInputBuilder visibility(final GitLabArtifactCentralRepositoryVisibility visibility) {
         this.visibility = visibility;
         return this;
     }
@@ -81,6 +88,6 @@ public final class GitLabArtifactRegistryRepositoryCreateInputBuilder {
     }
 
     public GitLabArtifactRegistryRepositoryCreateInput build() {
-        return new GitLabArtifactRegistryRepositoryCreateInput(clientMutationId, settings, upstreamRepositoryIds, rpmSettings, name, format, kind, visibility, description);
+        return new GitLabArtifactRegistryRepositoryCreateInput(clientMutationId, settings, upstreamRepositoryIds, rpmSettings, debianSettings, name, format, kind, visibility, description);
     }
 }

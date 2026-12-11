@@ -29,7 +29,7 @@ class GitLabArtifactRegistryRoleBulkRevokeInputTest {
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final GitLabArtifactRegistryRoleBulkRevokeInput input =
                 GitLabArtifactRegistryRoleBulkRevokeInputBuilder.builder()
-                        .revocations(List.of(GitLabArtifactRegistryRoleRevocationInputBuilder.builder()
+                        .revocations(List.of(GitLabArtifactCentralRoleRevocationInputBuilder.builder()
                                 .assigneeId("x")
                                 .resourceId("x")
                                 .build()))
@@ -47,7 +47,7 @@ class GitLabArtifactRegistryRoleBulkRevokeInputTest {
         final GitLabArtifactRegistryRoleBulkRevokeInput input =
                 GitLabArtifactRegistryRoleBulkRevokeInputBuilder.builder()
                         .clientMutationId("x")
-                        .revocations(List.of(GitLabArtifactRegistryRoleRevocationInputBuilder.builder()
+                        .revocations(List.of(GitLabArtifactCentralRoleRevocationInputBuilder.builder()
                                 .assigneeId("x")
                                 .resourceId("x")
                                 .build()))

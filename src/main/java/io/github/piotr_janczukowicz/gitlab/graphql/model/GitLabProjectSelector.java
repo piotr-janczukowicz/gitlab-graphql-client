@@ -1040,10 +1040,6 @@ public interface GitLabProjectSelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R orbit(Function<GitLabOrbitNamespaceSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
-    @Nullable String organizationEditPath();
-
     <R extends @Nullable Object> Connection<R> packages(
             Paging paging, GitLabProjectPackagesFilter filter, Function<GitLabPackageSelector, R> selection);
 
@@ -1252,6 +1248,10 @@ public interface GitLabProjectSelector {
     <R extends @Nullable Object> Connection<R> securityAttributes(
             Paging paging, Function<GitLabSecurityAttributeSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> List<R> securityCategories(Function<GitLabSecurityCategorySelector, R> selection);
+
     @Nullable String securityConfigurationPath();
 
     @Nullable String securityDashboardPath();
@@ -1397,6 +1397,11 @@ public interface GitLabProjectSelector {
     <R extends @Nullable Object> Connection<R> snippets(Paging paging, Function<GitLabSnippetSelector, R> selection);
 
     @Nullable Boolean snippetsEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R softwareFactoryConfiguration(
+            Function<GitLabAiCatalogSoftwareFactoryConfigurationSelector, R> selection);
 
     <R extends @Nullable Object> Connection<R> sourcedMergeRequests(
             List<String> sourceBranches,

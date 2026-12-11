@@ -12,6 +12,7 @@ public final class GitLabAiCatalogItemConsumerUpdateInputBuilder {
     private String pinnedVersion;
     private String serviceAccountId;
     private List<String> triggerTypes;
+    private List<GitLabAiCatalogItemConsumerVariableInput> variables;
 
     private GitLabAiCatalogItemConsumerUpdateInputBuilder() {}
 
@@ -26,7 +27,8 @@ public final class GitLabAiCatalogItemConsumerUpdateInputBuilder {
                 .pinnedVersionPrefix(from.pinnedVersionPrefix())
                 .pinnedVersion(from.pinnedVersion())
                 .serviceAccountId(from.serviceAccountId())
-                .triggerTypes(from.triggerTypes());
+                .triggerTypes(from.triggerTypes())
+                .variables(from.variables());
     }
 
     public GitLabAiCatalogItemConsumerUpdateInputBuilder clientMutationId(final String clientMutationId) {
@@ -59,7 +61,12 @@ public final class GitLabAiCatalogItemConsumerUpdateInputBuilder {
         return this;
     }
 
+    public GitLabAiCatalogItemConsumerUpdateInputBuilder variables(final List<GitLabAiCatalogItemConsumerVariableInput> variables) {
+        this.variables = variables;
+        return this;
+    }
+
     public GitLabAiCatalogItemConsumerUpdateInput build() {
-        return new GitLabAiCatalogItemConsumerUpdateInput(clientMutationId, id, pinnedVersionPrefix, pinnedVersion, serviceAccountId, triggerTypes);
+        return new GitLabAiCatalogItemConsumerUpdateInput(clientMutationId, id, pinnedVersionPrefix, pinnedVersion, serviceAccountId, triggerTypes, variables);
     }
 }

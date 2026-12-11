@@ -13,7 +13,7 @@ class GitLabOrganizationPermissionsSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"readCiCdAnalytics\":true" + "," + "\"readCycleAnalytics\":true"
             + "," + "\"readDora4Analytics\":true" + "," + "\"readOrganization\":true" + ","
-            + "\"readProAiAnalytics\":true" + "}";
+            + "\"readProAiAnalytics\":true" + "," + "\"startArtifactCentralTrial\":true" + "}";
 
     private static List<Object> readWithArguments(final GitLabOrganizationPermissionsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -22,6 +22,7 @@ class GitLabOrganizationPermissionsSelectorImplTest {
         values.add(selector.readDora4Analytics());
         values.add(selector.readOrganization());
         values.add(selector.readProAiAnalytics());
+        values.add(selector.startArtifactCentralTrial());
         return values;
     }
 
@@ -34,6 +35,6 @@ class GitLabOrganizationPermissionsSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(true, true, true, true, true);
+        assertThat(values).containsExactly(true, true, true, true, true, true);
     }
 }

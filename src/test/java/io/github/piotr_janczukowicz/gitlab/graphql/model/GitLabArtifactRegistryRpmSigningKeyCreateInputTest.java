@@ -42,7 +42,7 @@ class GitLabArtifactRegistryRpmSigningKeyCreateInputTest {
                 GitLabArtifactRegistryRpmSigningKeyCreateInputBuilder.builder()
                         .clientMutationId("x")
                         .name("x")
-                        .algorithm(GitLabArtifactRegistryRpmSigningKeyAlgorithm.RSA3072)
+                        .algorithm(GitLabArtifactCentralRpmSigningKeyAlgorithm.RSA3072)
                         .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();

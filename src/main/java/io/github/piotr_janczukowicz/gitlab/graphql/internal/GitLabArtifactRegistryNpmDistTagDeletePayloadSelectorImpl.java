@@ -1,7 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryNpmDistTagDeletePayloadSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRepositorySelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.util.List;
@@ -29,8 +29,8 @@ final class GitLabArtifactRegistryNpmDistTagDeletePayloadSelectorImpl
 
     @Override
     public <R extends @Nullable Object> @Nullable R repository(
-            final Function<GitLabArtifactRegistryRepositorySelector, R> selection) {
+            final Function<GitLabArtifactCentralRepositorySelector, R> selection) {
         return cursor.object(
-                "repository", child -> selection.apply(new GitLabArtifactRegistryRepositorySelectorImpl(child)));
+                "repository", child -> selection.apply(new GitLabArtifactCentralRepositorySelectorImpl(child)));
     }
 }

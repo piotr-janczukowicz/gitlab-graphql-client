@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabQueryArtifactRegistryRoleAssignmentsFilter(
         @Nullable List<String> resourceIds,
-        @Nullable List<GitLabArtifactRegistryRole> roles,
+        @Nullable List<GitLabArtifactCentralRole> roles,
         @Nullable List<String> assigneeIds) {
     public GitLabQueryArtifactRegistryRoleAssignmentsFilter {
         resourceIds = ListUtils.copy(resourceIds);

@@ -11,6 +11,11 @@ public interface GitLabDependencyFirewallRuleActivitySelector {
 
     int activityCount();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> List<R> allowedPackageVersionEntries(
+            Function<GitLabDependencyFirewallPackageVersionEntrySelector, R> selection);
+
     int blockedCount();
 
     boolean enabled();

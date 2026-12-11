@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsAgentPla
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsAgentPlatformSessionsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsContributionsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDeploymentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDoraMetricsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDuoCodeSuggestionsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDuoToolCallsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDuoUsageEventsFilterBuilder;
@@ -16,6 +17,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsMergeReq
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsPipelinesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContributionsAggregationResponseSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeploymentsAggregationResponseSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraMetricsAggregationResponseSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeSuggestionsAggregationResponseSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoToolCallsAggregationResponseSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoUsageEventsAggregationResponseSelector;
@@ -27,6 +29,7 @@ import io.github.piotr_janczukowicz.graphql.Paging;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -42,6 +45,8 @@ class GitLabAnalyticsSelectorImplTest {
             + "\"contributions\":{\"aggregated\": {\"nodes\": [{\"totalCount\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
             + ","
             + "\"deployments\":{\"aggregated\": {\"nodes\": [{\"canceledRate\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
+            + ","
+            + "\"doraMetrics\":{\"aggregated\": {\"nodes\": [{\"changeFailureRate\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
             + ","
             + "\"duoCodeSuggestions\":{\"aggregated\": {\"nodes\": [{\"acceptanceRate\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
             + ","
@@ -108,6 +113,18 @@ class GitLabAnalyticsSelectorImplTest {
                         .build(),
                 child ->
                         child.aggregated(Paging.first(1), GitLabDeploymentsAggregationResponseSelector::canceledRate)));
+        values.add(selector.doraMetrics(
+                GitLabAnalyticsDoraMetricsFilterBuilder.builder()
+                        .descendantsScope(
+                                GitLabAggregationScopeInputBuilder.builder().build())
+                        .environmentTier(List.of("x"))
+                        .environmentId(List.of("x"))
+                        .environmentIdNot(List.of("x"))
+                        .dateFrom(LocalDate.of(2024, 5, 1))
+                        .dateTo(LocalDate.of(2024, 5, 1))
+                        .build(),
+                child -> child.aggregated(
+                        Paging.first(1), GitLabDoraMetricsAggregationResponseSelector::changeFailureRate)));
         values.add(selector.duoCodeSuggestions(
                 GitLabAnalyticsDuoCodeSuggestionsFilterBuilder.builder()
                         .descendantsScope(
@@ -238,6 +255,8 @@ class GitLabAnalyticsSelectorImplTest {
                 child.aggregated(Paging.first(1), GitLabContributionsAggregationResponseSelector::totalCount)));
         values.add(selector.deployments(child ->
                 child.aggregated(Paging.first(1), GitLabDeploymentsAggregationResponseSelector::canceledRate)));
+        values.add(selector.doraMetrics(child ->
+                child.aggregated(Paging.first(1), GitLabDoraMetricsAggregationResponseSelector::changeFailureRate)));
         values.add(selector.duoCodeSuggestions(child -> child.aggregated(
                 Paging.first(1), GitLabDuoCodeSuggestionsAggregationResponseSelector::acceptanceRate)));
         values.add(selector.duoToolCalls(child -> child.aggregated(
@@ -267,6 +286,7 @@ class GitLabAnalyticsSelectorImplTest {
                         new Connection<>(List.of(1), false, null),
                         new Connection<>(List.of(1.5), false, null),
                         new Connection<>(List.of(1.5), false, null),
+                        new Connection<>(List.of(1.5), false, null),
                         new Connection<>(List.of(1), false, null),
                         new Connection<>(List.of(1), false, null),
                         new Connection<>(List.of(1), false, null),
@@ -286,6 +306,7 @@ class GitLabAnalyticsSelectorImplTest {
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Connection<>(List.of(1.5), false, null),
                         new Connection<>(List.of(1), false, null),
+                        new Connection<>(List.of(1.5), false, null),
                         new Connection<>(List.of(1.5), false, null),
                         new Connection<>(List.of(1.5), false, null),
                         new Connection<>(List.of(1), false, null),

@@ -11,6 +11,7 @@ import io.github.piotr_janczukowicz.graphql.internal.Argument;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.time.Instant;
+import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
@@ -23,6 +24,16 @@ final class GitLabCiVariablesSecretsMigrationSelectorImpl implements GitLabCiVar
     }
 
     @Override
+    public List<String> branchOptions() {
+        return cursor.requiredScalarList("branchOptions", LeafType.STRING);
+    }
+
+    @Override
+    public boolean duoAvailable() {
+        return cursor.requiredScalar("duoAvailable", LeafType.BOOLEAN);
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> potentialSecrets(
             final Paging paging, final Function<GitLabCiVariableSecretsMigrationCandidateSelector, R> selection) {
         requireNonNull(paging, "paging");
@@ -31,6 +42,11 @@ final class GitLabCiVariablesSecretsMigrationSelectorImpl implements GitLabCiVar
                 child -> selection.apply(new GitLabCiVariableSecretsMigrationCandidateSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.count()),
                 Argument.of("after", "String", paging.cursor()));
+    }
+
+    @Override
+    public @Nullable Integer remainingSecrets() {
+        return cursor.scalar("remainingSecrets", LeafType.INT);
     }
 
     @Override

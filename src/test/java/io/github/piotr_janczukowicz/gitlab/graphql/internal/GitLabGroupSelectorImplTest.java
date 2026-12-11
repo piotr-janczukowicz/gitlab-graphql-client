@@ -16,12 +16,13 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemsSor
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiDomainSettingType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiExternalAgentType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceAgentClass;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceKpiSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceMetricsTimeframe;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionNegatedFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolRisk;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiNamespaceSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageEventSelector;
@@ -152,6 +153,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEnvironmentS
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGroupMembersCountFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGroupMembersFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupHookSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupImportSourceUsersFilterBuilder;
@@ -308,6 +310,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanResultPolicyS
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecretsManagerEntitlementSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityCategorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeLimitsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPostureCountersSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
@@ -422,7 +425,7 @@ class GitLabGroupSelectorImplTest {
             + "\"aiDomainSettings\":{\"nodes\": [\"x\"], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"aiGovernanceDapDashboardEnabled\":true" + ","
             + "\"aiGovernanceExternalAgentsDashboardEnabled\":true" + "," + "\"aiGovernanceMcpAuditingEnabled\":true"
-            + "," + "\"aiGovernanceMetrics\":{\"agents\": {\"count\": 1}}" + ","
+            + "," + "\"aiGovernanceMetrics\":{\"violationsCount\": 1}" + ","
             + "\"aiGovernanceSessions\":{\"nodes\": [{\"agentType\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"aiGovernanceToolCalls\":{\"approximate\": true}" + ","
             + "\"aiMetrics\":{\"codeContributorsCount\": 1}" + ","
@@ -547,8 +550,7 @@ class GitLabGroupSelectorImplTest {
             + "," + "\"mergeRequestsEnabled\":true" + "," + "\"metadata\":{\"groupId\": \"x\"}" + ","
             + "\"milestones\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"name\":\"x\"" + "," + "\"namespaceSettings\":{\"stepUpAuthRequiredOauthProvider\": \"x\"}" + ","
-            + "\"orbit\":{\"enabled\": true}" + "," + "\"organizationEditPath\":\"x\"" + ","
-            + "\"organizationStateCounts\":{\"active\": 1}" + ","
+            + "\"orbit\":{\"enabled\": true}" + "," + "\"organizationStateCounts\":{\"active\": 1}" + ","
             + "\"organizations\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"packageSettings\":{\"auditEventsEnabled\": true}" + ","
             + "\"packages\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -568,7 +570,7 @@ class GitLabGroupSelectorImplTest {
             + ","
             + "\"projectComplianceStandardsAdherence\":{\"nodes\": [{\"checkName\": \"PREVENT_APPROVAL_BY_MERGE_REQUEST_AUTHOR\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
-            + "\"projectComplianceViolations\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"projectComplianceViolations\":{\"nodes\": [{\"aiAuditEventId\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"projectCreationLevel\":\"x\"" + "," + "\"projectStatistics\":{\"buildArtifactsSize\": 1.5}" + ","
             + "\"projects\":{\"nodes\": [{\"actualRepositorySizeLimit\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"projectsCount\":1" + ","
@@ -595,7 +597,8 @@ class GitLabGroupSelectorImplTest {
             + "\"securityCategories\":[{\"description\": \"x\"}]" + ","
             + "\"securityMetrics\":{\"riskScore\": {\"projectCount\": 1}}" + ","
             + "\"securityPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"securityPolicyProject\":{\"actualRepositorySizeLimit\": 1.5}" + ","
+            + "," + "\"securityPolicyLimits\":{\"approval\": {\"maxActiveReached\": true}}" + ","
+            + "\"securityPolicyProject\":{\"actualRepositorySizeLimit\": 1.5}" + ","
             + "\"securityPolicyProjectSuggestions\":{\"nodes\": [{\"actualRepositorySizeLimit\": 1.5}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"securityPostureCounters\":{\"total\": 1}" + "," + "\"shareWithGroupLock\":true" + ","
             + "\"sharedGroups\":{\"nodes\": [{\"achievementsPath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -710,7 +713,7 @@ class GitLabGroupSelectorImplTest {
                         .timeframe(GitLabAiGovernanceMetricsTimeframe.LAST_24_HOURS)
                         .agentClass(GitLabAiGovernanceAgentClass.ALL)
                         .build(),
-                child -> child.agents(GitLabAiGovernanceKpiSelector::count)));
+                GitLabAiGovernanceMetricsSelector::violationsCount));
         values.add(selector.aiGovernanceSessions(
                 Paging.first(1),
                 GitLabGroupAiGovernanceSessionsFilterBuilder.builder()
@@ -722,7 +725,9 @@ class GitLabGroupSelectorImplTest {
                         .sessionStartedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .triggeredByUserId("x")
                         .toolName("x")
+                        .toolRisk(GitLabAiGovernanceToolRisk.READ)
                         .triggerEventType(GitLabAiGovernanceSessionTriggerEventType.MENTION)
+                        .hasViolation(true)
                         .not(GitLabAiGovernanceSessionNegatedFilterInputBuilder.builder()
                                 .build())
                         .projectPath("x")
@@ -1121,7 +1126,10 @@ class GitLabGroupSelectorImplTest {
                         .ids(List.of("x"))
                         .build(),
                 GitLabGroupMemberSelector::createdAt));
-        values.add(selector.groupMembersCount());
+        values.add(selector.groupMembersCount(GitLabGroupGroupMembersCountFilterBuilder.builder()
+                .excludeInvites(true)
+                .limit(1)
+                .build()));
         values.add(selector.id());
         values.add(selector.importSourceUsers(
                 Paging.first(1),
@@ -1344,7 +1352,6 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.name());
         values.add(selector.namespaceSettings(GitLabNamespaceSettingsSelector::stepUpAuthRequiredOauthProvider));
         values.add(selector.orbit(GitLabOrbitNamespaceSelector::enabled));
-        values.add(selector.organizationEditPath());
         values.add(selector.organizationStateCounts(
                 GitLabGroupOrganizationStateCountsFilterBuilder.builder()
                         .search("x")
@@ -1434,7 +1441,7 @@ class GitLabGroupSelectorImplTest {
                         .filters(GitLabProjectComplianceViolationFilterInputBuilder.builder()
                                 .build())
                         .build(),
-                GitLabProjectComplianceViolationSelector::createdAt));
+                GitLabProjectComplianceViolationSelector::aiAuditEventId));
         values.add(selector.projectCreationLevel());
         values.add(selector.projectStatistics(GitLabNamespaceProjectStatisticsSelector::buildArtifactsSize));
         values.add(selector.projects(
@@ -1552,6 +1559,8 @@ class GitLabGroupSelectorImplTest {
                         .enabled(true)
                         .build(),
                 GitLabSecurityPolicyTypeSelector::csp));
+        values.add(selector.securityPolicyLimits(
+                child -> child.approval(GitLabSecurityPolicyTypeLimitsSelector::maxActiveReached)));
         values.add(selector.securityPolicyProject(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.securityPolicyProjectSuggestions(
                 "x",
@@ -1972,7 +1981,7 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.aiAgentIdentities(Paging.first(1), GitLabAiAgentIdentitySelector::agentType));
         values.add(selector.aiCatalogItems(Paging.first(1), GitLabAiCatalogItemSelector::createdAt));
         values.add(selector.aiDomainSettings(GitLabAiDomainSettingType.ALLOWED, Paging.first(1)));
-        values.add(selector.aiGovernanceMetrics(child -> child.agents(GitLabAiGovernanceKpiSelector::count)));
+        values.add(selector.aiGovernanceMetrics(GitLabAiGovernanceMetricsSelector::violationsCount));
         values.add(selector.aiGovernanceSessions(Paging.first(1), GitLabAiGovernanceSessionSelector::agentType));
         values.add(selector.aiGovernanceToolCalls(GitLabAiGovernanceToolCallsReportSelector::approximate));
         values.add(selector.aiMetrics(GitLabAiMetricsSelector::codeContributorsCount));
@@ -2016,6 +2025,7 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.gitlabSubscriptionsPreviewBillableUserChange(
                 GitLabSubscriptionsUserRole.GUEST, GitLabPreviewBillableUserChangeSelector::newBillableUserCount));
         values.add(selector.groupMembers(Paging.first(1), GitLabGroupMemberSelector::createdAt));
+        values.add(selector.groupMembersCount());
         values.add(selector.importSourceUsers(Paging.first(1), GitLabImportSourceUserSelector::createdAt));
         values.add(selector.issues(Paging.first(1), GitLabIssueSelector::blocked));
         values.add(selector.iterationCadences(Paging.first(1), GitLabIterationCadenceSelector::active));
@@ -2038,7 +2048,7 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.projectComplianceStandardsAdherence(
                 Paging.first(1), GitLabComplianceStandardsAdherenceSelector::checkName));
         values.add(selector.projectComplianceViolations(
-                Paging.first(1), GitLabProjectComplianceViolationSelector::createdAt));
+                Paging.first(1), GitLabProjectComplianceViolationSelector::aiAuditEventId));
         values.add(selector.projects(Paging.first(1), GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.releases(Paging.first(1), GitLabReleaseSelector::createdAt));
         values.add(selector.runners(Paging.first(1), GitLabCiRunnerSelector::accessLevel));
@@ -2250,7 +2260,6 @@ class GitLabGroupSelectorImplTest {
                         "x",
                         "x",
                         true,
-                        "x",
                         1,
                         new Connection<>(List.of(true), false, null),
                         true,
@@ -2273,7 +2282,7 @@ class GitLabGroupSelectorImplTest {
                                                 .PREVENT_APPROVAL_BY_MERGE_REQUEST_AUTHOR),
                                 false,
                                 null),
-                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of("x"), false, null),
                         "x",
                         1.5,
                         new Connection<>(List.of(1.5), false, null),
@@ -2297,6 +2306,7 @@ class GitLabGroupSelectorImplTest {
                         List.of("x"),
                         1,
                         new Connection<>(List.of(true), false, null),
+                        true,
                         1.5,
                         new Connection<>(List.of(1.5), false, null),
                         1,
@@ -2412,6 +2422,7 @@ class GitLabGroupSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         1,
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        1,
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
@@ -2435,7 +2446,7 @@ class GitLabGroupSelectorImplTest {
                                                 .PREVENT_APPROVAL_BY_MERGE_REQUEST_AUTHOR),
                                 false,
                                 null),
-                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(1.5), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(GitLabCiRunnerAccessLevel.NOT_PROTECTED), false, null),

@@ -9,7 +9,7 @@ import org.jspecify.annotations.Nullable;
 
 @Experimental
 public record GitLabArtifactRegistryRoleGrantInput(
-        @Nullable String clientMutationId, String assigneeId, String resourceId, GitLabArtifactRegistryRole role) {
+        @Nullable String clientMutationId, String assigneeId, String resourceId, GitLabArtifactCentralRole role) {
     public GitLabArtifactRegistryRoleGrantInput {
         requireNonNull(assigneeId, "assigneeId");
         requireNonNull(resourceId, "resourceId");
@@ -21,7 +21,7 @@ public record GitLabArtifactRegistryRoleGrantInput(
                 .value("clientMutationId", clientMutationId)
                 .value("assigneeId", assigneeId)
                 .value("resourceId", resourceId)
-                .value("role", role, GitLabArtifactRegistryRole::value)
+                .value("role", role, GitLabArtifactCentralRole::value)
                 .build();
     }
 }
