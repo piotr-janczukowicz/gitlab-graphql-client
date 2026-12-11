@@ -38,6 +38,11 @@ final class GitLabNamespacePermissionsSelectorImpl implements GitLabNamespacePer
     }
 
     @Override
+    public boolean createGovernPolicy() {
+        return cursor.requiredScalar("createGovernPolicy", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean createLabel() {
         return cursor.requiredScalar("createLabel", LeafType.BOOLEAN);
     }
@@ -50,6 +55,11 @@ final class GitLabNamespacePermissionsSelectorImpl implements GitLabNamespacePer
     @Override
     public boolean createSavedView() {
         return cursor.requiredScalar("createSavedView", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean createSecurityPolicy() {
+        return cursor.requiredScalar("createSecurityPolicy", LeafType.BOOLEAN);
     }
 
     @Override
@@ -78,6 +88,11 @@ final class GitLabNamespacePermissionsSelectorImpl implements GitLabNamespacePer
     }
 
     @Override
+    public boolean modifySecurityPolicy() {
+        return cursor.requiredScalar("modifySecurityPolicy", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean readCrmContact() {
         return cursor.requiredScalar("readCrmContact", LeafType.BOOLEAN);
     }
@@ -95,5 +110,10 @@ final class GitLabNamespacePermissionsSelectorImpl implements GitLabNamespacePer
     @Override
     public boolean setNewWorkItemMetadata() {
         return cursor.requiredScalar("setNewWorkItemMetadata", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean updateSecurityOrchestrationPolicyProject() {
+        return cursor.requiredScalar("updateSecurityOrchestrationPolicyProject", LeafType.BOOLEAN);
     }
 }

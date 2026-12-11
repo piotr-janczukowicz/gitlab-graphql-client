@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+@SuppressWarnings("deprecation")
 @UnitTest
 class GitLabCommitCreatePayloadSelectorImplTest {
 

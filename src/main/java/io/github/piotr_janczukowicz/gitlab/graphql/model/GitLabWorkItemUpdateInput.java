@@ -20,6 +20,7 @@ public record GitLabWorkItemUpdateInput(
         @Nullable GitLabWorkItemWidgetAwardEmojiUpdateInput awardEmojiWidget,
         @Nullable GitLabWorkItemWidgetCrmContactsUpdateInput crmContactsWidget,
         @Nullable GitLabWorkItemWidgetCurrentUserTodosInput currentUserTodosWidget,
+        @Experimental @Nullable GitLabWorkItemWidgetEscalationStatusInput escalationStatusWidget,
         @Nullable GitLabWorkItemWidgetHierarchyUpdateInput hierarchyWidget,
         String id,
         @Nullable GitLabWorkItemWidgetLabelsUpdateInput labelsWidget,
@@ -60,6 +61,10 @@ public record GitLabWorkItemUpdateInput(
                         "currentUserTodosWidget",
                         currentUserTodosWidget,
                         GitLabWorkItemWidgetCurrentUserTodosInput::toVariable)
+                .value(
+                        "escalationStatusWidget",
+                        escalationStatusWidget,
+                        GitLabWorkItemWidgetEscalationStatusInput::toVariable)
                 .value("hierarchyWidget", hierarchyWidget, GitLabWorkItemWidgetHierarchyUpdateInput::toVariable)
                 .value("id", id)
                 .value("labelsWidget", labelsWidget, GitLabWorkItemWidgetLabelsUpdateInput::toVariable)

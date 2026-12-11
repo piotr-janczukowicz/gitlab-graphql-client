@@ -7,7 +7,9 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 public record GitLabSecurityFindingCreateMergeRequestInput(
-        @Nullable String clientMutationId, String uuid) {
+        @Nullable String clientMutationId,
+        String uuid,
+        @Nullable String projectPath) {
     public GitLabSecurityFindingCreateMergeRequestInput {
         requireNonNull(uuid, "uuid");
     }
@@ -16,6 +18,7 @@ public record GitLabSecurityFindingCreateMergeRequestInput(
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
                 .value("uuid", uuid)
+                .value("projectPath", projectPath)
                 .build();
     }
 }

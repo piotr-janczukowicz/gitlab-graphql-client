@@ -12,13 +12,14 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabArtifactRegistryRepositoryCreateInput(
         @Nullable String clientMutationId,
-        @Experimental @Nullable GitLabArtifactRegistryRemoteSettingsInput settings,
+        @Experimental @Nullable GitLabArtifactCentralRemoteSettingsInput settings,
         @Experimental @Nullable List<String> upstreamRepositoryIds,
-        @Experimental @Nullable GitLabArtifactRegistryRpmSettingsInput rpmSettings,
+        @Experimental @Nullable GitLabArtifactCentralRpmSettingsInput rpmSettings,
+        @Experimental @Nullable GitLabArtifactCentralDebianSettingsInput debianSettings,
         String name,
-        GitLabArtifactRegistryRepositoryFormat format,
-        @Nullable GitLabArtifactRegistryRepositoryKind kind,
-        @Nullable GitLabArtifactRegistryRepositoryVisibility visibility,
+        GitLabArtifactCentralRepositoryFormat format,
+        @Nullable GitLabArtifactCentralRepositoryKind kind,
+        @Nullable GitLabArtifactCentralRepositoryVisibility visibility,
         @Nullable String description) {
     public GitLabArtifactRegistryRepositoryCreateInput {
         upstreamRepositoryIds = ListUtils.copy(upstreamRepositoryIds);
@@ -29,13 +30,14 @@ public record GitLabArtifactRegistryRepositoryCreateInput(
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
-                .value("settings", settings, GitLabArtifactRegistryRemoteSettingsInput::toVariable)
+                .value("settings", settings, GitLabArtifactCentralRemoteSettingsInput::toVariable)
                 .value("upstreamRepositoryIds", upstreamRepositoryIds)
-                .value("rpmSettings", rpmSettings, GitLabArtifactRegistryRpmSettingsInput::toVariable)
+                .value("rpmSettings", rpmSettings, GitLabArtifactCentralRpmSettingsInput::toVariable)
+                .value("debianSettings", debianSettings, GitLabArtifactCentralDebianSettingsInput::toVariable)
                 .value("name", name)
-                .value("format", format, GitLabArtifactRegistryRepositoryFormat::value)
-                .value("kind", kind, GitLabArtifactRegistryRepositoryKind::value)
-                .value("visibility", visibility, GitLabArtifactRegistryRepositoryVisibility::value)
+                .value("format", format, GitLabArtifactCentralRepositoryFormat::value)
+                .value("kind", kind, GitLabArtifactCentralRepositoryKind::value)
+                .value("visibility", visibility, GitLabArtifactCentralRepositoryVisibility::value)
                 .value("description", description)
                 .build();
     }

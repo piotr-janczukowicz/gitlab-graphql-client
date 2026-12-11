@@ -144,6 +144,7 @@ class GitLabMergeRequestSelectorImplTest {
             + "," + "\"linkedWorkItems\":[{\"linkType\": \"CLOSES\"}]" + "," + "\"lockVersion\":1" + ","
             + "\"mergeAfter\":\"2024-05-01T10:15:30Z\"" + "," + "\"mergeBefore\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"mergeCommitSha\":\"x\"" + "," + "\"mergeError\":\"x\"" + "," + "\"mergeOngoing\":true" + ","
+            + "\"mergePipeline\":{\"active\": true}" + ","
             + "\"mergeRequestDiffs\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"mergeSource\":{\"commitSha\": \"x\"}" + "," + "\"mergeStatus\":\"x\"" + ","
             + "\"mergeStatusEnum\":\"UNCHECKED\"" + "," + "\"mergeTrainCar\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}"
@@ -295,6 +296,7 @@ class GitLabMergeRequestSelectorImplTest {
         values.add(selector.mergeCommitSha());
         values.add(selector.mergeError());
         values.add(selector.mergeOngoing());
+        values.add(selector.mergePipeline(GitLabPipelineSelector::active));
         values.add(selector.mergeRequestDiffs(Paging.first(1), GitLabMergeRequestDiffSelector::createdAt));
         values.add(selector.mergeSource(GitLabMergeRequestMergeSourceSelector::commitSha));
         values.add(selector.mergeStatus());
@@ -500,6 +502,7 @@ class GitLabMergeRequestSelectorImplTest {
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
                         "x",
+                        true,
                         true,
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         "x",

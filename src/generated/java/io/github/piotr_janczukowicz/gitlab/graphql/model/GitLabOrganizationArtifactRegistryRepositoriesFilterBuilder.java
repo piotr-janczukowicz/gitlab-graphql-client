@@ -6,11 +6,11 @@ import java.util.List;
 @Generated
 public final class GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder {
 
-    private GitLabArtifactRegistryRepositoryFormat format;
-    private List<GitLabArtifactRegistryRepositoryFormat> formats;
-    private GitLabArtifactRegistryRepositoryKind kind;
-    private List<GitLabArtifactRegistryRepositoryKind> kinds;
-    private GitLabArtifactRegistryRepositorySort sort;
+    private GitLabArtifactCentralRepositoryFormat format;
+    private List<GitLabArtifactCentralRepositoryFormat> formats;
+    private GitLabArtifactCentralRepositoryKind kind;
+    private List<GitLabArtifactCentralRepositoryKind> kinds;
+    private GitLabArtifactCentralRepositorySort sort;
 
     private GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder() {}
 
@@ -27,27 +27,27 @@ public final class GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder {
                 .sort(from.sort());
     }
 
-    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder format(final GitLabArtifactRegistryRepositoryFormat format) {
+    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder format(final GitLabArtifactCentralRepositoryFormat format) {
         this.format = format;
         return this;
     }
 
-    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder formats(final List<GitLabArtifactRegistryRepositoryFormat> formats) {
+    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder formats(final List<GitLabArtifactCentralRepositoryFormat> formats) {
         this.formats = formats;
         return this;
     }
 
-    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder kind(final GitLabArtifactRegistryRepositoryKind kind) {
+    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder kind(final GitLabArtifactCentralRepositoryKind kind) {
         this.kind = kind;
         return this;
     }
 
-    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder kinds(final List<GitLabArtifactRegistryRepositoryKind> kinds) {
+    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder kinds(final List<GitLabArtifactCentralRepositoryKind> kinds) {
         this.kinds = kinds;
         return this;
     }
 
-    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder sort(final GitLabArtifactRegistryRepositorySort sort) {
+    public GitLabOrganizationArtifactRegistryRepositoriesFilterBuilder sort(final GitLabArtifactCentralRepositorySort sort) {
         this.sort = sort;
         return this;
     }

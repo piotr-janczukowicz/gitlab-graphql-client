@@ -8,6 +8,7 @@ public final class GitLabSecurityFindingSeverityOverrideInputBuilder {
     private String clientMutationId;
     private String uuid;
     private GitLabVulnerabilitySeverity severity;
+    private String projectPath;
 
     private GitLabSecurityFindingSeverityOverrideInputBuilder() {}
 
@@ -19,7 +20,8 @@ public final class GitLabSecurityFindingSeverityOverrideInputBuilder {
         return new GitLabSecurityFindingSeverityOverrideInputBuilder()
                 .clientMutationId(from.clientMutationId())
                 .uuid(from.uuid())
-                .severity(from.severity());
+                .severity(from.severity())
+                .projectPath(from.projectPath());
     }
 
     public GitLabSecurityFindingSeverityOverrideInputBuilder clientMutationId(final String clientMutationId) {
@@ -37,7 +39,12 @@ public final class GitLabSecurityFindingSeverityOverrideInputBuilder {
         return this;
     }
 
+    public GitLabSecurityFindingSeverityOverrideInputBuilder projectPath(final String projectPath) {
+        this.projectPath = projectPath;
+        return this;
+    }
+
     public GitLabSecurityFindingSeverityOverrideInput build() {
-        return new GitLabSecurityFindingSeverityOverrideInput(clientMutationId, uuid, severity);
+        return new GitLabSecurityFindingSeverityOverrideInput(clientMutationId, uuid, severity, projectPath);
     }
 }

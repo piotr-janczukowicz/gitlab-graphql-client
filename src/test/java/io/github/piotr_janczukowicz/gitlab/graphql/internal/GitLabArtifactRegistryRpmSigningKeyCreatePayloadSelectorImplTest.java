@@ -2,8 +2,8 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeyAlgorithm;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyAlgorithm;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeySelector;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
@@ -21,7 +21,7 @@ class GitLabArtifactRegistryRpmSigningKeyCreatePayloadSelectorImplTest {
         final List<Object> values = new ArrayList<>();
         values.add(selector.clientMutationId());
         values.add(selector.errors());
-        values.add(selector.signingKey(GitLabArtifactRegistryRpmSigningKeySelector::algorithm));
+        values.add(selector.signingKey(GitLabArtifactCentralRpmSigningKeySelector::algorithm));
         return values;
     }
 
@@ -34,6 +34,6 @@ class GitLabArtifactRegistryRpmSigningKeyCreatePayloadSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", List.of("x"), GitLabArtifactRegistryRpmSigningKeyAlgorithm.RSA3072);
+        assertThat(values).containsExactly("x", List.of("x"), GitLabArtifactCentralRpmSigningKeyAlgorithm.RSA3072);
     }
 }

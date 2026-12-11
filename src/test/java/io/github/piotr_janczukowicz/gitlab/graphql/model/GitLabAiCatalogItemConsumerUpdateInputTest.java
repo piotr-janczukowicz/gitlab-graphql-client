@@ -44,6 +44,8 @@ class GitLabAiCatalogItemConsumerUpdateInputTest {
                 .pinnedVersion("x")
                 .serviceAccountId("x")
                 .triggerTypes(List.of("x"))
+                .variables(List.of(GitLabAiCatalogItemConsumerVariableInputBuilder.builder()
+                        .build()))
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -55,6 +57,7 @@ class GitLabAiCatalogItemConsumerUpdateInputTest {
                         entry("pinnedVersionPrefix", "x"),
                         entry("pinnedVersion", "x"),
                         entry("serviceAccountId", "x"),
-                        entry("triggerTypes", List.of("x")));
+                        entry("triggerTypes", List.of("x")),
+                        entry("variables", List.of(Map.ofEntries())));
     }
 }

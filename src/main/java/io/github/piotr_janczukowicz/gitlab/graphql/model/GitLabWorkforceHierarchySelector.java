@@ -21,5 +21,13 @@ public interface GitLabWorkforceHierarchySelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> Connection<R> units(
+            String type,
+            Paging paging,
+            GitLabWorkforceHierarchyUnitsFilter filter,
+            Function<GitLabWorkforceUnitSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> units(
             String type, Paging paging, Function<GitLabWorkforceUnitSelector, R> selection);
 }

@@ -7,6 +7,7 @@ public final class GitLabSecurityFindingCreateMergeRequestInputBuilder {
 
     private String clientMutationId;
     private String uuid;
+    private String projectPath;
 
     private GitLabSecurityFindingCreateMergeRequestInputBuilder() {}
 
@@ -17,7 +18,8 @@ public final class GitLabSecurityFindingCreateMergeRequestInputBuilder {
     public static GitLabSecurityFindingCreateMergeRequestInputBuilder builder(final GitLabSecurityFindingCreateMergeRequestInput from) {
         return new GitLabSecurityFindingCreateMergeRequestInputBuilder()
                 .clientMutationId(from.clientMutationId())
-                .uuid(from.uuid());
+                .uuid(from.uuid())
+                .projectPath(from.projectPath());
     }
 
     public GitLabSecurityFindingCreateMergeRequestInputBuilder clientMutationId(final String clientMutationId) {
@@ -30,7 +32,12 @@ public final class GitLabSecurityFindingCreateMergeRequestInputBuilder {
         return this;
     }
 
+    public GitLabSecurityFindingCreateMergeRequestInputBuilder projectPath(final String projectPath) {
+        this.projectPath = projectPath;
+        return this;
+    }
+
     public GitLabSecurityFindingCreateMergeRequestInput build() {
-        return new GitLabSecurityFindingCreateMergeRequestInput(clientMutationId, uuid);
+        return new GitLabSecurityFindingCreateMergeRequestInput(clientMutationId, uuid, projectPath);
     }
 }

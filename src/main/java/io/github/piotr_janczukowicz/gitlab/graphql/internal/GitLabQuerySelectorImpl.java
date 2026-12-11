@@ -37,8 +37,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiToolActionType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiToolRuleSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiToolSource;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerFilterInput;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRole;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleAssignmentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRole;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleAssignmentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAssigneeWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAuditEventDefinitionSelector;
@@ -49,6 +49,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardIssueInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardListSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiApplicationSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogBundledResourceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogBundledResourceSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogResourceScope;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogResourceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogResourceSort;
@@ -121,6 +122,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabInstanceGoogleClo
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabInstanceSecurityDashboardSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIntegrationExclusionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIntegrationType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIntelligenceConfigSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssuableSearchableField;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssuableState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
@@ -155,6 +157,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageDetailsTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageMetadataAdvisorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageMetadataAdvisorySyncStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyScheduleTestRunSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyViolations;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectArchived;
@@ -208,12 +211,16 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiSelfHosted
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiSelfHostedModelsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiToolRulesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiToolRulesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleAssignmentsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactRegistryRoleAssignmentsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBlobSearchFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBlobSearchFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBoardListFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBoardListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiCatalogBundledResourcesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiCatalogBundledResourcesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiCatalogResourceFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiCatalogResourceFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiCatalogResourcesFilter;
@@ -446,6 +453,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     private static final String ITEM_TYPES = "itemTypes";
     private static final String CREATED_AFTER = "createdAfter";
     private static final String PARAM_URL = "url";
+    private static final String ROLES = "roles";
     private static final String PARAM_FULL_PATH = "fullPath";
     private static final String PARAM_PROJECT_PATH = "projectPath";
     private static final String INCLUDE_ARCHIVED = "includeArchived";
@@ -1116,7 +1124,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of("requestIds", TYPE_ID_NON_NULL_LIST, filter.requestIds()),
-                Argument.of("roles", "[AiMessageRole!]", filter.roles(), GitLabAiMessageRole::value),
+                Argument.of(ROLES, "[AiMessageRole!]", filter.roles(), GitLabAiMessageRole::value),
                 Argument.of(
                         "conversationType",
                         "AiConversationsThreadsConversationType",
@@ -1213,25 +1221,51 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     }
 
     @Override
+    public <R extends @Nullable Object> Connection<R> artifactCentralRoleAssignments(
+            final Paging paging,
+            final GitLabQueryArtifactCentralRoleAssignmentsFilter filter,
+            final Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "artifactCentralRoleAssignments",
+                child -> selection.apply(new GitLabArtifactCentralRoleAssignmentSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("resourceIds", TYPE_STRING_NON_NULL_LIST, filter.resourceIds()),
+                Argument.of(ROLES, "[ArtifactCentralRole!]", filter.roles(), GitLabArtifactCentralRole::value),
+                Argument.of("assigneeIds", "[UserID!]", filter.assigneeIds()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> artifactCentralRoleAssignments(
+            final Paging paging, final Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection) {
+        return artifactCentralRoleAssignments(
+                paging,
+                GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> artifactRegistryRoleAssignments(
             final Paging paging,
             final GitLabQueryArtifactRegistryRoleAssignmentsFilter filter,
-            final Function<GitLabArtifactRegistryRoleAssignmentSelector, R> selection) {
+            final Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
         requireNonNull(filter, PARAM_FILTER);
         return cursor.page(
                 "artifactRegistryRoleAssignments",
-                child -> selection.apply(new GitLabArtifactRegistryRoleAssignmentSelectorImpl(child)),
+                child -> selection.apply(new GitLabArtifactCentralRoleAssignmentSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of("resourceIds", TYPE_STRING_NON_NULL_LIST, filter.resourceIds()),
-                Argument.of("roles", "[ArtifactRegistryRole!]", filter.roles(), GitLabArtifactRegistryRole::value),
+                Argument.of(ROLES, "[ArtifactCentralRole!]", filter.roles(), GitLabArtifactCentralRole::value),
                 Argument.of("assigneeIds", "[UserID!]", filter.assigneeIds()));
     }
 
     @Override
     public <R extends @Nullable Object> Connection<R> artifactRegistryRoleAssignments(
-            final Paging paging, final Function<GitLabArtifactRegistryRoleAssignmentSelector, R> selection) {
+            final Paging paging, final Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection) {
         return artifactRegistryRoleAssignments(
                 paging,
                 GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder.builder()
@@ -1331,14 +1365,46 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R ciCatalogBundledResource(
+            final String serverFqdn,
+            final String fullPath,
+            final Function<GitLabCiCatalogBundledResourceSelector, R> selection) {
+        requireNonNull(serverFqdn, "serverFqdn");
+        requireNonNull(fullPath, PARAM_FULL_PATH);
+        return cursor.object(
+                "ciCatalogBundledResource",
+                child -> selection.apply(new GitLabCiCatalogBundledResourceSelectorImpl(child)),
+                Argument.of("serverFqdn", TYPE_STRING_NON_NULL, serverFqdn),
+                Argument.of(PARAM_FULL_PATH, TYPE_ID_NON_NULL, fullPath));
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> ciCatalogBundledResources(
-            final Paging paging, final Function<GitLabCiCatalogBundledResourceSelector, R> selection) {
+            final Paging paging,
+            final GitLabQueryCiCatalogBundledResourcesFilter filter,
+            final Function<GitLabCiCatalogBundledResourceSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
         return cursor.page(
                 "ciCatalogBundledResources",
                 child -> selection.apply(new GitLabCiCatalogBundledResourceSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
-                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        SORT,
+                        "CiCatalogBundledResourceSort",
+                        filter.sort(),
+                        GitLabCiCatalogBundledResourceSort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> ciCatalogBundledResources(
+            final Paging paging, final Function<GitLabCiCatalogBundledResourceSelector, R> selection) {
+        return ciCatalogBundledResources(
+                paging,
+                GitLabQueryCiCatalogBundledResourcesFilterBuilder.builder().build(),
+                selection);
     }
 
     @Override
@@ -1379,6 +1445,11 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                         "verificationLevel",
                         "CiCatalogResourceVerificationLevel",
                         filter.verificationLevel(),
+                        GitLabCiCatalogResourceVerificationLevel::value),
+                Argument.of(
+                        "excludeVerificationLevel",
+                        "CiCatalogResourceVerificationLevel",
+                        filter.excludeVerificationLevel(),
                         GitLabCiCatalogResourceVerificationLevel::value),
                 Argument.of(PARAM_TOPICS, TYPE_STRING_NON_NULL_LIST, filter.topics()),
                 Argument.of(
@@ -1924,6 +1995,13 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     public @Nullable GitLabAiCreditsDenialReason gitlabCreditsUnavailableReason() {
         return gitlabCreditsUnavailableReason(
                 GitLabQueryGitlabCreditsUnavailableReasonFilterBuilder.builder().build());
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R gitlabIntelligenceConfig(
+            final Function<GitLabIntelligenceConfigSelector, R> selection) {
+        return cursor.object(
+                "gitlabIntelligenceConfig", child -> selection.apply(new GitLabIntelligenceConfigSelectorImpl(child)));
     }
 
     @Override
@@ -2689,6 +2767,14 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
             final Function<GitLabPackageMetadataAdvisorySelector, R> selection) {
         return packageMetadataAdvisory(
                 GitLabQueryPackageMetadataAdvisoryFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R packageMetadataAdvisorySyncStatus(
+            final Function<GitLabPackageMetadataAdvisorySyncStatusSelector, R> selection) {
+        return cursor.object(
+                "packageMetadataAdvisorySyncStatus",
+                child -> selection.apply(new GitLabPackageMetadataAdvisorySyncStatusSelectorImpl(child)));
     }
 
     @Override

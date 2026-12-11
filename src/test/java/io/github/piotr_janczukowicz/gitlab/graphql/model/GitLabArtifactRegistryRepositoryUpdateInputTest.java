@@ -42,13 +42,15 @@ class GitLabArtifactRegistryRepositoryUpdateInputTest {
         final GitLabArtifactRegistryRepositoryUpdateInput input =
                 GitLabArtifactRegistryRepositoryUpdateInputBuilder.builder()
                         .clientMutationId("x")
-                        .settings(GitLabArtifactRegistryRemoteSettingsInputBuilder.builder()
+                        .settings(GitLabArtifactCentralRemoteSettingsInputBuilder.builder()
                                 .build())
                         .upstreamRepositoryIds(List.of("x"))
-                        .rpmSettings(GitLabArtifactRegistryRpmSettingsInputBuilder.builder()
+                        .rpmSettings(GitLabArtifactCentralRpmSettingsInputBuilder.builder()
+                                .build())
+                        .debianSettings(GitLabArtifactCentralDebianSettingsInputBuilder.builder()
                                 .build())
                         .name("x")
-                        .visibility(GitLabArtifactRegistryRepositoryVisibility.PRIVATE)
+                        .visibility(GitLabArtifactCentralRepositoryVisibility.PRIVATE)
                         .description("x")
                         .build();
 
@@ -60,6 +62,7 @@ class GitLabArtifactRegistryRepositoryUpdateInputTest {
                         entry("settings", Map.ofEntries()),
                         entry("upstreamRepositoryIds", List.of("x")),
                         entry("rpmSettings", Map.ofEntries()),
+                        entry("debianSettings", Map.ofEntries()),
                         entry("name", "x"),
                         entry("visibility", "PRIVATE"),
                         entry("description", "x"));

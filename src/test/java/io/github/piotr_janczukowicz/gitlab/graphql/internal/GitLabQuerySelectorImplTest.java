@@ -45,8 +45,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerStatusEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerTypeEnum;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRole;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRoleAssignmentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRole;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleAssignmentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAssigneeWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterOperator;
@@ -57,6 +57,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardIssueInputBu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBoardListSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiApplicationSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogBundledResourceSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogBundledResourceSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogResourceScope;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogResourceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiCatalogResourceSort;
@@ -132,6 +133,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabInstanceAuditEven
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabInstanceExternalAuditEventDestinationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabInstanceGoogleCloudLoggingConfigurationTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIntegrationType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIntelligenceConfigSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssuableSearchableField;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssuableState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIssueSelector;
@@ -168,6 +170,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageDetailsTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageMetadataAdvisorySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageMetadataAdvisorySyncStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyScheduleTestRunSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyViolations;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectArchived;
@@ -199,9 +202,11 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiFoundation
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiMessagesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiSelfHostedModelsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiToolRulesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBlobSearchFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBoardListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiCatalogBundledResourcesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiCatalogResourceFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiCatalogResourcesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCiConfigFilterBuilder;
@@ -391,6 +396,8 @@ class GitLabQuerySelectorImplTest {
             + ","
             + "\"aiUsageData\":{\"all\": {\"nodes\": [{\"event\": \"CODE_SUGGESTIONS_REQUESTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
             + ","
+            + "\"artifactCentralRoleAssignments\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
             + "\"artifactRegistryRoleAssignments\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"auditEventDefinitions\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -400,6 +407,7 @@ class GitLabQuerySelectorImplTest {
             + "\"auditEventsInstanceStreamingDestinations\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"blobSearch\":{\"durationS\": 1.5}" + "," + "\"boardList\":{\"collapsed\": true}" + ","
             + "\"ciApplicationSettings\":{\"keepLatestArtifact\": true}" + ","
+            + "\"ciCatalogBundledResource\":{\"description\": \"x\"}" + ","
             + "\"ciCatalogBundledResources\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"ciCatalogResource\":{\"archived\": true}" + ","
             + "\"ciCatalogResources\":{\"nodes\": [{\"archived\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -436,7 +444,8 @@ class GitLabQuerySelectorImplTest {
             + "\"frecentProjects\":[{\"actualRepositorySizeLimit\": 1.5}]" + ","
             + "\"functionalVerificationStatus\":{\"message\": \"x\"}" + ","
             + "\"geoNode\":{\"checksumMismatchReportThreshold\": 1}" + "," + "\"gitlabCreditsAvailable\":true" + ","
-            + "\"gitlabCreditsUnavailableReason\":\"USAGE_BILLING_FORBIDDEN\"" + "," + "\"gitpodEnabled\":true" + ","
+            + "\"gitlabCreditsUnavailableReason\":\"USAGE_BILLING_FORBIDDEN\"" + ","
+            + "\"gitlabIntelligenceConfig\":{\"dataSourceClickhouse\": true}" + "," + "\"gitpodEnabled\":true" + ","
             + "\"googleCloudArtifactRegistryRepositoryArtifact\":{\"__typename\": \"GoogleCloudArtifactRegistryDockerImageDetails\", \"artifactRegistryImageUrl\": \"x\"}"
             + "," + "\"group\":{\"achievementsPath\": \"x\"}" + ","
             + "\"groupSecret\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
@@ -483,9 +492,10 @@ class GitLabQuerySelectorImplTest {
             + "," + "\"package\":{\"composerConfigRepositoryUrl\": \"x\"}" + ","
             + "\"packageMetadataAdvisories\":{\"nodes\": [{\"advisoryXid\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"packageMetadataAdvisory\":{\"advisoryXid\": \"x\"}" + ","
+            + "\"packageMetadataAdvisorySyncStatus\":{\"syncedRecently\": true}" + ","
             + "\"pipelineExecutionSchedulePolicyTestRun\":{\"completed\": true}" + ","
             + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + ","
-            + "\"projectComplianceViolation\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"projectComplianceViolation\":{\"aiAuditEventId\": \"x\"}" + ","
             + "\"projectSecret\":{\"branch\": \"x\"}" + ","
             + "\"projectSecrets\":{\"nodes\": [{\"branch\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"projectSecretsCount\":1" + "," + "\"projectSecretsManager\":{\"readOnly\": true}" + ","
@@ -764,14 +774,22 @@ class GitLabQuerySelectorImplTest {
                 GitLabAiToolRuleSelector::actionType));
         values.add(
                 selector.aiUsageData(child -> child.all(Paging.first(1), GitLabAiInstanceUsageEventSelector::event)));
+        values.add(selector.artifactCentralRoleAssignments(
+                Paging.first(1),
+                GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder.builder()
+                        .resourceIds(List.of("x"))
+                        .roles(List.of(GitLabArtifactCentralRole.ARTIFACT_VIEWER))
+                        .assigneeIds(List.of("x"))
+                        .build(),
+                GitLabArtifactCentralRoleAssignmentSelector::createdAt));
         values.add(selector.artifactRegistryRoleAssignments(
                 Paging.first(1),
                 GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder.builder()
                         .resourceIds(List.of("x"))
-                        .roles(List.of(GitLabArtifactRegistryRole.ARTIFACT_VIEWER))
+                        .roles(List.of(GitLabArtifactCentralRole.ARTIFACT_VIEWER))
                         .assigneeIds(List.of("x"))
                         .build(),
-                GitLabArtifactRegistryRoleAssignmentSelector::createdAt));
+                GitLabArtifactCentralRoleAssignmentSelector::createdAt));
         values.add(selector.auditEventDefinitions(Paging.first(1), GitLabAuditEventDefinitionSelector::description));
         values.add(selector.auditEventsInstanceAmazonS3Configurations(
                 Paging.first(1), GitLabInstanceAmazonS3ConfigurationTypeSelector::accessKeyXid));
@@ -799,8 +817,14 @@ class GitLabQuerySelectorImplTest {
                         .build(),
                 GitLabBoardListSelector::collapsed));
         values.add(selector.ciApplicationSettings(GitLabCiApplicationSettingsSelector::keepLatestArtifact));
+        values.add(selector.ciCatalogBundledResource("x", "x", GitLabCiCatalogBundledResourceSelector::description));
         values.add(selector.ciCatalogBundledResources(
-                Paging.first(1), GitLabCiCatalogBundledResourceSelector::description));
+                Paging.first(1),
+                GitLabQueryCiCatalogBundledResourcesFilterBuilder.builder()
+                        .search("x")
+                        .sort(GitLabCiCatalogBundledResourceSort.NAME_ASC)
+                        .build(),
+                GitLabCiCatalogBundledResourceSelector::description));
         values.add(selector.ciCatalogResource(
                 GitLabQueryCiCatalogResourceFilterBuilder.builder()
                         .id("x")
@@ -814,6 +838,7 @@ class GitLabQuerySelectorImplTest {
                         .search("x")
                         .sort(GitLabCiCatalogResourceSort.NAME_ASC)
                         .verificationLevel(GitLabCiCatalogResourceVerificationLevel.GITLAB_MAINTAINED)
+                        .excludeVerificationLevel(GitLabCiCatalogResourceVerificationLevel.GITLAB_MAINTAINED)
                         .topics(List.of("x"))
                         .minAccessLevel(GitLabAccessLevelEnum.NO_ACCESS)
                         .groupIds(List.of("x"))
@@ -952,6 +977,7 @@ class GitLabQuerySelectorImplTest {
                 selector.gitlabCreditsUnavailableReason(GitLabQueryGitlabCreditsUnavailableReasonFilterBuilder.builder()
                         .namespaceId("x")
                         .build()));
+        values.add(selector.gitlabIntelligenceConfig(GitLabIntelligenceConfigSelector::dataSourceClickhouse));
         values.add(selector.gitpodEnabled());
         values.add(selector.googleCloudArtifactRegistryRepositoryArtifact(
                 "x",
@@ -1198,10 +1224,12 @@ class GitLabQuerySelectorImplTest {
                         .identifier("x")
                         .build(),
                 GitLabPackageMetadataAdvisorySelector::advisoryXid));
+        values.add(selector.packageMetadataAdvisorySyncStatus(
+                GitLabPackageMetadataAdvisorySyncStatusSelector::syncedRecently));
         values.add(
                 selector.pipelineExecutionSchedulePolicyTestRun("x", GitLabPolicyScheduleTestRunSelector::completed));
         values.add(selector.project("x", GitLabProjectSelector::actualRepositorySizeLimit));
-        values.add(selector.projectComplianceViolation("x", GitLabProjectComplianceViolationSelector::createdAt));
+        values.add(selector.projectComplianceViolation("x", GitLabProjectComplianceViolationSelector::aiAuditEventId));
         values.add(selector.projectSecret("x", "x", GitLabProjectSecretSelector::branch));
         values.add(selector.projectSecrets("x", Paging.first(1), GitLabProjectSecretSelector::branch));
         values.add(selector.projectSecretsCount("x"));
@@ -1521,10 +1549,14 @@ class GitLabQuerySelectorImplTest {
         values.add(selector.aiMessages(Paging.first(1), GitLabAiMessageSelector::chunkId));
         values.add(selector.aiSelfHostedModels(Paging.first(1), GitLabAiSelfHostedModelSelector::apiToken));
         values.add(selector.aiToolRules("x", Paging.first(1), GitLabAiToolRuleSelector::actionType));
+        values.add(selector.artifactCentralRoleAssignments(
+                Paging.first(1), GitLabArtifactCentralRoleAssignmentSelector::createdAt));
         values.add(selector.artifactRegistryRoleAssignments(
-                Paging.first(1), GitLabArtifactRegistryRoleAssignmentSelector::createdAt));
+                Paging.first(1), GitLabArtifactCentralRoleAssignmentSelector::createdAt));
         values.add(selector.blobSearch("x", GitLabBlobSearchSelector::durationS));
         values.add(selector.boardList("x", GitLabBoardListSelector::collapsed));
+        values.add(selector.ciCatalogBundledResources(
+                Paging.first(1), GitLabCiCatalogBundledResourceSelector::description));
         values.add(selector.ciCatalogResource(GitLabCiCatalogResourceSelector::archived));
         values.add(selector.ciCatalogResources(Paging.first(1), GitLabCiCatalogResourceSelector::archived));
         values.add(selector.ciConfig("x", "x", GitLabCiConfigSelector::errors));
@@ -1630,12 +1662,14 @@ class GitLabQuerySelectorImplTest {
                         new Connection<>(List.of(GitLabAiToolActionType.READ), false, null),
                         new Connection<>(List.of(GitLabAiUsageEventType.CODE_SUGGESTIONS_REQUESTED), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(true), false, null),
                         1.5,
                         true,
                         true,
+                        "x",
                         new Connection<>(List.of("x"), false, null),
                         true,
                         new Connection<>(List.of(true), false, null),
@@ -1675,6 +1709,7 @@ class GitLabQuerySelectorImplTest {
                         1,
                         true,
                         GitLabAiCreditsDenialReason.USAGE_BILLING_FORBIDDEN,
+                        true,
                         true,
                         "x",
                         "x",
@@ -1718,8 +1753,9 @@ class GitLabQuerySelectorImplTest {
                         new Connection<>(List.of("x"), false, null),
                         "x",
                         true,
+                        true,
                         1.5,
-                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        "x",
                         "x",
                         new Connection<>(List.of("x"), false, null),
                         1,
@@ -1806,8 +1842,10 @@ class GitLabQuerySelectorImplTest {
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(GitLabAiToolActionType.READ), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         1.5,
                         true,
+                        new Connection<>(List.of("x"), false, null),
                         true,
                         new Connection<>(List.of(true), false, null),
                         List.of("x"),

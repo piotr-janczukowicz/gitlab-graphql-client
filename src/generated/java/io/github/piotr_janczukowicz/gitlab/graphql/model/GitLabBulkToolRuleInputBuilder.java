@@ -9,6 +9,7 @@ public final class GitLabBulkToolRuleInputBuilder {
     private GitLabAiToolPermission webAccess;
     private GitLabAiToolPermission localAccess;
     private GitLabAiBackgroundToolPermission backgroundAccess;
+    private GitLabAiToolPermission externalSurfaceAccess;
 
     private GitLabBulkToolRuleInputBuilder() {}
 
@@ -21,7 +22,8 @@ public final class GitLabBulkToolRuleInputBuilder {
                 .toolId(from.toolId())
                 .webAccess(from.webAccess())
                 .localAccess(from.localAccess())
-                .backgroundAccess(from.backgroundAccess());
+                .backgroundAccess(from.backgroundAccess())
+                .externalSurfaceAccess(from.externalSurfaceAccess());
     }
 
     public GitLabBulkToolRuleInputBuilder toolId(final String toolId) {
@@ -44,7 +46,12 @@ public final class GitLabBulkToolRuleInputBuilder {
         return this;
     }
 
+    public GitLabBulkToolRuleInputBuilder externalSurfaceAccess(final GitLabAiToolPermission externalSurfaceAccess) {
+        this.externalSurfaceAccess = externalSurfaceAccess;
+        return this;
+    }
+
     public GitLabBulkToolRuleInput build() {
-        return new GitLabBulkToolRuleInput(toolId, webAccess, localAccess, backgroundAccess);
+        return new GitLabBulkToolRuleInput(toolId, webAccess, localAccess, backgroundAccess, externalSurfaceAccess);
     }
 }

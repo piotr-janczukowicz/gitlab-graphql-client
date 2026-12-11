@@ -695,6 +695,11 @@ final class GitLabMergeRequestSelectorImpl implements GitLabMergeRequestSelector
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R mergePipeline(final Function<GitLabPipelineSelector, R> selection) {
+        return cursor.object("mergePipeline", child -> selection.apply(new GitLabPipelineSelectorImpl(child)));
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> mergeRequestDiffs(
             final Paging paging, final Function<GitLabMergeRequestDiffSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);

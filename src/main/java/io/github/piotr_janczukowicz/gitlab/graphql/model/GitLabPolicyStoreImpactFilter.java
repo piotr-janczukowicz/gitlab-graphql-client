@@ -5,5 +5,4 @@ import org.jspecify.annotations.Nullable;
 
 @Experimental
 public record GitLabPolicyStoreImpactFilter(
-        @Experimental @Nullable GitLabJson policyScope,
-        @Experimental @Nullable String scopeRego) {}
+        @Experimental @Nullable String policyId) {}

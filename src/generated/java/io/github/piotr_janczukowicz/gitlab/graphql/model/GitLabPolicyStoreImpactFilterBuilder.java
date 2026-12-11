@@ -5,8 +5,7 @@ import io.github.piotr_janczukowicz.annotation.Generated;
 @Generated
 public final class GitLabPolicyStoreImpactFilterBuilder {
 
-    private GitLabJson policyScope;
-    private String scopeRego;
+    private String policyId;
 
     private GitLabPolicyStoreImpactFilterBuilder() {}
 
@@ -16,21 +15,15 @@ public final class GitLabPolicyStoreImpactFilterBuilder {
 
     public static GitLabPolicyStoreImpactFilterBuilder builder(final GitLabPolicyStoreImpactFilter from) {
         return new GitLabPolicyStoreImpactFilterBuilder()
-                .policyScope(from.policyScope())
-                .scopeRego(from.scopeRego());
+                .policyId(from.policyId());
     }
 
-    public GitLabPolicyStoreImpactFilterBuilder policyScope(final GitLabJson policyScope) {
-        this.policyScope = policyScope;
-        return this;
-    }
-
-    public GitLabPolicyStoreImpactFilterBuilder scopeRego(final String scopeRego) {
-        this.scopeRego = scopeRego;
+    public GitLabPolicyStoreImpactFilterBuilder policyId(final String policyId) {
+        this.policyId = policyId;
         return this;
     }
 
     public GitLabPolicyStoreImpactFilter build() {
-        return new GitLabPolicyStoreImpactFilter(policyScope, scopeRego);
+        return new GitLabPolicyStoreImpactFilter(policyId);
     }
 }

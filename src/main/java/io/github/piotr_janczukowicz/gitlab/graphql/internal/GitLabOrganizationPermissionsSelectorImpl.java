@@ -36,4 +36,9 @@ final class GitLabOrganizationPermissionsSelectorImpl implements GitLabOrganizat
     public boolean readProAiAnalytics() {
         return cursor.requiredScalar("readProAiAnalytics", LeafType.BOOLEAN);
     }
+
+    @Override
+    public boolean startArtifactCentralTrial() {
+        return cursor.requiredScalar("startArtifactCentralTrial", LeafType.BOOLEAN);
+    }
 }

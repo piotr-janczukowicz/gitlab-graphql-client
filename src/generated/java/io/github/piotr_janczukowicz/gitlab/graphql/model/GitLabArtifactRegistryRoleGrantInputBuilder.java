@@ -8,7 +8,7 @@ public final class GitLabArtifactRegistryRoleGrantInputBuilder {
     private String clientMutationId;
     private String assigneeId;
     private String resourceId;
-    private GitLabArtifactRegistryRole role;
+    private GitLabArtifactCentralRole role;
 
     private GitLabArtifactRegistryRoleGrantInputBuilder() {}
 
@@ -39,7 +39,7 @@ public final class GitLabArtifactRegistryRoleGrantInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRoleGrantInputBuilder role(final GitLabArtifactRegistryRole role) {
+    public GitLabArtifactRegistryRoleGrantInputBuilder role(final GitLabArtifactCentralRole role) {
         this.role = role;
         return this;
     }

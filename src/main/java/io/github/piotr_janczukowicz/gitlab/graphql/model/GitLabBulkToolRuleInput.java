@@ -12,7 +12,8 @@ public record GitLabBulkToolRuleInput(
         String toolId,
         @Nullable GitLabAiToolPermission webAccess,
         @Nullable GitLabAiToolPermission localAccess,
-        @Experimental @Nullable GitLabAiBackgroundToolPermission backgroundAccess) {
+        @Experimental @Nullable GitLabAiBackgroundToolPermission backgroundAccess,
+        @Experimental @Nullable GitLabAiToolPermission externalSurfaceAccess) {
     public GitLabBulkToolRuleInput {
         requireNonNull(toolId, "toolId");
     }
@@ -23,6 +24,7 @@ public record GitLabBulkToolRuleInput(
                 .value("webAccess", webAccess, GitLabAiToolPermission::value)
                 .value("localAccess", localAccess, GitLabAiToolPermission::value)
                 .value("backgroundAccess", backgroundAccess, GitLabAiBackgroundToolPermission::value)
+                .value("externalSurfaceAccess", externalSurfaceAccess, GitLabAiToolPermission::value)
                 .build();
     }
 }

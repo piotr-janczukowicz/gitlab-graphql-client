@@ -8,11 +8,14 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabProjectAiCatalogItemsFilter(
         @Nullable List<GitLabAiCatalogItemType> itemTypes,
-        @Nullable Boolean enabled,
-        @Nullable Boolean allAvailable,
+        @Deprecated(since = "19.7") @Nullable Boolean enabled,
+        @Nullable List<GitLabAiCatalogProjectItemEnabledBy> enabledBy,
+        @Deprecated(since = "19.7") @Nullable Boolean allAvailable,
+        @Nullable Boolean managed,
         @Nullable String search,
         @Nullable GitLabAiCatalogItemsSort sort) {
     public GitLabProjectAiCatalogItemsFilter {
         itemTypes = ListUtils.copy(itemTypes);
+        enabledBy = ListUtils.copy(enabledBy);
     }
 }

@@ -6,11 +6,13 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionBudge
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionBudgetCapsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionBudgetCapsUserOverridesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionBudgetCapsUserOverridesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionSpendProfileSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
 import io.github.piotr_janczukowicz.graphql.internal.Argument;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
@@ -40,6 +42,23 @@ final class GitLabSubscriptionBudgetCapsSelectorImpl implements GitLabSubscripti
     @Override
     public @Nullable Boolean flatUserCapEnabled() {
         return cursor.scalar("flatUserCapEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R spendProfile(
+            final String id, final Function<GitLabSubscriptionSpendProfileSelector, R> selection) {
+        requireNonNull(id, "id");
+        return cursor.object(
+                "spendProfile",
+                child -> selection.apply(new GitLabSubscriptionSpendProfileSelectorImpl(child)),
+                Argument.of("id", "String!", id));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> spendProfiles(
+            final Function<GitLabSubscriptionSpendProfileSelector, R> selection) {
+        return cursor.list(
+                "spendProfiles", child -> selection.apply(new GitLabSubscriptionSpendProfileSelectorImpl(child)));
     }
 
     @Override

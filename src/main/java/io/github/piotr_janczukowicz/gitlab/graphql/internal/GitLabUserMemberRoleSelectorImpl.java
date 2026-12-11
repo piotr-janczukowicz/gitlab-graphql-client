@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAdminMemberRoleSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMemberRoleSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserMemberRoleSelector;
@@ -17,13 +18,19 @@ final class GitLabUserMemberRoleSelectorImpl implements GitLabUserMemberRoleSele
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R adminRole(
+            final Function<GitLabAdminMemberRoleSelector, R> selection) {
+        return cursor.object("adminRole", child -> selection.apply(new GitLabAdminMemberRoleSelectorImpl(child)));
+    }
+
+    @Override
     public String id() {
         return cursor.requiredScalar("id", LeafType.STRING);
     }
 
     @Override
-    public <R extends @Nullable Object> R memberRole(final Function<GitLabMemberRoleSelector, R> selection) {
-        return cursor.requiredObject("memberRole", child -> selection.apply(new GitLabMemberRoleSelectorImpl(child)));
+    public <R extends @Nullable Object> @Nullable R memberRole(final Function<GitLabMemberRoleSelector, R> selection) {
+        return cursor.object("memberRole", child -> selection.apply(new GitLabMemberRoleSelectorImpl(child)));
     }
 
     @Override

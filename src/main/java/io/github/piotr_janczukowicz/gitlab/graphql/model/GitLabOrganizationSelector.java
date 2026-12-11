@@ -16,29 +16,55 @@ public interface GitLabOrganizationSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    <R extends @Nullable Object> @Nullable R artifactRegistry(Function<GitLabArtifactRegistrySelector, R> selection);
+    <R extends @Nullable Object> @Nullable R artifactCentral(Function<GitLabArtifactCentralSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> artifactCentralRepositories(
+            Paging paging,
+            GitLabOrganizationArtifactCentralRepositoriesFilter filter,
+            Function<GitLabArtifactCentralRepositorySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> artifactCentralRepositories(
+            Paging paging, Function<GitLabArtifactCentralRepositorySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRepository(
+            String name, Function<GitLabArtifactCentralRepositoryDetailsSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralTrial(
+            Function<GitLabArtifactCentralTrialSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactRegistry(Function<GitLabArtifactCentralSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> Connection<R> artifactRegistryRepositories(
             Paging paging,
             GitLabOrganizationArtifactRegistryRepositoriesFilter filter,
-            Function<GitLabArtifactRegistryRepositorySelector, R> selection);
+            Function<GitLabArtifactCentralRepositorySelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> Connection<R> artifactRegistryRepositories(
-            Paging paging, Function<GitLabArtifactRegistryRepositorySelector, R> selection);
+            Paging paging, Function<GitLabArtifactCentralRepositorySelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> @Nullable R artifactRegistryRepository(
-            String name, Function<GitLabArtifactRegistryRepositoryDetailsSelector, R> selection);
+            String name, Function<GitLabArtifactCentralRepositoryDetailsSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> @Nullable R artifactRegistryTrial(
-            Function<GitLabArtifactRegistryTrialSelector, R> selection);
+            Function<GitLabArtifactCentralTrialSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

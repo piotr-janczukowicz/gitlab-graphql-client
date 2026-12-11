@@ -51,13 +51,13 @@ public enum GitLabWorkItemSort {
     @Experimental
     DUE_DATE_DESC("DUE_DATE_DESC"),
     @Experimental
-    WEIGHT_ASC("WEIGHT_ASC"),
-    @Experimental
-    WEIGHT_DESC("WEIGHT_DESC"),
-    @Experimental
     STATUS_ASC("STATUS_ASC"),
     @Experimental
     STATUS_DESC("STATUS_DESC"),
+    @Experimental
+    WEIGHT_ASC("WEIGHT_ASC"),
+    @Experimental
+    WEIGHT_DESC("WEIGHT_DESC"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabWorkItemSort> VALUE_INDEX =

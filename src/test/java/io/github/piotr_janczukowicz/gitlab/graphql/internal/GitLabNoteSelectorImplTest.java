@@ -44,8 +44,8 @@ class GitLabNoteSelectorImplTest {
             + "\"internal\":true" + "," + "\"lastEditedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"lastEditedBy\":{\"active\": true}" + "," + "\"maxAccessLevelOfAuthor\":\"x\"" + ","
             + "\"noteableId\":1" + "," + "\"noteableType\":\"x\"" + "," + "\"position\":{\"filePath\": \"x\"}" + ","
-            + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"resolvable\":true" + ","
-            + "\"resolved\":true" + "," + "\"resolvedAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"postingUser\":{\"active\": true}" + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + ","
+            + "\"resolvable\":true" + "," + "\"resolved\":true" + "," + "\"resolvedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"resolvedBy\":{\"active\": true}" + "," + "\"reviewId\":\"x\"" + ","
             + "\"suggestions\":{\"nodes\": [{\"applied\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"system\":true" + "," + "\"systemNoteIconName\":\"x\"" + ","
@@ -83,6 +83,7 @@ class GitLabNoteSelectorImplTest {
         values.add(selector.noteableId());
         values.add(selector.noteableType());
         values.add(selector.position(GitLabDiffPositionSelector::filePath));
+        values.add(selector.postingUser(GitLabUserCoreSelector::active));
         values.add(selector.project(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.resolvable());
         values.add(selector.resolved());
@@ -138,6 +139,7 @@ class GitLabNoteSelectorImplTest {
                         1,
                         "x",
                         "x",
+                        true,
                         1.5,
                         true,
                         true,

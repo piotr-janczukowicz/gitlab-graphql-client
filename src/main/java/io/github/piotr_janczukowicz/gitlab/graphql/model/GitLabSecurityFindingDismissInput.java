@@ -10,7 +10,8 @@ public record GitLabSecurityFindingDismissInput(
         @Nullable String clientMutationId,
         String uuid,
         @Nullable String comment,
-        @Nullable GitLabVulnerabilityDismissalReason dismissalReason) {
+        @Nullable GitLabVulnerabilityDismissalReason dismissalReason,
+        @Nullable String projectPath) {
     public GitLabSecurityFindingDismissInput {
         requireNonNull(uuid, "uuid");
     }
@@ -21,6 +22,7 @@ public record GitLabSecurityFindingDismissInput(
                 .value("uuid", uuid)
                 .value("comment", comment)
                 .value("dismissalReason", dismissalReason, GitLabVulnerabilityDismissalReason::value)
+                .value("projectPath", projectPath)
                 .build();
     }
 }

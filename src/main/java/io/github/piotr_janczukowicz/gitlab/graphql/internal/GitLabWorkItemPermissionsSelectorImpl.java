@@ -13,6 +13,7 @@ final class GitLabWorkItemPermissionsSelectorImpl implements GitLabWorkItemPermi
         this.cursor = cursor;
     }
 
+    @Deprecated(since = "19.7")
     @Override
     public boolean adminParentLink() {
         return cursor.requiredScalar("adminParentLink", LeafType.BOOLEAN);
@@ -49,6 +50,11 @@ final class GitLabWorkItemPermissionsSelectorImpl implements GitLabWorkItemPermi
     }
 
     @Override
+    public boolean generateWorkItemAgentPlan() {
+        return cursor.requiredScalar("generateWorkItemAgentPlan", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean markNoteAsInternal() {
         return cursor.requiredScalar("markNoteAsInternal", LeafType.BOOLEAN);
     }
@@ -81,5 +87,10 @@ final class GitLabWorkItemPermissionsSelectorImpl implements GitLabWorkItemPermi
     @Override
     public boolean updateWorkItem() {
         return cursor.requiredScalar("updateWorkItem", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean updateWorkItemHierarchy() {
+        return cursor.requiredScalar("updateWorkItemHierarchy", LeafType.BOOLEAN);
     }
 }

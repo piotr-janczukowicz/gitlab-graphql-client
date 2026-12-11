@@ -40,6 +40,7 @@ class GitLabSecurityFindingDismissInputTest {
                 .uuid("x")
                 .comment("x")
                 .dismissalReason(GitLabVulnerabilityDismissalReason.ACCEPTABLE_RISK)
+                .projectPath("x")
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -49,6 +50,7 @@ class GitLabSecurityFindingDismissInputTest {
                         entry("clientMutationId", "x"),
                         entry("uuid", "x"),
                         entry("comment", "x"),
-                        entry("dismissalReason", "ACCEPTABLE_RISK"));
+                        entry("dismissalReason", "ACCEPTABLE_RISK"),
+                        entry("projectPath", "x"));
     }
 }

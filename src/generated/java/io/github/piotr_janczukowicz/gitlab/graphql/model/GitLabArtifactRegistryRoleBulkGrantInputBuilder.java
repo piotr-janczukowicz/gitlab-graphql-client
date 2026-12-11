@@ -7,7 +7,7 @@ import java.util.List;
 public final class GitLabArtifactRegistryRoleBulkGrantInputBuilder {
 
     private String clientMutationId;
-    private List<GitLabArtifactRegistryRoleAssignmentInput> assignments;
+    private List<GitLabArtifactCentralRoleAssignmentInput> assignments;
 
     private GitLabArtifactRegistryRoleBulkGrantInputBuilder() {}
 
@@ -26,7 +26,7 @@ public final class GitLabArtifactRegistryRoleBulkGrantInputBuilder {
         return this;
     }
 
-    public GitLabArtifactRegistryRoleBulkGrantInputBuilder assignments(final List<GitLabArtifactRegistryRoleAssignmentInput> assignments) {
+    public GitLabArtifactRegistryRoleBulkGrantInputBuilder assignments(final List<GitLabArtifactCentralRoleAssignmentInput> assignments) {
         this.assignments = assignments;
         return this;
     }

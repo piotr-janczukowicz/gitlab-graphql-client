@@ -28,10 +28,10 @@ class GitLabArtifactRegistryRoleBulkGrantInputTest {
     @Test
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final GitLabArtifactRegistryRoleBulkGrantInput input = GitLabArtifactRegistryRoleBulkGrantInputBuilder.builder()
-                .assignments(List.of(GitLabArtifactRegistryRoleAssignmentInputBuilder.builder()
+                .assignments(List.of(GitLabArtifactCentralRoleAssignmentInputBuilder.builder()
                         .assigneeId("x")
                         .resourceId("x")
-                        .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
+                        .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
                         .build()))
                 .build();
 
@@ -50,10 +50,10 @@ class GitLabArtifactRegistryRoleBulkGrantInputTest {
     void toVariable_shouldContainEveryField_whenAllAreSet() {
         final GitLabArtifactRegistryRoleBulkGrantInput input = GitLabArtifactRegistryRoleBulkGrantInputBuilder.builder()
                 .clientMutationId("x")
-                .assignments(List.of(GitLabArtifactRegistryRoleAssignmentInputBuilder.builder()
+                .assignments(List.of(GitLabArtifactCentralRoleAssignmentInputBuilder.builder()
                         .assigneeId("x")
                         .resourceId("x")
-                        .role(GitLabArtifactRegistryRole.ARTIFACT_VIEWER)
+                        .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
                         .build()))
                 .build();
 

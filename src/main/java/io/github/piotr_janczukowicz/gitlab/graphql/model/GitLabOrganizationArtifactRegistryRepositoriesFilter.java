@@ -7,11 +7,11 @@ import org.jspecify.annotations.Nullable;
 
 @Experimental
 public record GitLabOrganizationArtifactRegistryRepositoriesFilter(
-        @Experimental @Nullable GitLabArtifactRegistryRepositoryFormat format,
-        @Experimental @Nullable List<GitLabArtifactRegistryRepositoryFormat> formats,
-        @Experimental @Nullable GitLabArtifactRegistryRepositoryKind kind,
-        @Experimental @Nullable List<GitLabArtifactRegistryRepositoryKind> kinds,
-        @Experimental @Nullable GitLabArtifactRegistryRepositorySort sort) {
+        @Experimental @Nullable GitLabArtifactCentralRepositoryFormat format,
+        @Experimental @Nullable List<GitLabArtifactCentralRepositoryFormat> formats,
+        @Experimental @Nullable GitLabArtifactCentralRepositoryKind kind,
+        @Experimental @Nullable List<GitLabArtifactCentralRepositoryKind> kinds,
+        @Experimental @Nullable GitLabArtifactCentralRepositorySort sort) {
     public GitLabOrganizationArtifactRegistryRepositoriesFilter {
         formats = ListUtils.copy(formats);
         kinds = ListUtils.copy(kinds);

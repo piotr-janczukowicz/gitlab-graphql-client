@@ -18,6 +18,7 @@ public final class GitLabWorkItemCreateInputBuilder {
     private String description;
     private GitLabWorkItemWidgetDevelopmentCreateInput developmentWidget;
     private GitLabWorkItemResolveDiscussionsInput discussionsToResolve;
+    private GitLabWorkItemWidgetEscalationStatusInput escalationStatusWidget;
     private GitLabWorkItemWidgetHierarchyCreateInput hierarchyWidget;
     private GitLabWorkItemWidgetLabelsCreateInput labelsWidget;
     private GitLabWorkItemWidgetLinkedItemsCreateInput linkedItemsWidget;
@@ -55,6 +56,7 @@ public final class GitLabWorkItemCreateInputBuilder {
                 .description(from.description())
                 .developmentWidget(from.developmentWidget())
                 .discussionsToResolve(from.discussionsToResolve())
+                .escalationStatusWidget(from.escalationStatusWidget())
                 .hierarchyWidget(from.hierarchyWidget())
                 .labelsWidget(from.labelsWidget())
                 .linkedItemsWidget(from.linkedItemsWidget())
@@ -126,6 +128,11 @@ public final class GitLabWorkItemCreateInputBuilder {
 
     public GitLabWorkItemCreateInputBuilder discussionsToResolve(final GitLabWorkItemResolveDiscussionsInput discussionsToResolve) {
         this.discussionsToResolve = discussionsToResolve;
+        return this;
+    }
+
+    public GitLabWorkItemCreateInputBuilder escalationStatusWidget(final GitLabWorkItemWidgetEscalationStatusInput escalationStatusWidget) {
+        this.escalationStatusWidget = escalationStatusWidget;
         return this;
     }
 
@@ -215,6 +222,6 @@ public final class GitLabWorkItemCreateInputBuilder {
     }
 
     public GitLabWorkItemCreateInput build() {
-        return new GitLabWorkItemCreateInput(clientMutationId, assigneesWidget, confidential, descriptionWidget, milestoneWidget, createSource, createdAt, crmContactsWidget, description, developmentWidget, discussionsToResolve, hierarchyWidget, labelsWidget, linkedItemsWidget, namespacePath, projectPath, severityWidget, startAndDueDateWidget, title, workItemTypeId, weightWidget, healthStatusWidget, iterationWidget, colorWidget, customFieldsWidget, vulnerabilityId, statusWidget, agentPlanWidget);
+        return new GitLabWorkItemCreateInput(clientMutationId, assigneesWidget, confidential, descriptionWidget, milestoneWidget, createSource, createdAt, crmContactsWidget, description, developmentWidget, discussionsToResolve, escalationStatusWidget, hierarchyWidget, labelsWidget, linkedItemsWidget, namespacePath, projectPath, severityWidget, startAndDueDateWidget, title, workItemTypeId, weightWidget, healthStatusWidget, iterationWidget, colorWidget, customFieldsWidget, vulnerabilityId, statusWidget, agentPlanWidget);
     }
 }

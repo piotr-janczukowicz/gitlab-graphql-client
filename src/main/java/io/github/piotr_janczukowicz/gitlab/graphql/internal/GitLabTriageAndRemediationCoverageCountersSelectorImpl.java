@@ -27,4 +27,14 @@ final class GitLabTriageAndRemediationCoverageCountersSelectorImpl
     public int flowMissingCount() {
         return cursor.requiredScalar("flowMissingCount", LeafType.INT);
     }
+
+    @Override
+    public int needsAttentionCount() {
+        return cursor.requiredScalar("needsAttentionCount", LeafType.INT);
+    }
+
+    @Override
+    public int notEnabledCount() {
+        return cursor.requiredScalar("notEnabledCount", LeafType.INT);
+    }
 }

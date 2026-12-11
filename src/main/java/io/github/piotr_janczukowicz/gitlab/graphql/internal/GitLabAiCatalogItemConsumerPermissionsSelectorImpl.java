@@ -27,4 +27,14 @@ final class GitLabAiCatalogItemConsumerPermissionsSelectorImpl
     public boolean readAiCatalogItemConsumer() {
         return cursor.requiredScalar("readAiCatalogItemConsumer", LeafType.BOOLEAN);
     }
+
+    @Override
+    public boolean readAiCatalogItemConsumerVariable() {
+        return cursor.requiredScalar("readAiCatalogItemConsumerVariable", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean updateAiCatalogItemConsumerVariable() {
+        return cursor.requiredScalar("updateAiCatalogItemConsumerVariable", LeafType.BOOLEAN);
+    }
 }

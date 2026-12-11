@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageMetadataAdvisoryIdentifierSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageMetadataAdvisorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageMetadataAdvisorySource;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPackageMetadataAffectedPackageSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.time.Instant;
@@ -25,6 +26,14 @@ final class GitLabPackageMetadataAdvisorySelectorImpl implements GitLabPackageMe
     }
 
     @Override
+    public <R extends @Nullable Object> List<R> affectedPackages(
+            final Function<GitLabPackageMetadataAffectedPackageSelector, R> selection) {
+        return cursor.requiredList(
+                "affectedPackages",
+                child -> selection.apply(new GitLabPackageMetadataAffectedPackageSelectorImpl(child)));
+    }
+
+    @Override
     public Instant createdAt() {
         return cursor.requiredScalar("createdAt", LeafType.INSTANT);
     }
@@ -42,6 +51,11 @@ final class GitLabPackageMetadataAdvisorySelectorImpl implements GitLabPackageMe
     @Override
     public @Nullable String cvssV3() {
         return cursor.scalar("cvssV3", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String cvssV4() {
+        return cursor.scalar("cvssV4", LeafType.STRING);
     }
 
     @Override

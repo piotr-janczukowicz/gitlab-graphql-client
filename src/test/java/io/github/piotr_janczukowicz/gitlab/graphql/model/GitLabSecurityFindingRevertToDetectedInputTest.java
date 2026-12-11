@@ -43,10 +43,16 @@ class GitLabSecurityFindingRevertToDetectedInputTest {
                         .clientMutationId("x")
                         .uuid("x")
                         .comment("x")
+                        .projectPath("x")
                         .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("uuid", "x"), entry("comment", "x"));
+        assertThat(variable)
+                .containsExactly(
+                        entry("clientMutationId", "x"),
+                        entry("uuid", "x"),
+                        entry("comment", "x"),
+                        entry("projectPath", "x"));
     }
 }

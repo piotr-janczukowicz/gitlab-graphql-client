@@ -4,6 +4,8 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceHierarchySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceHierarchyUnitsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceHierarchyUnitsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceUnitSelector;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
@@ -33,14 +35,29 @@ final class GitLabWorkforceHierarchySelectorImpl implements GitLabWorkforceHiera
 
     @Override
     public <R extends @Nullable Object> Connection<R> units(
-            final String type, final Paging paging, final Function<GitLabWorkforceUnitSelector, R> selection) {
+            final String type,
+            final Paging paging,
+            final GitLabWorkforceHierarchyUnitsFilter filter,
+            final Function<GitLabWorkforceUnitSelector, R> selection) {
         requireNonNull(type, "type");
         requireNonNull(paging, "paging");
+        requireNonNull(filter, "filter");
         return cursor.page(
                 "units",
                 child -> selection.apply(new GitLabWorkforceUnitSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.count()),
                 Argument.of("after", "String", paging.cursor()),
-                Argument.of("type", "String!", type));
+                Argument.of("type", "String!", type),
+                Argument.of("ids", "[WorkforceUnitID!]", filter.ids()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> units(
+            final String type, final Paging paging, final Function<GitLabWorkforceUnitSelector, R> selection) {
+        return units(
+                type,
+                paging,
+                GitLabWorkforceHierarchyUnitsFilterBuilder.builder().build(),
+                selection);
     }
 }

@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistrySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralSelector;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.Instant;
@@ -20,7 +20,7 @@ class GitLabArtifactRegistryDisablePayloadSelectorImplTest {
         final List<Object> values = new ArrayList<>();
         values.add(selector.clientMutationId());
         values.add(selector.errors());
-        values.add(selector.registry(GitLabArtifactRegistrySelector::createdAt));
+        values.add(selector.registry(GitLabArtifactCentralSelector::createdAt));
         return values;
     }
 

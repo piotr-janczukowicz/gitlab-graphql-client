@@ -24,6 +24,10 @@ public interface GitLabAiToolRuleSelector {
     @Experimental
     <R extends @Nullable Object> R defaultAccess(Function<GitLabAiToolRuleAccessSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable GitLabAiToolPermission externalSurfaceAccess();
+
     String id();
 
     @Nullable GitLabAiToolPermission localAccess();

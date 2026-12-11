@@ -18,9 +18,9 @@ class GitLabAiToolRuleSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"actionType\":\"READ\"" + "," + "\"backgroundAccess\":\"ALLOW\""
             + "," + "\"category\":\"x\"" + "," + "\"configuredAccess\":{\"backgroundAccess\": \"ALLOW\"}" + ","
-            + "\"defaultAccess\":{\"backgroundAccess\": \"ALLOW\"}" + "," + "\"id\":\"x\"" + ","
-            + "\"localAccess\":\"ALLOW\"" + "," + "\"name\":\"x\"" + "," + "\"source\":\"GITLAB\"" + ","
-            + "\"webAccess\":\"ALLOW\"" + "}";
+            + "\"defaultAccess\":{\"backgroundAccess\": \"ALLOW\"}" + "," + "\"externalSurfaceAccess\":\"ALLOW\"" + ","
+            + "\"id\":\"x\"" + "," + "\"localAccess\":\"ALLOW\"" + "," + "\"name\":\"x\"" + ","
+            + "\"source\":\"GITLAB\"" + "," + "\"webAccess\":\"ALLOW\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiToolRuleSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -29,6 +29,7 @@ class GitLabAiToolRuleSelectorImplTest {
         values.add(selector.category());
         values.add(selector.configuredAccess(GitLabAiToolRuleAccessSelector::backgroundAccess));
         values.add(selector.defaultAccess(GitLabAiToolRuleAccessSelector::backgroundAccess));
+        values.add(selector.externalSurfaceAccess());
         values.add(selector.id());
         values.add(selector.localAccess());
         values.add(selector.name());
@@ -51,6 +52,7 @@ class GitLabAiToolRuleSelectorImplTest {
                         "x",
                         GitLabAiBackgroundToolPermission.ALLOW,
                         GitLabAiBackgroundToolPermission.ALLOW,
+                        GitLabAiToolPermission.ALLOW,
                         "x",
                         GitLabAiToolPermission.ALLOW,
                         "x",

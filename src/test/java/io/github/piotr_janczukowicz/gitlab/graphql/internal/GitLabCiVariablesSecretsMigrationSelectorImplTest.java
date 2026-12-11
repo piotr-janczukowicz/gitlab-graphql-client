@@ -2,8 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablePotentialSecretReasonKind;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablePotentialSecretReasonSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariableSecretsMigrationCandidateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationScanStatus;
 import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
@@ -17,14 +16,18 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabCiVariablesSecretsMigrationSelectorImplTest {
 
-    private static final String RESPONSE = "{"
-            + "\"potentialSecrets\":{\"nodes\": [{\"reasons\": [{\"kind\": \"SECRET_DETECTION_RULE\"}]}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"scanStatus\":\"SCANNING\"" + "," + "\"scannedAt\":\"2024-05-01T10:15:30Z\"" + "}";
+    private static final String RESPONSE = "{" + "\"branchOptions\":[\"x\"]" + "," + "\"duoAvailable\":true" + ","
+            + "\"potentialSecrets\":{\"nodes\": [{\"defaultBranch\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"remainingSecrets\":1" + "," + "\"scanStatus\":\"SCANNING\"" + ","
+            + "\"scannedAt\":\"2024-05-01T10:15:30Z\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabCiVariablesSecretsMigrationSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.branchOptions());
+        values.add(selector.duoAvailable());
         values.add(selector.potentialSecrets(
-                Paging.first(1), child -> child.reasons(GitLabCiVariablePotentialSecretReasonSelector::kind)));
+                Paging.first(1), GitLabCiVariableSecretsMigrationCandidateSelector::defaultBranch));
+        values.add(selector.remainingSecrets());
         values.add(selector.scanStatus());
         values.add(selector.scannedAt());
         return values;
@@ -41,10 +44,10 @@ class GitLabCiVariablesSecretsMigrationSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        new Connection<>(
-                                List.of(List.of(GitLabCiVariablePotentialSecretReasonKind.SECRET_DETECTION_RULE)),
-                                false,
-                                null),
+                        List.of("x"),
+                        true,
+                        new Connection<>(List.of("x"), false, null),
+                        1,
                         GitLabCiVariablesSecretsMigrationScanStatus.SCANNING,
                         Instant.parse("2024-05-01T10:15:30Z"));
     }

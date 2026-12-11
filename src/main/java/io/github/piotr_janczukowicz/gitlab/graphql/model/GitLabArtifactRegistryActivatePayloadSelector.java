@@ -15,5 +15,5 @@ public interface GitLabArtifactRegistryActivatePayloadSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    <R extends @Nullable Object> @Nullable R registry(Function<GitLabArtifactRegistrySelector, R> selection);
+    <R extends @Nullable Object> @Nullable R registry(Function<GitLabArtifactCentralSelector, R> selection);
 }

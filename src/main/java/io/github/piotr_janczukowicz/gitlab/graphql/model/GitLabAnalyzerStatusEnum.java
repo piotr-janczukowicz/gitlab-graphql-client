@@ -7,6 +7,7 @@ public enum GitLabAnalyzerStatusEnum {
     FAILED("FAILED"),
     NOT_CONFIGURED("NOT_CONFIGURED"),
     STALE("STALE"),
+    NOT_RUN("NOT_RUN"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabAnalyzerStatusEnum> VALUE_INDEX =

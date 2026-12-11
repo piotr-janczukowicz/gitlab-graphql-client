@@ -13,6 +13,5 @@ public interface GitLabArtifactRegistryVersionDeletePayloadSelector {
 
     List<String> errors();
 
-    <R extends @Nullable Object> @Nullable R repository(
-            Function<GitLabArtifactRegistryRepositorySelector, R> selection);
+    <R extends @Nullable Object> @Nullable R repository(Function<GitLabArtifactCentralRepositorySelector, R> selection);
 }

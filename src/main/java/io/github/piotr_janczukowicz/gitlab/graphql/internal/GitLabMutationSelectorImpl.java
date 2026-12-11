@@ -114,6 +114,58 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalProjectRu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalProjectRuleUpdatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApproveDeploymentInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApproveDeploymentPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralActivateInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralActivatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralContainerTagDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralContainerTagDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyCreateInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyCreatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDisableInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDisablePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralEnableInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralEnablePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestsBulkDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestsBulkDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralNpmDistTagDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralNpmDistTagDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryArtifactsDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryArtifactsDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryCreateInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryCreatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryTestConnectionInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryTestConnectionPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryUpdateInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleBulkGrantInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleBulkGrantPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleBulkRevokeInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleBulkRevokePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleGrantInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleGrantPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleRevokeInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleRevokePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyCreateInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyCreatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeySetDefaultInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeySetDefaultPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralStartTrialInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralStartTrialPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamRepositoryDissociateInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamRepositoryDissociatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamTestConnectionInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamTestConnectionPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionsBulkDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionsBulkDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactDestroyInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactDestroyPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryActivateInput;
@@ -122,6 +174,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryA
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryArtifactDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryContainerTagDeleteInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryContainerTagDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDebianSigningKeyCreateInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDebianSigningKeyCreatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDisableInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDisablePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryEnableInput;
@@ -156,6 +210,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryR
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeyDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeySetDefaultInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryRpmSigningKeySetDefaultPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryStartTrialInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryStartTrialPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryUpstreamRepositoryDissociateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryUpstreamRepositoryDissociatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryUpstreamTestConnectionInput;
@@ -270,6 +326,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkEnableDevopsA
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkEnableDevopsAdoptionNamespacesPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkRunnerDeleteInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkRunnerDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkSetVulnerabilityFindingsDueDatesInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkUpdateAiToolRulesInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabBulkUpdateAiToolRulesPayloadSelector;
@@ -325,6 +382,12 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobTokenScopeUp
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobTokenScopeUpdatePoliciesPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiLintInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiLintPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationRetryDuoSessionInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationRetryDuoSessionPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationStartInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationStartPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationStartWithDuoInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationStartWithDuoPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentDeleteInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabClusterAgentTokenCreateInput;
@@ -591,6 +654,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEven
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEventDestinationDestroyPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEventDestinationUpdateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExternalAuditEventDestinationUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFindingCustomRiskScoresSetPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFindingDueDatesSetPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoRegistriesBulkUpdateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoRegistriesBulkUpdatePayloadSelector;
@@ -1163,6 +1227,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileDetachInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileDetachPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileRunInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileRunPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileUpdateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileUpdatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrainingUpdateInput;
@@ -1201,6 +1267,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileDelet
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileMembersAddInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileMembersAddPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileMembersRemoveInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileMembersRemovePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileUpdateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSpendProfileUpdatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabStarProjectInput;
@@ -2261,6 +2329,397 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralActivate(
+            final GitLabArtifactCentralActivateInput input,
+            final Function<GitLabArtifactCentralActivatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralActivate",
+                child -> selection.apply(new GitLabArtifactCentralActivatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralActivateInput!",
+                        input,
+                        GitLabArtifactCentralActivateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralArtifactDelete(
+            final GitLabArtifactCentralArtifactDeleteInput input,
+            final Function<GitLabArtifactCentralArtifactDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralArtifactDelete",
+                child -> selection.apply(new GitLabArtifactCentralArtifactDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralArtifactDeleteInput!",
+                        input,
+                        GitLabArtifactCentralArtifactDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralContainerTagDelete(
+            final GitLabArtifactCentralContainerTagDeleteInput input,
+            final Function<GitLabArtifactCentralContainerTagDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralContainerTagDelete",
+                child -> selection.apply(new GitLabArtifactCentralContainerTagDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralContainerTagDeleteInput!",
+                        input,
+                        GitLabArtifactCentralContainerTagDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralDebianSigningKeyCreate(
+            final GitLabArtifactCentralDebianSigningKeyCreateInput input,
+            final Function<GitLabArtifactCentralDebianSigningKeyCreatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralDebianSigningKeyCreate",
+                child -> selection.apply(new GitLabArtifactCentralDebianSigningKeyCreatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralDebianSigningKeyCreateInput!",
+                        input,
+                        GitLabArtifactCentralDebianSigningKeyCreateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralDisable(
+            final GitLabArtifactCentralDisableInput input,
+            final Function<GitLabArtifactCentralDisablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralDisable",
+                child -> selection.apply(new GitLabArtifactCentralDisablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralDisableInput!",
+                        input,
+                        GitLabArtifactCentralDisableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralEnable(
+            final GitLabArtifactCentralEnableInput input,
+            final Function<GitLabArtifactCentralEnablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralEnable",
+                child -> selection.apply(new GitLabArtifactCentralEnablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralEnableInput!",
+                        input,
+                        GitLabArtifactCentralEnableInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralManifestDelete(
+            final GitLabArtifactCentralManifestDeleteInput input,
+            final Function<GitLabArtifactCentralManifestDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralManifestDelete",
+                child -> selection.apply(new GitLabArtifactCentralManifestDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralManifestDeleteInput!",
+                        input,
+                        GitLabArtifactCentralManifestDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralManifestsBulkDelete(
+            final GitLabArtifactCentralManifestsBulkDeleteInput input,
+            final Function<GitLabArtifactCentralManifestsBulkDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralManifestsBulkDelete",
+                child -> selection.apply(new GitLabArtifactCentralManifestsBulkDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralManifestsBulkDeleteInput!",
+                        input,
+                        GitLabArtifactCentralManifestsBulkDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralNpmDistTagDelete(
+            final GitLabArtifactCentralNpmDistTagDeleteInput input,
+            final Function<GitLabArtifactCentralNpmDistTagDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralNpmDistTagDelete",
+                child -> selection.apply(new GitLabArtifactCentralNpmDistTagDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralNpmDistTagDeleteInput!",
+                        input,
+                        GitLabArtifactCentralNpmDistTagDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRepositoryArtifactsDelete(
+            final GitLabArtifactCentralRepositoryArtifactsDeleteInput input,
+            final Function<GitLabArtifactCentralRepositoryArtifactsDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRepositoryArtifactsDelete",
+                child -> selection.apply(new GitLabArtifactCentralRepositoryArtifactsDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRepositoryArtifactsDeleteInput!",
+                        input,
+                        GitLabArtifactCentralRepositoryArtifactsDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRepositoryCreate(
+            final GitLabArtifactCentralRepositoryCreateInput input,
+            final Function<GitLabArtifactCentralRepositoryCreatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRepositoryCreate",
+                child -> selection.apply(new GitLabArtifactCentralRepositoryCreatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRepositoryCreateInput!",
+                        input,
+                        GitLabArtifactCentralRepositoryCreateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRepositoryDelete(
+            final GitLabArtifactCentralRepositoryDeleteInput input,
+            final Function<GitLabArtifactCentralRepositoryDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRepositoryDelete",
+                child -> selection.apply(new GitLabArtifactCentralRepositoryDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRepositoryDeleteInput!",
+                        input,
+                        GitLabArtifactCentralRepositoryDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRepositoryTestConnection(
+            final GitLabArtifactCentralRepositoryTestConnectionInput input,
+            final Function<GitLabArtifactCentralRepositoryTestConnectionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRepositoryTestConnection",
+                child -> selection.apply(new GitLabArtifactCentralRepositoryTestConnectionPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRepositoryTestConnectionInput!",
+                        input,
+                        GitLabArtifactCentralRepositoryTestConnectionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRepositoryUpdate(
+            final GitLabArtifactCentralRepositoryUpdateInput input,
+            final Function<GitLabArtifactCentralRepositoryUpdatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRepositoryUpdate",
+                child -> selection.apply(new GitLabArtifactCentralRepositoryUpdatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRepositoryUpdateInput!",
+                        input,
+                        GitLabArtifactCentralRepositoryUpdateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRoleBulkGrant(
+            final GitLabArtifactCentralRoleBulkGrantInput input,
+            final Function<GitLabArtifactCentralRoleBulkGrantPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRoleBulkGrant",
+                child -> selection.apply(new GitLabArtifactCentralRoleBulkGrantPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRoleBulkGrantInput!",
+                        input,
+                        GitLabArtifactCentralRoleBulkGrantInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRoleBulkRevoke(
+            final GitLabArtifactCentralRoleBulkRevokeInput input,
+            final Function<GitLabArtifactCentralRoleBulkRevokePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRoleBulkRevoke",
+                child -> selection.apply(new GitLabArtifactCentralRoleBulkRevokePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRoleBulkRevokeInput!",
+                        input,
+                        GitLabArtifactCentralRoleBulkRevokeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRoleGrant(
+            final GitLabArtifactCentralRoleGrantInput input,
+            final Function<GitLabArtifactCentralRoleGrantPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRoleGrant",
+                child -> selection.apply(new GitLabArtifactCentralRoleGrantPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRoleGrantInput!",
+                        input,
+                        GitLabArtifactCentralRoleGrantInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRoleRevoke(
+            final GitLabArtifactCentralRoleRevokeInput input,
+            final Function<GitLabArtifactCentralRoleRevokePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRoleRevoke",
+                child -> selection.apply(new GitLabArtifactCentralRoleRevokePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRoleRevokeInput!",
+                        input,
+                        GitLabArtifactCentralRoleRevokeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRpmSigningKeyCreate(
+            final GitLabArtifactCentralRpmSigningKeyCreateInput input,
+            final Function<GitLabArtifactCentralRpmSigningKeyCreatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRpmSigningKeyCreate",
+                child -> selection.apply(new GitLabArtifactCentralRpmSigningKeyCreatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRpmSigningKeyCreateInput!",
+                        input,
+                        GitLabArtifactCentralRpmSigningKeyCreateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRpmSigningKeyDelete(
+            final GitLabArtifactCentralRpmSigningKeyDeleteInput input,
+            final Function<GitLabArtifactCentralRpmSigningKeyDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRpmSigningKeyDelete",
+                child -> selection.apply(new GitLabArtifactCentralRpmSigningKeyDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRpmSigningKeyDeleteInput!",
+                        input,
+                        GitLabArtifactCentralRpmSigningKeyDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRpmSigningKeySetDefault(
+            final GitLabArtifactCentralRpmSigningKeySetDefaultInput input,
+            final Function<GitLabArtifactCentralRpmSigningKeySetDefaultPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralRpmSigningKeySetDefault",
+                child -> selection.apply(new GitLabArtifactCentralRpmSigningKeySetDefaultPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralRpmSigningKeySetDefaultInput!",
+                        input,
+                        GitLabArtifactCentralRpmSigningKeySetDefaultInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralStartTrial(
+            final GitLabArtifactCentralStartTrialInput input,
+            final Function<GitLabArtifactCentralStartTrialPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralStartTrial",
+                child -> selection.apply(new GitLabArtifactCentralStartTrialPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralStartTrialInput!",
+                        input,
+                        GitLabArtifactCentralStartTrialInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralUpstreamRepositoryDissociate(
+            final GitLabArtifactCentralUpstreamRepositoryDissociateInput input,
+            final Function<GitLabArtifactCentralUpstreamRepositoryDissociatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralUpstreamRepositoryDissociate",
+                child -> selection.apply(
+                        new GitLabArtifactCentralUpstreamRepositoryDissociatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralUpstreamRepositoryDissociateInput!",
+                        input,
+                        GitLabArtifactCentralUpstreamRepositoryDissociateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralUpstreamTestConnection(
+            final GitLabArtifactCentralUpstreamTestConnectionInput input,
+            final Function<GitLabArtifactCentralUpstreamTestConnectionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralUpstreamTestConnection",
+                child -> selection.apply(new GitLabArtifactCentralUpstreamTestConnectionPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralUpstreamTestConnectionInput!",
+                        input,
+                        GitLabArtifactCentralUpstreamTestConnectionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralVersionDelete(
+            final GitLabArtifactCentralVersionDeleteInput input,
+            final Function<GitLabArtifactCentralVersionDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralVersionDelete",
+                child -> selection.apply(new GitLabArtifactCentralVersionDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralVersionDeleteInput!",
+                        input,
+                        GitLabArtifactCentralVersionDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralVersionsBulkDelete(
+            final GitLabArtifactCentralVersionsBulkDeleteInput input,
+            final Function<GitLabArtifactCentralVersionsBulkDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralVersionsBulkDelete",
+                child -> selection.apply(new GitLabArtifactCentralVersionsBulkDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralVersionsBulkDeleteInput!",
+                        input,
+                        GitLabArtifactCentralVersionsBulkDeleteInput::toVariable));
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R artifactDestroy(
             final GitLabArtifactDestroyInput input, final Function<GitLabArtifactDestroyPayloadSelector, R> selection) {
         requireNonNull(input, PARAM_INPUT);
@@ -2313,6 +2772,21 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
                         "ArtifactRegistryContainerTagDeleteInput!",
                         input,
                         GitLabArtifactRegistryContainerTagDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactRegistryDebianSigningKeyCreate(
+            final GitLabArtifactRegistryDebianSigningKeyCreateInput input,
+            final Function<GitLabArtifactRegistryDebianSigningKeyCreatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactRegistryDebianSigningKeyCreate",
+                child -> selection.apply(new GitLabArtifactRegistryDebianSigningKeyCreatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactRegistryDebianSigningKeyCreateInput!",
+                        input,
+                        GitLabArtifactRegistryDebianSigningKeyCreateInput::toVariable));
     }
 
     @Override
@@ -2568,6 +3042,21 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
                         "ArtifactRegistryRpmSigningKeySetDefaultInput!",
                         input,
                         GitLabArtifactRegistryRpmSigningKeySetDefaultInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactRegistryStartTrial(
+            final GitLabArtifactRegistryStartTrialInput input,
+            final Function<GitLabArtifactRegistryStartTrialPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactRegistryStartTrial",
+                child -> selection.apply(new GitLabArtifactRegistryStartTrialPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactRegistryStartTrialInput!",
+                        input,
+                        GitLabArtifactRegistryStartTrialInput::toVariable));
     }
 
     @Override
@@ -3412,6 +3901,21 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R bulkSetVulnerabilityFindingsCustomRiskScores(
+            final GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInput input,
+            final Function<GitLabFindingCustomRiskScoresSetPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "bulkSetVulnerabilityFindingsCustomRiskScores",
+                child -> selection.apply(new GitLabFindingCustomRiskScoresSetPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "BulkSetVulnerabilityFindingsCustomRiskScoresInput!",
+                        input,
+                        GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInput::toVariable));
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R bulkSetVulnerabilityFindingsDueDates(
             final GitLabBulkSetVulnerabilityFindingsDueDatesInput input,
             final Function<GitLabFindingDueDatesSetPayloadSelector, R> selection) {
@@ -3785,6 +4289,52 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
                 "ciLint",
                 child -> selection.apply(new GitLabCiLintPayloadSelectorImpl(child)),
                 Argument.of(PARAM_INPUT, "CiLintInput!", input, GitLabCiLintInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R ciVariablesSecretsMigrationRetryDuoSession(
+            final GitLabCiVariablesSecretsMigrationRetryDuoSessionInput input,
+            final Function<GitLabCiVariablesSecretsMigrationRetryDuoSessionPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "ciVariablesSecretsMigrationRetryDuoSession",
+                child ->
+                        selection.apply(new GitLabCiVariablesSecretsMigrationRetryDuoSessionPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CiVariablesSecretsMigrationRetryDuoSessionInput!",
+                        input,
+                        GitLabCiVariablesSecretsMigrationRetryDuoSessionInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R ciVariablesSecretsMigrationStart(
+            final GitLabCiVariablesSecretsMigrationStartInput input,
+            final Function<GitLabCiVariablesSecretsMigrationStartPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "ciVariablesSecretsMigrationStart",
+                child -> selection.apply(new GitLabCiVariablesSecretsMigrationStartPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CiVariablesSecretsMigrationStartInput!",
+                        input,
+                        GitLabCiVariablesSecretsMigrationStartInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R ciVariablesSecretsMigrationStartWithDuo(
+            final GitLabCiVariablesSecretsMigrationStartWithDuoInput input,
+            final Function<GitLabCiVariablesSecretsMigrationStartWithDuoPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "ciVariablesSecretsMigrationStartWithDuo",
+                child -> selection.apply(new GitLabCiVariablesSecretsMigrationStartWithDuoPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "CiVariablesSecretsMigrationStartWithDuoInput!",
+                        input,
+                        GitLabCiVariablesSecretsMigrationStartWithDuoInput::toVariable));
     }
 
     @Override
@@ -9454,6 +10004,21 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R securityScanProfileRun(
+            final GitLabSecurityScanProfileRunInput input,
+            final Function<GitLabSecurityScanProfileRunPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "securityScanProfileRun",
+                child -> selection.apply(new GitLabSecurityScanProfileRunPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "SecurityScanProfileRunInput!",
+                        input,
+                        GitLabSecurityScanProfileRunInput::toVariable));
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R securityScanProfileUpdate(
             final GitLabSecurityScanProfileUpdateInput input,
             final Function<GitLabSecurityScanProfileUpdatePayloadSelector, R> selection) {
@@ -9720,6 +10285,21 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
                         "SpendProfileMembersAddInput!",
                         input,
                         GitLabSpendProfileMembersAddInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R spendProfileMembersRemove(
+            final GitLabSpendProfileMembersRemoveInput input,
+            final Function<GitLabSpendProfileMembersRemovePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "spendProfileMembersRemove",
+                child -> selection.apply(new GitLabSpendProfileMembersRemovePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "SpendProfileMembersRemoveInput!",
+                        input,
+                        GitLabSpendProfileMembersRemoveInput::toVariable));
     }
 
     @Override

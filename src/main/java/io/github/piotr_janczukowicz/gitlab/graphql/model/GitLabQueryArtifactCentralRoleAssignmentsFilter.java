@@ -1,0 +1,18 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.model;
+
+import io.github.piotr_janczukowicz.annotation.Experimental;
+import io.github.piotr_janczukowicz.util.ListUtils;
+import java.util.List;
+import org.jspecify.annotations.Nullable;
+
+@Experimental
+public record GitLabQueryArtifactCentralRoleAssignmentsFilter(
+        @Nullable List<String> resourceIds,
+        @Nullable List<GitLabArtifactCentralRole> roles,
+        @Nullable List<String> assigneeIds) {
+    public GitLabQueryArtifactCentralRoleAssignmentsFilter {
+        resourceIds = ListUtils.copy(resourceIds);
+        roles = ListUtils.copy(roles);
+        assigneeIds = ListUtils.copy(assigneeIds);
+    }
+}

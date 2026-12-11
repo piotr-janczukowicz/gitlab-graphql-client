@@ -606,6 +606,8 @@ public interface GitLabGroupSelector {
     <R extends @Nullable Object> Connection<R> groupMembers(
             Paging paging, Function<GitLabGroupMemberSelector, R> selection);
 
+    int groupMembersCount(GitLabGroupGroupMembersCountFilter filter);
+
     int groupMembersCount();
 
     @Nullable String id();
@@ -785,10 +787,6 @@ public interface GitLabGroupSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> @Nullable R orbit(Function<GitLabOrbitNamespaceSelector, R> selection);
-
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
-    @Nullable String organizationEditPath();
 
     <R extends @Nullable Object> @Nullable R organizationStateCounts(
             GitLabGroupOrganizationStateCountsFilter filter,
@@ -1011,6 +1009,11 @@ public interface GitLabGroupSelector {
     @Experimental
     <R extends @Nullable Object> Connection<R> securityPolicies(
             Paging paging, Function<GitLabSecurityPolicyTypeSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R securityPolicyLimits(
+            Function<GitLabSecurityPolicyLimitsSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R securityPolicyProject(Function<GitLabProjectSelector, R> selection);
 

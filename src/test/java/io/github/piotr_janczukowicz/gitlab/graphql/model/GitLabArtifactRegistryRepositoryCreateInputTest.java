@@ -42,7 +42,7 @@ class GitLabArtifactRegistryRepositoryCreateInputTest {
         final GitLabArtifactRegistryRepositoryCreateInput input =
                 GitLabArtifactRegistryRepositoryCreateInputBuilder.builder()
                         .name("x")
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                         .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -55,15 +55,17 @@ class GitLabArtifactRegistryRepositoryCreateInputTest {
         final GitLabArtifactRegistryRepositoryCreateInput input =
                 GitLabArtifactRegistryRepositoryCreateInputBuilder.builder()
                         .clientMutationId("x")
-                        .settings(GitLabArtifactRegistryRemoteSettingsInputBuilder.builder()
+                        .settings(GitLabArtifactCentralRemoteSettingsInputBuilder.builder()
                                 .build())
                         .upstreamRepositoryIds(List.of("x"))
-                        .rpmSettings(GitLabArtifactRegistryRpmSettingsInputBuilder.builder()
+                        .rpmSettings(GitLabArtifactCentralRpmSettingsInputBuilder.builder()
+                                .build())
+                        .debianSettings(GitLabArtifactCentralDebianSettingsInputBuilder.builder()
                                 .build())
                         .name("x")
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
-                        .kind(GitLabArtifactRegistryRepositoryKind.HOSTED)
-                        .visibility(GitLabArtifactRegistryRepositoryVisibility.PRIVATE)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
+                        .kind(GitLabArtifactCentralRepositoryKind.HOSTED)
+                        .visibility(GitLabArtifactCentralRepositoryVisibility.PRIVATE)
                         .description("x")
                         .build();
 
@@ -75,6 +77,7 @@ class GitLabArtifactRegistryRepositoryCreateInputTest {
                         entry("settings", Map.ofEntries()),
                         entry("upstreamRepositoryIds", List.of("x")),
                         entry("rpmSettings", Map.ofEntries()),
+                        entry("debianSettings", Map.ofEntries()),
                         entry("name", "x"),
                         entry("format", "DOCKER"),
                         entry("kind", "HOSTED"),

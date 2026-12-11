@@ -11,4 +11,12 @@ public interface GitLabAiCatalogItemConsumerPermissionsSelector {
     boolean executeAiCatalogItem();
 
     boolean readAiCatalogItemConsumer();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean readAiCatalogItemConsumerVariable();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean updateAiCatalogItemConsumerVariable();
 }

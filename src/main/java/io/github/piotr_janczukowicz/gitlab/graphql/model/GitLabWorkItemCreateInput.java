@@ -23,6 +23,7 @@ public record GitLabWorkItemCreateInput(
         @Deprecated(since = "16.9") @Nullable String description,
         @Nullable GitLabWorkItemWidgetDevelopmentCreateInput developmentWidget,
         @Nullable GitLabWorkItemResolveDiscussionsInput discussionsToResolve,
+        @Experimental @Nullable GitLabWorkItemWidgetEscalationStatusInput escalationStatusWidget,
         @Nullable GitLabWorkItemWidgetHierarchyCreateInput hierarchyWidget,
         @Nullable GitLabWorkItemWidgetLabelsCreateInput labelsWidget,
         @Nullable GitLabWorkItemWidgetLinkedItemsCreateInput linkedItemsWidget,
@@ -59,6 +60,10 @@ public record GitLabWorkItemCreateInput(
                 .value("description", description)
                 .value("developmentWidget", developmentWidget, GitLabWorkItemWidgetDevelopmentCreateInput::toVariable)
                 .value("discussionsToResolve", discussionsToResolve, GitLabWorkItemResolveDiscussionsInput::toVariable)
+                .value(
+                        "escalationStatusWidget",
+                        escalationStatusWidget,
+                        GitLabWorkItemWidgetEscalationStatusInput::toVariable)
                 .value("hierarchyWidget", hierarchyWidget, GitLabWorkItemWidgetHierarchyCreateInput::toVariable)
                 .value("labelsWidget", labelsWidget, GitLabWorkItemWidgetLabelsCreateInput::toVariable)
                 .value("linkedItemsWidget", linkedItemsWidget, GitLabWorkItemWidgetLinkedItemsCreateInput::toVariable)

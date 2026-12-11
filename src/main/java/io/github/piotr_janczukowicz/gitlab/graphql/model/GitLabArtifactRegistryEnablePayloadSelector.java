@@ -13,5 +13,5 @@ public interface GitLabArtifactRegistryEnablePayloadSelector {
 
     List<String> errors();
 
-    <R extends @Nullable Object> @Nullable R registry(Function<GitLabArtifactRegistrySelector, R> selection);
+    <R extends @Nullable Object> @Nullable R registry(Function<GitLabArtifactCentralSelector, R> selection);
 }

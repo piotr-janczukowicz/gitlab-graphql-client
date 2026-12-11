@@ -1,0 +1,35 @@
+package io.github.piotr_janczukowicz.gitlab.graphql.internal;
+
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestPlatformSelector;
+import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import org.jspecify.annotations.Nullable;
+
+final class GitLabArtifactCentralManifestPlatformSelectorImpl implements GitLabArtifactCentralManifestPlatformSelector {
+
+    private final Cursor cursor;
+
+    GitLabArtifactCentralManifestPlatformSelectorImpl(final Cursor cursor) {
+        this.cursor = cursor;
+    }
+
+    @Override
+    public @Nullable String architecture() {
+        return cursor.scalar("architecture", LeafType.STRING);
+    }
+
+    @Override
+    public String digest() {
+        return cursor.requiredScalar("digest", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String os() {
+        return cursor.scalar("os", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String osVariant() {
+        return cursor.scalar("osVariant", LeafType.STRING);
+    }
+}

@@ -13,12 +13,14 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabAiToolRuleAccessSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"backgroundAccess\":\"ALLOW\"" + "," + "\"localAccess\":\"ALLOW\""
-            + "," + "\"webAccess\":\"ALLOW\"" + "}";
+    private static final String RESPONSE =
+            "{" + "\"backgroundAccess\":\"ALLOW\"" + "," + "\"externalSurfaceAccess\":\"ALLOW\"" + ","
+                    + "\"localAccess\":\"ALLOW\"" + "," + "\"webAccess\":\"ALLOW\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiToolRuleAccessSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.backgroundAccess());
+        values.add(selector.externalSurfaceAccess());
         values.add(selector.localAccess());
         values.add(selector.webAccess());
         return values;
@@ -36,6 +38,7 @@ class GitLabAiToolRuleAccessSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         GitLabAiBackgroundToolPermission.ALLOW,
+                        GitLabAiToolPermission.ALLOW,
                         GitLabAiToolPermission.ALLOW,
                         GitLabAiToolPermission.ALLOW);
     }

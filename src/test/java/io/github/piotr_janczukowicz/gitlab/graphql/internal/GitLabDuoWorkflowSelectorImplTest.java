@@ -31,6 +31,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAc
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolCallApprovalMatchSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolCallApprovalMatchType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolCallGovernanceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowTriggerSource;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowWorkItemLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowWorkItemLinkType;
@@ -90,9 +91,10 @@ class GitLabDuoWorkflowSelectorImplTest {
             + "\"subagents\":[{\"description\": \"x\"}]" + "," + "\"summary\":\"x\"" + "," + "\"title\":\"x\"" + ","
             + "\"toolAccessPolicies\":\"text\"" + "," + "\"toolAccessPolicy\":{\"allow\": [\"x\"]}" + ","
             + "\"toolCallApprovalMatch\":{\"matchType\": \"EXACT_HASH\"}" + "," + "\"toolCallApprovals\":\"text\"" + ","
-            + "\"toolCallApproved\":true" + "," + "\"triggerSource\":\"HUMAN\"" + ","
-            + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"user\":{\"active\": true}" + "," + "\"userId\":\"x\""
-            + "," + "\"userPermissions\":{\"deleteDuoWorkflow\": true}" + "," + "\"webPath\":\"x\"" + ","
+            + "\"toolCallApproved\":true" + "," + "\"toolCallGovernance\":{\"governingContainerPath\": \"x\"}" + ","
+            + "\"triggerSource\":\"HUMAN\"" + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"user\":{\"active\": true}" + "," + "\"userId\":\"x\"" + ","
+            + "\"userPermissions\":{\"deleteDuoWorkflow\": true}" + "," + "\"webPath\":\"x\"" + ","
             + "\"webSearchAllowed\":true" + "," + "\"webSearchDeniedDomains\":[\"x\"]" + ","
             + "\"webSearchEnabled\":true" + "," + "\"webUrl\":\"x\"" + "," + "\"workItem\":{\"archived\": true}" + ","
             + "\"workItemLinks\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -194,6 +196,8 @@ class GitLabDuoWorkflowSelectorImplTest {
         values.add(selector.toolCallApprovalMatch("x", "x", GitLabDuoWorkflowToolCallApprovalMatchSelector::matchType));
         values.add(selector.toolCallApprovals());
         values.add(selector.toolCallApproved("x", "x"));
+        values.add(selector.toolCallGovernance(
+                "x", "x", GitLabDuoWorkflowToolCallGovernanceSelector::governingContainerPath));
         values.add(selector.triggerSource());
         values.add(selector.updatedAt());
         values.add(selector.user(GitLabUserCoreSelector::active));
@@ -302,6 +306,7 @@ class GitLabDuoWorkflowSelectorImplTest {
                         GitLabDuoWorkflowToolCallApprovalMatchType.EXACT_HASH,
                         GitLabJson.of(TEXT),
                         true,
+                        "x",
                         GitLabDuoWorkflowTriggerSource.HUMAN,
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         true,

@@ -14,12 +14,15 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabCiVariableSecretsMigrationCandidateSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"reasons\":[{\"kind\": \"SECRET_DETECTION_RULE\"}]" + ","
-            + "\"variable\":{\"description\": \"x\"}" + "}";
+    private static final String RESPONSE = "{" + "\"defaultBranch\":\"x\"" + "," + "\"jobNames\":[\"x\"]" + ","
+            + "\"reasons\":[{\"kind\": \"SECRET_DETECTION_RULE\"}]" + "," + "\"variable\":{\"description\": \"x\"}"
+            + "}";
 
     private static List<Object> readWithArguments(
             final GitLabCiVariableSecretsMigrationCandidateSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.defaultBranch());
+        values.add(selector.jobNames());
         values.add(selector.reasons(GitLabCiVariablePotentialSecretReasonSelector::kind));
         values.add(selector.variable(GitLabCiProjectVariableSelector::description));
         return values;
@@ -35,6 +38,10 @@ class GitLabCiVariableSecretsMigrationCandidateSelectorImplTest {
         final List<Object> values = readWithArguments(selector);
 
         assertThat(values)
-                .containsExactly(List.of(GitLabCiVariablePotentialSecretReasonKind.SECRET_DETECTION_RULE), "x");
+                .containsExactly(
+                        "x",
+                        List.of("x"),
+                        List.of(GitLabCiVariablePotentialSecretReasonKind.SECRET_DETECTION_RULE),
+                        "x");
     }
 }

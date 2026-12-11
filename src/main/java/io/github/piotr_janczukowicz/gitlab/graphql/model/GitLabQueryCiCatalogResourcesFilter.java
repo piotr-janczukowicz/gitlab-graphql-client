@@ -11,6 +11,7 @@ public record GitLabQueryCiCatalogResourcesFilter(
         @Nullable String search,
         @Nullable GitLabCiCatalogResourceSort sort,
         @Nullable GitLabCiCatalogResourceVerificationLevel verificationLevel,
+        @Nullable GitLabCiCatalogResourceVerificationLevel excludeVerificationLevel,
         @Nullable List<String> topics,
         @Nullable GitLabAccessLevelEnum minAccessLevel,
         @Nullable List<String> groupIds) {

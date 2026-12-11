@@ -42,10 +42,12 @@ class GitLabSecurityFindingCreateMergeRequestInputTest {
                 GitLabSecurityFindingCreateMergeRequestInputBuilder.builder()
                         .clientMutationId("x")
                         .uuid("x")
+                        .projectPath("x")
                         .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("clientMutationId", "x"), entry("uuid", "x"));
+        assertThat(variable)
+                .containsExactly(entry("clientMutationId", "x"), entry("uuid", "x"), entry("projectPath", "x"));
     }
 }

@@ -40,6 +40,7 @@ class GitLabBulkToolRuleInputTest {
                 .webAccess(GitLabAiToolPermission.ALLOW)
                 .localAccess(GitLabAiToolPermission.ALLOW)
                 .backgroundAccess(GitLabAiBackgroundToolPermission.ALLOW)
+                .externalSurfaceAccess(GitLabAiToolPermission.ALLOW)
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -49,6 +50,7 @@ class GitLabBulkToolRuleInputTest {
                         entry("toolId", "x"),
                         entry("webAccess", "ALLOW"),
                         entry("localAccess", "ALLOW"),
-                        entry("backgroundAccess", "ALLOW"));
+                        entry("backgroundAccess", "ALLOW"),
+                        entry("externalSurfaceAccess", "ALLOW"));
     }
 }

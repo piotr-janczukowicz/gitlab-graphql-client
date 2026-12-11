@@ -12,6 +12,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsContribu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsContributionsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDeploymentsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDeploymentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDoraMetricsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDoraMetricsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDuoCodeSuggestionsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDuoCodeSuggestionsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsDuoToolCallsFilter;
@@ -27,6 +29,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsPipeline
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyticsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContributionsAggregationScopeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeploymentsAggregationScopeSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraMetricsAggregationScopeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoCodeSuggestionsAggregationScopeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoToolCallsAggregationScopeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoUsageEventsAggregationScopeSelector;
@@ -173,6 +176,32 @@ final class GitLabAnalyticsSelectorImpl implements GitLabAnalyticsSelector {
     public <R extends @Nullable Object> @Nullable R deployments(
             final Function<GitLabDeploymentsAggregationScopeSelector, R> selection) {
         return deployments(GitLabAnalyticsDeploymentsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R doraMetrics(
+            final GitLabAnalyticsDoraMetricsFilter filter,
+            final Function<GitLabDoraMetricsAggregationScopeSelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "doraMetrics",
+                child -> selection.apply(new GitLabDoraMetricsAggregationScopeSelectorImpl(child)),
+                Argument.of(
+                        DESCENDANTS_SCOPE,
+                        TYPE_AGGREGATION_SCOPE_INPUT,
+                        filter.descendantsScope(),
+                        GitLabAggregationScopeInput::toVariable),
+                Argument.of("environmentTier", TYPE_STRING_NON_NULL_LIST, filter.environmentTier()),
+                Argument.of("environmentId", TYPE_STRING_LIST, filter.environmentId()),
+                Argument.of("environmentIdNot", TYPE_STRING_LIST, filter.environmentIdNot()),
+                Argument.of("dateFrom", "Date", filter.dateFrom()),
+                Argument.of("dateTo", "Date", filter.dateTo()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R doraMetrics(
+            final Function<GitLabDoraMetricsAggregationScopeSelector, R> selection) {
+        return doraMetrics(GitLabAnalyticsDoraMetricsFilterBuilder.builder().build(), selection);
     }
 
     @Override

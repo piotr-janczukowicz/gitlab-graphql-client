@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryHealthStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralHealthStatus;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.time.Instant;
@@ -44,7 +44,7 @@ class GitLabArtifactRegistryRepositoryTestConnectionPayloadSelectorImplTest {
                         List.of("x"),
                         1,
                         Instant.parse("2024-05-01T10:15:30Z"),
-                        GitLabArtifactRegistryHealthStatus.UNKNOWN,
+                        GitLabArtifactCentralHealthStatus.UNKNOWN,
                         true);
     }
 }

@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 public record GitLabArtifactRegistryRpmSigningKeyCreateInput(
         @Nullable String clientMutationId,
         String name,
-        @Nullable GitLabArtifactRegistryRpmSigningKeyAlgorithm algorithm) {
+        @Nullable GitLabArtifactCentralRpmSigningKeyAlgorithm algorithm) {
     public GitLabArtifactRegistryRpmSigningKeyCreateInput {
         requireNonNull(name, "name");
     }
@@ -20,7 +20,7 @@ public record GitLabArtifactRegistryRpmSigningKeyCreateInput(
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
                 .value("name", name)
-                .value("algorithm", algorithm, GitLabArtifactRegistryRpmSigningKeyAlgorithm::value)
+                .value("algorithm", algorithm, GitLabArtifactCentralRpmSigningKeyAlgorithm::value)
                 .build();
     }
 }

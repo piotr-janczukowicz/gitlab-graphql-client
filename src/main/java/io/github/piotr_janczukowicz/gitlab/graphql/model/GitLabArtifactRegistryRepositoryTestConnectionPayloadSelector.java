@@ -17,7 +17,7 @@ public interface GitLabArtifactRegistryRepositoryTestConnectionPayloadSelector {
 
     @Nullable Instant lastHealthCheckedAt();
 
-    @Nullable GitLabArtifactRegistryHealthStatus lastHealthStatus();
+    @Nullable GitLabArtifactCentralHealthStatus lastHealthStatus();
 
     @Nullable Boolean passed();
 }

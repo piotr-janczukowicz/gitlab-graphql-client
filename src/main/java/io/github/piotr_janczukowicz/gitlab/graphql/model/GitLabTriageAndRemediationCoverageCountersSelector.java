@@ -17,4 +17,12 @@ public interface GitLabTriageAndRemediationCoverageCountersSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     int flowMissingCount();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    int needsAttentionCount();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    int notEnabledCount();
 }

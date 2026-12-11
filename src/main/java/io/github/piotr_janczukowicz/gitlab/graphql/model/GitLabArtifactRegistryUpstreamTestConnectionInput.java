@@ -10,9 +10,9 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabArtifactRegistryUpstreamTestConnectionInput(
         @Nullable String clientMutationId,
-        GitLabArtifactRegistryRepositoryFormat format,
+        GitLabArtifactCentralRepositoryFormat format,
         String url,
-        @Nullable GitLabArtifactRegistryRemoteCredentialsInput credentials) {
+        @Nullable GitLabArtifactCentralRemoteCredentialsInput credentials) {
     public GitLabArtifactRegistryUpstreamTestConnectionInput {
         requireNonNull(format, "format");
         requireNonNull(url, "url");
@@ -21,9 +21,9 @@ public record GitLabArtifactRegistryUpstreamTestConnectionInput(
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
-                .value("format", format, GitLabArtifactRegistryRepositoryFormat::value)
+                .value("format", format, GitLabArtifactCentralRepositoryFormat::value)
                 .value("url", url)
-                .value("credentials", credentials, GitLabArtifactRegistryRemoteCredentialsInput::toVariable)
+                .value("credentials", credentials, GitLabArtifactCentralRemoteCredentialsInput::toVariable)
                 .build();
     }
 }

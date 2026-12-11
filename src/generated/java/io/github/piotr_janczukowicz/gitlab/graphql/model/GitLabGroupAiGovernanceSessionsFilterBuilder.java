@@ -14,7 +14,9 @@ public final class GitLabGroupAiGovernanceSessionsFilterBuilder {
     private Instant sessionStartedBefore;
     private String triggeredByUserId;
     private String toolName;
+    private GitLabAiGovernanceToolRisk toolRisk;
     private GitLabAiGovernanceSessionTriggerEventType triggerEventType;
+    private Boolean hasViolation;
     private GitLabAiGovernanceSessionNegatedFilterInput not;
     private String projectPath;
 
@@ -34,7 +36,9 @@ public final class GitLabGroupAiGovernanceSessionsFilterBuilder {
                 .sessionStartedBefore(from.sessionStartedBefore())
                 .triggeredByUserId(from.triggeredByUserId())
                 .toolName(from.toolName())
+                .toolRisk(from.toolRisk())
                 .triggerEventType(from.triggerEventType())
+                .hasViolation(from.hasViolation())
                 .not(from.not())
                 .projectPath(from.projectPath());
     }
@@ -79,8 +83,18 @@ public final class GitLabGroupAiGovernanceSessionsFilterBuilder {
         return this;
     }
 
+    public GitLabGroupAiGovernanceSessionsFilterBuilder toolRisk(final GitLabAiGovernanceToolRisk toolRisk) {
+        this.toolRisk = toolRisk;
+        return this;
+    }
+
     public GitLabGroupAiGovernanceSessionsFilterBuilder triggerEventType(final GitLabAiGovernanceSessionTriggerEventType triggerEventType) {
         this.triggerEventType = triggerEventType;
+        return this;
+    }
+
+    public GitLabGroupAiGovernanceSessionsFilterBuilder hasViolation(final Boolean hasViolation) {
+        this.hasViolation = hasViolation;
         return this;
     }
 
@@ -95,6 +109,6 @@ public final class GitLabGroupAiGovernanceSessionsFilterBuilder {
     }
 
     public GitLabGroupAiGovernanceSessionsFilter build() {
-        return new GitLabGroupAiGovernanceSessionsFilter(id, flowType, agentClass, agentType, sessionStartedAfter, sessionStartedBefore, triggeredByUserId, toolName, triggerEventType, not, projectPath);
+        return new GitLabGroupAiGovernanceSessionsFilter(id, flowType, agentClass, agentType, sessionStartedAfter, sessionStartedBefore, triggeredByUserId, toolName, toolRisk, triggerEventType, hasViolation, not, projectPath);
     }
 }

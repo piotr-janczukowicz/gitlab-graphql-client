@@ -40,7 +40,7 @@ class GitLabArtifactRegistryUpstreamTestConnectionInputTest {
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final GitLabArtifactRegistryUpstreamTestConnectionInput input =
                 GitLabArtifactRegistryUpstreamTestConnectionInputBuilder.builder()
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                         .url("x")
                         .build();
 
@@ -54,9 +54,9 @@ class GitLabArtifactRegistryUpstreamTestConnectionInputTest {
         final GitLabArtifactRegistryUpstreamTestConnectionInput input =
                 GitLabArtifactRegistryUpstreamTestConnectionInputBuilder.builder()
                         .clientMutationId("x")
-                        .format(GitLabArtifactRegistryRepositoryFormat.DOCKER)
+                        .format(GitLabArtifactCentralRepositoryFormat.DOCKER)
                         .url("x")
-                        .credentials(GitLabArtifactRegistryRemoteCredentialsInputBuilder.builder()
+                        .credentials(GitLabArtifactCentralRemoteCredentialsInputBuilder.builder()
                                 .build())
                         .build();
 

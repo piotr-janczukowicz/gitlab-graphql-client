@@ -21,6 +21,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionTriggerEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolRisk;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiNamespaceSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageDataSelector;
@@ -185,6 +186,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGroupMembersCountFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGroupMembersCountFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGroupMembersFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupGroupMembersFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupHookSelector;
@@ -391,6 +394,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabScanResultPolicyS
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecretsManagerEntitlementSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityCategorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyLimitsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPostureCountersSelector;
@@ -490,9 +494,9 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     private static final String TYPE_USER_ID = "UserID";
     private static final String TYPE_AI_GOVERNANCE_AGENT_CLASS = "AiGovernanceAgentClass";
     private static final String TYPE_TIME = "Time";
+    private static final String TYPE_BOOLEAN = "Boolean";
     private static final String TYPE_DATE = "Date";
     private static final String TYPE_SECURITY_POLICY_RELATION_TYPE = "SecurityPolicyRelationType";
-    private static final String TYPE_BOOLEAN = "Boolean";
     private static final String TYPE_STRING_NON_NULL = "String!";
     private static final String TYPE_ISO_8601_DATE_NON_NULL = "ISO8601Date!";
     private static final String TYPE_STRING_NON_NULL_LIST = "[String!]";
@@ -847,11 +851,13 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                 Argument.of("sessionStartedBefore", TYPE_TIME, filter.sessionStartedBefore()),
                 Argument.of("triggeredByUserId", TYPE_USER_ID, filter.triggeredByUserId()),
                 Argument.of("toolName", TYPE_STRING, filter.toolName()),
+                Argument.of("toolRisk", "AiGovernanceToolRisk", filter.toolRisk(), GitLabAiGovernanceToolRisk::value),
                 Argument.of(
                         "triggerEventType",
                         "AiGovernanceSessionTriggerEventType",
                         filter.triggerEventType(),
                         GitLabAiGovernanceSessionTriggerEventType::value),
+                Argument.of("hasViolation", TYPE_BOOLEAN, filter.hasViolation()),
                 Argument.of(
                         NOT,
                         "AiGovernanceSessionNegatedFilterInput",
@@ -1291,7 +1297,7 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
             final Function<GitLabComponentVersionSelector, R> selection) {
         requireNonNull(componentName, "componentName");
         requireNonNull(paging, PARAM_PAGING);
-        return cursor.requiredPage(
+        return cursor.page(
                 PARAM_COMPONENT_VERSIONS,
                 child -> selection.apply(new GitLabComponentVersionSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
@@ -2226,8 +2232,19 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     }
 
     @Override
+    public int groupMembersCount(final GitLabGroupGroupMembersCountFilter filter) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.requiredScalar(
+                "groupMembersCount",
+                LeafType.INT,
+                Argument.of("excludeInvites", TYPE_BOOLEAN, filter.excludeInvites()),
+                Argument.of("limit", TYPE_INT, filter.limit()));
+    }
+
+    @Override
     public int groupMembersCount() {
-        return cursor.requiredScalar("groupMembersCount", LeafType.INT);
+        return groupMembersCount(
+                GitLabGroupGroupMembersCountFilterBuilder.builder().build());
     }
 
     @Override
@@ -2813,11 +2830,6 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     @Override
     public <R extends @Nullable Object> @Nullable R orbit(final Function<GitLabOrbitNamespaceSelector, R> selection) {
         return cursor.object("orbit", child -> selection.apply(new GitLabOrbitNamespaceSelectorImpl(child)));
-    }
-
-    @Override
-    public @Nullable String organizationEditPath() {
-        return cursor.scalar("organizationEditPath", LeafType.STRING);
     }
 
     @Override
@@ -3533,6 +3545,13 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
             final Paging paging, final Function<GitLabSecurityPolicyTypeSelector, R> selection) {
         return securityPolicies(
                 paging, GitLabGroupSecurityPoliciesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R securityPolicyLimits(
+            final Function<GitLabSecurityPolicyLimitsSelector, R> selection) {
+        return cursor.object(
+                "securityPolicyLimits", child -> selection.apply(new GitLabSecurityPolicyLimitsSelectorImpl(child)));
     }
 
     @Override

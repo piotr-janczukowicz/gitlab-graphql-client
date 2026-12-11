@@ -83,6 +83,19 @@ A page is fetched only when the stream needs its first item. GitLab returns at m
 the client's `pagination().perPage()` unless you pass a `Paging`, and reading more pages than the client's `maxPages`
 fails with `PaginationLimitExceededException`.
 
+`forEach` reads the same pages and passes each item to a consumer, so a failed request is a checked `IOException`:
+
+```java
+graphql.forEach((query, paging) ->
+        query.project("group/project", project -> project.issues(paging, issue -> issue.title())),
+        System.out::println);
+
+final List<String> titles = new ArrayList<>();
+graphql.forEach(Paging.first(50), (query, paging) ->
+        query.project("group/project", project -> project.issues(paging, issue -> issue.title())),
+        titles::add);
+```
+
 ## Arguments, enums and inputs
 
 A field's required arguments are plain parameters. Its optional ones go into a generated record, such as

@@ -7,7 +7,9 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 public enum GitLabAiToolAccessType {
     WEB_ACCESS("WEB_ACCESS"),
     LOCAL_ACCESS("LOCAL_ACCESS"),
-    BACKGROUND_ACCESS("BACKGROUND_ACCESS");
+    BACKGROUND_ACCESS("BACKGROUND_ACCESS"),
+    @Experimental
+    EXTERNAL_SURFACE_ACCESS("EXTERNAL_SURFACE_ACCESS");
 
     private static final EnumUtils.ValueIndex<GitLabAiToolAccessType> VALUE_INDEX =
             EnumUtils.index(GitLabAiToolAccessType.class, GitLabAiToolAccessType::value);

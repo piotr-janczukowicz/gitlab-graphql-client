@@ -1,7 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistryDisablePayloadSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactRegistrySelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.util.List;
@@ -28,7 +28,7 @@ final class GitLabArtifactRegistryDisablePayloadSelectorImpl implements GitLabAr
 
     @Override
     public <R extends @Nullable Object> @Nullable R registry(
-            final Function<GitLabArtifactRegistrySelector, R> selection) {
-        return cursor.object("registry", child -> selection.apply(new GitLabArtifactRegistrySelectorImpl(child)));
+            final Function<GitLabArtifactCentralSelector, R> selection) {
+        return cursor.object("registry", child -> selection.apply(new GitLabArtifactCentralSelectorImpl(child)));
     }
 }

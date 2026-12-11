@@ -195,6 +195,11 @@ final class GitLabNoteSelectorImpl implements GitLabNoteSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R postingUser(final Function<GitLabUserCoreSelector, R> selection) {
+        return cursor.object("postingUser", child -> selection.apply(new GitLabUserCoreSelectorImpl(child)));
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R project(final Function<GitLabProjectSelector, R> selection) {
         return cursor.object("project", child -> selection.apply(new GitLabProjectSelectorImpl(child)));
     }

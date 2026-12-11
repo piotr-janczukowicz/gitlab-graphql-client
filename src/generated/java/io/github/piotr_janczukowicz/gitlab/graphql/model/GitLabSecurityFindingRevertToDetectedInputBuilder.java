@@ -8,6 +8,7 @@ public final class GitLabSecurityFindingRevertToDetectedInputBuilder {
     private String clientMutationId;
     private String uuid;
     private String comment;
+    private String projectPath;
 
     private GitLabSecurityFindingRevertToDetectedInputBuilder() {}
 
@@ -19,7 +20,8 @@ public final class GitLabSecurityFindingRevertToDetectedInputBuilder {
         return new GitLabSecurityFindingRevertToDetectedInputBuilder()
                 .clientMutationId(from.clientMutationId())
                 .uuid(from.uuid())
-                .comment(from.comment());
+                .comment(from.comment())
+                .projectPath(from.projectPath());
     }
 
     public GitLabSecurityFindingRevertToDetectedInputBuilder clientMutationId(final String clientMutationId) {
@@ -37,7 +39,12 @@ public final class GitLabSecurityFindingRevertToDetectedInputBuilder {
         return this;
     }
 
+    public GitLabSecurityFindingRevertToDetectedInputBuilder projectPath(final String projectPath) {
+        this.projectPath = projectPath;
+        return this;
+    }
+
     public GitLabSecurityFindingRevertToDetectedInput build() {
-        return new GitLabSecurityFindingRevertToDetectedInput(clientMutationId, uuid, comment);
+        return new GitLabSecurityFindingRevertToDetectedInput(clientMutationId, uuid, comment, projectPath);
     }
 }

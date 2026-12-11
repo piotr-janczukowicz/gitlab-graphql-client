@@ -2,10 +2,12 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiAuditEventSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabJson;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectComplianceViolationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.time.Instant;
+import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
@@ -20,6 +22,14 @@ final class GitLabAiAuditEventSelectorImpl implements GitLabAiAuditEventSelector
     @Override
     public <R extends @Nullable Object> @Nullable R author(final Function<GitLabUserCoreSelector, R> selection) {
         return cursor.object("author", child -> selection.apply(new GitLabUserCoreSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> complianceViolations(
+            final Function<GitLabProjectComplianceViolationSelector, R> selection) {
+        return cursor.list(
+                "complianceViolations",
+                child -> selection.apply(new GitLabProjectComplianceViolationSelectorImpl(child)));
     }
 
     @Override

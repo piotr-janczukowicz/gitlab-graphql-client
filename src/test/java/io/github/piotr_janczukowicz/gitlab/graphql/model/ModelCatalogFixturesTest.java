@@ -448,6 +448,16 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenAiCatalogItemConsumerVariableInputIsCopied() {
+        final GitLabAiCatalogItemConsumerVariableInput fixture =
+                ModelCatalogFixtures.aiCatalogItemConsumerVariableInput();
+
+        assertThat(GitLabAiCatalogItemConsumerVariableInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenAiCatalogItemEffectiveVersionFilterIsCopied() {
         final GitLabAiCatalogItemEffectiveVersionFilter fixture =
                 ModelCatalogFixtures.aiCatalogItemEffectiveVersionFilter();
@@ -1025,6 +1035,14 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenAnalyticsDoraMetricsFilterIsCopied() {
+        final GitLabAnalyticsDoraMetricsFilter fixture = ModelCatalogFixtures.analyticsDoraMetricsFilter();
+
+        assertThat(GitLabAnalyticsDoraMetricsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenAnalyticsDuoCodeSuggestionsFilterIsCopied() {
         final GitLabAnalyticsDuoCodeSuggestionsFilter fixture =
                 ModelCatalogFixtures.analyticsDuoCodeSuggestionsFilter();
@@ -1135,6 +1153,492 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralActivateInputIsCopied() {
+        final GitLabArtifactCentralActivateInput fixture = ModelCatalogFixtures.artifactCentralActivateInput();
+
+        assertThat(GitLabArtifactCentralActivateInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralArtifactDeleteInputIsCopied() {
+        final GitLabArtifactCentralArtifactDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralArtifactDeleteInput();
+
+        assertThat(GitLabArtifactCentralArtifactDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralContainerTagDeleteInputIsCopied() {
+        final GitLabArtifactCentralContainerTagDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralContainerTagDeleteInput();
+
+        assertThat(GitLabArtifactCentralContainerTagDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralDebianPackageDetailsVersionsFilterIsCopied() {
+        final GitLabArtifactCentralDebianPackageDetailsVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralDebianPackageDetailsVersionsFilter();
+
+        assertThat(GitLabArtifactCentralDebianPackageDetailsVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralDebianPackageVersionsFilterIsCopied() {
+        final GitLabArtifactCentralDebianPackageVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralDebianPackageVersionsFilter();
+
+        assertThat(GitLabArtifactCentralDebianPackageVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralDebianSettingsInputIsCopied() {
+        final GitLabArtifactCentralDebianSettingsInput fixture =
+                ModelCatalogFixtures.artifactCentralDebianSettingsInput();
+
+        assertThat(GitLabArtifactCentralDebianSettingsInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralDebianSigningKeyCreateInputIsCopied() {
+        final GitLabArtifactCentralDebianSigningKeyCreateInput fixture =
+                ModelCatalogFixtures.artifactCentralDebianSigningKeyCreateInput();
+
+        assertThat(GitLabArtifactCentralDebianSigningKeyCreateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralDisableInputIsCopied() {
+        final GitLabArtifactCentralDisableInput fixture = ModelCatalogFixtures.artifactCentralDisableInput();
+
+        assertThat(GitLabArtifactCentralDisableInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralEnableInputIsCopied() {
+        final GitLabArtifactCentralEnableInput fixture = ModelCatalogFixtures.artifactCentralEnableInput();
+
+        assertThat(GitLabArtifactCentralEnableInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralGoPackageDetailsVersionsFilterIsCopied() {
+        final GitLabArtifactCentralGoPackageDetailsVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralGoPackageDetailsVersionsFilter();
+
+        assertThat(GitLabArtifactCentralGoPackageDetailsVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralGoPackageVersionsFilterIsCopied() {
+        final GitLabArtifactCentralGoPackageVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralGoPackageVersionsFilter();
+
+        assertThat(GitLabArtifactCentralGoPackageVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralImageManifestSelectionFilterIsCopied() {
+        final GitLabArtifactCentralImageManifestSelectionFilter fixture =
+                ModelCatalogFixtures.artifactCentralImageManifestSelectionFilter();
+
+        assertThat(GitLabArtifactCentralImageManifestSelectionFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralImageManifestsFilterIsCopied() {
+        final GitLabArtifactCentralImageManifestsFilter fixture =
+                ModelCatalogFixtures.artifactCentralImageManifestsFilter();
+
+        assertThat(GitLabArtifactCentralImageManifestsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralImageMatchingManifestsCountFilterIsCopied() {
+        final GitLabArtifactCentralImageMatchingManifestsCountFilter fixture =
+                ModelCatalogFixtures.artifactCentralImageMatchingManifestsCountFilter();
+
+        assertThat(GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralManifestDeleteInputIsCopied() {
+        final GitLabArtifactCentralManifestDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralManifestDeleteInput();
+
+        assertThat(GitLabArtifactCentralManifestDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralManifestsBulkDeleteInputIsCopied() {
+        final GitLabArtifactCentralManifestsBulkDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralManifestsBulkDeleteInput();
+
+        assertThat(GitLabArtifactCentralManifestsBulkDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralMavenPackageDetailsMatchingVersionsCountFilterIsCopied() {
+        final GitLabArtifactCentralMavenPackageDetailsMatchingVersionsCountFilter fixture =
+                ModelCatalogFixtures.artifactCentralMavenPackageDetailsMatchingVersionsCountFilter();
+
+        assertThat(GitLabArtifactCentralMavenPackageDetailsMatchingVersionsCountFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralMavenPackageDetailsVersionSelectionFilterIsCopied() {
+        final GitLabArtifactCentralMavenPackageDetailsVersionSelectionFilter fixture =
+                ModelCatalogFixtures.artifactCentralMavenPackageDetailsVersionSelectionFilter();
+
+        assertThat(GitLabArtifactCentralMavenPackageDetailsVersionSelectionFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralMavenPackageDetailsVersionsFilterIsCopied() {
+        final GitLabArtifactCentralMavenPackageDetailsVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralMavenPackageDetailsVersionsFilter();
+
+        assertThat(GitLabArtifactCentralMavenPackageDetailsVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralMavenPackageVersionsFilterIsCopied() {
+        final GitLabArtifactCentralMavenPackageVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralMavenPackageVersionsFilter();
+
+        assertThat(GitLabArtifactCentralMavenPackageVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralNpmDistTagDeleteInputIsCopied() {
+        final GitLabArtifactCentralNpmDistTagDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralNpmDistTagDeleteInput();
+
+        assertThat(GitLabArtifactCentralNpmDistTagDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralNpmPackageDetailsMatchingVersionsCountFilterIsCopied() {
+        final GitLabArtifactCentralNpmPackageDetailsMatchingVersionsCountFilter fixture =
+                ModelCatalogFixtures.artifactCentralNpmPackageDetailsMatchingVersionsCountFilter();
+
+        assertThat(GitLabArtifactCentralNpmPackageDetailsMatchingVersionsCountFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralNpmPackageDetailsVersionSelectionFilterIsCopied() {
+        final GitLabArtifactCentralNpmPackageDetailsVersionSelectionFilter fixture =
+                ModelCatalogFixtures.artifactCentralNpmPackageDetailsVersionSelectionFilter();
+
+        assertThat(GitLabArtifactCentralNpmPackageDetailsVersionSelectionFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralNpmPackageDetailsVersionsFilterIsCopied() {
+        final GitLabArtifactCentralNpmPackageDetailsVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralNpmPackageDetailsVersionsFilter();
+
+        assertThat(GitLabArtifactCentralNpmPackageDetailsVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralNpmPackageVersionsFilterIsCopied() {
+        final GitLabArtifactCentralNpmPackageVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralNpmPackageVersionsFilter();
+
+        assertThat(GitLabArtifactCentralNpmPackageVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRemoteCredentialsInputIsCopied() {
+        final GitLabArtifactCentralRemoteCredentialsInput fixture =
+                ModelCatalogFixtures.artifactCentralRemoteCredentialsInput();
+
+        assertThat(GitLabArtifactCentralRemoteCredentialsInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRemoteSettingsInputIsCopied() {
+        final GitLabArtifactCentralRemoteSettingsInput fixture =
+                ModelCatalogFixtures.artifactCentralRemoteSettingsInput();
+
+        assertThat(GitLabArtifactCentralRemoteSettingsInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRepositoryArtifactsDeleteInputIsCopied() {
+        final GitLabArtifactCentralRepositoryArtifactsDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralRepositoryArtifactsDeleteInput();
+
+        assertThat(GitLabArtifactCentralRepositoryArtifactsDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRepositoryCreateInputIsCopied() {
+        final GitLabArtifactCentralRepositoryCreateInput fixture =
+                ModelCatalogFixtures.artifactCentralRepositoryCreateInput();
+
+        assertThat(GitLabArtifactCentralRepositoryCreateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRepositoryDeleteInputIsCopied() {
+        final GitLabArtifactCentralRepositoryDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralRepositoryDeleteInput();
+
+        assertThat(GitLabArtifactCentralRepositoryDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRepositoryDetailsPackagesFilterIsCopied() {
+        final GitLabArtifactCentralRepositoryDetailsPackagesFilter fixture =
+                ModelCatalogFixtures.artifactCentralRepositoryDetailsPackagesFilter();
+
+        assertThat(GitLabArtifactCentralRepositoryDetailsPackagesFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRepositoryTestConnectionInputIsCopied() {
+        final GitLabArtifactCentralRepositoryTestConnectionInput fixture =
+                ModelCatalogFixtures.artifactCentralRepositoryTestConnectionInput();
+
+        assertThat(GitLabArtifactCentralRepositoryTestConnectionInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRepositoryUpdateInputIsCopied() {
+        final GitLabArtifactCentralRepositoryUpdateInput fixture =
+                ModelCatalogFixtures.artifactCentralRepositoryUpdateInput();
+
+        assertThat(GitLabArtifactCentralRepositoryUpdateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRoleAssignmentInputIsCopied() {
+        final GitLabArtifactCentralRoleAssignmentInput fixture =
+                ModelCatalogFixtures.artifactCentralRoleAssignmentInput();
+
+        assertThat(GitLabArtifactCentralRoleAssignmentInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRoleBulkGrantInputIsCopied() {
+        final GitLabArtifactCentralRoleBulkGrantInput fixture =
+                ModelCatalogFixtures.artifactCentralRoleBulkGrantInput();
+
+        assertThat(GitLabArtifactCentralRoleBulkGrantInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRoleBulkRevokeInputIsCopied() {
+        final GitLabArtifactCentralRoleBulkRevokeInput fixture =
+                ModelCatalogFixtures.artifactCentralRoleBulkRevokeInput();
+
+        assertThat(GitLabArtifactCentralRoleBulkRevokeInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRoleGrantInputIsCopied() {
+        final GitLabArtifactCentralRoleGrantInput fixture = ModelCatalogFixtures.artifactCentralRoleGrantInput();
+
+        assertThat(GitLabArtifactCentralRoleGrantInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRoleRevocationInputIsCopied() {
+        final GitLabArtifactCentralRoleRevocationInput fixture =
+                ModelCatalogFixtures.artifactCentralRoleRevocationInput();
+
+        assertThat(GitLabArtifactCentralRoleRevocationInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRoleRevokeInputIsCopied() {
+        final GitLabArtifactCentralRoleRevokeInput fixture = ModelCatalogFixtures.artifactCentralRoleRevokeInput();
+
+        assertThat(GitLabArtifactCentralRoleRevokeInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRpmPackageDetailsVersionsFilterIsCopied() {
+        final GitLabArtifactCentralRpmPackageDetailsVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralRpmPackageDetailsVersionsFilter();
+
+        assertThat(GitLabArtifactCentralRpmPackageDetailsVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRpmPackageVersionsFilterIsCopied() {
+        final GitLabArtifactCentralRpmPackageVersionsFilter fixture =
+                ModelCatalogFixtures.artifactCentralRpmPackageVersionsFilter();
+
+        assertThat(GitLabArtifactCentralRpmPackageVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRpmSettingsInputIsCopied() {
+        final GitLabArtifactCentralRpmSettingsInput fixture = ModelCatalogFixtures.artifactCentralRpmSettingsInput();
+
+        assertThat(GitLabArtifactCentralRpmSettingsInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRpmSigningKeyCreateInputIsCopied() {
+        final GitLabArtifactCentralRpmSigningKeyCreateInput fixture =
+                ModelCatalogFixtures.artifactCentralRpmSigningKeyCreateInput();
+
+        assertThat(GitLabArtifactCentralRpmSigningKeyCreateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRpmSigningKeyDeleteInputIsCopied() {
+        final GitLabArtifactCentralRpmSigningKeyDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralRpmSigningKeyDeleteInput();
+
+        assertThat(GitLabArtifactCentralRpmSigningKeyDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralRpmSigningKeySetDefaultInputIsCopied() {
+        final GitLabArtifactCentralRpmSigningKeySetDefaultInput fixture =
+                ModelCatalogFixtures.artifactCentralRpmSigningKeySetDefaultInput();
+
+        assertThat(GitLabArtifactCentralRpmSigningKeySetDefaultInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralStartTrialInputIsCopied() {
+        final GitLabArtifactCentralStartTrialInput fixture = ModelCatalogFixtures.artifactCentralStartTrialInput();
+
+        assertThat(GitLabArtifactCentralStartTrialInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralUpstreamRepositoryDissociateInputIsCopied() {
+        final GitLabArtifactCentralUpstreamRepositoryDissociateInput fixture =
+                ModelCatalogFixtures.artifactCentralUpstreamRepositoryDissociateInput();
+
+        assertThat(GitLabArtifactCentralUpstreamRepositoryDissociateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralUpstreamTestConnectionInputIsCopied() {
+        final GitLabArtifactCentralUpstreamTestConnectionInput fixture =
+                ModelCatalogFixtures.artifactCentralUpstreamTestConnectionInput();
+
+        assertThat(GitLabArtifactCentralUpstreamTestConnectionInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralVersionDeleteInputIsCopied() {
+        final GitLabArtifactCentralVersionDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralVersionDeleteInput();
+
+        assertThat(GitLabArtifactCentralVersionDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactCentralVersionsBulkDeleteInputIsCopied() {
+        final GitLabArtifactCentralVersionsBulkDeleteInput fixture =
+                ModelCatalogFixtures.artifactCentralVersionsBulkDeleteInput();
+
+        assertThat(GitLabArtifactCentralVersionsBulkDeleteInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenArtifactDestroyInputIsCopied() {
         final GitLabArtifactDestroyInput fixture = ModelCatalogFixtures.artifactDestroyInput();
 
@@ -1170,6 +1674,16 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenArtifactRegistryDebianSigningKeyCreateInputIsCopied() {
+        final GitLabArtifactRegistryDebianSigningKeyCreateInput fixture =
+                ModelCatalogFixtures.artifactRegistryDebianSigningKeyCreateInput();
+
+        assertThat(GitLabArtifactRegistryDebianSigningKeyCreateInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenArtifactRegistryDisableInputIsCopied() {
         final GitLabArtifactRegistryDisableInput fixture = ModelCatalogFixtures.artifactRegistryDisableInput();
 
@@ -1182,56 +1696,6 @@ class ModelCatalogFixturesTest {
         final GitLabArtifactRegistryEnableInput fixture = ModelCatalogFixtures.artifactRegistryEnableInput();
 
         assertThat(GitLabArtifactRegistryEnableInputBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryGoPackageDetailsVersionsFilterIsCopied() {
-        final GitLabArtifactRegistryGoPackageDetailsVersionsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryGoPackageDetailsVersionsFilter();
-
-        assertThat(GitLabArtifactRegistryGoPackageDetailsVersionsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryGoPackageVersionsFilterIsCopied() {
-        final GitLabArtifactRegistryGoPackageVersionsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryGoPackageVersionsFilter();
-
-        assertThat(GitLabArtifactRegistryGoPackageVersionsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryImageManifestSelectionFilterIsCopied() {
-        final GitLabArtifactRegistryImageManifestSelectionFilter fixture =
-                ModelCatalogFixtures.artifactRegistryImageManifestSelectionFilter();
-
-        assertThat(GitLabArtifactRegistryImageManifestSelectionFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryImageManifestsFilterIsCopied() {
-        final GitLabArtifactRegistryImageManifestsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryImageManifestsFilter();
-
-        assertThat(GitLabArtifactRegistryImageManifestsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryImageMatchingManifestsCountFilterIsCopied() {
-        final GitLabArtifactRegistryImageMatchingManifestsCountFilter fixture =
-                ModelCatalogFixtures.artifactRegistryImageMatchingManifestsCountFilter();
-
-        assertThat(GitLabArtifactRegistryImageMatchingManifestsCountFilterBuilder.builder(fixture)
-                        .build())
                 .isEqualTo(fixture);
     }
 
@@ -1256,111 +1720,11 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryMavenPackageDetailsMatchingVersionsCountFilterIsCopied() {
-        final GitLabArtifactRegistryMavenPackageDetailsMatchingVersionsCountFilter fixture =
-                ModelCatalogFixtures.artifactRegistryMavenPackageDetailsMatchingVersionsCountFilter();
-
-        assertThat(GitLabArtifactRegistryMavenPackageDetailsMatchingVersionsCountFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryMavenPackageDetailsVersionSelectionFilterIsCopied() {
-        final GitLabArtifactRegistryMavenPackageDetailsVersionSelectionFilter fixture =
-                ModelCatalogFixtures.artifactRegistryMavenPackageDetailsVersionSelectionFilter();
-
-        assertThat(GitLabArtifactRegistryMavenPackageDetailsVersionSelectionFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryMavenPackageDetailsVersionsFilterIsCopied() {
-        final GitLabArtifactRegistryMavenPackageDetailsVersionsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryMavenPackageDetailsVersionsFilter();
-
-        assertThat(GitLabArtifactRegistryMavenPackageDetailsVersionsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryMavenPackageVersionsFilterIsCopied() {
-        final GitLabArtifactRegistryMavenPackageVersionsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryMavenPackageVersionsFilter();
-
-        assertThat(GitLabArtifactRegistryMavenPackageVersionsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
     void builder_shouldEqualTheFixture_whenArtifactRegistryNpmDistTagDeleteInputIsCopied() {
         final GitLabArtifactRegistryNpmDistTagDeleteInput fixture =
                 ModelCatalogFixtures.artifactRegistryNpmDistTagDeleteInput();
 
         assertThat(GitLabArtifactRegistryNpmDistTagDeleteInputBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryNpmPackageDetailsMatchingVersionsCountFilterIsCopied() {
-        final GitLabArtifactRegistryNpmPackageDetailsMatchingVersionsCountFilter fixture =
-                ModelCatalogFixtures.artifactRegistryNpmPackageDetailsMatchingVersionsCountFilter();
-
-        assertThat(GitLabArtifactRegistryNpmPackageDetailsMatchingVersionsCountFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryNpmPackageDetailsVersionSelectionFilterIsCopied() {
-        final GitLabArtifactRegistryNpmPackageDetailsVersionSelectionFilter fixture =
-                ModelCatalogFixtures.artifactRegistryNpmPackageDetailsVersionSelectionFilter();
-
-        assertThat(GitLabArtifactRegistryNpmPackageDetailsVersionSelectionFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryNpmPackageDetailsVersionsFilterIsCopied() {
-        final GitLabArtifactRegistryNpmPackageDetailsVersionsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryNpmPackageDetailsVersionsFilter();
-
-        assertThat(GitLabArtifactRegistryNpmPackageDetailsVersionsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryNpmPackageVersionsFilterIsCopied() {
-        final GitLabArtifactRegistryNpmPackageVersionsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryNpmPackageVersionsFilter();
-
-        assertThat(GitLabArtifactRegistryNpmPackageVersionsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryRemoteCredentialsInputIsCopied() {
-        final GitLabArtifactRegistryRemoteCredentialsInput fixture =
-                ModelCatalogFixtures.artifactRegistryRemoteCredentialsInput();
-
-        assertThat(GitLabArtifactRegistryRemoteCredentialsInputBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryRemoteSettingsInputIsCopied() {
-        final GitLabArtifactRegistryRemoteSettingsInput fixture =
-                ModelCatalogFixtures.artifactRegistryRemoteSettingsInput();
-
-        assertThat(GitLabArtifactRegistryRemoteSettingsInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
@@ -1396,16 +1760,6 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryRepositoryDetailsPackagesFilterIsCopied() {
-        final GitLabArtifactRegistryRepositoryDetailsPackagesFilter fixture =
-                ModelCatalogFixtures.artifactRegistryRepositoryDetailsPackagesFilter();
-
-        assertThat(GitLabArtifactRegistryRepositoryDetailsPackagesFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
     void builder_shouldEqualTheFixture_whenArtifactRegistryRepositoryTestConnectionInputIsCopied() {
         final GitLabArtifactRegistryRepositoryTestConnectionInput fixture =
                 ModelCatalogFixtures.artifactRegistryRepositoryTestConnectionInput();
@@ -1421,16 +1775,6 @@ class ModelCatalogFixturesTest {
                 ModelCatalogFixtures.artifactRegistryRepositoryUpdateInput();
 
         assertThat(GitLabArtifactRegistryRepositoryUpdateInputBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryRoleAssignmentInputIsCopied() {
-        final GitLabArtifactRegistryRoleAssignmentInput fixture =
-                ModelCatalogFixtures.artifactRegistryRoleAssignmentInput();
-
-        assertThat(GitLabArtifactRegistryRoleAssignmentInputBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
@@ -1464,49 +1808,10 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryRoleRevocationInputIsCopied() {
-        final GitLabArtifactRegistryRoleRevocationInput fixture =
-                ModelCatalogFixtures.artifactRegistryRoleRevocationInput();
-
-        assertThat(GitLabArtifactRegistryRoleRevocationInputBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
     void builder_shouldEqualTheFixture_whenArtifactRegistryRoleRevokeInputIsCopied() {
         final GitLabArtifactRegistryRoleRevokeInput fixture = ModelCatalogFixtures.artifactRegistryRoleRevokeInput();
 
         assertThat(GitLabArtifactRegistryRoleRevokeInputBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryRpmPackageDetailsVersionsFilterIsCopied() {
-        final GitLabArtifactRegistryRpmPackageDetailsVersionsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryRpmPackageDetailsVersionsFilter();
-
-        assertThat(GitLabArtifactRegistryRpmPackageDetailsVersionsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryRpmPackageVersionsFilterIsCopied() {
-        final GitLabArtifactRegistryRpmPackageVersionsFilter fixture =
-                ModelCatalogFixtures.artifactRegistryRpmPackageVersionsFilter();
-
-        assertThat(GitLabArtifactRegistryRpmPackageVersionsFilterBuilder.builder(fixture)
-                        .build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenArtifactRegistryRpmSettingsInputIsCopied() {
-        final GitLabArtifactRegistryRpmSettingsInput fixture = ModelCatalogFixtures.artifactRegistryRpmSettingsInput();
-
-        assertThat(GitLabArtifactRegistryRpmSettingsInputBuilder.builder(fixture)
-                        .build())
                 .isEqualTo(fixture);
     }
 
@@ -1537,6 +1842,14 @@ class ModelCatalogFixturesTest {
 
         assertThat(GitLabArtifactRegistryRpmSigningKeySetDefaultInputBuilder.builder(fixture)
                         .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenArtifactRegistryStartTrialInputIsCopied() {
+        final GitLabArtifactRegistryStartTrialInput fixture = ModelCatalogFixtures.artifactRegistryStartTrialInput();
+
+        assertThat(GitLabArtifactRegistryStartTrialInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
@@ -2334,6 +2647,16 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenBulkSetVulnerabilityFindingsCustomRiskScoresInputIsCopied() {
+        final GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInput fixture =
+                ModelCatalogFixtures.bulkSetVulnerabilityFindingsCustomRiskScoresInput();
+
+        assertThat(GitLabBulkSetVulnerabilityFindingsCustomRiskScoresInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenBulkSetVulnerabilityFindingsDueDatesInputIsCopied() {
         final GitLabBulkSetVulnerabilityFindingsDueDatesInput fixture =
                 ModelCatalogFixtures.bulkSetVulnerabilityFindingsDueDatesInput();
@@ -2576,6 +2899,16 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenCiCatalogBundledResourceVersionsFilterIsCopied() {
+        final GitLabCiCatalogBundledResourceVersionsFilter fixture =
+                ModelCatalogFixtures.ciCatalogBundledResourceVersionsFilter();
+
+        assertThat(GitLabCiCatalogBundledResourceVersionsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenCiCatalogResourceProjectComponentUsagesFilterIsCopied() {
         final GitLabCiCatalogResourceProjectComponentUsagesFilter fixture =
                 ModelCatalogFixtures.ciCatalogResourceProjectComponentUsagesFilter();
@@ -2734,6 +3067,46 @@ class ModelCatalogFixturesTest {
         final GitLabCiVariableInput fixture = ModelCatalogFixtures.ciVariableInput();
 
         assertThat(GitLabCiVariableInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCiVariablesSecretsMigrationRetryDuoSessionInputIsCopied() {
+        final GitLabCiVariablesSecretsMigrationRetryDuoSessionInput fixture =
+                ModelCatalogFixtures.ciVariablesSecretsMigrationRetryDuoSessionInput();
+
+        assertThat(GitLabCiVariablesSecretsMigrationRetryDuoSessionInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCiVariablesSecretsMigrationStartInputIsCopied() {
+        final GitLabCiVariablesSecretsMigrationStartInput fixture =
+                ModelCatalogFixtures.ciVariablesSecretsMigrationStartInput();
+
+        assertThat(GitLabCiVariablesSecretsMigrationStartInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCiVariablesSecretsMigrationStartWithDuoInputIsCopied() {
+        final GitLabCiVariablesSecretsMigrationStartWithDuoInput fixture =
+                ModelCatalogFixtures.ciVariablesSecretsMigrationStartWithDuoInput();
+
+        assertThat(GitLabCiVariablesSecretsMigrationStartWithDuoInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenCiVariablesSecretsMigrationVariableInputIsCopied() {
+        final GitLabCiVariablesSecretsMigrationVariableInput fixture =
+                ModelCatalogFixtures.ciVariablesSecretsMigrationVariableInput();
+
+        assertThat(GitLabCiVariablesSecretsMigrationVariableInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
@@ -4284,6 +4657,56 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenDoraMetricsAggregationResponseDimensionsDateFilterIsCopied() {
+        final GitLabDoraMetricsAggregationResponseDimensionsDateFilter fixture =
+                ModelCatalogFixtures.doraMetricsAggregationResponseDimensionsDateFilter();
+
+        assertThat(GitLabDoraMetricsAggregationResponseDimensionsDateFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDoraMetricsAggregationResponseDimensionsGroupFilterIsCopied() {
+        final GitLabDoraMetricsAggregationResponseDimensionsGroupFilter fixture =
+                ModelCatalogFixtures.doraMetricsAggregationResponseDimensionsGroupFilter();
+
+        assertThat(GitLabDoraMetricsAggregationResponseDimensionsGroupFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDoraMetricsAggregationResponseLeadTimeForChangesQuantileFilterIsCopied() {
+        final GitLabDoraMetricsAggregationResponseLeadTimeForChangesQuantileFilter fixture =
+                ModelCatalogFixtures.doraMetricsAggregationResponseLeadTimeForChangesQuantileFilter();
+
+        assertThat(GitLabDoraMetricsAggregationResponseLeadTimeForChangesQuantileFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDoraMetricsAggregationResponseTimeToRestoreServiceQuantileFilterIsCopied() {
+        final GitLabDoraMetricsAggregationResponseTimeToRestoreServiceQuantileFilter fixture =
+                ModelCatalogFixtures.doraMetricsAggregationResponseTimeToRestoreServiceQuantileFilter();
+
+        assertThat(GitLabDoraMetricsAggregationResponseTimeToRestoreServiceQuantileFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenDoraMetricsAggregationScopeAggregatedFilterIsCopied() {
+        final GitLabDoraMetricsAggregationScopeAggregatedFilter fixture =
+                ModelCatalogFixtures.doraMetricsAggregationScopeAggregatedFilter();
+
+        assertThat(GitLabDoraMetricsAggregationScopeAggregatedFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenDoraMetricsFilterIsCopied() {
         final GitLabDoraMetricsFilter fixture = ModelCatalogFixtures.doraMetricsFilter();
 
@@ -4932,6 +5355,14 @@ class ModelCatalogFixturesTest {
 
         assertThat(GitLabExternalAuditEventDestinationUpdateInputBuilder.builder(fixture)
                         .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenFindingCustomRiskScoresSetInputIsCopied() {
+        final GitLabFindingCustomRiskScoresSetInput fixture = ModelCatalogFixtures.findingCustomRiskScoresSetInput();
+
+        assertThat(GitLabFindingCustomRiskScoresSetInputBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
@@ -5837,6 +6268,14 @@ class ModelCatalogFixturesTest {
 
         assertThat(GitLabGroupGitlabSubscriptionsPreviewBillableUserChangeFilterBuilder.builder(fixture)
                         .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenGroupGroupMembersCountFilterIsCopied() {
+        final GitLabGroupGroupMembersCountFilter fixture = ModelCatalogFixtures.groupGroupMembersCountFilter();
+
+        assertThat(GitLabGroupGroupMembersCountFilterBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 
@@ -9000,6 +9439,16 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenOrganizationArtifactCentralRepositoriesFilterIsCopied() {
+        final GitLabOrganizationArtifactCentralRepositoriesFilter fixture =
+                ModelCatalogFixtures.organizationArtifactCentralRepositoriesFilter();
+
+        assertThat(GitLabOrganizationArtifactCentralRepositoriesFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenOrganizationArtifactRegistryRepositoriesFilterIsCopied() {
         final GitLabOrganizationArtifactRegistryRepositoriesFilter fixture =
                 ModelCatalogFixtures.organizationArtifactRegistryRepositoriesFilter();
@@ -9152,6 +9601,16 @@ class ModelCatalogFixturesTest {
         final GitLabOrganizationWorkItemTypesFilter fixture = ModelCatalogFixtures.organizationWorkItemTypesFilter();
 
         assertThat(GitLabOrganizationWorkItemTypesFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPackageMetadataAdvisorySyncStatusPurlTypesFilterIsCopied() {
+        final GitLabPackageMetadataAdvisorySyncStatusPurlTypesFilter fixture =
+                ModelCatalogFixtures.packageMetadataAdvisorySyncStatusPurlTypesFilter();
+
+        assertThat(GitLabPackageMetadataAdvisorySyncStatusPurlTypesFilterBuilder.builder(fixture)
+                        .build())
                 .isEqualTo(fixture);
     }
 
@@ -11104,6 +11563,16 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenQueryArtifactCentralRoleAssignmentsFilterIsCopied() {
+        final GitLabQueryArtifactCentralRoleAssignmentsFilter fixture =
+                ModelCatalogFixtures.queryArtifactCentralRoleAssignmentsFilter();
+
+        assertThat(GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenQueryArtifactRegistryRoleAssignmentsFilterIsCopied() {
         final GitLabQueryArtifactRegistryRoleAssignmentsFilter fixture =
                 ModelCatalogFixtures.queryArtifactRegistryRoleAssignmentsFilter();
@@ -11125,6 +11594,16 @@ class ModelCatalogFixturesTest {
         final GitLabQueryBoardListFilter fixture = ModelCatalogFixtures.queryBoardListFilter();
 
         assertThat(GitLabQueryBoardListFilterBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenQueryCiCatalogBundledResourcesFilterIsCopied() {
+        final GitLabQueryCiCatalogBundledResourcesFilter fixture =
+                ModelCatalogFixtures.queryCiCatalogBundledResourcesFilter();
+
+        assertThat(GitLabQueryCiCatalogBundledResourcesFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
     }
 
     @Test
@@ -12290,6 +12769,14 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenSecurityScanProfileRunInputIsCopied() {
+        final GitLabSecurityScanProfileRunInput fixture = ModelCatalogFixtures.securityScanProfileRunInput();
+
+        assertThat(GitLabSecurityScanProfileRunInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenSecurityScanProfileSastConfigurationInputIsCopied() {
         final GitLabSecurityScanProfileSastConfigurationInput fixture =
                 ModelCatalogFixtures.securityScanProfileSastConfigurationInput();
@@ -12564,6 +13051,14 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenSpendProfileMembersRemoveInputIsCopied() {
+        final GitLabSpendProfileMembersRemoveInput fixture = ModelCatalogFixtures.spendProfileMembersRemoveInput();
+
+        assertThat(GitLabSpendProfileMembersRemoveInputBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenSpendProfileUpdateInputIsCopied() {
         final GitLabSpendProfileUpdateInput fixture = ModelCatalogFixtures.spendProfileUpdateInput();
 
@@ -12607,6 +13102,16 @@ class ModelCatalogFixturesTest {
                 ModelCatalogFixtures.subscriptionBudgetCapsUserOverridesFilter();
 
         assertThat(GitLabSubscriptionBudgetCapsUserOverridesFilterBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSubscriptionSpendProfileMembersFilterIsCopied() {
+        final GitLabSubscriptionSpendProfileMembersFilter fixture =
+                ModelCatalogFixtures.subscriptionSpendProfileMembersFilter();
+
+        assertThat(GitLabSubscriptionSpendProfileMembersFilterBuilder.builder(fixture)
                         .build())
                 .isEqualTo(fixture);
     }
@@ -14393,6 +14898,16 @@ class ModelCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenWorkItemWidgetEscalationStatusInputIsCopied() {
+        final GitLabWorkItemWidgetEscalationStatusInput fixture =
+                ModelCatalogFixtures.workItemWidgetEscalationStatusInput();
+
+        assertThat(GitLabWorkItemWidgetEscalationStatusInputBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenWorkItemWidgetHealthStatusInputIsCopied() {
         final GitLabWorkItemWidgetHealthStatusInput fixture = ModelCatalogFixtures.workItemWidgetHealthStatusInput();
 
@@ -14622,6 +15137,14 @@ class ModelCatalogFixturesTest {
         final GitLabWorkItemsReorderInput fixture = ModelCatalogFixtures.workItemsReorderInput();
 
         assertThat(GitLabWorkItemsReorderInputBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenWorkforceHierarchyUnitsFilterIsCopied() {
+        final GitLabWorkforceHierarchyUnitsFilter fixture = ModelCatalogFixtures.workforceHierarchyUnitsFilter();
+
+        assertThat(GitLabWorkforceHierarchyUnitsFilterBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test

@@ -16,10 +16,12 @@ public record GitLabAiCatalogItemConsumerUpdateInput(
         @Deprecated(since = "19.0") @Nullable String pinnedVersionPrefix,
         @Nullable String pinnedVersion,
         @Nullable String serviceAccountId,
-        @Nullable List<String> triggerTypes) {
+        @Nullable List<String> triggerTypes,
+        @Experimental @Nullable List<GitLabAiCatalogItemConsumerVariableInput> variables) {
     public GitLabAiCatalogItemConsumerUpdateInput {
         requireNonNull(id, "id");
         triggerTypes = ListUtils.copy(triggerTypes);
+        variables = ListUtils.copy(variables);
     }
 
     public Map<String, @Nullable Object> toVariable() {
@@ -30,6 +32,7 @@ public record GitLabAiCatalogItemConsumerUpdateInput(
                 .value("pinnedVersion", pinnedVersion)
                 .value("serviceAccountId", serviceAccountId)
                 .value("triggerTypes", triggerTypes)
+                .values("variables", variables, GitLabAiCatalogItemConsumerVariableInput::toVariable)
                 .build();
     }
 }

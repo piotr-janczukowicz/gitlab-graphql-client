@@ -29,10 +29,10 @@ class GitLabWikiPageSelectorImplTest {
             + "\"commenters\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"content\":\"x\"" + ","
             + "\"discussions\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + ","
+            + "," + "\"id\":\"x\"" + "," + "\"lastVersion\":{\"authorName\": \"x\"}" + "," + "\"name\":\"x\"" + ","
             + "\"notes\":{\"nodes\": [{\"agentSessionAction\": \"STARTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"slug\":\"x\"" + "," + "\"subscribed\":true" + "," + "\"title\":\"x\"" + ","
-            + "\"userPermissions\":{\"awardEmoji\": true}" + ","
+            + "\"userNotesCount\":1" + "," + "\"userPermissions\":{\"awardEmoji\": true}" + ","
             + "\"versions\":{\"nodes\": [{\"authorName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"webUrl\":\"x\"" + "}";
 
@@ -43,6 +43,7 @@ class GitLabWikiPageSelectorImplTest {
         values.add(selector.content());
         values.add(selector.discussions(Paging.first(1), GitLabDiscussionSelector::createdAt));
         values.add(selector.id());
+        values.add(selector.lastVersion(GitLabWikiPageVersionSelector::authorName));
         values.add(selector.name());
         values.add(selector.notes(
                 Paging.first(1),
@@ -53,6 +54,7 @@ class GitLabWikiPageSelectorImplTest {
         values.add(selector.slug());
         values.add(selector.subscribed());
         values.add(selector.title());
+        values.add(selector.userNotesCount());
         values.add(selector.userPermissions(GitLabWikiPagePermissionsSelector::awardEmoji));
         values.add(selector.versions(Paging.first(1), GitLabWikiPageVersionSelector::authorName));
         values.add(selector.webUrl());
@@ -80,10 +82,12 @@ class GitLabWikiPageSelectorImplTest {
                         new Connection<>(List.of(Instant.parse("2024-05-01T10:15:30Z")), false, null),
                         "x",
                         "x",
+                        "x",
                         new Connection<>(List.of(GitLabDuoWorkflowAgentSessionAction.STARTED), false, null),
                         "x",
                         true,
                         "x",
+                        1,
                         true,
                         new Connection<>(List.of("x"), false, null),
                         "x");

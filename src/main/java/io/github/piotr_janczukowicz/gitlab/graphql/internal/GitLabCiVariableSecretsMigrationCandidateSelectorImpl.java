@@ -4,6 +4,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiProjectVariable
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablePotentialSecretReasonSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariableSecretsMigrationCandidateSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
+import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
@@ -15,6 +16,16 @@ final class GitLabCiVariableSecretsMigrationCandidateSelectorImpl
 
     GitLabCiVariableSecretsMigrationCandidateSelectorImpl(final Cursor cursor) {
         this.cursor = cursor;
+    }
+
+    @Override
+    public @Nullable String defaultBranch() {
+        return cursor.scalar("defaultBranch", LeafType.STRING);
+    }
+
+    @Override
+    public List<String> jobNames() {
+        return cursor.scalarList("jobNames", LeafType.STRING);
     }
 
     @Override

@@ -48,5 +48,9 @@ public interface GitLabSecurityScanProfileVariableSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    @Nullable GitLabScanProfileTriggerType triggerType();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable GitLabSecurityScanProfileVariableValueType valueType();
 }

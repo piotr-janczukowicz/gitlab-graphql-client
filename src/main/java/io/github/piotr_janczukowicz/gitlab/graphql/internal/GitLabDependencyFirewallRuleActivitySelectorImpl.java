@@ -28,6 +28,14 @@ final class GitLabDependencyFirewallRuleActivitySelectorImpl implements GitLabDe
     }
 
     @Override
+    public <R extends @Nullable Object> List<R> allowedPackageVersionEntries(
+            final Function<GitLabDependencyFirewallPackageVersionEntrySelector, R> selection) {
+        return cursor.list(
+                "allowedPackageVersionEntries",
+                child -> selection.apply(new GitLabDependencyFirewallPackageVersionEntrySelectorImpl(child)));
+    }
+
+    @Override
     public int blockedCount() {
         return cursor.requiredScalar("blockedCount", LeafType.INT);
     }

@@ -7,7 +7,7 @@ public final class GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilde
 
     private String clientMutationId;
     private String name;
-    private GitLabArtifactRegistryRepositoryFormat format;
+    private GitLabArtifactCentralRepositoryFormat format;
     private String associationId;
 
     private GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilder() {}
@@ -34,7 +34,7 @@ public final class GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilde
         return this;
     }
 
-    public GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilder format(final GitLabArtifactRegistryRepositoryFormat format) {
+    public GitLabArtifactRegistryUpstreamRepositoryDissociateInputBuilder format(final GitLabArtifactCentralRepositoryFormat format) {
         this.format = format;
         return this;
     }

@@ -3,8 +3,10 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerVariableSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemVersionSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSoftwareFactoryUpdateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationSelector;
@@ -101,11 +103,26 @@ final class GitLabAiCatalogItemConsumerSelectorImpl implements GitLabAiCatalogIt
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R softwareFactoryUpdate(
+            final Function<GitLabAiCatalogSoftwareFactoryUpdateSelector, R> selection) {
+        return cursor.object(
+                "softwareFactoryUpdate",
+                child -> selection.apply(new GitLabAiCatalogSoftwareFactoryUpdateSelectorImpl(child)));
+    }
+
+    @Override
     public <R extends @Nullable Object> R userPermissions(
             final Function<GitLabAiCatalogItemConsumerPermissionsSelector, R> selection) {
         return cursor.requiredObject(
                 "userPermissions",
                 child -> selection.apply(new GitLabAiCatalogItemConsumerPermissionsSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> variables(
+            final Function<GitLabAiCatalogItemConsumerVariableSelector, R> selection) {
+        return cursor.list(
+                "variables", child -> selection.apply(new GitLabAiCatalogItemConsumerVariableSelectorImpl(child)));
     }
 
     @Override

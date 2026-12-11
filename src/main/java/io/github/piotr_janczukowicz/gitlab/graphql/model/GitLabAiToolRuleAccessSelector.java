@@ -9,6 +9,10 @@ public interface GitLabAiToolRuleAccessSelector {
 
     @Nullable GitLabAiBackgroundToolPermission backgroundAccess();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable GitLabAiToolPermission externalSurfaceAccess();
+
     @Nullable GitLabAiToolPermission localAccess();
 
     @Nullable GitLabAiToolPermission webAccess();

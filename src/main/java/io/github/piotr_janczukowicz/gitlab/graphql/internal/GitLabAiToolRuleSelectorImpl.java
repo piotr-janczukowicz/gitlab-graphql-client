@@ -51,6 +51,12 @@ final class GitLabAiToolRuleSelectorImpl implements GitLabAiToolRuleSelector {
     }
 
     @Override
+    public @Nullable GitLabAiToolPermission externalSurfaceAccess() {
+        return cursor.scalar(
+                "externalSurfaceAccess", LeafType.ofEnum(GitLabAiToolPermission::of, GitLabAiToolPermission.ALLOW));
+    }
+
+    @Override
     public String id() {
         return cursor.requiredScalar("id", LeafType.STRING);
     }
