@@ -18,8 +18,8 @@
   <url>https://github.com/piotr-janczukowicz/gitlab-graphql-client</url>
 
   <properties>
-    <common-core.version>11</common-core.version>
-    <gitlab-client.version>5</gitlab-client.version>
+    <common-modules.version>12-SNAPSHOT</common-modules.version>
+    <gitlab-client.version>6-SNAPSHOT</gitlab-client.version>
     <junit.parallel.enabled>true</junit.parallel.enabled>
     <test.module.args>--add-opens io.github.piotr_janczukowicz.gitlabgraphqlclient/io.github.piotr_janczukowicz.gitlab.graphql=org.junit.platform.commons,ALL-UNNAMED --add-opens io.github.piotr_janczukowicz.gitlabgraphqlclient/io.github.piotr_janczukowicz.gitlab.graphql.internal=org.junit.platform.commons,ALL-UNNAMED</test.module.args>
   </properties>
@@ -33,14 +33,35 @@
     </dependency>
     <dependency>
       <groupId>io.github.piotr-janczukowicz</groupId>
-      <artifactId>common-core</artifactId>
-      <version>${common-core.version}</version>
+      <artifactId>common-graphql</artifactId>
+      <version>${common-modules.version}</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>io.github.piotr-janczukowicz</groupId>
-      <artifactId>common-core</artifactId>
-      <version>${common-core.version}</version>
+      <artifactId>common-util</artifactId>
+      <version>${common-modules.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.piotr-janczukowicz</groupId>
+      <artifactId>common-json</artifactId>
+      <version>${common-modules.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.piotr-janczukowicz</groupId>
+      <artifactId>common-http</artifactId>
+      <version>${common-modules.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.piotr-janczukowicz</groupId>
+      <artifactId>common-graphql</artifactId>
+      <version>${common-modules.version}</version>
       <type>test-jar</type>
       <scope>test</scope>
     </dependency>
