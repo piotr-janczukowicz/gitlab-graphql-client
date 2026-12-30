@@ -31,6 +31,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolRisk;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiProjectMemorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageEventSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageEventType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUserMetricsSelector;
@@ -99,9 +100,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFramewo
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceCheckName;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsProjectAdherenceInputBuilder;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationProjectInputBuilder;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerExpirationPolicyCadenceEnum;
@@ -239,6 +237,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiFlowTrig
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceMetricsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceSessionsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceToolCallsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiMemoriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiMetricsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiUserMetricsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAlertManagementAlertFilterBuilder;
@@ -304,7 +303,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectJobsFilter
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectLabelsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMemberRelation;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMemberRolesFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeRequestViolationsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeRequestsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeTrainsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMilestonesFilterBuilder;
@@ -351,6 +349,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSecurityTr
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectServicesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSnippetsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSoftwareFactoryStageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSourcedMergeRequestsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectStatisticsRedirectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectStatisticsSelector;
@@ -393,6 +392,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityCategoryS
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanEstimateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScannerType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScannersSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefScope;
@@ -437,6 +437,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDism
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDueDateWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDuoWorkflow;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityFindingTokenStatusState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementBundleTrialSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwasp2021Top10;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwasp2025Top10;
@@ -498,7 +499,8 @@ class GitLabProjectSelectorImplTest {
             + "," + "\"aiGovernanceMetrics\":{\"violationsCount\": 1}" + ","
             + "\"aiGovernanceSessions\":{\"nodes\": [{\"agentType\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"aiGovernanceToolCalls\":{\"approximate\": true}" + ","
-            + "\"aiMetrics\":{\"codeContributorsCount\": 1}" + ","
+            + "\"aiMemories\":{\"nodes\": [{\"content\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"aiMetrics\":{\"codeContributorsCount\": 1}" + ","
             + "\"aiUsageData\":{\"all\": {\"nodes\": [{\"event\": \"CODE_SUGGESTIONS_REQUESTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
             + ","
             + "\"aiUserMetrics\":{\"nodes\": [{\"lastDuoActivityOn\": \"2024-05-01\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -528,7 +530,7 @@ class GitLabProjectSelectorImplTest {
             + "\"boards\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"branchRules\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + ","
+            + "," + "\"businessLogicScanEstimate\":{\"effort\": \"x\"}" + ","
             + "\"ciAccessAuthorizedAgents\":{\"nodes\": [{\"config\": \"text\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"ciCdSettings\":{\"crossProjectPushForJobTokenAllowed\": true}" + ","
             + "\"ciConfigPathOrDefault\":\"x\"" + "," + "\"ciConfigVariables\":[{\"description\": \"x\"}]" + ","
@@ -596,7 +598,8 @@ class GitLabProjectSelectorImplTest {
             + "," + "\"deployment\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"description\":\"x\"" + ","
             + "\"descriptionHtml\":\"x\"" + "," + "\"detailedImportStatus\":{\"id\": \"x\"}" + ","
             + "\"dora\":{\"metrics\": [{\"changeFailureRate\": 1.5}]}" + "," + "\"duoAgenticChatAvailable\":true" + ","
-            + "\"duoCodeReviewDefaultLevel\":\"LITE\"" + "," + "\"duoCodeSuggestionsEnabled\":true" + ","
+            + "\"duoClassicChatAvailable\":true" + "," + "\"duoCodeReviewDefaultLevel\":\"LITE\"" + ","
+            + "\"duoCodeSuggestionsEnabled\":true" + ","
             + "\"duoContextExclusionSettings\":{\"exclusionRules\": [\"x\"]}" + ","
             + "\"duoDependencyBumpBreakingChangesAvailable\":true" + "," + "\"duoFeaturesEnabled\":true" + ","
             + "\"duoMcpServerNames\":[\"x\"]" + "," + "\"duoMcpServersCount\":1" + ","
@@ -651,8 +654,6 @@ class GitLabProjectSelectorImplTest {
             + "\"memberRoles\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"mergeCommitTemplate\":\"x\"" + "," + "\"mergeRequest\":{\"allowCollaboration\": true}" + ","
             + "\"mergeRequestTitleRegex\":\"x\"" + "," + "\"mergeRequestTitleRegexDescription\":\"x\"" + ","
-            + "\"mergeRequestViolations\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + ","
             + "\"mergeRequests\":{\"nodes\": [{\"allowCollaboration\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"mergeRequestsAccessLevel\":{\"integerValue\": 1}" + ","
             + "\"mergeRequestsDefaultTargetSelf\":true" + "," + "\"mergeRequestsDisableCommittersApproval\":true" + ","
@@ -755,7 +756,7 @@ class GitLabProjectSelectorImplTest {
             + "," + "\"sharedRunnersEnabled\":true" + ","
             + "\"snippets\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"snippetsEnabled\":true" + "," + "\"softwareFactoryConfiguration\":{\"definitionVersion\": 1}"
-            + ","
+            + "," + "\"softwareFactoryStages\":[{\"key\": \"x\"}]" + ","
             + "\"sourcedMergeRequests\":{\"nodes\": [{\"allowCollaboration\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"squashCommitTemplate\":\"x\"" + "," + "\"squashReadOnly\":true" + "," + "\"sshUrlToRepo\":\"x\""
             + "," + "\"starCount\":1" + "," + "\"statistics\":{\"buildArtifactsSize\": 1.5}" + ","
@@ -788,7 +789,7 @@ class GitLabProjectSelectorImplTest {
             + "," + "\"vulnerabilityArchives\":[{\"archivedRecordsCount\": 1}]" + ","
             + "\"vulnerabilityIdentifierSearch\":[\"x\"]" + ","
             + "\"vulnerabilityImages\":{\"nodes\": [{\"name\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + ","
+            + "," + "\"vulnerabilityManagementBundleTrial\":{\"expiresOn\": \"2024-05-01\"}" + ","
             + "\"vulnerabilityManagementPolicies\":{\"nodes\": [{\"csp\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"vulnerabilityScanners\":{\"nodes\": [{\"externalId\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -839,6 +840,7 @@ class GitLabProjectSelectorImplTest {
                         .enabledBy(List.of(GitLabAiCatalogProjectItemEnabledBy.DIRECT))
                         .allAvailable(true)
                         .managed(true)
+                        .excludeFoundational(true)
                         .search("x")
                         .sort(GitLabAiCatalogItemsSort.CATALOG_PRIORITY)
                         .build(),
@@ -885,6 +887,10 @@ class GitLabProjectSelectorImplTest {
                         .agentClass(GitLabAiGovernanceAgentClass.ALL)
                         .build(),
                 GitLabAiGovernanceToolCallsReportSelector::approximate));
+        values.add(selector.aiMemories(
+                Paging.first(1),
+                GitLabProjectAiMemoriesFilterBuilder.builder().ids(List.of("x")).build(),
+                GitLabAiProjectMemorySelector::content));
         values.add(selector.aiMetrics(
                 GitLabProjectAiMetricsFilterBuilder.builder()
                         .startDate(LocalDate.of(2024, 5, 1))
@@ -994,6 +1000,7 @@ class GitLabProjectSelectorImplTest {
                         .buildMissing(true)
                         .build(),
                 GitLabBranchRuleSelector::createdAt));
+        values.add(selector.businessLogicScanEstimate(GitLabSecurityScanEstimateSelector::effort));
         values.add(selector.ciAccessAuthorizedAgents(
                 Paging.first(1), GitLabClusterAgentAuthorizationCiAccessSelector::config));
         values.add(selector.ciCdSettings(GitLabProjectCiCdSettingSelector::crossProjectPushForJobTokenAllowed));
@@ -1193,6 +1200,7 @@ class GitLabProjectSelectorImplTest {
         values.add(selector.detailedImportStatus(GitLabDetailedImportStatusSelector::id));
         values.add(selector.dora(child -> child.metrics(GitLabDoraMetricSelector::changeFailureRate)));
         values.add(selector.duoAgenticChatAvailable());
+        values.add(selector.duoClassicChatAvailable());
         values.add(selector.duoCodeReviewDefaultLevel());
         values.add(selector.duoCodeSuggestionsEnabled());
         values.add(selector.duoContextExclusionSettings(GitLabDuoContextExclusionSettingsSelector::exclusionRules));
@@ -1222,6 +1230,7 @@ class GitLabProjectSelectorImplTest {
                 GitLabProjectDuoWorkflowWorkflowsFilterBuilder.builder()
                         .projectPath("x")
                         .projectId("x")
+                        .namespaceId("x")
                         .mergeRequestIid("x")
                         .type("x")
                         .excludeTypes(List.of("x"))
@@ -1569,14 +1578,6 @@ class GitLabProjectSelectorImplTest {
         values.add(selector.mergeRequest("x", GitLabMergeRequestSelector::allowCollaboration));
         values.add(selector.mergeRequestTitleRegex());
         values.add(selector.mergeRequestTitleRegexDescription());
-        values.add(selector.mergeRequestViolations(
-                Paging.first(1),
-                GitLabProjectMergeRequestViolationsFilterBuilder.builder()
-                        .sort(GitLabComplianceViolationSort.SEVERITY_LEVEL_DESC)
-                        .filters(GitLabComplianceViolationProjectInputBuilder.builder()
-                                .build())
-                        .build(),
-                GitLabComplianceViolationSelector::id));
         values.add(selector.mergeRequests(
                 Paging.first(1),
                 GitLabProjectMergeRequestsFilterBuilder.builder()
@@ -2041,6 +2042,7 @@ class GitLabProjectSelectorImplTest {
         values.add(selector.snippetsEnabled());
         values.add(selector.softwareFactoryConfiguration(
                 GitLabAiCatalogSoftwareFactoryConfigurationSelector::definitionVersion));
+        values.add(selector.softwareFactoryStages(GitLabProjectSoftwareFactoryStageSelector::key));
         values.add(selector.sourcedMergeRequests(
                 List.of("x"),
                 Paging.first(1),
@@ -2141,6 +2143,8 @@ class GitLabProjectSelectorImplTest {
                         .dueDateAfter(LocalDate.of(2024, 5, 1))
                         .dueDateBefore(LocalDate.of(2024, 5, 1))
                         .dueDateWildcard(GitLabVulnerabilityDueDateWildcardId.NONE)
+                        .detectedAfter(LocalDate.of(2024, 5, 1))
+                        .detectedBefore(LocalDate.of(2024, 5, 1))
                         .trackedRefIds(List.of("x"))
                         .trackedRefsScope(GitLabSecurityTrackedRefScope.DEFAULT_BRANCHES)
                         .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
@@ -2161,6 +2165,8 @@ class GitLabProjectSelectorImplTest {
         values.add(selector.vulnerabilityArchives(GitLabVulnerabilityArchiveSelector::archivedRecordsCount));
         values.add(selector.vulnerabilityIdentifierSearch("x"));
         values.add(selector.vulnerabilityImages(Paging.first(1), GitLabVulnerabilityContainerImageSelector::name));
+        values.add(selector.vulnerabilityManagementBundleTrial(
+                GitLabVulnerabilityManagementBundleTrialSelector::expiresOn));
         values.add(selector.vulnerabilityManagementPolicies(
                 Paging.first(1),
                 GitLabProjectVulnerabilityManagementPoliciesFilterBuilder.builder()
@@ -2202,6 +2208,8 @@ class GitLabProjectSelectorImplTest {
                         .dueDateAfter(LocalDate.of(2024, 5, 1))
                         .dueDateBefore(LocalDate.of(2024, 5, 1))
                         .dueDateWildcard(GitLabVulnerabilityDueDateWildcardId.NONE)
+                        .detectedAfter(LocalDate.of(2024, 5, 1))
+                        .detectedBefore(LocalDate.of(2024, 5, 1))
                         .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
                                 .operator(GitLabAttributeFilterOperator.IS_ONE_OF)
                                 .attributes(List.of("x"))
@@ -2375,6 +2383,7 @@ class GitLabProjectSelectorImplTest {
         values.add(selector.aiGovernanceMetrics(GitLabAiGovernanceMetricsSelector::violationsCount));
         values.add(selector.aiGovernanceSessions(Paging.first(1), GitLabAiGovernanceSessionSelector::agentType));
         values.add(selector.aiGovernanceToolCalls(GitLabAiGovernanceToolCallsReportSelector::approximate));
+        values.add(selector.aiMemories(Paging.first(1), GitLabAiProjectMemorySelector::content));
         values.add(selector.aiMetrics(GitLabAiMetricsSelector::codeContributorsCount));
         values.add(selector.aiUserMetrics(Paging.first(1), GitLabAiUserMetricsSelector::lastDuoActivityOn));
         values.add(selector.alertManagementAlert(GitLabAlertManagementAlertSelector::createdAt));
@@ -2444,7 +2453,6 @@ class GitLabProjectSelectorImplTest {
         values.add(selector.jobs(Paging.first(1), GitLabCiJobSelector::active));
         values.add(selector.labels(Paging.first(1), GitLabLabelSelector::archived));
         values.add(selector.memberRoles(Paging.first(1), GitLabMemberRoleSelector::createdAt));
-        values.add(selector.mergeRequestViolations(Paging.first(1), GitLabComplianceViolationSelector::id));
         values.add(selector.mergeRequests(Paging.first(1), GitLabMergeRequestSelector::allowCollaboration));
         values.add(selector.mergeTrains(Paging.first(1), GitLabMergeTrainSelector::targetBranch));
         values.add(selector.milestones(Paging.first(1), GitLabMilestoneSelector::createdAt));
@@ -2529,6 +2537,7 @@ class GitLabProjectSelectorImplTest {
                         1,
                         new Connection<>(List.of("x"), false, null),
                         true,
+                        new Connection<>(List.of("x"), false, null),
                         1,
                         new Connection<>(List.of(GitLabAiUsageEventType.CODE_SUGGESTIONS_REQUESTED), false, null),
                         new Connection<>(List.of(LocalDate.of(2024, 5, 1)), false, null),
@@ -2556,6 +2565,7 @@ class GitLabProjectSelectorImplTest {
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        "x",
                         new Connection<>(List.of(GitLabJson.of(TEXT)), false, null),
                         true,
                         "x",
@@ -2621,6 +2631,7 @@ class GitLabProjectSelectorImplTest {
                         "x",
                         "x",
                         List.of(1.5),
+                        true,
                         true,
                         GitLabDuoCodeReviewLevel.LITE,
                         true,
@@ -2695,7 +2706,6 @@ class GitLabProjectSelectorImplTest {
                         true,
                         "x",
                         "x",
-                        new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(true), false, null),
                         1,
                         true,
@@ -2797,6 +2807,7 @@ class GitLabProjectSelectorImplTest {
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         true,
                         1,
+                        List.of("x"),
                         new Connection<>(List.of(true), false, null),
                         "x",
                         true,
@@ -2830,6 +2841,7 @@ class GitLabProjectSelectorImplTest {
                         List.of(1),
                         List.of("x"),
                         new Connection<>(List.of("x"), false, null),
+                        LocalDate.of(2024, 5, 1),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of("x"), false, null),
                         1,
@@ -2863,6 +2875,7 @@ class GitLabProjectSelectorImplTest {
                         1,
                         new Connection<>(List.of("x"), false, null),
                         true,
+                        new Connection<>(List.of("x"), false, null),
                         1,
                         new Connection<>(List.of(LocalDate.of(2024, 5, 1)), false, null),
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
@@ -2924,7 +2937,6 @@ class GitLabProjectSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
-                        new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),

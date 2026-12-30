@@ -12,9 +12,10 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabGroupMinimalAccessSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"fullName\":\"x\"" + ","
-            + "\"fullPath\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + ","
-            + "\"userPermissions\":{\"adminAiCatalogItemConsumer\": true}" + "," + "\"webUrl\":\"x\"" + "}";
+    private static final String RESPONSE =
+            "{" + "\"avatarUrl\":\"x\"" + "," + "\"fullName\":\"x\"" + "," + "\"fullPath\":\"x\"" + "," + "\"id\":\"x\""
+                    + "," + "\"name\":\"x\"" + "," + "\"userPermissions\":{\"adminAiCatalogItemConsumer\": true}" + ","
+                    + "\"webPath\":\"x\"" + "," + "\"webUrl\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabGroupMinimalAccessSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -24,6 +25,7 @@ class GitLabGroupMinimalAccessSelectorImplTest {
         values.add(selector.id());
         values.add(selector.name());
         values.add(selector.userPermissions(GitLabGroupPermissionsSelector::adminAiCatalogItemConsumer));
+        values.add(selector.webPath());
         values.add(selector.webUrl());
         return values;
     }
@@ -37,6 +39,6 @@ class GitLabGroupMinimalAccessSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", "x", "x", "x", true, "x");
+        assertThat(values).containsExactly("x", "x", "x", "x", "x", true, "x", "x");
     }
 }

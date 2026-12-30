@@ -396,6 +396,11 @@ public interface GitLabGroupSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R dependencyFirewall(
+            Function<GitLabDependencyFirewallSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R dependencyFirewallActivitySummary(
             GitLabGroupDependencyFirewallActivitySummaryFilter filter,
             Function<GitLabDependencyFirewallActivitySummarySelector, R> selection);
@@ -515,7 +520,24 @@ public interface GitLabGroupSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R duoWorkflowStatusCheck(
+            Function<GitLabDuoWorkflowGroupEnablementSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable String duoWorkflowUsableRunnerType();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> duoWorkflowWorkflows(
+            Paging paging,
+            GitLabGroupDuoWorkflowWorkflowsFilter filter,
+            Function<GitLabDuoWorkflowSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> duoWorkflowWorkflows(
+            Paging paging, Function<GitLabDuoWorkflowSelector, R> selection);
 
     String editPath();
 
@@ -747,18 +769,6 @@ public interface GitLabGroupSelector {
             Paging paging, Function<GitLabMemberRoleSelector, R> selection);
 
     @Nullable Boolean mentionsDisabled();
-
-    /** @deprecated Deprecated in the API description. */
-    @Deprecated(since = "19.6")
-    <R extends @Nullable Object> Connection<R> mergeRequestViolations(
-            Paging paging,
-            GitLabGroupMergeRequestViolationsFilter filter,
-            Function<GitLabComplianceViolationSelector, R> selection);
-
-    /** @deprecated Deprecated in the API description. */
-    @Deprecated(since = "19.6")
-    <R extends @Nullable Object> Connection<R> mergeRequestViolations(
-            Paging paging, Function<GitLabComplianceViolationSelector, R> selection);
 
     <R extends @Nullable Object> Connection<R> mergeRequests(
             Paging paging, GitLabGroupMergeRequestsFilter filter, Function<GitLabMergeRequestSelector, R> selection);

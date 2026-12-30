@@ -29,6 +29,11 @@ final class GitLabPolicyApprovalGroupSelectorImpl implements GitLabPolicyApprova
     }
 
     @Override
+    public String webPath() {
+        return cursor.requiredScalar("webPath", LeafType.STRING);
+    }
+
+    @Override
     public String webUrl() {
         return cursor.requiredScalar("webUrl", LeafType.STRING);
     }

@@ -82,6 +82,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementA
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementRepositoryRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowsSessionFileRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicIssueSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEventTargetTypeSelector;
@@ -550,6 +551,11 @@ public final class Selectors {
                     Map.entry(
                             GitLabDuoWorkflowSelector.class,
                             new Branch("DuoWorkflow", GitLabDuoWorkflowSelectorImpl::new)),
+                    Map.entry(
+                            GitLabDuoWorkflowsSessionFileRegistrySelector.class,
+                            new Branch(
+                                    "DuoWorkflowsSessionFileRegistry",
+                                    GitLabDuoWorkflowsSessionFileRegistrySelectorImpl::new)),
                     Map.entry(GitLabEpicSelector.class, new Branch("Epic", GitLabEpicSelectorImpl::new)),
                     Map.entry(GitLabEpicIssueSelector.class, new Branch("EpicIssue", GitLabEpicIssueSelectorImpl::new)),
                     Map.entry(
@@ -1371,6 +1377,7 @@ public final class Selectors {
                                     GitLabDependencyProxyManifestRegistrySelector.class,
                                     GitLabDesignManagementActionUploadRegistrySelector.class,
                                     GitLabDesignManagementRepositoryRegistrySelector.class,
+                                    GitLabDuoWorkflowsSessionFileRegistrySelector.class,
                                     GitLabGroupUploadRegistrySelector.class,
                                     GitLabGroupWikiRepositoryRegistrySelector.class,
                                     GitLabImportExportUploadUploadRegistrySelector.class,

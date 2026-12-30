@@ -10,6 +10,7 @@ public final class GitLabAiUserMemoryUpdateInputBuilder {
     private String namespaceId;
     private String organizationId;
     private OptionalNull<String> content;
+    private OptionalNull<String> version;
 
     private GitLabAiUserMemoryUpdateInputBuilder() {}
 
@@ -22,7 +23,8 @@ public final class GitLabAiUserMemoryUpdateInputBuilder {
                 .clientMutationId(from.clientMutationId())
                 .namespaceId(from.namespaceId())
                 .organizationId(from.organizationId())
-                .content(from.content());
+                .content(from.content())
+                .version(from.version());
     }
 
     public GitLabAiUserMemoryUpdateInputBuilder clientMutationId(final String clientMutationId) {
@@ -45,7 +47,12 @@ public final class GitLabAiUserMemoryUpdateInputBuilder {
         return this;
     }
 
+    public GitLabAiUserMemoryUpdateInputBuilder version(final OptionalNull<String> version) {
+        this.version = version;
+        return this;
+    }
+
     public GitLabAiUserMemoryUpdateInput build() {
-        return new GitLabAiUserMemoryUpdateInput(clientMutationId, namespaceId, organizationId, content);
+        return new GitLabAiUserMemoryUpdateInput(clientMutationId, namespaceId, organizationId, content, version);
     }
 }

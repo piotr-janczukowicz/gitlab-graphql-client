@@ -38,6 +38,7 @@ class GitLabArtifactCentralImageSelectorImplTest {
                         .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .sort(GitLabArtifactCentralManifestSort.CREATED_AT_ASC)
                         .includeReferrers(true)
+                        .includeChildren(true)
                         .build(),
                 GitLabArtifactCentralManifestSelectionSelector::hasMore));
         values.add(selector.manifests(
@@ -45,6 +46,7 @@ class GitLabArtifactCentralImageSelectorImplTest {
                 GitLabArtifactCentralImageManifestsFilterBuilder.builder()
                         .sort(GitLabArtifactCentralManifestSort.CREATED_AT_ASC)
                         .includeReferrers(true)
+                        .includeChildren(true)
                         .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .build(),
@@ -54,6 +56,7 @@ class GitLabArtifactCentralImageSelectorImplTest {
                         .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
                         .includeReferrers(true)
+                        .includeChildren(true)
                         .build(),
                 GitLabArtifactCentralListCountSelector::count));
         values.add(selector.name());

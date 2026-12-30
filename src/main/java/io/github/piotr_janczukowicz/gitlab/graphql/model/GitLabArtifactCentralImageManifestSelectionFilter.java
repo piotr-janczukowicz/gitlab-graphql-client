@@ -9,4 +9,5 @@ public record GitLabArtifactCentralImageManifestSelectionFilter(
         @Experimental @Nullable Instant createdAfter,
         @Experimental @Nullable Instant createdBefore,
         @Experimental @Nullable GitLabArtifactCentralManifestSort sort,
-        @Experimental @Nullable Boolean includeReferrers) {}
+        @Experimental @Nullable Boolean includeReferrers,
+        @Experimental @Nullable Boolean includeChildren) {}

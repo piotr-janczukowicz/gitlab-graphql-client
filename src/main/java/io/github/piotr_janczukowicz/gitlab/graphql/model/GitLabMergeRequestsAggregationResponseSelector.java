@@ -10,11 +10,15 @@ public interface GitLabMergeRequestsAggregationResponseSelector {
 
     @Nullable Double acceptanceRate();
 
+    @Nullable Integer authorsCount();
+
     <R extends @Nullable Object> @Nullable R codeReviewTime(
             Function<GitLabMergeRequestsAggregationResponseCodeReviewTimeMetricsSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R dimensions(
             Function<GitLabMergeRequestsAggregationResponseDimensionsSelector, R> selection);
+
+    @Nullable Double mergedPerAuthorRatio();
 
     @Nullable Integer throughputCount();
 

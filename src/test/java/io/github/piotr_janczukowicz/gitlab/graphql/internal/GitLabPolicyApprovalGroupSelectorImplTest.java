@@ -12,13 +12,14 @@ import org.junit.jupiter.api.Test;
 class GitLabPolicyApprovalGroupSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"fullPath\":\"x\"" + ","
-            + "\"id\":\"x\"" + "," + "\"webUrl\":\"x\"" + "}";
+            + "\"id\":\"x\"" + "," + "\"webPath\":\"x\"" + "," + "\"webUrl\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabPolicyApprovalGroupSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.avatarUrl());
         values.add(selector.fullPath());
         values.add(selector.id());
+        values.add(selector.webPath());
         values.add(selector.webUrl());
         return values;
     }
@@ -32,6 +33,6 @@ class GitLabPolicyApprovalGroupSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", "x", "x");
+        assertThat(values).containsExactly("x", "x", "x", "x", "x");
     }
 }

@@ -24,6 +24,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiConversationsTh
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiConversationsThreadsConversationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCreditsDenialReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiDomainSettingType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiDuoChatUnavailableReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFeatureSettingSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowsMetadataClientType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowsMetadataSelector;
@@ -31,6 +32,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFoundationalCha
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiInstanceUsageDataSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMessageRole;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMessageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelBoundarySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionNamespaceFeatureSettingSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiSelfHostedModelSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiToolActionType;
@@ -39,6 +41,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiToolSource;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRole;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleAssignmentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleGroupImportPreviewSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAssigneeWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAuditEventDefinitionSelector;
@@ -207,12 +210,16 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiFoundation
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiFoundationalChatAgentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiMessagesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiMessagesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiModelBoundaryFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiModelBoundaryFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiSelfHostedModelsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiSelfHostedModelsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiToolRulesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiToolRulesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleAssignmentsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleGroupImportPreviewFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleGroupImportPreviewFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactRegistryRoleAssignmentsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBlobSearchFilter;
@@ -244,6 +251,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCustomDashbo
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCustomDashboardsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDevopsAdoptionEnabledNamespacesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDevopsAdoptionEnabledNamespacesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDuoChatUnavailableReasonFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDuoChatUnavailableReasonFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDuoWorkflowWorkflowsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDuoWorkflowWorkflowsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryEpicBoardListFilter;
@@ -423,6 +432,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     private static final String TYPE_INT = "Int";
     private static final String TYPE_STRING_NON_NULL = "String!";
     private static final String TYPE_ID_NON_NULL = "ID!";
+    private static final String TYPE_STRING_NON_NULL_LIST_NON_NULL = "[String!]!";
     private static final String TYPE_CI_RUNNER_TYPE = "CiRunnerType";
     private static final String TYPE_ORGANIZATIONS_ORGANIZATION_ID = "OrganizationsOrganizationID";
     private static final String TYPE_USER_ID = "UserID";
@@ -456,6 +466,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     private static final String ROLES = "roles";
     private static final String PARAM_FULL_PATH = "fullPath";
     private static final String PARAM_PROJECT_PATH = "projectPath";
+    private static final String PARAM_RESOURCE_IDS = "resourceIds";
     private static final String INCLUDE_ARCHIVED = "includeArchived";
     private static final String PARAM_SHA = "sha";
     private static final String RUNNER_TYPE = "runnerType";
@@ -1140,6 +1151,23 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R aiModelBoundary(
+            final GitLabQueryAiModelBoundaryFilter filter, final Function<GitLabAiModelBoundarySelector, R> selection) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "aiModelBoundary",
+                child -> selection.apply(new GitLabAiModelBoundarySelectorImpl(child)),
+                Argument.of(PARAM_FULL_PATH, TYPE_ID, filter.fullPath()),
+                Argument.of("instance", TYPE_BOOLEAN, filter.instance()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiModelBoundary(
+            final Function<GitLabAiModelBoundarySelector, R> selection) {
+        return aiModelBoundary(GitLabQueryAiModelBoundaryFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> aiModelSelectionNamespaceSettings(
             final String groupId,
             final Paging paging,
@@ -1232,7 +1260,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                 child -> selection.apply(new GitLabArtifactCentralRoleAssignmentSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
-                Argument.of("resourceIds", TYPE_STRING_NON_NULL_LIST, filter.resourceIds()),
+                Argument.of(PARAM_RESOURCE_IDS, TYPE_STRING_NON_NULL_LIST, filter.resourceIds()),
                 Argument.of(ROLES, "[ArtifactCentralRole!]", filter.roles(), GitLabArtifactCentralRole::value),
                 Argument.of("assigneeIds", "[UserID!]", filter.assigneeIds()));
     }
@@ -1243,6 +1271,36 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
         return artifactCentralRoleAssignments(
                 paging,
                 GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder.builder().build(),
+                selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRoleGroupImportPreview(
+            final String groupId,
+            final List<String> resourceIds,
+            final GitLabQueryArtifactCentralRoleGroupImportPreviewFilter filter,
+            final Function<GitLabArtifactCentralRoleGroupImportPreviewSelector, R> selection) {
+        requireNonNull(groupId, PARAM_GROUP_ID);
+        requireNonNull(resourceIds, PARAM_RESOURCE_IDS);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.object(
+                "artifactCentralRoleGroupImportPreview",
+                child -> selection.apply(new GitLabArtifactCentralRoleGroupImportPreviewSelectorImpl(child)),
+                Argument.of(PARAM_GROUP_ID, "GroupID!", groupId),
+                Argument.of(PARAM_RESOURCE_IDS, TYPE_STRING_NON_NULL_LIST_NON_NULL, resourceIds),
+                Argument.of("role", "ArtifactCentralRole", filter.role(), GitLabArtifactCentralRole::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralRoleGroupImportPreview(
+            final String groupId,
+            final List<String> resourceIds,
+            final Function<GitLabArtifactCentralRoleGroupImportPreviewSelector, R> selection) {
+        return artifactCentralRoleGroupImportPreview(
+                groupId,
+                resourceIds,
+                GitLabQueryArtifactCentralRoleGroupImportPreviewFilterBuilder.builder()
+                        .build(),
                 selection);
     }
 
@@ -1258,7 +1316,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                 child -> selection.apply(new GitLabArtifactCentralRoleAssignmentSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
-                Argument.of("resourceIds", TYPE_STRING_NON_NULL_LIST, filter.resourceIds()),
+                Argument.of(PARAM_RESOURCE_IDS, TYPE_STRING_NON_NULL_LIST, filter.resourceIds()),
                 Argument.of(ROLES, "[ArtifactCentralRole!]", filter.roles(), GitLabArtifactCentralRole::value),
                 Argument.of("assigneeIds", "[UserID!]", filter.assigneeIds()));
     }
@@ -1783,6 +1841,23 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
     }
 
     @Override
+    public @Nullable GitLabAiDuoChatUnavailableReason duoChatUnavailableReason(
+            final GitLabQueryDuoChatUnavailableReasonFilter filter) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.scalar(
+                "duoChatUnavailableReason",
+                LeafType.ofEnum(GitLabAiDuoChatUnavailableReason::of, GitLabAiDuoChatUnavailableReason.NONE),
+                Argument.of(PARAM_PROJECT_ID, TYPE_PROJECT_ID, filter.projectId()),
+                Argument.of(PARAM_GROUP_ID, TYPE_GROUP_ID, filter.groupId()));
+    }
+
+    @Override
+    public @Nullable GitLabAiDuoChatUnavailableReason duoChatUnavailableReason() {
+        return duoChatUnavailableReason(
+                GitLabQueryDuoChatUnavailableReasonFilterBuilder.builder().build());
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> duoDefaultNamespaceCandidates(
             final Paging paging, final Function<GitLabNamespaceSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
@@ -1847,6 +1922,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of(PARAM_PROJECT_PATH, TYPE_ID, filter.projectPath()),
                 Argument.of(PARAM_PROJECT_ID, TYPE_PROJECT_ID, filter.projectId()),
+                Argument.of(PARAM_NAMESPACE_ID, TYPE_NAMESPACE_ID, filter.namespaceId()),
                 Argument.of("mergeRequestIid", TYPE_STRING, filter.mergeRequestIid()),
                 Argument.of(TYPE, TYPE_STRING, filter.type()),
                 Argument.of("excludeTypes", TYPE_STRING_NON_NULL_LIST, filter.excludeTypes()),
@@ -2636,7 +2712,8 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                         "ScanProfileTriggerType",
                         filter.triggerType(),
                         GitLabScanProfileTriggerType::value),
-                Argument.of("hasTriageCoverage", TYPE_BOOLEAN, filter.hasTriageCoverage()));
+                Argument.of("hasTriageCoverage", TYPE_BOOLEAN, filter.hasTriageCoverage()),
+                Argument.of("securityScanProfileId", "SecurityScanProfileID", filter.securityScanProfileId()));
     }
 
     @Override
@@ -2733,7 +2810,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                 child -> selection.apply(new GitLabPackageMetadataAdvisorySelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
-                Argument.of("identifiers", "[String!]!", identifiers),
+                Argument.of("identifiers", TYPE_STRING_NON_NULL_LIST_NON_NULL, identifiers),
                 Argument.of(CREATED_AFTER, TYPE_ISO_8601_DATE_TIME, filter.createdAfter()),
                 Argument.of(UPDATED_AFTER, TYPE_ISO_8601_DATE_TIME, filter.updatedAfter()));
     }
@@ -3547,6 +3624,8 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                         "VulnerabilityDueDateWildcardId",
                         filter.dueDateWildcard(),
                         GitLabVulnerabilityDueDateWildcardId::value),
+                Argument.of("detectedAfter", TYPE_DATE, filter.detectedAfter()),
+                Argument.of("detectedBefore", TYPE_DATE, filter.detectedBefore()),
                 Argument.of("trackedRefIds", "[SecurityProjectTrackedContextID!]", filter.trackedRefIds()),
                 Argument.of(
                         "trackedRefsScope",
@@ -3704,7 +3783,7 @@ final class GitLabQuerySelectorImpl implements GitLabQuerySelector {
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of("contextNamespacePath", TYPE_ID, filter.contextNamespacePath()),
-                Argument.of("refs", "[String!]!", refs));
+                Argument.of("refs", TYPE_STRING_NON_NULL_LIST_NON_NULL, refs));
     }
 
     @Override

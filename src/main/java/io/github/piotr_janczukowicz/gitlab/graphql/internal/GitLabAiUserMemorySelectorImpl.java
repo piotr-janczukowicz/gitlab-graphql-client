@@ -27,4 +27,9 @@ final class GitLabAiUserMemorySelectorImpl implements GitLabAiUserMemorySelector
     public Instant updatedAt() {
         return cursor.requiredScalar("updatedAt", LeafType.INSTANT);
     }
+
+    @Override
+    public String version() {
+        return cursor.requiredScalar("version", LeafType.STRING);
+    }
 }

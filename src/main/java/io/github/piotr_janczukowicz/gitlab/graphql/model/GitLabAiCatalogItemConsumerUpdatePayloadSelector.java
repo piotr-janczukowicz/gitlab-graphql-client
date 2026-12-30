@@ -14,4 +14,6 @@ public interface GitLabAiCatalogItemConsumerUpdatePayloadSelector {
     List<String> errors();
 
     <R extends @Nullable Object> @Nullable R itemConsumer(Function<GitLabAiCatalogItemConsumerSelector, R> selection);
+
+    List<String> warnings();
 }

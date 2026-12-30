@@ -36,6 +36,8 @@ public final class GitLabGroupVulnerabilitiesFilterBuilder {
     private LocalDate dueDateAfter;
     private LocalDate dueDateBefore;
     private GitLabVulnerabilityDueDateWildcardId dueDateWildcard;
+    private LocalDate detectedAfter;
+    private LocalDate detectedBefore;
     private List<String> trackedRefIds;
     private GitLabSecurityTrackedRefScope trackedRefsScope;
     private List<GitLabAttributeFilterInput> securityAttributesFilters;
@@ -81,6 +83,8 @@ public final class GitLabGroupVulnerabilitiesFilterBuilder {
                 .dueDateAfter(from.dueDateAfter())
                 .dueDateBefore(from.dueDateBefore())
                 .dueDateWildcard(from.dueDateWildcard())
+                .detectedAfter(from.detectedAfter())
+                .detectedBefore(from.detectedBefore())
                 .trackedRefIds(from.trackedRefIds())
                 .trackedRefsScope(from.trackedRefsScope())
                 .securityAttributesFilters(from.securityAttributesFilters())
@@ -235,6 +239,16 @@ public final class GitLabGroupVulnerabilitiesFilterBuilder {
         return this;
     }
 
+    public GitLabGroupVulnerabilitiesFilterBuilder detectedAfter(final LocalDate detectedAfter) {
+        this.detectedAfter = detectedAfter;
+        return this;
+    }
+
+    public GitLabGroupVulnerabilitiesFilterBuilder detectedBefore(final LocalDate detectedBefore) {
+        this.detectedBefore = detectedBefore;
+        return this;
+    }
+
     public GitLabGroupVulnerabilitiesFilterBuilder trackedRefIds(final List<String> trackedRefIds) {
         this.trackedRefIds = trackedRefIds;
         return this;
@@ -271,6 +285,6 @@ public final class GitLabGroupVulnerabilitiesFilterBuilder {
     }
 
     public GitLabGroupVulnerabilitiesFilter build() {
-        return new GitLabGroupVulnerabilitiesFilter(projectId, reportType, severity, state, owaspTopTen, owaspTopTen2021, owaspTopTen2025, identifierName, scanner, scannerId, sort, hasResolution, hasAiResolution, hasIssues, hasMergeRequest, image, clusterId, clusterAgentId, dismissalReason, hasRemediations, reachability, validityCheck, policyViolations, policyAutoDismissed, falsePositive, malware, dueDateAfter, dueDateBefore, dueDateWildcard, trackedRefIds, trackedRefsScope, securityAttributesFilters, securityBoundary, authentication, authorization, sensitiveData);
+        return new GitLabGroupVulnerabilitiesFilter(projectId, reportType, severity, state, owaspTopTen, owaspTopTen2021, owaspTopTen2025, identifierName, scanner, scannerId, sort, hasResolution, hasAiResolution, hasIssues, hasMergeRequest, image, clusterId, clusterAgentId, dismissalReason, hasRemediations, reachability, validityCheck, policyViolations, policyAutoDismissed, falsePositive, malware, dueDateAfter, dueDateBefore, dueDateWildcard, detectedAfter, detectedBefore, trackedRefIds, trackedRefsScope, securityAttributesFilters, securityBoundary, authentication, authorization, sensitiveData);
     }
 }

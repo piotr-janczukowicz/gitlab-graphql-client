@@ -9,7 +9,6 @@ public final class GitLabWorkItemDecisionUpdateInputBuilder {
     private String clientMutationId;
     private String id;
     private String question;
-    private String title;
     private String description;
     private String resolutionRationale;
     private String resolvedById;
@@ -30,7 +29,6 @@ public final class GitLabWorkItemDecisionUpdateInputBuilder {
                 .clientMutationId(from.clientMutationId())
                 .id(from.id())
                 .question(from.question())
-                .title(from.title())
                 .description(from.description())
                 .resolutionRationale(from.resolutionRationale())
                 .resolvedById(from.resolvedById())
@@ -53,11 +51,6 @@ public final class GitLabWorkItemDecisionUpdateInputBuilder {
 
     public GitLabWorkItemDecisionUpdateInputBuilder question(final String question) {
         this.question = question;
-        return this;
-    }
-
-    public GitLabWorkItemDecisionUpdateInputBuilder title(final String title) {
-        this.title = title;
         return this;
     }
 
@@ -102,6 +95,6 @@ public final class GitLabWorkItemDecisionUpdateInputBuilder {
     }
 
     public GitLabWorkItemDecisionUpdateInput build() {
-        return new GitLabWorkItemDecisionUpdateInput(clientMutationId, id, question, title, description, resolutionRationale, resolvedById, resolvingNoteId, discussionId, sourceLink, options, selectedOptionContent);
+        return new GitLabWorkItemDecisionUpdateInput(clientMutationId, id, question, description, resolutionRationale, resolvedById, resolvingNoteId, discussionId, sourceLink, options, selectedOptionContent);
     }
 }

@@ -13,9 +13,9 @@ import org.junit.jupiter.api.Test;
 class GitLabAccessTokenPermissionSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"action\":\"x\"" + "," + "\"boundaries\":[\"GROUP\"]" + ","
-            + "\"category\":\"x\"" + "," + "\"categoryName\":\"x\"" + "," + "\"description\":\"x\"" + ","
-            + "\"name\":\"x\"" + "," + "\"resource\":\"x\"" + "," + "\"resourceDescription\":\"x\"" + ","
-            + "\"resourceName\":\"x\"" + "}";
+            + "\"category\":\"x\"" + "," + "\"categoryName\":\"x\"" + "," + "\"deprecated\":true" + ","
+            + "\"description\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"replacedBy\":[\"x\"]" + ","
+            + "\"resource\":\"x\"" + "," + "\"resourceDescription\":\"x\"" + "," + "\"resourceName\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabAccessTokenPermissionSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -23,8 +23,10 @@ class GitLabAccessTokenPermissionSelectorImplTest {
         values.add(selector.boundaries());
         values.add(selector.category());
         values.add(selector.categoryName());
+        values.add(selector.deprecated());
         values.add(selector.description());
         values.add(selector.name());
+        values.add(selector.replacedBy());
         values.add(selector.resource());
         values.add(selector.resourceDescription());
         values.add(selector.resourceName());
@@ -41,6 +43,17 @@ class GitLabAccessTokenPermissionSelectorImplTest {
         final List<Object> values = readWithArguments(selector);
 
         assertThat(values)
-                .containsExactly("x", List.of(GitLabPermissionBoundary.GROUP), "x", "x", "x", "x", "x", "x", "x");
+                .containsExactly(
+                        "x",
+                        List.of(GitLabPermissionBoundary.GROUP),
+                        "x",
+                        "x",
+                        true,
+                        "x",
+                        "x",
+                        List.of("x"),
+                        "x",
+                        "x",
+                        "x");
     }
 }

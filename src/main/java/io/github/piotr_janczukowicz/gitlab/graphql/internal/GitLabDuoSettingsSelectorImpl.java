@@ -36,6 +36,11 @@ final class GitLabDuoSettingsSelectorImpl implements GitLabDuoSettingsSelector {
     }
 
     @Override
+    public @Nullable String claudeOauthApplicationId() {
+        return cursor.scalar("claudeOauthApplicationId", LeafType.STRING);
+    }
+
+    @Override
     public @Nullable String duoAgentPlatformServiceUrl() {
         return cursor.scalar("duoAgentPlatformServiceUrl", LeafType.STRING);
     }
@@ -48,6 +53,11 @@ final class GitLabDuoSettingsSelectorImpl implements GitLabDuoSettingsSelector {
     @Override
     public @Nullable Boolean duoCoreFeaturesEnabled() {
         return cursor.scalar("duoCoreFeaturesEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Boolean duoProjectMemoryEnabled() {
+        return cursor.scalar("duoProjectMemoryEnabled", LeafType.BOOLEAN);
     }
 
     @Override

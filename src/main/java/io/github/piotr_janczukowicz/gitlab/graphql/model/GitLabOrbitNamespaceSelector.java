@@ -15,6 +15,11 @@ public interface GitLabOrbitNamespaceSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R discoveryCard(
+            GitLabOrbitDiscoveryCardPage page, Function<GitLabOrbitDiscoveryCardSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable Boolean enabled();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

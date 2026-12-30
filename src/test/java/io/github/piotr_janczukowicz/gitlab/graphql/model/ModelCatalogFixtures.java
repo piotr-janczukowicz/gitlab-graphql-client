@@ -494,6 +494,10 @@ final class ModelCatalogFixtures {
         return GitLabAiGovernanceSessionNegatedFilterInputBuilder.builder().build();
     }
 
+    static GitLabAiGovernanceSessionNoteLinksFilter aiGovernanceSessionNoteLinksFilter() {
+        return GitLabAiGovernanceSessionNoteLinksFilterBuilder.builder().build();
+    }
+
     static GitLabAiInstanceUsageDataAllFilter aiInstanceUsageDataAllFilter() {
         return GitLabAiInstanceUsageDataAllFilterBuilder.builder().build();
     }
@@ -504,6 +508,17 @@ final class ModelCatalogFixtures {
 
     static GitLabAiMetricsCodeSuggestionsFilter aiMetricsCodeSuggestionsFilter() {
         return GitLabAiMetricsCodeSuggestionsFilterBuilder.builder().build();
+    }
+
+    static GitLabAiModelBoundaryBlockedModelInput aiModelBoundaryBlockedModelInput() {
+        return GitLabAiModelBoundaryBlockedModelInputBuilder.builder()
+                .baseModel("x")
+                .reason(GitLabAiModelBoundaryBlockReason.COST)
+                .build();
+    }
+
+    static GitLabAiModelBoundaryUpdateInput aiModelBoundaryUpdateInput() {
+        return GitLabAiModelBoundaryUpdateInputBuilder.builder().build();
     }
 
     static GitLabAiModelSelectionNamespaceModelAllowlistUpdateInput
@@ -521,6 +536,21 @@ final class ModelCatalogFixtures {
                 .groupId("x")
                 .features(List.of(GitLabAiModelSelectionFeatures.CODE_GENERATIONS))
                 .offeredModelRef("x")
+                .build();
+    }
+
+    static GitLabAiProjectMemoryDeleteInput aiProjectMemoryDeleteInput() {
+        return GitLabAiProjectMemoryDeleteInputBuilder.builder()
+                .projectPath("x")
+                .id("x")
+                .build();
+    }
+
+    static GitLabAiProjectMemorySaveInput aiProjectMemorySaveInput() {
+        return GitLabAiProjectMemorySaveInputBuilder.builder()
+                .projectPath("x")
+                .summary("x")
+                .content("x")
                 .build();
     }
 
@@ -742,6 +772,18 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabArtifactCentralDebianSigningKeyDeleteInput artifactCentralDebianSigningKeyDeleteInput() {
+        return GitLabArtifactCentralDebianSigningKeyDeleteInputBuilder.builder()
+                .id("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralDebianSigningKeySetDefaultInput artifactCentralDebianSigningKeySetDefaultInput() {
+        return GitLabArtifactCentralDebianSigningKeySetDefaultInputBuilder.builder()
+                .id("x")
+                .build();
+    }
+
     static GitLabArtifactCentralDisableInput artifactCentralDisableInput() {
         return GitLabArtifactCentralDisableInputBuilder.builder().build();
     }
@@ -862,6 +904,11 @@ final class ModelCatalogFixtures {
     static GitLabArtifactCentralRepositoryDeleteInput artifactCentralRepositoryDeleteInput() {
         return GitLabArtifactCentralRepositoryDeleteInputBuilder.builder()
                 .name("x")
+                .build();
+    }
+
+    static GitLabArtifactCentralRepositoryDetailsImagesFilter artifactCentralRepositoryDetailsImagesFilter() {
+        return GitLabArtifactCentralRepositoryDetailsImagesFilterBuilder.builder()
                 .build();
     }
 
@@ -2129,14 +2176,6 @@ final class ModelCatalogFixtures {
         return GitLabComplianceStandardsProjectAdherenceInputBuilder.builder().build();
     }
 
-    static GitLabComplianceViolationInput complianceViolationInput() {
-        return GitLabComplianceViolationInputBuilder.builder().build();
-    }
-
-    static GitLabComplianceViolationProjectInput complianceViolationProjectInput() {
-        return GitLabComplianceViolationProjectInputBuilder.builder().build();
-    }
-
     static GitLabConfigureContainerScanningInput configureContainerScanningInput() {
         return GitLabConfigureContainerScanningInputBuilder.builder()
                 .projectPath("x")
@@ -2790,6 +2829,12 @@ final class ModelCatalogFixtures {
         return GitLabDependencyDependencyPathsFilterBuilder.builder().build();
     }
 
+    static GitLabDependencyFirewallEnableInput dependencyFirewallEnableInput() {
+        return GitLabDependencyFirewallEnableInputBuilder.builder()
+                .groupPath("x")
+                .build();
+    }
+
     static GitLabDeploymentsAggregationResponseDeploymentDurationQuantileFilter
             deploymentsAggregationResponseDeploymentDurationQuantileFilter() {
         return GitLabDeploymentsAggregationResponseDeploymentDurationQuantileFilterBuilder.builder()
@@ -3152,10 +3197,6 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
-    static GitLabDuoWorkflowToolAccessPoliciesFilter duoWorkflowToolAccessPoliciesFilter() {
-        return GitLabDuoWorkflowToolAccessPoliciesFilterBuilder.builder().build();
-    }
-
     static GitLabDuoWorkflowToolAccessPolicyFilter duoWorkflowToolAccessPolicyFilter() {
         return GitLabDuoWorkflowToolAccessPolicyFilterBuilder.builder().build();
     }
@@ -3498,6 +3539,11 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilter geoNodeDuoWorkflowsSessionFileRegistriesFilter() {
+        return GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilterBuilder.builder()
+                .build();
+    }
+
     static GitLabGeoNodeGroupUploadRegistriesFilter geoNodeGroupUploadRegistriesFilter() {
         return GitLabGeoNodeGroupUploadRegistriesFilterBuilder.builder().build();
     }
@@ -3700,11 +3746,11 @@ final class ModelCatalogFixtures {
     }
 
     static GitLabGovernPolicyDeleteInput governPolicyDeleteInput() {
-        return GitLabGovernPolicyDeleteInputBuilder.builder().id(1).build();
+        return GitLabGovernPolicyDeleteInputBuilder.builder().id("x").build();
     }
 
     static GitLabGovernPolicyUpdateInput governPolicyUpdateInput() {
-        return GitLabGovernPolicyUpdateInputBuilder.builder().policyId(1).build();
+        return GitLabGovernPolicyUpdateInputBuilder.builder().policyId("x").build();
     }
 
     static GitLabGranularScopeInput granularScopeInput() {
@@ -3888,6 +3934,10 @@ final class ModelCatalogFixtures {
         return GitLabGroupDuoWorkflowSessionArtifactsFilterBuilder.builder().build();
     }
 
+    static GitLabGroupDuoWorkflowWorkflowsFilter groupDuoWorkflowWorkflowsFilter() {
+        return GitLabGroupDuoWorkflowWorkflowsFilterBuilder.builder().build();
+    }
+
     static GitLabGroupEnvironmentScopesFilter groupEnvironmentScopesFilter() {
         return GitLabGroupEnvironmentScopesFilterBuilder.builder().build();
     }
@@ -3956,10 +4006,6 @@ final class ModelCatalogFixtures {
 
     static GitLabGroupMembersExportInput groupMembersExportInput() {
         return GitLabGroupMembersExportInputBuilder.builder().groupId("x").build();
-    }
-
-    static GitLabGroupMergeRequestViolationsFilter groupMergeRequestViolationsFilter() {
-        return GitLabGroupMergeRequestViolationsFilterBuilder.builder().build();
     }
 
     static GitLabGroupMergeRequestsFilter groupMergeRequestsFilter() {
@@ -5578,6 +5624,10 @@ final class ModelCatalogFixtures {
         return GitLabNamespaceImportSourceUsersFilterBuilder.builder().build();
     }
 
+    static GitLabNamespaceMilestonesFilter namespaceMilestonesFilter() {
+        return GitLabNamespaceMilestonesFilterBuilder.builder().build();
+    }
+
     static GitLabNamespacePagesDeploymentsFilter namespacePagesDeploymentsFilter() {
         return GitLabNamespacePagesDeploymentsFilterBuilder.builder().build();
     }
@@ -6065,6 +6115,11 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabPipelinesAggregationResponseSourceRateFilter pipelinesAggregationResponseSourceRateFilter() {
+        return GitLabPipelinesAggregationResponseSourceRateFilterBuilder.builder()
+                .build();
+    }
+
     static GitLabPipelinesAggregationResponseTotalCountFilter pipelinesAggregationResponseTotalCountFilter() {
         return GitLabPipelinesAggregationResponseTotalCountFilterBuilder.builder()
                 .build();
@@ -6134,6 +6189,10 @@ final class ModelCatalogFixtures {
 
     static GitLabProjectAiGovernanceToolCallsFilter projectAiGovernanceToolCallsFilter() {
         return GitLabProjectAiGovernanceToolCallsFilterBuilder.builder().build();
+    }
+
+    static GitLabProjectAiMemoriesFilter projectAiMemoriesFilter() {
+        return GitLabProjectAiMemoriesFilterBuilder.builder().build();
     }
 
     static GitLabProjectAiMetricsFilter projectAiMetricsFilter() {
@@ -6417,10 +6476,6 @@ final class ModelCatalogFixtures {
 
     static GitLabProjectMemberRolesFilter projectMemberRolesFilter() {
         return GitLabProjectMemberRolesFilterBuilder.builder().build();
-    }
-
-    static GitLabProjectMergeRequestViolationsFilter projectMergeRequestViolationsFilter() {
-        return GitLabProjectMergeRequestViolationsFilterBuilder.builder().build();
     }
 
     static GitLabProjectMergeRequestsFilter projectMergeRequestsFilter() {
@@ -6986,6 +7041,10 @@ final class ModelCatalogFixtures {
         return GitLabQueryAiMessagesFilterBuilder.builder().build();
     }
 
+    static GitLabQueryAiModelBoundaryFilter queryAiModelBoundaryFilter() {
+        return GitLabQueryAiModelBoundaryFilterBuilder.builder().build();
+    }
+
     static GitLabQueryAiSelfHostedModelsFilter queryAiSelfHostedModelsFilter() {
         return GitLabQueryAiSelfHostedModelsFilterBuilder.builder().build();
     }
@@ -6996,6 +7055,11 @@ final class ModelCatalogFixtures {
 
     static GitLabQueryArtifactCentralRoleAssignmentsFilter queryArtifactCentralRoleAssignmentsFilter() {
         return GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder.builder().build();
+    }
+
+    static GitLabQueryArtifactCentralRoleGroupImportPreviewFilter queryArtifactCentralRoleGroupImportPreviewFilter() {
+        return GitLabQueryArtifactCentralRoleGroupImportPreviewFilterBuilder.builder()
+                .build();
     }
 
     static GitLabQueryArtifactRegistryRoleAssignmentsFilter queryArtifactRegistryRoleAssignmentsFilter() {
@@ -7056,6 +7120,10 @@ final class ModelCatalogFixtures {
 
     static GitLabQueryDevopsAdoptionEnabledNamespacesFilter queryDevopsAdoptionEnabledNamespacesFilter() {
         return GitLabQueryDevopsAdoptionEnabledNamespacesFilterBuilder.builder().build();
+    }
+
+    static GitLabQueryDuoChatUnavailableReasonFilter queryDuoChatUnavailableReasonFilter() {
+        return GitLabQueryDuoChatUnavailableReasonFilterBuilder.builder().build();
     }
 
     static GitLabQueryDuoWorkflowWorkflowsFilter queryDuoWorkflowWorkflowsFilter() {
@@ -8728,6 +8796,12 @@ final class ModelCatalogFixtures {
                 .build();
     }
 
+    static GitLabVulnerabilityManagementBundleStartTrialInput vulnerabilityManagementBundleStartTrialInput() {
+        return GitLabVulnerabilityManagementBundleStartTrialInputBuilder.builder()
+                .groupPath("x")
+                .build();
+    }
+
     static GitLabVulnerabilityNotesFilter vulnerabilityNotesFilter() {
         return GitLabVulnerabilityNotesFilterBuilder.builder().build();
     }
@@ -9123,6 +9197,10 @@ final class ModelCatalogFixtures {
         return GitLabWorkItemWidgetDevelopmentCreateInputBuilder.builder()
                 .mergeRequestIds(List.of("x"))
                 .build();
+    }
+
+    static GitLabWorkItemWidgetEscalationPolicyInput workItemWidgetEscalationPolicyInput() {
+        return GitLabWorkItemWidgetEscalationPolicyInputBuilder.builder().build();
     }
 
     static GitLabWorkItemWidgetEscalationStatusInput workItemWidgetEscalationStatusInput() {

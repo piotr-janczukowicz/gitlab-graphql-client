@@ -1,11 +1,14 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoRegistryLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRegistryState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSnippetRepositoryRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVerificationStateEnum;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.time.Instant;
+import java.util.List;
+import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
 final class GitLabSnippetRepositoryRegistrySelectorImpl implements GitLabSnippetRepositoryRegistrySelector {
@@ -50,6 +53,11 @@ final class GitLabSnippetRepositoryRegistrySelectorImpl implements GitLabSnippet
     @Override
     public @Nullable Instant lastSyncedAt() {
         return cursor.scalar("lastSyncedAt", LeafType.INSTANT);
+    }
+
+    @Override
+    public <R extends @Nullable Object> List<R> links(final Function<GitLabGeoRegistryLinkSelector, R> selection) {
+        return cursor.list("links", child -> selection.apply(new GitLabGeoRegistryLinkSelectorImpl(child)));
     }
 
     @Override

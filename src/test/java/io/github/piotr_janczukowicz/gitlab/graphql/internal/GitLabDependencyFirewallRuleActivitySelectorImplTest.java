@@ -20,10 +20,10 @@ import org.junit.jupiter.api.Test;
 class GitLabDependencyFirewallRuleActivitySelectorImplTest {
 
     private static final String RESPONSE =
-            "{" + "\"activityCount\":1" + "," + "\"allowedPackageVersionEntries\":[{\"name\": \"x\"}]" + ","
+            "{" + "\"activityCount\":1" + "," + "\"allowedPackageVersionEntries\":[{\"exceptions\": [\"x\"]}]" + ","
                     + "\"blockedCount\":1" + "," + "\"enabled\":true" + "," + "\"id\":\"x\"" + ","
                     + "\"lastModified\":{\"at\": \"2024-05-01T10:15:30Z\"}" + "," + "\"mode\":\"ENFORCE\"" + ","
-                    + "\"packageVersionEntries\":[{\"name\": \"x\"}]" + "," + "\"policyName\":\"x\"" + ","
+                    + "\"packageVersionEntries\":[{\"exceptions\": [\"x\"]}]" + "," + "\"policyName\":\"x\"" + ","
                     + "\"ruleType\":\"LICENSE\"" + "," + "\"scope\":{\"excludingArchivedProjects\": true}" + ","
                     + "\"source\":{\"__typename\": \"GroupSecurityPolicySource\", \"inherited\": true}" + ","
                     + "\"sourceRelationship\":\"DIRECT\"" + "," + "\"warnedCount\":1" + "}";
@@ -31,13 +31,14 @@ class GitLabDependencyFirewallRuleActivitySelectorImplTest {
     private static List<Object> readWithArguments(final GitLabDependencyFirewallRuleActivitySelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.activityCount());
-        values.add(selector.allowedPackageVersionEntries(GitLabDependencyFirewallPackageVersionEntrySelector::name));
+        values.add(
+                selector.allowedPackageVersionEntries(GitLabDependencyFirewallPackageVersionEntrySelector::exceptions));
         values.add(selector.blockedCount());
         values.add(selector.enabled());
         values.add(selector.id());
         values.add(selector.lastModified(GitLabDependencyFirewallRuleLastModifiedSelector::at));
         values.add(selector.mode());
-        values.add(selector.packageVersionEntries(GitLabDependencyFirewallPackageVersionEntrySelector::name));
+        values.add(selector.packageVersionEntries(GitLabDependencyFirewallPackageVersionEntrySelector::exceptions));
         values.add(selector.policyName());
         values.add(selector.ruleType());
         values.add(selector.scope(GitLabPolicyScopeSelector::excludingArchivedProjects));
@@ -60,13 +61,13 @@ class GitLabDependencyFirewallRuleActivitySelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         1,
-                        List.of("x"),
+                        List.of(List.of("x")),
                         1,
                         true,
                         "x",
                         Instant.parse("2024-05-01T10:15:30Z"),
                         GitLabPolicyEnforcementType.ENFORCE,
-                        List.of("x"),
+                        List.of(List.of("x")),
                         "x",
                         GitLabDependencyFirewallRuleType.LICENSE,
                         true,

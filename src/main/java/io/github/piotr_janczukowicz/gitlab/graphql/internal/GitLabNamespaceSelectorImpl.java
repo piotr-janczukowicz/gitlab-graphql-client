@@ -26,6 +26,9 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabIterationWildcard
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLicensedFeature;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLicensedFeatureAvailabilitySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMarkdownPathsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneStateEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceAchievementsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceAchievementsFilterBuilder;
@@ -44,6 +47,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceCustomFi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceImportSourceUsersFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceImportSourceUsersFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceMetadataSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceMilestonesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceMilestonesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespacePagesDeploymentsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespacePagesDeploymentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespacePermissionsSelector;
@@ -142,9 +147,10 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
     private static final String TYPE_STRING = "String";
     private static final String TYPE_SECURITY_POLICY_RELATION_TYPE = "SecurityPolicyRelationType";
     private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_TIMEFRAME = "Timeframe";
+    private static final String TYPE_TIME = "Time";
     private static final String TYPE_WORK_ITEM_ID_NON_NULL_LIST = "[WorkItemID!]";
     private static final String TYPE_STRING_NON_NULL_LIST = "[String!]";
-    private static final String TYPE_TIME = "Time";
     private static final String PARAM_PAGING = "paging";
     private static final String PARAM_FILTER = "filter";
     private static final String FIRST = "first";
@@ -156,6 +162,10 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
     private static final String INCLUDE_UNSCOPED = "includeUnscoped";
     private static final String DEDUPLICATE_POLICIES = "deduplicatePolicies";
     private static final String PARAM_ID = "id";
+    private static final String TIMEFRAME = "timeframe";
+    private static final String STATE = "state";
+    private static final String INCLUDE_ANCESTORS = "includeAncestors";
+    private static final String INCLUDE_DESCENDANTS = "includeDescendants";
     private static final String PARAM_NAME = "name";
     private static final String INCLUDE_ARCHIVED = "includeArchived";
     private static final String PARAM_IID = "iid";
@@ -514,6 +524,36 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
     public <R extends @Nullable Object> @Nullable R metadata(
             final Function<GitLabNamespaceMetadataSelector, R> selection) {
         return cursor.object("metadata", child -> selection.apply(new GitLabNamespaceMetadataSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> milestones(
+            final Paging paging,
+            final GitLabNamespaceMilestonesFilter filter,
+            final Function<GitLabMilestoneSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "milestones",
+                child -> selection.apply(new GitLabMilestoneSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable),
+                Argument.of(PARAM_IDS, "[ID!]", filter.ids()),
+                Argument.of(STATE, "MilestoneStateEnum", filter.state(), GitLabMilestoneStateEnum::value),
+                Argument.of("title", TYPE_STRING, filter.title()),
+                Argument.of("searchTitle", TYPE_STRING, filter.searchTitle()),
+                Argument.of("containingDate", TYPE_TIME, filter.containingDate()),
+                Argument.of(SORT, "MilestoneSort", filter.sort(), GitLabMilestoneSort::value),
+                Argument.of(INCLUDE_ANCESTORS, TYPE_BOOLEAN, filter.includeAncestors()),
+                Argument.of(INCLUDE_DESCENDANTS, TYPE_BOOLEAN, filter.includeDescendants()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> milestones(
+            final Paging paging, final Function<GitLabMilestoneSelector, R> selection) {
+        return milestones(
+                paging, GitLabNamespaceMilestonesFilterBuilder.builder().build(), selection);
     }
 
     @Override
@@ -1001,7 +1041,8 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of(PARAM_NAME, TYPE_STRING, filter.name()),
-                Argument.of(SEARCH, TYPE_STRING, filter.search()));
+                Argument.of(SEARCH, TYPE_STRING, filter.search()),
+                Argument.of("nameSearch", TYPE_STRING, filter.nameSearch()));
     }
 
     @Override
@@ -1064,7 +1105,7 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
                         GitLabMilestoneWildcardId::value),
                 Argument.of("myReactionEmoji", TYPE_STRING, filter.myReactionEmoji()),
                 Argument.of("iids", TYPE_STRING_NON_NULL_LIST, filter.iids()),
-                Argument.of("state", "IssuableState", filter.state(), GitLabIssuableState::value),
+                Argument.of(STATE, "IssuableState", filter.state(), GitLabIssuableState::value),
                 Argument.of("types", "[IssueType!]", filter.types(), GitLabIssueType::value),
                 Argument.of("workItemTypeIds", "[WorkItemsTypeID!]", filter.workItemTypeIds()),
                 Argument.of("createdBefore", TYPE_TIME, filter.createdBefore()),
@@ -1153,12 +1194,12 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
                         filter.iterationWildcardId(),
                         GitLabIterationWildcardId::value),
                 Argument.of("iterationCadenceId", "[IterationsCadenceID!]", filter.iterationCadenceId()),
-                Argument.of("includeAncestors", TYPE_BOOLEAN, filter.includeAncestors()),
-                Argument.of("includeDescendants", TYPE_BOOLEAN, filter.includeDescendants()),
+                Argument.of(INCLUDE_ANCESTORS, TYPE_BOOLEAN, filter.includeAncestors()),
+                Argument.of(INCLUDE_DESCENDANTS, TYPE_BOOLEAN, filter.includeDescendants()),
                 Argument.of("excludeProjects", TYPE_BOOLEAN, filter.excludeProjects()),
                 Argument.of("excludeGroupWorkItems", TYPE_BOOLEAN, filter.excludeGroupWorkItems()),
                 Argument.of(INCLUDE_ARCHIVED, TYPE_BOOLEAN, filter.includeArchived()),
-                Argument.of("timeframe", "Timeframe", filter.timeframe(), GitLabTimeframe::toVariable));
+                Argument.of(TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable));
     }
 
     @Override
@@ -1225,7 +1266,7 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
                         GitLabMilestoneWildcardId::value),
                 Argument.of("myReactionEmoji", TYPE_STRING, filter.myReactionEmoji()),
                 Argument.of("iids", TYPE_STRING_NON_NULL_LIST, filter.iids()),
-                Argument.of("state", "IssuableState", filter.state(), GitLabIssuableState::value),
+                Argument.of(STATE, "IssuableState", filter.state(), GitLabIssuableState::value),
                 Argument.of("types", "[IssueType!]", filter.types(), GitLabIssueType::value),
                 Argument.of("workItemTypeIds", "[WorkItemsTypeID!]", filter.workItemTypeIds()),
                 Argument.of("createdBefore", TYPE_TIME, filter.createdBefore()),
@@ -1314,12 +1355,12 @@ final class GitLabNamespaceSelectorImpl implements GitLabNamespaceSelector {
                         filter.iterationWildcardId(),
                         GitLabIterationWildcardId::value),
                 Argument.of("iterationCadenceId", "[IterationsCadenceID!]", filter.iterationCadenceId()),
-                Argument.of("includeAncestors", TYPE_BOOLEAN, filter.includeAncestors()),
-                Argument.of("includeDescendants", TYPE_BOOLEAN, filter.includeDescendants()),
+                Argument.of(INCLUDE_ANCESTORS, TYPE_BOOLEAN, filter.includeAncestors()),
+                Argument.of(INCLUDE_DESCENDANTS, TYPE_BOOLEAN, filter.includeDescendants()),
                 Argument.of("excludeProjects", TYPE_BOOLEAN, filter.excludeProjects()),
                 Argument.of("excludeGroupWorkItems", TYPE_BOOLEAN, filter.excludeGroupWorkItems()),
                 Argument.of(INCLUDE_ARCHIVED, TYPE_BOOLEAN, filter.includeArchived()),
-                Argument.of("timeframe", "Timeframe", filter.timeframe(), GitLabTimeframe::toVariable));
+                Argument.of(TIMEFRAME, TYPE_TIMEFRAME, filter.timeframe(), GitLabTimeframe::toVariable));
     }
 
     @Override

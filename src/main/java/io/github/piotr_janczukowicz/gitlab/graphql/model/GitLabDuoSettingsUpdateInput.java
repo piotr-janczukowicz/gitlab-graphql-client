@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
 import io.github.piotr_janczukowicz.annotation.Experimental;
 import io.github.piotr_janczukowicz.graphql.Variables;
+import io.github.piotr_janczukowicz.json.OptionalNull;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
@@ -14,6 +15,7 @@ public record GitLabDuoSettingsUpdateInput(
         @Nullable Boolean selfHostedDuoAgentPlatformServiceSecure,
         @Nullable Boolean duoCoreFeaturesEnabled,
         @Experimental @Nullable Boolean duoCliEnabled,
+        @Experimental @Nullable Boolean duoProjectMemoryEnabled,
         @Experimental @Nullable Boolean includeRecommendedAllowed,
         @Experimental @Nullable Boolean allowAllUnixSockets,
         @Experimental @Nullable Boolean allowProjectExtension,
@@ -23,7 +25,8 @@ public record GitLabDuoSettingsUpdateInput(
         @Experimental @Nullable GitLabAccessLevelEnum minimumAccessLevelExecute,
         @Experimental @Nullable GitLabAccessLevelEnum minimumAccessLevelExecuteAsync,
         @Experimental @Nullable GitLabAccessLevelEnum minimumAccessLevelManage,
-        @Experimental @Nullable GitLabAccessLevelEnum minimumAccessLevelEnableOnProjects) {
+        @Experimental @Nullable GitLabAccessLevelEnum minimumAccessLevelEnableOnProjects,
+        @Experimental @Nullable OptionalNull<String> claudeOauthApplicationId) {
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
@@ -33,6 +36,7 @@ public record GitLabDuoSettingsUpdateInput(
                 .value("selfHostedDuoAgentPlatformServiceSecure", selfHostedDuoAgentPlatformServiceSecure)
                 .value("duoCoreFeaturesEnabled", duoCoreFeaturesEnabled)
                 .value("duoCliEnabled", duoCliEnabled)
+                .value("duoProjectMemoryEnabled", duoProjectMemoryEnabled)
                 .value("includeRecommendedAllowed", includeRecommendedAllowed)
                 .value("allowAllUnixSockets", allowAllUnixSockets)
                 .value("allowProjectExtension", allowProjectExtension)
@@ -46,6 +50,7 @@ public record GitLabDuoSettingsUpdateInput(
                         "minimumAccessLevelEnableOnProjects",
                         minimumAccessLevelEnableOnProjects,
                         GitLabAccessLevelEnum::value)
+                .clearable("claudeOauthApplicationId", claudeOauthApplicationId)
                 .build();
     }
 }

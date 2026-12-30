@@ -11,8 +11,9 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabCiJobTokenAccessibleGroupSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"fullPath\":\"x\"" + ","
-            + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"path\":\"x\"" + "," + "\"webUrl\":\"x\"" + "}";
+    private static final String RESPONSE =
+            "{" + "\"avatarUrl\":\"x\"" + "," + "\"fullPath\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\""
+                    + "," + "\"path\":\"x\"" + "," + "\"webPath\":\"x\"" + "," + "\"webUrl\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabCiJobTokenAccessibleGroupSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -21,6 +22,7 @@ class GitLabCiJobTokenAccessibleGroupSelectorImplTest {
         values.add(selector.id());
         values.add(selector.name());
         values.add(selector.path());
+        values.add(selector.webPath());
         values.add(selector.webUrl());
         return values;
     }
@@ -34,6 +36,6 @@ class GitLabCiJobTokenAccessibleGroupSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", "x", "x", "x", "x");
+        assertThat(values).containsExactly("x", "x", "x", "x", "x", "x", "x");
     }
 }

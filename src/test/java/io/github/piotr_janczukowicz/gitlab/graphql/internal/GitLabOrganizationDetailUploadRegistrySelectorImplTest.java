@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoRegistryLinkSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabRegistryState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVerificationStateEnum;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
@@ -20,10 +21,10 @@ class GitLabOrganizationDetailUploadRegistrySelectorImplTest {
     private static final String RESPONSE = "{" + "\"checksumMismatch\":true" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"dataManagementDetailsPath\":\"x\"" + ","
             + "\"forceToRedownload\":true" + "," + "\"id\":\"x\"" + "," + "\"lastSyncFailure\":\"x\"" + ","
-            + "\"lastSyncedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"missingOnPrimary\":true" + ","
-            + "\"modelRecordId\":1" + "," + "\"organizationDetailUploadId\":\"x\"" + ","
-            + "\"retryAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"retryCount\":1" + "," + "\"state\":\"PENDING\"" + ","
-            + "\"verificationChecksum\":\"x\"" + "," + "\"verificationChecksumMismatched\":\"x\"" + ","
+            + "\"lastSyncedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"links\":[{\"path\": \"x\"}]" + ","
+            + "\"missingOnPrimary\":true" + "," + "\"modelRecordId\":1" + "," + "\"organizationDetailUploadId\":\"x\""
+            + "," + "\"retryAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"retryCount\":1" + "," + "\"state\":\"PENDING\""
+            + "," + "\"verificationChecksum\":\"x\"" + "," + "\"verificationChecksumMismatched\":\"x\"" + ","
             + "\"verificationFailure\":\"x\"" + "," + "\"verificationRetryAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"verificationRetryCount\":1" + "," + "\"verificationStartedAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"verificationState\":\"PENDING\"" + "," + "\"verifiedAt\":\"2024-05-01T10:15:30Z\"" + "}";
@@ -37,6 +38,7 @@ class GitLabOrganizationDetailUploadRegistrySelectorImplTest {
         values.add(selector.id());
         values.add(selector.lastSyncFailure());
         values.add(selector.lastSyncedAt());
+        values.add(selector.links(GitLabGeoRegistryLinkSelector::path));
         values.add(selector.missingOnPrimary());
         values.add(selector.modelRecordId());
         values.add(selector.organizationDetailUploadId());
@@ -72,6 +74,7 @@ class GitLabOrganizationDetailUploadRegistrySelectorImplTest {
                         "x",
                         "x",
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        List.of("x"),
                         true,
                         1,
                         "x",

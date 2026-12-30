@@ -117,8 +117,10 @@ class GitLabMergeRequestSelectorImplTest {
             + "\"commitsWithoutMergeCommits\":{\"nodes\": [{\"authorEmail\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"committers\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"conflictFiles\":[{\"content\": \"x\"}]" + "," + "\"conflictStatus\":\"HAS_CONFLICTS\"" + ","
-            + "\"conflicts\":true" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + ","
+            + "\"conflictFiles\":{\"nodes\": [{\"content\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"conflictStatus\":\"HAS_CONFLICTS\"" + "," + "\"conflicts\":true" + ","
+            + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
             + "\"currentUserTodos\":{\"nodes\": [{\"action\": \"assigned\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"defaultMergeCommitMessage\":\"x\"" + "," + "\"defaultSquashCommitMessage\":\"x\"" + ","
             + "\"description\":\"x\"" + "," + "\"descriptionHtml\":\"x\"" + ","
@@ -166,6 +168,8 @@ class GitLabMergeRequestSelectorImplTest {
             + "\"resolvableDiscussionsCount\":1" + "," + "\"resolvedDiscussionsCount\":1" + ","
             + "\"resourceLabelEvents\":{\"nodes\": [{\"action\": \"ADD\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"retargeted\":true" + ","
+            + "\"reviewDiscussions\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
             + "\"reviewers\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"riskAssessment\":{\"assessedFilesCount\": 1}" + "," + "\"securityAutoFix\":true" + ","
             + "\"securityReportsUpToDateOnTargetBranch\":true" + "," + "\"shouldBeRebased\":true" + ","
@@ -216,7 +220,7 @@ class GitLabMergeRequestSelectorImplTest {
         values.add(selector.commits(Paging.first(1), GitLabCommitSelector::authorEmail));
         values.add(selector.commitsWithoutMergeCommits(Paging.first(1), GitLabCommitSelector::authorEmail));
         values.add(selector.committers(Paging.first(1), GitLabUserCoreSelector::active));
-        values.add(selector.conflictFiles(GitLabMergeRequestConflictSelector::content));
+        values.add(selector.conflictFiles(Paging.first(1), GitLabMergeRequestConflictSelector::content));
         values.add(selector.conflictStatus());
         values.add(selector.conflicts());
         values.add(selector.createdAt());
@@ -355,6 +359,7 @@ class GitLabMergeRequestSelectorImplTest {
                         .build(),
                 GitLabMergeRequestResourceLabelEventSelector::action));
         values.add(selector.retargeted());
+        values.add(selector.reviewDiscussions("x", Paging.first(1), GitLabDiscussionSelector::createdAt));
         values.add(selector.reviewers(Paging.first(1), GitLabMergeRequestReviewerSelector::active));
         values.add(selector.riskAssessment(GitLabMergeRequestRiskAssessmentSelector::assessedFilesCount));
         values.add(selector.securityAutoFix());
@@ -457,7 +462,7 @@ class GitLabMergeRequestSelectorImplTest {
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(true), false, null),
-                        List.of("x"),
+                        new Connection<>(List.of("x"), false, null),
                         GitLabMergeRequestConflictStatus.HAS_CONFLICTS,
                         true,
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
@@ -537,6 +542,7 @@ class GitLabMergeRequestSelectorImplTest {
                         1,
                         new Connection<>(List.of(GitLabResourceLabelEventAction.ADD), false, null),
                         true,
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(true), false, null),
                         1,
                         true,

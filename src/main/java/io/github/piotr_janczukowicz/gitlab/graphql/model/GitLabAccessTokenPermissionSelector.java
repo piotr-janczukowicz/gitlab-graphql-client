@@ -15,9 +15,13 @@ public interface GitLabAccessTokenPermissionSelector {
 
     String categoryName();
 
+    boolean deprecated();
+
     String description();
 
     String name();
+
+    List<String> replacedBy();
 
     String resource();
 

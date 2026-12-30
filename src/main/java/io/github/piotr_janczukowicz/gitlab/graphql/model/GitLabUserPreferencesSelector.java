@@ -37,6 +37,10 @@ public interface GitLabUserPreferencesSelector {
     @Experimental
     @Nullable GitLabOrganizationGroupProjectSort organizationGroupsProjectsSort();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean policyAdvancedEditor();
+
     @Nullable GitLabProjectSort projectsSort();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

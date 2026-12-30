@@ -30,7 +30,8 @@ public record GitLabOrganizationProjectsFilter(
         @Nullable GitLabVisibilityLevelsEnum visibilityLevel,
         @Nullable Boolean lastRepositoryCheckFailed,
         @Nullable Boolean includeHidden,
-        @Experimental @Nullable GitLabDuoLicensedFeature duoLicensedFeature) {
+        @Experimental @Nullable GitLabDuoLicensedFeature duoLicensedFeature,
+        @Experimental @Nullable Boolean includeLinkedGroup) {
     public GitLabOrganizationProjectsFilter {
         topics = ListUtils.copy(topics);
         ids = ListUtils.copy(ids);

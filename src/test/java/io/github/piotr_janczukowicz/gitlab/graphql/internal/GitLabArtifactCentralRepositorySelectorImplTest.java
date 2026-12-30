@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRemoteSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryFormat;
@@ -21,8 +22,8 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabArtifactCentralRepositorySelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"artifactsCount\":\"1\"" + ","
-            + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"createdBy\":{\"active\": true}" + ","
+    private static final String RESPONSE = "{" + "\"artifactFilters\":[\"NAME\"]" + "," + "\"artifactsCount\":\"1\""
+            + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"createdBy\":{\"active\": true}" + ","
             + "\"debianSettings\":{\"secondarySigningKeyFingerprint\": \"x\"}" + "," + "\"description\":\"x\"" + ","
             + "\"downloadsCount\":\"1\"" + "," + "\"format\":\"DOCKER\"" + "," + "\"id\":\"x\"" + ","
             + "\"kind\":\"HOSTED\"" + "," + "\"lastUpdatedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"name\":\"x\"" + ","
@@ -33,6 +34,7 @@ class GitLabArtifactCentralRepositorySelectorImplTest {
 
     private static List<Object> readWithArguments(final GitLabArtifactCentralRepositorySelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.artifactFilters());
         values.add(selector.artifactsCount());
         values.add(selector.createdAt());
         values.add(selector.createdBy(GitLabUserCoreSelector::active));
@@ -65,6 +67,7 @@ class GitLabArtifactCentralRepositorySelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        List.of(GitLabArtifactCentralArtifactFilter.NAME),
                         BigInteger.ONE,
                         Instant.parse("2024-05-01T10:15:30Z"),
                         true,

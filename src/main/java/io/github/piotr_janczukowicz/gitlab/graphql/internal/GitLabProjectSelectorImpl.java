@@ -29,6 +29,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolCallsReportSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolRisk;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMetricsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiProjectMemorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUsageDataSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUserMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiUserMetricsSort;
@@ -90,9 +91,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFramewo
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworkSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsProjectAdherenceInput;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationProjectInput;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerExpirationPolicySelector;
@@ -236,6 +234,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernan
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceSessionsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceToolCallsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiGovernanceToolCallsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiMemoriesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiMemoriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiMetricsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiMetricsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectAiUserMetricsFilter;
@@ -357,8 +357,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectLabelsFilt
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMemberRelation;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMemberRolesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMemberRolesFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeRequestViolationsFilter;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeRequestViolationsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeRequestsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeRequestsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectMergeTrainsFilter;
@@ -444,6 +442,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectServicesFi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectServicesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSnippetsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSnippetsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSoftwareFactoryStageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSourcedMergeRequestsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectSourcedMergeRequestsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabProjectStatisticsRedirectSelector;
@@ -500,6 +499,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityMetricsSe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityReportTypeEnum;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanEstimateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScannersSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefScope;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityTrackedRefSelector;
@@ -542,6 +542,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDism
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDueDateWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityDuoWorkflow;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityFindingTokenStatusState;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementBundleTrialSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwasp2021Top10;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityOwasp2025Top10;
@@ -589,10 +590,10 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     private static final String TYPE_BOOLEAN = "Boolean";
     private static final String TYPE_AI_GOVERNANCE_AGENT_CLASS = "AiGovernanceAgentClass";
     private static final String TYPE_TIME = "Time";
+    private static final String TYPE_STRING_NON_NULL_LIST = "[String!]";
     private static final String TYPE_DATE = "Date";
     private static final String TYPE_STRING_NON_NULL = "String!";
     private static final String TYPE_SECURITY_POLICY_RELATION_TYPE = "SecurityPolicyRelationType";
-    private static final String TYPE_STRING_NON_NULL_LIST = "[String!]";
     private static final String TYPE_POLICY_VIOLATIONS_NON_NULL_LIST = "[PolicyViolations!]";
     private static final String TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST =
             "[SecurityProjectTrackedContextID!]";
@@ -833,6 +834,7 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                         GitLabAiCatalogProjectItemEnabledBy::value),
                 Argument.of("allAvailable", TYPE_BOOLEAN, filter.allAvailable()),
                 Argument.of("managed", TYPE_BOOLEAN, filter.managed()),
+                Argument.of("excludeFoundational", TYPE_BOOLEAN, filter.excludeFoundational()),
                 Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
                 Argument.of(SORT, "AiCatalogItemsSort", filter.sort(), GitLabAiCatalogItemsSort::value));
     }
@@ -974,6 +976,27 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
             final Function<GitLabAiGovernanceToolCallsReportSelector, R> selection) {
         return aiGovernanceToolCalls(
                 GitLabProjectAiGovernanceToolCallsFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiMemories(
+            final Paging paging,
+            final GitLabProjectAiMemoriesFilter filter,
+            final Function<GitLabAiProjectMemorySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "aiMemories",
+                child -> selection.apply(new GitLabAiProjectMemorySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(IDS, TYPE_STRING_NON_NULL_LIST, filter.ids()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> aiMemories(
+            final Paging paging, final Function<GitLabAiProjectMemorySelector, R> selection) {
+        return aiMemories(paging, GitLabProjectAiMemoriesFilterBuilder.builder().build(), selection);
     }
 
     @Override
@@ -1395,6 +1418,14 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
             final Paging paging, final Function<GitLabBranchRuleSelector, R> selection) {
         return branchRules(
                 paging, GitLabProjectBranchRulesFilterBuilder.builder().build(), selection);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R businessLogicScanEstimate(
+            final Function<GitLabSecurityScanEstimateSelector, R> selection) {
+        return cursor.object(
+                "businessLogicScanEstimate",
+                child -> selection.apply(new GitLabSecurityScanEstimateSelectorImpl(child)));
     }
 
     @Override
@@ -2283,6 +2314,11 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     }
 
     @Override
+    public @Nullable Boolean duoClassicChatAvailable() {
+        return cursor.scalar("duoClassicChatAvailable", LeafType.BOOLEAN);
+    }
+
+    @Override
     public @Nullable GitLabDuoCodeReviewLevel duoCodeReviewDefaultLevel() {
         return cursor.scalar(
                 "duoCodeReviewDefaultLevel",
@@ -2404,6 +2440,7 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of("projectPath", TYPE_ID, filter.projectPath()),
                 Argument.of(PROJECT_ID, "ProjectID", filter.projectId()),
+                Argument.of("namespaceId", "NamespaceID", filter.namespaceId()),
                 Argument.of("mergeRequestIid", TYPE_STRING, filter.mergeRequestIid()),
                 Argument.of(TYPE, TYPE_STRING, filter.type()),
                 Argument.of("excludeTypes", TYPE_STRING_NON_NULL_LIST, filter.excludeTypes()),
@@ -3392,37 +3429,6 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     @Override
     public @Nullable String mergeRequestTitleRegexDescription() {
         return cursor.scalar("mergeRequestTitleRegexDescription", LeafType.STRING);
-    }
-
-    @Deprecated(since = "19.6")
-    @Override
-    public <R extends @Nullable Object> Connection<R> mergeRequestViolations(
-            final Paging paging,
-            final GitLabProjectMergeRequestViolationsFilter filter,
-            final Function<GitLabComplianceViolationSelector, R> selection) {
-        requireNonNull(paging, PARAM_PAGING);
-        requireNonNull(filter, PARAM_FILTER);
-        return cursor.page(
-                "mergeRequestViolations",
-                child -> selection.apply(new GitLabComplianceViolationSelectorImpl(child)),
-                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
-                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
-                Argument.of(SORT, "ComplianceViolationSort", filter.sort(), GitLabComplianceViolationSort::value),
-                Argument.of(
-                        FILTERS,
-                        "ComplianceViolationProjectInput",
-                        filter.filters(),
-                        GitLabComplianceViolationProjectInput::toVariable));
-    }
-
-    @Deprecated(since = "19.6")
-    @Override
-    public <R extends @Nullable Object> Connection<R> mergeRequestViolations(
-            final Paging paging, final Function<GitLabComplianceViolationSelector, R> selection) {
-        return mergeRequestViolations(
-                paging,
-                GitLabProjectMergeRequestViolationsFilterBuilder.builder().build(),
-                selection);
     }
 
     @Override
@@ -4935,6 +4941,14 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> List<R> softwareFactoryStages(
+            final Function<GitLabProjectSoftwareFactoryStageSelector, R> selection) {
+        return cursor.requiredList(
+                "softwareFactoryStages",
+                child -> selection.apply(new GitLabProjectSoftwareFactoryStageSelectorImpl(child)));
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> sourcedMergeRequests(
             final List<String> sourceBranches,
             final Paging paging,
@@ -5308,6 +5322,8 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                         "VulnerabilityDueDateWildcardId",
                         filter.dueDateWildcard(),
                         GitLabVulnerabilityDueDateWildcardId::value),
+                Argument.of("detectedAfter", TYPE_DATE, filter.detectedAfter()),
+                Argument.of("detectedBefore", TYPE_DATE, filter.detectedBefore()),
                 Argument.of(
                         TRACKED_REF_IDS,
                         TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST,
@@ -5392,6 +5408,14 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                 child -> selection.apply(new GitLabVulnerabilityContainerImageSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R vulnerabilityManagementBundleTrial(
+            final Function<GitLabVulnerabilityManagementBundleTrialSelector, R> selection) {
+        return cursor.object(
+                "vulnerabilityManagementBundleTrial",
+                child -> selection.apply(new GitLabVulnerabilityManagementBundleTrialSelectorImpl(child)));
     }
 
     @Override
@@ -5514,6 +5538,8 @@ final class GitLabProjectSelectorImpl implements GitLabProjectSelector {
                         "VulnerabilityDueDateWildcardId",
                         filter.dueDateWildcard(),
                         GitLabVulnerabilityDueDateWildcardId::value),
+                Argument.of("detectedAfter", TYPE_DATE, filter.detectedAfter()),
+                Argument.of("detectedBefore", TYPE_DATE, filter.detectedBefore()),
                 Argument.of(
                         SECURITY_ATTRIBUTES_FILTERS,
                         TYPE_ATTRIBUTE_FILTER_INPUT_NON_NULL_LIST,

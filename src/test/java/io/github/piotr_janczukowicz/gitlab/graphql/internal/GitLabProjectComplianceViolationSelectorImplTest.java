@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiAuditEventSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAuditEventSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceRequirementsControlSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationStatus;
@@ -29,7 +30,8 @@ class GitLabProjectComplianceViolationSelectorImplTest {
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
 
     private static final String RESPONSE = "{" + "\"aiAuditEvent\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
-            + "\"aiAuditEventId\":\"x\"" + "," + "\"auditEvent\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
+            + "\"aiAuditEventId\":\"x\"" + "," + "\"aiGovernanceSession\":{\"agentType\": \"x\"}" + ","
+            + "\"auditEvent\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + ","
             + "\"commenters\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"complianceControl\":{\"controlType\": \"x\"}" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\""
             + ","
@@ -45,6 +47,7 @@ class GitLabProjectComplianceViolationSelectorImplTest {
         final List<Object> values = new ArrayList<>();
         values.add(selector.aiAuditEvent(GitLabAiAuditEventSelector::createdAt));
         values.add(selector.aiAuditEventId());
+        values.add(selector.aiGovernanceSession(GitLabAiGovernanceSessionSelector::agentType));
         values.add(selector.auditEvent(GitLabAuditEventSelector::createdAt));
         values.add(selector.commenters(Paging.first(1), GitLabUserCoreSelector::active));
         values.add(selector.complianceControl(GitLabComplianceRequirementsControlSelector::controlType));
@@ -83,6 +86,7 @@ class GitLabProjectComplianceViolationSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        "x",
                         "x",
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         new Connection<>(List.of(true), false, null),

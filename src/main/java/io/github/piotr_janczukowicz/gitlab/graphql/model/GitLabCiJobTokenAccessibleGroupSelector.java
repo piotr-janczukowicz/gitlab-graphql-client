@@ -14,5 +14,7 @@ public interface GitLabCiJobTokenAccessibleGroupSelector {
 
     String path();
 
+    @Nullable String webPath();
+
     @Nullable String webUrl();
 }

@@ -30,10 +30,10 @@ class GitLabUserPreferencesSelectorImplTest {
             + "\"knowledgeGraphGoverningNamespace\":{\"achievementsPath\": \"x\"}" + ","
             + "\"mergeRequestDashboardListType\":\"ACTION_BASED\"" + "," + "\"mergeRequestDashboardShowDrafts\":true"
             + "," + "\"orbitSettings\":\"text\"" + "," + "\"organizationGroupsProjectsDisplay\":\"PROJECTS\"" + ","
-            + "\"organizationGroupsProjectsSort\":\"NAME_DESC\"" + "," + "\"projectsSort\":\"ID_ASC\"" + ","
-            + "\"sidebarNavigationMode\":\"COMPACT\"" + "," + "\"timezone\":\"x\"" + "," + "\"useWorkItemsView\":true"
-            + "," + "\"visibilityPipelineIdType\":\"ID\"" + "," + "\"wikiUseAutoCommitMessage\":true" + ","
-            + "\"workItemsDisplaySettings\":\"text\"" + "}";
+            + "\"organizationGroupsProjectsSort\":\"NAME_DESC\"" + "," + "\"policyAdvancedEditor\":true" + ","
+            + "\"projectsSort\":\"ID_ASC\"" + "," + "\"sidebarNavigationMode\":\"COMPACT\"" + "," + "\"timezone\":\"x\""
+            + "," + "\"useWorkItemsView\":true" + "," + "\"visibilityPipelineIdType\":\"ID\"" + ","
+            + "\"wikiUseAutoCommitMessage\":true" + "," + "\"workItemsDisplaySettings\":\"text\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabUserPreferencesSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -48,6 +48,7 @@ class GitLabUserPreferencesSelectorImplTest {
         values.add(selector.orbitSettings());
         values.add(selector.organizationGroupsProjectsDisplay());
         values.add(selector.organizationGroupsProjectsSort());
+        values.add(selector.policyAdvancedEditor());
         values.add(selector.projectsSort());
         values.add(selector.sidebarNavigationMode());
         values.add(selector.timezone());
@@ -80,6 +81,7 @@ class GitLabUserPreferencesSelectorImplTest {
                         GitLabJson.of("text"),
                         GitLabOrganizationGroupProjectDisplay.PROJECTS,
                         GitLabOrganizationGroupProjectSort.NAME_DESC,
+                        true,
                         GitLabProjectSort.ID_ASC,
                         GitLabSidebarNavigationMode.COMPACT,
                         "x",

@@ -14,7 +14,6 @@ public record GitLabWorkItemDecisionCreateInput(
         @Nullable String clientMutationId,
         String workItemId,
         @Nullable String question,
-        @Deprecated(since = "19.6") @Nullable String title,
         @Nullable String description,
         @Nullable String discussionId,
         @Nullable String sourceLink,
@@ -30,7 +29,6 @@ public record GitLabWorkItemDecisionCreateInput(
                 .value("clientMutationId", clientMutationId)
                 .value("workItemId", workItemId)
                 .value("question", question)
-                .value("title", title)
                 .value("description", description)
                 .value("discussionId", discussionId)
                 .value("sourceLink", sourceLink)

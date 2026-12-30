@@ -15,8 +15,8 @@ class GitLabProjectInterfaceSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"description\":\"x\"" + ","
             + "\"fullPath\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"nameWithNamespace\":\"x\""
-            + "," + "\"userPermissions\":{\"adminAiCatalogItem\": true}" + "," + "\"webUrl\":\"x\"" + ","
-            + "\"actualRepositorySizeLimit\":1.5" + "," + "\"__typename\":\"Project\"" + "}";
+            + "," + "\"userPermissions\":{\"adminAiCatalogItem\": true}" + "," + "\"webPath\":\"x\"" + ","
+            + "\"webUrl\":\"x\"" + "," + "\"actualRepositorySizeLimit\":1.5" + "," + "\"__typename\":\"Project\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabProjectInterfaceSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -27,6 +27,7 @@ class GitLabProjectInterfaceSelectorImplTest {
         values.add(selector.name());
         values.add(selector.nameWithNamespace());
         values.add(selector.userPermissions(GitLabProjectPermissionsSelector::adminAiCatalogItem));
+        values.add(selector.webPath());
         values.add(selector.webUrl());
         values.add(selector.on(GitLabProjectSelector.class, GitLabProjectSelector::actualRepositorySizeLimit));
         return values;
@@ -41,6 +42,6 @@ class GitLabProjectInterfaceSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", "x", "x", "x", "x", true, "x", 1.5);
+        assertThat(values).containsExactly("x", "x", "x", "x", "x", "x", true, "x", "x", 1.5);
     }
 }

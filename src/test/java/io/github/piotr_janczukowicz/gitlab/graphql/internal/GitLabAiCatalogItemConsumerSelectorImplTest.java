@@ -5,10 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerSoftwareFactorySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemConsumerVariableSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogItemVersionSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogSoftwareFactoryUpdateSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerTypeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrganizationSelector;
@@ -34,7 +34,7 @@ class GitLabAiCatalogItemConsumerSelectorImplTest {
             + "," + "\"parentItemConsumer\":{\"consumerKind\": \"DIRECT\"}" + ","
             + "\"pinnedItemVersion\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"pinnedVersionPrefix\":\"x\""
             + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"serviceAccount\":{\"active\": true}"
-            + "," + "\"softwareFactoryUpdate\":{\"newerVersionAvailable\": true}" + ","
+            + "," + "\"softwareFactory\":{\"definitionUpdateAvailable\": true}" + ","
             + "\"userPermissions\":{\"adminAiCatalogItemConsumer\": true}" + ","
             + "\"variables\":[{\"createdAt\": \"2024-05-01T10:15:30Z\"}]" + "," + "\"webPath\":\"x\"" + "}";
 
@@ -53,7 +53,8 @@ class GitLabAiCatalogItemConsumerSelectorImplTest {
         values.add(selector.pinnedVersionPrefix());
         values.add(selector.project(GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.serviceAccount(GitLabUserCoreSelector::active));
-        values.add(selector.softwareFactoryUpdate(GitLabAiCatalogSoftwareFactoryUpdateSelector::newerVersionAvailable));
+        values.add(selector.softwareFactory(
+                GitLabAiCatalogItemConsumerSoftwareFactorySelector::definitionUpdateAvailable));
         values.add(
                 selector.userPermissions(GitLabAiCatalogItemConsumerPermissionsSelector::adminAiCatalogItemConsumer));
         values.add(selector.variables(GitLabAiCatalogItemConsumerVariableSelector::createdAt));

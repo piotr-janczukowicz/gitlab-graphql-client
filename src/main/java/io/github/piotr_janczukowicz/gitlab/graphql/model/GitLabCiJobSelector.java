@@ -46,6 +46,8 @@ public interface GitLabCiJobSelector {
 
     @Nullable Instant finishedAt();
 
+    @Nullable Boolean hasOutdatedDeployment();
+
     @Nullable String id();
 
     <R extends @Nullable Object> List<R> inputs(Function<GitLabCiInputsFieldSelector, R> selection);

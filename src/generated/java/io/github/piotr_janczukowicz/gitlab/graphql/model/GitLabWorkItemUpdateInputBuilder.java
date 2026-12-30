@@ -37,6 +37,7 @@ public final class GitLabWorkItemUpdateInputBuilder {
     private List<GitLabWorkItemWidgetCustomFieldValueInputType> customFieldsWidget;
     private GitLabWorkItemWidgetStatusInput statusWidget;
     private GitLabWorkItemWidgetAgentPlanInput agentPlanWidget;
+    private GitLabWorkItemWidgetEscalationPolicyInput escalationPolicyWidget;
 
     private GitLabWorkItemUpdateInputBuilder() {}
 
@@ -76,7 +77,8 @@ public final class GitLabWorkItemUpdateInputBuilder {
                 .colorWidget(from.colorWidget())
                 .customFieldsWidget(from.customFieldsWidget())
                 .statusWidget(from.statusWidget())
-                .agentPlanWidget(from.agentPlanWidget());
+                .agentPlanWidget(from.agentPlanWidget())
+                .escalationPolicyWidget(from.escalationPolicyWidget());
     }
 
     public GitLabWorkItemUpdateInputBuilder clientMutationId(final String clientMutationId) {
@@ -234,7 +236,12 @@ public final class GitLabWorkItemUpdateInputBuilder {
         return this;
     }
 
+    public GitLabWorkItemUpdateInputBuilder escalationPolicyWidget(final GitLabWorkItemWidgetEscalationPolicyInput escalationPolicyWidget) {
+        this.escalationPolicyWidget = escalationPolicyWidget;
+        return this;
+    }
+
     public GitLabWorkItemUpdateInput build() {
-        return new GitLabWorkItemUpdateInput(clientMutationId, assigneesWidget, confidential, descriptionWidget, milestoneWidget, lockVersion, awardEmojiWidget, crmContactsWidget, currentUserTodosWidget, escalationStatusWidget, hierarchyWidget, id, labelsWidget, moveAfterId, moveBeforeId, notesWidget, notificationsWidget, severityWidget, startAndDueDateWidget, stateEvent, timeTrackingWidget, title, iterationWidget, weightWidget, progressWidget, verificationStatusWidget, healthStatusWidget, colorWidget, customFieldsWidget, statusWidget, agentPlanWidget);
+        return new GitLabWorkItemUpdateInput(clientMutationId, assigneesWidget, confidential, descriptionWidget, milestoneWidget, lockVersion, awardEmojiWidget, crmContactsWidget, currentUserTodosWidget, escalationStatusWidget, hierarchyWidget, id, labelsWidget, moveAfterId, moveBeforeId, notesWidget, notificationsWidget, severityWidget, startAndDueDateWidget, stateEvent, timeTrackingWidget, title, iterationWidget, weightWidget, progressWidget, verificationStatusWidget, healthStatusWidget, colorWidget, customFieldsWidget, statusWidget, agentPlanWidget, escalationPolicyWidget);
     }
 }

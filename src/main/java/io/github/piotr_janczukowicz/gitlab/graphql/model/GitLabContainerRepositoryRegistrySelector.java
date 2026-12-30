@@ -1,6 +1,8 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
 import java.time.Instant;
+import java.util.List;
+import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
 public interface GitLabContainerRepositoryRegistrySelector {
@@ -22,6 +24,8 @@ public interface GitLabContainerRepositoryRegistrySelector {
     @Nullable String lastSyncFailure();
 
     @Nullable Instant lastSyncedAt();
+
+    <R extends @Nullable Object> List<R> links(Function<GitLabGeoRegistryLinkSelector, R> selection);
 
     @Nullable Boolean missingOnPrimary();
 

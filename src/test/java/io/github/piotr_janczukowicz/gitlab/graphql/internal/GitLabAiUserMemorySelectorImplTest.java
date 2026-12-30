@@ -13,13 +13,14 @@ import org.junit.jupiter.api.Test;
 class GitLabAiUserMemorySelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"content\":\"x\"" + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\""
-            + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + "}";
+            + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"version\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiUserMemorySelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.content());
         values.add(selector.createdAt());
         values.add(selector.updatedAt());
+        values.add(selector.version());
         return values;
     }
 
@@ -31,6 +32,7 @@ class GitLabAiUserMemorySelectorImplTest {
         final List<Object> values = readWithArguments(selector);
 
         assertThat(values)
-                .containsExactly("x", Instant.parse("2024-05-01T10:15:30Z"), Instant.parse("2024-05-01T10:15:30Z"));
+                .containsExactly(
+                        "x", Instant.parse("2024-05-01T10:15:30Z"), Instant.parse("2024-05-01T10:15:30Z"), "x");
     }
 }

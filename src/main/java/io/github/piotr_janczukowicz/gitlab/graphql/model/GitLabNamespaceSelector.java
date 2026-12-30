@@ -159,6 +159,16 @@ public interface GitLabNamespaceSelector {
     @Experimental
     <R extends @Nullable Object> @Nullable R metadata(Function<GitLabNamespaceMetadataSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> milestones(
+            Paging paging, GitLabNamespaceMilestonesFilter filter, Function<GitLabMilestoneSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> milestones(
+            Paging paging, Function<GitLabMilestoneSelector, R> selection);
+
     String name();
 
     <R extends @Nullable Object> @Nullable R namespaceSettings(Function<GitLabNamespaceSettingsSelector, R> selection);

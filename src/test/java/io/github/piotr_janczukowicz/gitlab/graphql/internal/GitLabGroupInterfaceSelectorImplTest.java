@@ -13,10 +13,10 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabGroupInterfaceSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"avatarUrl\":\"x\"" + "," + "\"fullName\":\"x\"" + "," + "\"fullPath\":\"x\"" + "," + "\"id\":\"x\""
-                    + "," + "\"name\":\"x\"" + "," + "\"userPermissions\":{\"adminAiCatalogItemConsumer\": true}" + ","
-                    + "\"webUrl\":\"x\"" + "," + "\"achievementsPath\":\"x\"" + "," + "\"__typename\":\"Group\"" + "}";
+    private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"fullName\":\"x\"" + ","
+            + "\"fullPath\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + ","
+            + "\"userPermissions\":{\"adminAiCatalogItemConsumer\": true}" + "," + "\"webPath\":\"x\"" + ","
+            + "\"webUrl\":\"x\"" + "," + "\"achievementsPath\":\"x\"" + "," + "\"__typename\":\"Group\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabGroupInterfaceSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -26,6 +26,7 @@ class GitLabGroupInterfaceSelectorImplTest {
         values.add(selector.id());
         values.add(selector.name());
         values.add(selector.userPermissions(GitLabGroupPermissionsSelector::adminAiCatalogItemConsumer));
+        values.add(selector.webPath());
         values.add(selector.webUrl());
         values.add(selector.on(GitLabGroupSelector.class, GitLabGroupSelector::achievementsPath));
         return values;
@@ -40,6 +41,6 @@ class GitLabGroupInterfaceSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", "x", "x", "x", true, "x", "x");
+        assertThat(values).containsExactly("x", "x", "x", "x", "x", true, "x", "x", "x");
     }
 }

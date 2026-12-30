@@ -11,13 +11,15 @@ public record GitLabAiUserMemoryUpdateInput(
         @Nullable String clientMutationId,
         @Nullable String namespaceId,
         @Nullable String organizationId,
-        @Nullable OptionalNull<String> content) {
+        @Nullable OptionalNull<String> content,
+        @Experimental @Nullable OptionalNull<String> version) {
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
                 .value("namespaceId", namespaceId)
                 .value("organizationId", organizationId)
                 .clearable("content", content)
+                .clearable("version", version)
                 .build();
     }
 }

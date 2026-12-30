@@ -27,6 +27,9 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabJson;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLicensedFeature;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabLicensedFeatureAvailabilitySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMarkdownPathsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneStateEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMilestoneWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceAchievementsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceAddOnEligibleUsersFilterBuilder;
@@ -38,6 +41,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceComplian
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceCustomFieldsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceImportSourceUsersFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceMetadataSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespaceMilestonesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespacePagesDeploymentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespacePermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabNamespacePipelineExecutionPoliciesFilterBuilder;
@@ -147,8 +151,9 @@ class GitLabNamespaceSelectorImplTest {
             + "\"lifecycles\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"linkPaths\":{\"autocompleteAwardEmojisPath\": \"x\"}" + ","
             + "\"markdownPaths\":{\"autocompleteSourcesPath\": \"text\"}" + "," + "\"mergeRequestsEnabled\":true" + ","
-            + "\"metadata\":{\"groupId\": \"x\"}" + "," + "\"name\":\"x\"" + ","
-            + "\"namespaceSettings\":{\"stepUpAuthRequiredOauthProvider\": \"x\"}" + ","
+            + "\"metadata\":{\"groupId\": \"x\"}" + ","
+            + "\"milestones\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"name\":\"x\"" + "," + "\"namespaceSettings\":{\"stepUpAuthRequiredOauthProvider\": \"x\"}" + ","
             + "\"packageSettings\":{\"auditEventsEnabled\": true}" + ","
             + "\"pagesDeployments\":{\"nodes\": [{\"active\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"path\":\"x\"" + ","
@@ -279,6 +284,23 @@ class GitLabNamespaceSelectorImplTest {
         values.add(selector.markdownPaths(GitLabMarkdownPathsSelector::autocompleteSourcesPath));
         values.add(selector.mergeRequestsEnabled());
         values.add(selector.metadata(GitLabNamespaceMetadataSelector::groupId));
+        values.add(selector.milestones(
+                Paging.first(1),
+                GitLabNamespaceMilestonesFilterBuilder.builder()
+                        .timeframe(GitLabTimeframeBuilder.builder()
+                                .start(LocalDate.of(2024, 5, 1))
+                                .end(LocalDate.of(2024, 5, 1))
+                                .build())
+                        .ids(List.of("x"))
+                        .state(GitLabMilestoneStateEnum.ACTIVE)
+                        .title("x")
+                        .searchTitle("x")
+                        .containingDate(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .sort(GitLabMilestoneSort.DUE_DATE_ASC)
+                        .includeAncestors(true)
+                        .includeDescendants(true)
+                        .build(),
+                GitLabMilestoneSelector::createdAt));
         values.add(selector.name());
         values.add(selector.namespaceSettings(GitLabNamespaceSettingsSelector::stepUpAuthRequiredOauthProvider));
         values.add(selector.packageSettings(GitLabPackageSettingsSelector::auditEventsEnabled));
@@ -404,6 +426,7 @@ class GitLabNamespaceSelectorImplTest {
                 GitLabNamespaceWorkItemDescriptionTemplatesFilterBuilder.builder()
                         .name("x")
                         .search("x")
+                        .nameSearch("x")
                         .build(),
                 GitLabWorkItemDescriptionTemplateSelector::category));
         values.add(selector.workItemMoveTargets(
@@ -577,6 +600,7 @@ class GitLabNamespaceSelectorImplTest {
         values.add(selector.complianceFrameworks(Paging.first(1), GitLabComplianceFrameworkSelector::color));
         values.add(selector.customFields(Paging.first(1), GitLabCustomFieldSelector::active));
         values.add(selector.importSourceUsers(Paging.first(1), GitLabImportSourceUserSelector::createdAt));
+        values.add(selector.milestones(Paging.first(1), GitLabMilestoneSelector::createdAt));
         values.add(selector.pagesDeployments(Paging.first(1), GitLabPagesDeploymentSelector::active));
         values.add(selector.pipelineExecutionPolicies(Paging.first(1), GitLabPipelineExecutionPolicySelector::csp));
         values.add(selector.pipelineExecutionSchedulePolicies(
@@ -640,6 +664,7 @@ class GitLabNamespaceSelectorImplTest {
                         GitLabJson.of("text"),
                         true,
                         "x",
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         "x",
                         "x",
                         true,
@@ -702,6 +727,7 @@ class GitLabNamespaceSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),

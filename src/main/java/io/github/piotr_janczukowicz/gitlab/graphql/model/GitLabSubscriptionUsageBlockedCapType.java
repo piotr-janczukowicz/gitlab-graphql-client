@@ -13,6 +13,8 @@ public enum GitLabSubscriptionUsageBlockedCapType {
     DAILY_USER_OVERRIDE_CAP("DAILY_USER_OVERRIDE_CAP"),
     @Experimental
     SPEND_PROFILE_SHARED_CAP("SPEND_PROFILE_SHARED_CAP"),
+    @Experimental
+    INCLUDED_CREDITS_EXHAUSTED("INCLUDED_CREDITS_EXHAUSTED"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabSubscriptionUsageBlockedCapType> VALUE_INDEX =

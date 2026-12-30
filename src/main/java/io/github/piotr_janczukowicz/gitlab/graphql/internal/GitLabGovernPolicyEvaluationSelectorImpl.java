@@ -43,8 +43,8 @@ final class GitLabGovernPolicyEvaluationSelectorImpl implements GitLabGovernPoli
     }
 
     @Override
-    public int policyId() {
-        return cursor.requiredScalar("policyId", LeafType.INT);
+    public String policyId() {
+        return cursor.requiredScalar("policyId", LeafType.STRING);
     }
 
     @Override

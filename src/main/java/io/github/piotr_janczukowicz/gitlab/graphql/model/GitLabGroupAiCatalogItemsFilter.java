@@ -9,6 +9,7 @@ import org.jspecify.annotations.Nullable;
 public record GitLabGroupAiCatalogItemsFilter(
         @Nullable List<GitLabAiCatalogItemType> itemTypes,
         @Nullable List<GitLabAiCatalogGroupItemEnabledBy> enabledBy,
+        @Nullable Boolean excludeFoundational,
         @Nullable String search,
         @Nullable GitLabAiCatalogItemsSort sort) {
     public GitLabGroupAiCatalogItemsFilter {

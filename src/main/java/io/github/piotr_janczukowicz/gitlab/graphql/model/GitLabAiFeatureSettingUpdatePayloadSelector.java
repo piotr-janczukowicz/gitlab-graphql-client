@@ -13,5 +13,7 @@ public interface GitLabAiFeatureSettingUpdatePayloadSelector {
 
     @Nullable String clientMutationId();
 
+    List<GitLabAiModelSelectionErrorCode> errorCodes();
+
     List<String> errors();
 }

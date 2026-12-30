@@ -26,7 +26,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSource
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatusGroup;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSubagentSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPoliciesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPolicyFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolCallApprovalMatchSelector;
@@ -60,8 +59,6 @@ class GitLabDuoWorkflowSelectorImplTest {
 
     private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
 
-    private static final String TEXT = "text";
-
     private static final String RESPONSE = "{" + "\"agentName\":\"x\"" + "," + "\"agentPrivilegesNames\":[\"x\"]" + ","
             + "\"aiCatalogItem\":{\"createdAt\": \"2024-05-01T10:15:30Z\"}" + "," + "\"aiCatalogItemVersionId\":\"x\""
             + "," + "\"allExecutorLogsUrls\":[\"x\"]" + "," + "\"allowAgentToRequestUser\":true" + ","
@@ -89,7 +86,7 @@ class GitLabDuoWorkflowSelectorImplTest {
             + "," + "\"sourceLink\":\"x\"" + "," + "\"sourceType\":\"SLACK\"" + "," + "\"stalled\":true" + ","
             + "\"status\":\"CREATED\"" + "," + "\"statusGroup\":\"ACTIVE\"" + "," + "\"statusName\":\"x\"" + ","
             + "\"subagents\":[{\"description\": \"x\"}]" + "," + "\"summary\":\"x\"" + "," + "\"title\":\"x\"" + ","
-            + "\"toolAccessPolicies\":\"text\"" + "," + "\"toolAccessPolicy\":{\"allow\": [\"x\"]}" + ","
+            + "\"toolAccessPolicy\":{\"allow\": [\"x\"]}" + ","
             + "\"toolCallApprovalMatch\":{\"matchType\": \"EXACT_HASH\"}" + "," + "\"toolCallApprovals\":\"text\"" + ","
             + "\"toolCallApproved\":true" + "," + "\"toolCallGovernance\":{\"governingContainerPath\": \"x\"}" + ","
             + "\"triggerSource\":\"HUMAN\"" + "," + "\"updatedAt\":\"2024-05-01T10:15:30Z\"" + ","
@@ -162,6 +159,7 @@ class GitLabDuoWorkflowSelectorImplTest {
                 Paging.first(1),
                 GitLabDuoWorkflowNoteLinksFilterBuilder.builder()
                         .linkType(GitLabDuoWorkflowNoteLinkType.CREATED)
+                        .excludeSessionEvents(true)
                         .build(),
                 GitLabDuoWorkflowNoteLinkSelector::createdAt));
         values.add(selector.pipelineLinks(
@@ -185,9 +183,6 @@ class GitLabDuoWorkflowSelectorImplTest {
         values.add(selector.subagents(GitLabDuoWorkflowSubagentSelector::description));
         values.add(selector.summary());
         values.add(selector.title());
-        values.add(selector.toolAccessPolicies(GitLabDuoWorkflowToolAccessPoliciesFilterBuilder.builder()
-                .projectId("x")
-                .build()));
         values.add(selector.toolAccessPolicy(
                 GitLabDuoWorkflowToolAccessPolicyFilterBuilder.builder()
                         .projectId("x")
@@ -233,7 +228,6 @@ class GitLabDuoWorkflowSelectorImplTest {
         values.add(selector.mergeRequestLinks(Paging.first(1), GitLabDuoWorkflowMergeRequestLinkSelector::createdAt));
         values.add(selector.noteLinks(Paging.first(1), GitLabDuoWorkflowNoteLinkSelector::createdAt));
         values.add(selector.pipelineLinks(Paging.first(1), GitLabDuoWorkflowPipelineLinkSelector::createdAt));
-        values.add(selector.toolAccessPolicies());
         values.add(selector.toolAccessPolicy(GitLabDuoWorkflowToolAccessPolicySelector::allow));
         values.add(selector.workItemLinks(Paging.first(1), GitLabDuoWorkflowWorkItemLinkSelector::createdAt));
         values.add(selector.workflowLinks(Paging.first(1), GitLabDuoWorkflowWorkflowLinkSelector::createdAt));
@@ -301,10 +295,9 @@ class GitLabDuoWorkflowSelectorImplTest {
                         List.of("x"),
                         "x",
                         "x",
-                        GitLabJson.of(TEXT),
                         List.of("x"),
                         GitLabDuoWorkflowToolCallApprovalMatchType.EXACT_HASH,
-                        GitLabJson.of(TEXT),
+                        GitLabJson.of("text"),
                         true,
                         "x",
                         GitLabDuoWorkflowTriggerSource.HUMAN,
@@ -338,7 +331,6 @@ class GitLabDuoWorkflowSelectorImplTest {
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
-                        GitLabJson.of(TEXT),
                         List.of("x"),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null));

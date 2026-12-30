@@ -67,8 +67,9 @@ class GitLabGraphQLMutationIntegrationTest {
             .build();
 
     private static GitLabClient client(final URI baseUri) {
-        final GitLabClientConfiguration configuration =
-                GitLabClientConfiguration.builder().baseUri(baseUri).build();
+        final GitLabClientConfiguration configuration = GitLabClientConfiguration.builder()
+                .settings(s -> s.baseUri(baseUri))
+                .build();
         return GitLabClients.create(AuthenticationProviders.bearer("gl-token"), "test-agent/1.0", configuration);
     }
 

@@ -8,5 +8,6 @@ import org.jspecify.annotations.Nullable;
 public record GitLabArtifactCentralImageManifestsFilter(
         @Experimental @Nullable GitLabArtifactCentralManifestSort sort,
         @Experimental @Nullable Boolean includeReferrers,
+        @Experimental @Nullable Boolean includeChildren,
         @Experimental @Nullable Instant createdAfter,
         @Experimental @Nullable Instant createdBefore) {}

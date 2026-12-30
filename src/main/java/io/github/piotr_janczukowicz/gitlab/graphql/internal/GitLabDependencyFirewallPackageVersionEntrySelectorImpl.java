@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallPackageVersionEntrySelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 final class GitLabDependencyFirewallPackageVersionEntrySelectorImpl
@@ -12,6 +13,11 @@ final class GitLabDependencyFirewallPackageVersionEntrySelectorImpl
 
     GitLabDependencyFirewallPackageVersionEntrySelectorImpl(final Cursor cursor) {
         this.cursor = cursor;
+    }
+
+    @Override
+    public List<String> exceptions() {
+        return cursor.scalarList("exceptions", LeafType.STRING);
     }
 
     @Override

@@ -21,8 +21,8 @@ final class GitLabGovernSettingPreviewPolicySelectorImpl implements GitLabGovern
     }
 
     @Override
-    public int id() {
-        return cursor.requiredScalar("id", LeafType.INT);
+    public String id() {
+        return cursor.requiredScalar("id", LeafType.STRING);
     }
 
     @Override

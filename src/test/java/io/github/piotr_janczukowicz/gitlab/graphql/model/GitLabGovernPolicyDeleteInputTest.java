@@ -26,11 +26,11 @@ class GitLabGovernPolicyDeleteInputTest {
     @Test
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final GitLabGovernPolicyDeleteInput input =
-                GitLabGovernPolicyDeleteInputBuilder.builder().id(1).build();
+                GitLabGovernPolicyDeleteInputBuilder.builder().id("x").build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("id", 1));
+        assertThat(variable).containsExactly(entry("id", "x"));
     }
 
     @Test
@@ -39,7 +39,7 @@ class GitLabGovernPolicyDeleteInputTest {
                 .clientMutationId("x")
                 .organizationId("x")
                 .groupPath("x")
-                .id(1)
+                .id("x")
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -49,6 +49,6 @@ class GitLabGovernPolicyDeleteInputTest {
                         entry("clientMutationId", "x"),
                         entry("organizationId", "x"),
                         entry("groupPath", "x"),
-                        entry("id", 1));
+                        entry("id", "x"));
     }
 }

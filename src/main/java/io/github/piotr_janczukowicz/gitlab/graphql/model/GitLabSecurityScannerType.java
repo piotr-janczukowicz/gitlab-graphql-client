@@ -14,7 +14,7 @@ public enum GitLabSecurityScannerType {
     API_FUZZING("API_FUZZING"),
     CLUSTER_IMAGE_SCANNING("CLUSTER_IMAGE_SCANNING"),
     BUSINESS_LOGIC("BUSINESS_LOGIC"),
-    SKILLGUARD("SKILLGUARD"),
+    SKILL_ANALYZER("SKILL_ANALYZER"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabSecurityScannerType> VALUE_INDEX =

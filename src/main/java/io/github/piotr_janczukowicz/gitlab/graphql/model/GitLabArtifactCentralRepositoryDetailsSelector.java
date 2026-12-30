@@ -15,6 +15,10 @@ public interface GitLabArtifactCentralRepositoryDetailsSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    List<GitLabArtifactCentralArtifactFilter> artifactFilters();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     BigInteger artifactsCount();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -64,6 +68,13 @@ public interface GitLabArtifactCentralRepositoryDetailsSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> Connection<R> images(
+            Paging paging,
+            GitLabArtifactCentralRepositoryDetailsImagesFilter filter,
+            Function<GitLabArtifactCentralImageSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> images(
             Paging paging, Function<GitLabArtifactCentralImageSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -103,7 +114,7 @@ public interface GitLabArtifactCentralRepositoryDetailsSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     <R extends @Nullable Object> @Nullable R rpmSettings(
-            Function<GitLabArtifactCentralRpmSettingsSelector, R> selection);
+            Function<GitLabArtifactCentralRpmSettingsDetailsSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

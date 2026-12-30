@@ -13,14 +13,17 @@ import org.junit.jupiter.api.Test;
 class GitLabAiNamespaceSettingsSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"aiCatalogRestrictedToGroupHierarchy\":true" + ","
-            + "\"duoWorkflowMcpEnabled\":true" + "," + "\"externalAgentAuditEventContentEnabled\":true" + ","
+            + "\"duoProjectMemoryEnabled\":true" + "," + "\"duoWorkflowMcpEnabled\":true" + ","
+            + "\"externalAgentAuditEventContentEnabled\":true" + "," + "\"fileAttachmentsAllowed\":true" + ","
             + "\"promptInjectionProtectionLevel\":\"NO_CHECKS\"" + "," + "\"webSearchEnabled\":true" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiNamespaceSettingsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.aiCatalogRestrictedToGroupHierarchy());
+        values.add(selector.duoProjectMemoryEnabled());
         values.add(selector.duoWorkflowMcpEnabled());
         values.add(selector.externalAgentAuditEventContentEnabled());
+        values.add(selector.fileAttachmentsAllowed());
         values.add(selector.promptInjectionProtectionLevel());
         values.add(selector.webSearchEnabled());
         return values;
@@ -35,6 +38,7 @@ class GitLabAiNamespaceSettingsSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(true, true, true, GitLabPromptInjectionProtectionLevel.NO_CHECKS, true);
+        assertThat(values)
+                .containsExactly(true, true, true, true, true, GitLabPromptInjectionProtectionLevel.NO_CHECKS, true);
     }
 }

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationDuoSessionErrorReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationDuoSessionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabMergeRequestSelector;
@@ -21,6 +22,15 @@ final class GitLabCiVariablesSecretsMigrationDuoSessionSelectorImpl
     @Override
     public @Nullable String error() {
         return cursor.scalar("error", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable GitLabCiVariablesSecretsMigrationDuoSessionErrorReason errorReason() {
+        return cursor.scalar(
+                "errorReason",
+                LeafType.ofEnum(
+                        GitLabCiVariablesSecretsMigrationDuoSessionErrorReason::of,
+                        GitLabCiVariablesSecretsMigrationDuoSessionErrorReason.NO_SECRETS_CREATED));
     }
 
     @Override

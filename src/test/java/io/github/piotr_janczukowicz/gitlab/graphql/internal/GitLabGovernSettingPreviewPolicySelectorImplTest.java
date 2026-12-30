@@ -13,9 +13,9 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabGovernSettingPreviewPolicySelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"expected\":\"text\"" + "," + "\"id\":1" + "," + "\"message\":\"x\""
-            + "," + "\"mode\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"state\":\"LOCKED\"" + "," + "\"violated\":true"
-            + "," + "\"webPath\":\"x\"" + "}";
+    private static final String RESPONSE = "{" + "\"expected\":\"text\"" + "," + "\"id\":\"x\"" + ","
+            + "\"message\":\"x\"" + "," + "\"mode\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"state\":\"LOCKED\"" + ","
+            + "\"violated\":true" + "," + "\"webPath\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabGovernSettingPreviewPolicySelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -41,6 +41,6 @@ class GitLabGovernSettingPreviewPolicySelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        GitLabJson.of("text"), 1, "x", "x", "x", GitLabGovernSettingPreviewState.LOCKED, true, "x");
+                        GitLabJson.of("text"), "x", "x", "x", "x", GitLabGovernSettingPreviewState.LOCKED, true, "x");
     }
 }

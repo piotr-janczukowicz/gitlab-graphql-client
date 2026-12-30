@@ -30,6 +30,7 @@ public final class GitLabOrganizationProjectsFilterBuilder {
     private Boolean lastRepositoryCheckFailed;
     private Boolean includeHidden;
     private GitLabDuoLicensedFeature duoLicensedFeature;
+    private Boolean includeLinkedGroup;
 
     private GitLabOrganizationProjectsFilterBuilder() {}
 
@@ -61,7 +62,8 @@ public final class GitLabOrganizationProjectsFilterBuilder {
                 .visibilityLevel(from.visibilityLevel())
                 .lastRepositoryCheckFailed(from.lastRepositoryCheckFailed())
                 .includeHidden(from.includeHidden())
-                .duoLicensedFeature(from.duoLicensedFeature());
+                .duoLicensedFeature(from.duoLicensedFeature())
+                .includeLinkedGroup(from.includeLinkedGroup());
     }
 
     public GitLabOrganizationProjectsFilterBuilder membership(final Boolean membership) {
@@ -179,7 +181,12 @@ public final class GitLabOrganizationProjectsFilterBuilder {
         return this;
     }
 
+    public GitLabOrganizationProjectsFilterBuilder includeLinkedGroup(final Boolean includeLinkedGroup) {
+        this.includeLinkedGroup = includeLinkedGroup;
+        return this;
+    }
+
     public GitLabOrganizationProjectsFilter build() {
-        return new GitLabOrganizationProjectsFilter(membership, search, searchNamespaces, topics, personal, sort, namespacePath, ids, fullPaths, withIssuesEnabled, withMergeRequestsEnabled, archived, minAccessLevel, programmingLanguageName, trending, aimedForDeletion, notAimedForDeletion, markedForDeletionOn, active, visibilityLevel, lastRepositoryCheckFailed, includeHidden, duoLicensedFeature);
+        return new GitLabOrganizationProjectsFilter(membership, search, searchNamespaces, topics, personal, sort, namespacePath, ids, fullPaths, withIssuesEnabled, withMergeRequestsEnabled, archived, minAccessLevel, programmingLanguageName, trending, aimedForDeletion, notAimedForDeletion, markedForDeletionOn, active, visibilityLevel, lastRepositoryCheckFailed, includeHidden, duoLicensedFeature, includeLinkedGroup);
     }
 }

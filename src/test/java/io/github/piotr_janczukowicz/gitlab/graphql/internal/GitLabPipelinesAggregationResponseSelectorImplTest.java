@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregat
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseDurationMetricsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseDurationQuantileFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseOutcomeRateFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseSourceRateFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseTotalCountFilterBuilder;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -17,9 +18,9 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabPipelinesAggregationResponseSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"dimensions\":{\"finishedAt\": \"2024-05-01\"}" + "," + "\"duration\":{\"max\": 1}" + ","
-                    + "\"durationQuantile\":1.5" + "," + "\"outcomeRate\":1.5" + "," + "\"totalCount\":1" + "}";
+    private static final String RESPONSE = "{" + "\"dimensions\":{\"finishedAt\": \"2024-05-01\"}" + ","
+            + "\"duration\":{\"max\": 1}" + "," + "\"durationQuantile\":1.5" + "," + "\"outcomeRate\":1.5" + ","
+            + "\"sourceRate\":1.5" + "," + "\"totalCount\":1" + "}";
 
     private static List<Object> readWithArguments(final GitLabPipelinesAggregationResponseSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -30,6 +31,9 @@ class GitLabPipelinesAggregationResponseSelectorImplTest {
                 .build()));
         values.add(selector.outcomeRate(GitLabPipelinesAggregationResponseOutcomeRateFilterBuilder.builder()
                 .status(List.of("x"))
+                .build()));
+        values.add(selector.sourceRate(GitLabPipelinesAggregationResponseSourceRateFilterBuilder.builder()
+                .source(List.of("x"))
                 .build()));
         values.add(selector.totalCount(GitLabPipelinesAggregationResponseTotalCountFilterBuilder.builder()
                 .source(List.of("x"))
@@ -42,6 +46,7 @@ class GitLabPipelinesAggregationResponseSelectorImplTest {
         final List<Object> values = new ArrayList<>();
         values.add(selector.durationQuantile());
         values.add(selector.outcomeRate());
+        values.add(selector.sourceRate());
         values.add(selector.totalCount());
         return values;
     }
@@ -55,7 +60,7 @@ class GitLabPipelinesAggregationResponseSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(LocalDate.of(2024, 5, 1), 1, 1.5, 1.5, 1);
+        assertThat(values).containsExactly(LocalDate.of(2024, 5, 1), 1, 1.5, 1.5, 1.5, 1);
     }
 
     @Test
@@ -67,6 +72,6 @@ class GitLabPipelinesAggregationResponseSelectorImplTest {
 
         final List<Object> values = readWithoutArguments(selector);
 
-        assertThat(values).containsExactly(1.5, 1.5, 1);
+        assertThat(values).containsExactly(1.5, 1.5, 1.5, 1);
     }
 }

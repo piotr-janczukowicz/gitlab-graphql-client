@@ -20,7 +20,7 @@ public record GitLabGovernPolicyUpdateInput(
         @Nullable String lifecycleState,
         @Nullable String organizationId,
         @Nullable String groupPath,
-        Integer policyId,
+        String policyId,
         @Nullable String name,
         @Nullable String triggerType,
         @Nullable List<GitLabJson> rules) {

@@ -12,4 +12,8 @@ public interface GitLabAiUserMemorySelector {
     Instant createdAt();
 
     Instant updatedAt();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    String version();
 }

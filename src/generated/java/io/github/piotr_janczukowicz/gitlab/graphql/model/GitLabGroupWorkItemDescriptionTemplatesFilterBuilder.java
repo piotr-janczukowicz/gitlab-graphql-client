@@ -7,6 +7,7 @@ public final class GitLabGroupWorkItemDescriptionTemplatesFilterBuilder {
 
     private String name;
     private String search;
+    private String nameSearch;
 
     private GitLabGroupWorkItemDescriptionTemplatesFilterBuilder() {}
 
@@ -17,7 +18,8 @@ public final class GitLabGroupWorkItemDescriptionTemplatesFilterBuilder {
     public static GitLabGroupWorkItemDescriptionTemplatesFilterBuilder builder(final GitLabGroupWorkItemDescriptionTemplatesFilter from) {
         return new GitLabGroupWorkItemDescriptionTemplatesFilterBuilder()
                 .name(from.name())
-                .search(from.search());
+                .search(from.search())
+                .nameSearch(from.nameSearch());
     }
 
     public GitLabGroupWorkItemDescriptionTemplatesFilterBuilder name(final String name) {
@@ -30,7 +32,12 @@ public final class GitLabGroupWorkItemDescriptionTemplatesFilterBuilder {
         return this;
     }
 
+    public GitLabGroupWorkItemDescriptionTemplatesFilterBuilder nameSearch(final String nameSearch) {
+        this.nameSearch = nameSearch;
+        return this;
+    }
+
     public GitLabGroupWorkItemDescriptionTemplatesFilter build() {
-        return new GitLabGroupWorkItemDescriptionTemplatesFilter(name, search);
+        return new GitLabGroupWorkItemDescriptionTemplatesFilter(name, search, nameSearch);
     }
 }

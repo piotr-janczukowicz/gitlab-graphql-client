@@ -1,6 +1,6 @@
 module io.github.piotr_janczukowicz.gitlabgraphqlclient {
     requires transitive io.github.piotr_janczukowicz.gitlabclient;
-    requires transitive common.core;
+    requires transitive common.graphql;
     requires static org.jspecify;
     requires static java.compiler;
 

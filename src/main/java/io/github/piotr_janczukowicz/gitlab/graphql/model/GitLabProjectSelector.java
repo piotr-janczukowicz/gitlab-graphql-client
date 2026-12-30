@@ -113,6 +113,16 @@ public interface GitLabProjectSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> Connection<R> aiMemories(
+            Paging paging, GitLabProjectAiMemoriesFilter filter, Function<GitLabAiProjectMemorySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> aiMemories(
+            Paging paging, Function<GitLabAiProjectMemorySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R aiMetrics(
             GitLabProjectAiMetricsFilter filter, Function<GitLabAiMetricsSelector, R> selection);
 
@@ -259,6 +269,11 @@ public interface GitLabProjectSelector {
 
     <R extends @Nullable Object> Connection<R> branchRules(
             Paging paging, Function<GitLabBranchRuleSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R businessLogicScanEstimate(
+            Function<GitLabSecurityScanEstimateSelector, R> selection);
 
     <R extends @Nullable Object> Connection<R> ciAccessAuthorizedAgents(
             Paging paging, Function<GitLabClusterAgentAuthorizationCiAccessSelector, R> selection);
@@ -592,6 +607,10 @@ public interface GitLabProjectSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    @Nullable Boolean duoClassicChatAvailable();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable GitLabDuoCodeReviewLevel duoCodeReviewDefaultLevel();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -775,8 +794,6 @@ public interface GitLabProjectSelector {
     <R extends @Nullable Object> Connection<R> inheritedCiVariables(
             Paging paging, Function<GitLabInheritedCiVariableSelector, R> selection);
 
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     @Nullable Boolean isCatalogResource();
 
     boolean isForked();
@@ -902,18 +919,6 @@ public interface GitLabProjectSelector {
     @Nullable String mergeRequestTitleRegex();
 
     @Nullable String mergeRequestTitleRegexDescription();
-
-    /** @deprecated Deprecated in the API description. */
-    @Deprecated(since = "19.6")
-    <R extends @Nullable Object> Connection<R> mergeRequestViolations(
-            Paging paging,
-            GitLabProjectMergeRequestViolationsFilter filter,
-            Function<GitLabComplianceViolationSelector, R> selection);
-
-    /** @deprecated Deprecated in the API description. */
-    @Deprecated(since = "19.6")
-    <R extends @Nullable Object> Connection<R> mergeRequestViolations(
-            Paging paging, Function<GitLabComplianceViolationSelector, R> selection);
 
     <R extends @Nullable Object> Connection<R> mergeRequests(
             Paging paging, GitLabProjectMergeRequestsFilter filter, Function<GitLabMergeRequestSelector, R> selection);
@@ -1403,6 +1408,11 @@ public interface GitLabProjectSelector {
     <R extends @Nullable Object> @Nullable R softwareFactoryConfiguration(
             Function<GitLabAiCatalogSoftwareFactoryConfigurationSelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> List<R> softwareFactoryStages(
+            Function<GitLabProjectSoftwareFactoryStageSelector, R> selection);
+
     <R extends @Nullable Object> Connection<R> sourcedMergeRequests(
             List<String> sourceBranches,
             Paging paging,
@@ -1536,6 +1546,11 @@ public interface GitLabProjectSelector {
 
     <R extends @Nullable Object> Connection<R> vulnerabilityImages(
             Paging paging, Function<GitLabVulnerabilityContainerImageSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R vulnerabilityManagementBundleTrial(
+            Function<GitLabVulnerabilityManagementBundleTrialSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

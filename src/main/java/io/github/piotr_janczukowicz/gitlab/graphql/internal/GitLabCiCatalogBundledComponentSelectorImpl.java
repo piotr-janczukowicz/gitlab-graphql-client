@@ -17,6 +17,11 @@ final class GitLabCiCatalogBundledComponentSelectorImpl implements GitLabCiCatal
     }
 
     @Override
+    public @Nullable String description() {
+        return cursor.scalar("description", LeafType.STRING);
+    }
+
+    @Override
     public String id() {
         return cursor.requiredScalar("id", LeafType.STRING);
     }

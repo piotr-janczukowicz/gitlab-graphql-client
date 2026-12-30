@@ -73,6 +73,11 @@ final class GitLabGroupPermissionsSelectorImpl implements GitLabGroupPermissions
     }
 
     @Override
+    public boolean enableDependencyFirewall() {
+        return cursor.requiredScalar("enableDependencyFirewall", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean generateDescription() {
         return cursor.requiredScalar("generateDescription", LeafType.BOOLEAN);
     }

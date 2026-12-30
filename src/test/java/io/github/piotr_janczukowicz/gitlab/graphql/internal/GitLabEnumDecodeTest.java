@@ -17,6 +17,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogMcpServe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCatalogMcpServerTransport;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiConversationsThreadsConversationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCreditsDenialReason;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiDuoChatUnavailableReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiExternalAgentType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerErrorReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerEventType;
@@ -28,6 +29,9 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessi
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceToolRisk;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMessageRole;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMessageType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelBoundaryBlockReason;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelBoundaryModelStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionErrorCode;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiSelfHostedModelProvider;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiSelfHostedModelReleaseState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiToolActionType;
@@ -48,12 +52,14 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApiFuzzingScanMod
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalReportType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalRuleBlockageReasonKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabApprovalRuleType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyAlgorithm;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralHealthStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryFormat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryVisibility;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRole;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleGroupImportSkipReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyAlgorithm;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralTrialNotEligibleReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralTrialState;
@@ -95,6 +101,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiRunnerUpgradeStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablePotentialSecretReasonKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariableType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationDuoSessionErrorReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationFailureReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationItemState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationRunState;
@@ -107,8 +114,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCodequalityReport
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceCheckName;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceStandard;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceStatus;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationReason;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSeverity;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabConanMetadatumFileTypeEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContainerExpirationPolicyCadenceEnum;
@@ -123,6 +128,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashb
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashboardGridHeight;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCvssSeverity;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDapFactorySyncStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDapFactoryTriggersBuildStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastPreScanVerificationCheckType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastPreScanVerificationStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastProfileCadenceUnit;
@@ -133,6 +139,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastTargetTypeEnu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallEnforcementState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallMonitoringReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallRuleType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyManifestStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeploymentApprovalSummaryStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeploymentStatus;
@@ -171,6 +178,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabExtensionsMarketp
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFindingReportsComparerStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabFunctionalVerificationState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoRegistryClass;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoRegistryLinkType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationMode;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationTriggerType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationVerdict;
@@ -273,9 +281,11 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityCategoryE
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityCategoryTemplateType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPolicyRelationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityPreferredLicenseSourceConfiguration;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanEstimateState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileAdvancedSastPartialScan;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileDependencyResolutionJob;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileFalsePositiveConfidence;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileGssMinConfidence;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileImageSuffix;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileRunMode;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileSecureLogLevel;
@@ -325,6 +335,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityFunn
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityFunnelStepStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityGrade;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityIssueLinkType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementBundleTrialState;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityReportType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityResolutionSource;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilitySeverity;
@@ -451,6 +462,12 @@ class GitLabEnumDecodeTest {
                         "\"__unknown__\"",
                         GitLabAiCreditsDenialReason.UNRECOGNIZED),
                 Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiDuoChatUnavailableReason",
+                        LeafType.ofEnum(
+                                GitLabAiDuoChatUnavailableReason::of, GitLabAiDuoChatUnavailableReason.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabAiDuoChatUnavailableReason.UNRECOGNIZED),
+                Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiExternalAgentType",
                         LeafType.ofEnum(GitLabAiExternalAgentType::of, GitLabAiExternalAgentType.UNRECOGNIZED),
                         "\"__unknown__\"",
@@ -513,6 +530,24 @@ class GitLabEnumDecodeTest {
                         LeafType.ofEnum(GitLabAiMessageType::of, GitLabAiMessageType.UNRECOGNIZED),
                         "\"__unknown__\"",
                         GitLabAiMessageType.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelBoundaryBlockReason",
+                        LeafType.ofEnum(
+                                GitLabAiModelBoundaryBlockReason::of, GitLabAiModelBoundaryBlockReason.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabAiModelBoundaryBlockReason.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelBoundaryModelStatus",
+                        LeafType.ofEnum(
+                                GitLabAiModelBoundaryModelStatus::of, GitLabAiModelBoundaryModelStatus.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabAiModelBoundaryModelStatus.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionErrorCode",
+                        LeafType.ofEnum(
+                                GitLabAiModelSelectionErrorCode::of, GitLabAiModelSelectionErrorCode.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabAiModelSelectionErrorCode.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiSelfHostedModelProvider",
                         LeafType.ofEnum(
@@ -629,6 +664,13 @@ class GitLabEnumDecodeTest {
                         "\"__unknown__\"",
                         GitLabApprovalRuleType.UNRECOGNIZED),
                 Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactFilter",
+                        LeafType.ofEnum(
+                                GitLabArtifactCentralArtifactFilter::of,
+                                GitLabArtifactCentralArtifactFilter.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabArtifactCentralArtifactFilter.UNRECOGNIZED),
+                Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyAlgorithm",
                         LeafType.ofEnum(
                                 GitLabArtifactCentralDebianSigningKeyAlgorithm::of,
@@ -667,6 +709,13 @@ class GitLabEnumDecodeTest {
                         LeafType.ofEnum(GitLabArtifactCentralRole::of, GitLabArtifactCentralRole.UNRECOGNIZED),
                         "\"__unknown__\"",
                         GitLabArtifactCentralRole.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleGroupImportSkipReason",
+                        LeafType.ofEnum(
+                                GitLabArtifactCentralRoleGroupImportSkipReason::of,
+                                GitLabArtifactCentralRoleGroupImportSkipReason.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabArtifactCentralRoleGroupImportSkipReason.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSigningKeyAlgorithm",
                         LeafType.ofEnum(
@@ -889,6 +938,13 @@ class GitLabEnumDecodeTest {
                         "\"__unknown__\"",
                         GitLabCiVariableType.UNRECOGNIZED),
                 Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationDuoSessionErrorReason",
+                        LeafType.ofEnum(
+                                GitLabCiVariablesSecretsMigrationDuoSessionErrorReason::of,
+                                GitLabCiVariablesSecretsMigrationDuoSessionErrorReason.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabCiVariablesSecretsMigrationDuoSessionErrorReason.UNRECOGNIZED),
+                Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiVariablesSecretsMigrationFailureReason",
                         LeafType.ofEnum(
                                 GitLabCiVariablesSecretsMigrationFailureReason::of,
@@ -970,18 +1026,6 @@ class GitLabEnumDecodeTest {
                                 GitLabComplianceStandardsAdherenceStatus.UNRECOGNIZED),
                         "\"__unknown__\"",
                         GitLabComplianceStandardsAdherenceStatus.UNRECOGNIZED),
-                Arguments.of(
-                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationReason",
-                        LeafType.ofEnum(
-                                GitLabComplianceViolationReason::of, GitLabComplianceViolationReason.UNRECOGNIZED),
-                        "\"__unknown__\"",
-                        GitLabComplianceViolationReason.UNRECOGNIZED),
-                Arguments.of(
-                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSeverity",
-                        LeafType.ofEnum(
-                                GitLabComplianceViolationSeverity::of, GitLabComplianceViolationSeverity.UNRECOGNIZED),
-                        "\"__unknown__\"",
-                        GitLabComplianceViolationSeverity.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationStatus",
                         LeafType.ofEnum(
@@ -1072,6 +1116,13 @@ class GitLabEnumDecodeTest {
                         "\"__unknown__\"",
                         GitLabDapFactorySyncStatus.UNRECOGNIZED),
                 Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDapFactoryTriggersBuildStatus",
+                        LeafType.ofEnum(
+                                GitLabDapFactoryTriggersBuildStatus::of,
+                                GitLabDapFactoryTriggersBuildStatus.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabDapFactoryTriggersBuildStatus.UNRECOGNIZED),
+                Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDastPreScanVerificationCheckType",
                         LeafType.ofEnum(
                                 GitLabDastPreScanVerificationCheckType::of,
@@ -1132,6 +1183,12 @@ class GitLabEnumDecodeTest {
                                 GitLabDependencyFirewallRuleType::of, GitLabDependencyFirewallRuleType.UNRECOGNIZED),
                         "\"__unknown__\"",
                         GitLabDependencyFirewallRuleType.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallStatus",
+                        LeafType.ofEnum(
+                                GitLabDependencyFirewallStatus::of, GitLabDependencyFirewallStatus.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabDependencyFirewallStatus.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyManifestStatus",
                         LeafType.ofEnum(
@@ -1345,6 +1402,11 @@ class GitLabEnumDecodeTest {
                         LeafType.ofEnum(GitLabGeoRegistryClass::of, GitLabGeoRegistryClass.UNRECOGNIZED),
                         "\"__unknown__\"",
                         GitLabGeoRegistryClass.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoRegistryLinkType",
+                        LeafType.ofEnum(GitLabGeoRegistryLinkType::of, GitLabGeoRegistryLinkType.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabGeoRegistryLinkType.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationMode",
                         LeafType.ofEnum(
@@ -1927,6 +1989,12 @@ class GitLabEnumDecodeTest {
                         "\"__unknown__\"",
                         GitLabSecurityPreferredLicenseSourceConfiguration.UNRECOGNIZED),
                 Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanEstimateState",
+                        LeafType.ofEnum(
+                                GitLabSecurityScanEstimateState::of, GitLabSecurityScanEstimateState.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabSecurityScanEstimateState.UNRECOGNIZED),
+                Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileAdvancedSastPartialScan",
                         LeafType.ofEnum(
                                 GitLabSecurityScanProfileAdvancedSastPartialScan::of,
@@ -1947,6 +2015,13 @@ class GitLabEnumDecodeTest {
                                 GitLabSecurityScanProfileFalsePositiveConfidence.UNRECOGNIZED),
                         "\"__unknown__\"",
                         GitLabSecurityScanProfileFalsePositiveConfidence.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileGssMinConfidence",
+                        LeafType.ofEnum(
+                                GitLabSecurityScanProfileGssMinConfidence::of,
+                                GitLabSecurityScanProfileGssMinConfidence.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabSecurityScanProfileGssMinConfidence.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileImageSuffix",
                         LeafType.ofEnum(
@@ -2236,6 +2311,13 @@ class GitLabEnumDecodeTest {
                                 GitLabVulnerabilityIssueLinkType::of, GitLabVulnerabilityIssueLinkType.UNRECOGNIZED),
                         "\"__unknown__\"",
                         GitLabVulnerabilityIssueLinkType.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementBundleTrialState",
+                        LeafType.ofEnum(
+                                GitLabVulnerabilityManagementBundleTrialState::of,
+                                GitLabVulnerabilityManagementBundleTrialState.UNRECOGNIZED),
+                        "\"__unknown__\"",
+                        GitLabVulnerabilityManagementBundleTrialState.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityReportType",
                         LeafType.ofEnum(GitLabVulnerabilityReportType::of, GitLabVulnerabilityReportType.UNRECOGNIZED),

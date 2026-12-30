@@ -34,6 +34,10 @@ public interface GitLabGroupPermissionsSelector {
     @Experimental
     boolean deleteSecurityScanProfiles();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean enableDependencyFirewall();
+
     boolean generateDescription();
 
     boolean readCrmContact();

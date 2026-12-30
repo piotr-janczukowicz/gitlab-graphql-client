@@ -22,6 +22,11 @@ final class GitLabAiUserMemoryUpdatePayloadSelectorImpl implements GitLabAiUserM
     }
 
     @Override
+    public @Nullable Boolean conflict() {
+        return cursor.scalar("conflict", LeafType.BOOLEAN);
+    }
+
+    @Override
     public List<String> errors() {
         return cursor.requiredScalarList("errors", LeafType.STRING);
     }

@@ -22,6 +22,10 @@ public interface GitLabPipelinesAggregationResponseSelector {
 
     @Nullable Double outcomeRate();
 
+    @Nullable Double sourceRate(GitLabPipelinesAggregationResponseSourceRateFilter filter);
+
+    @Nullable Double sourceRate();
+
     @Nullable Integer totalCount(GitLabPipelinesAggregationResponseTotalCountFilter filter);
 
     @Nullable Integer totalCount();

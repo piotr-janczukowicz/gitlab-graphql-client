@@ -25,8 +25,7 @@ class GitLabWorkItemDecisionSelectorImplTest {
                     + "\"options\":{\"nodes\": [{\"content\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
                     + "," + "\"question\":\"x\"" + "," + "\"resolutionRationale\":\"x\"" + ","
                     + "\"resolvedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"resolvedBy\":{\"active\": true}" + ","
-                    + "\"resolvingNoteId\":\"x\"" + "," + "\"sourceLink\":\"x\"" + "," + "\"state\":\"ACTIVE\"" + ","
-                    + "\"title\":\"x\"" + "}";
+                    + "\"resolvingNoteId\":\"x\"" + "," + "\"sourceLink\":\"x\"" + "," + "\"state\":\"ACTIVE\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabWorkItemDecisionSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -45,7 +44,6 @@ class GitLabWorkItemDecisionSelectorImplTest {
         values.add(selector.resolvingNoteId());
         values.add(selector.sourceLink());
         values.add(selector.state());
-        values.add(selector.title());
         return values;
     }
 
@@ -74,7 +72,6 @@ class GitLabWorkItemDecisionSelectorImplTest {
                         true,
                         "x",
                         "x",
-                        GitLabWorkItemDecisionState.ACTIVE,
-                        "x");
+                        GitLabWorkItemDecisionState.ACTIVE);
     }
 }

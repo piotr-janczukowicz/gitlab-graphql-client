@@ -8,4 +8,5 @@ import org.jspecify.annotations.Nullable;
 public record GitLabArtifactCentralImageMatchingManifestsCountFilter(
         @Experimental @Nullable Instant createdAfter,
         @Experimental @Nullable Instant createdBefore,
-        @Experimental @Nullable Boolean includeReferrers) {}
+        @Experimental @Nullable Boolean includeReferrers,
+        @Experimental @Nullable Boolean includeChildren) {}

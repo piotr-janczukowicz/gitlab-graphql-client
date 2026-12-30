@@ -11,6 +11,10 @@ public interface GitLabCiCatalogBundledComponentSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    @Nullable String description();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     String id();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

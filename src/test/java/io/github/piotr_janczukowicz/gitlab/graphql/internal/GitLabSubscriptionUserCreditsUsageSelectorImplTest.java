@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUserC
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUserCreditsUsageProductSelector;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,9 +23,9 @@ class GitLabSubscriptionUserCreditsUsageSelectorImplTest {
     private static final String RESPONSE = "{" + "\"applicableCaps\":{\"daily\": {\"creditsUsed\": 1.5}}" + ","
             + "\"blockedStatus\":{\"blocked\": true}" + "," + "\"creditsUsed\":1.5" + ","
             + "\"dailyUsage\":[{\"creditsUsed\": 1.5}]" + "," + "\"enabled\":true" + "," + "\"endDate\":\"2024-05-01\""
-            + "," + "\"isOutdatedClient\":true" + "," + "\"nonBillableUsage\":[{\"productId\": \"x\"}]" + ","
-            + "\"products\":[{\"id\": \"x\"}]" + "," + "\"startDate\":\"2024-05-01\"" + ","
-            + "\"usedFlowTypes\":[{\"id\": \"x\"}]" + "}";
+            + "," + "\"isOutdatedClient\":true" + "," + "\"lastEventTransactionAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"nonBillableUsage\":[{\"productId\": \"x\"}]" + "," + "\"products\":[{\"id\": \"x\"}]" + ","
+            + "\"startDate\":\"2024-05-01\"" + "," + "\"usedFlowTypes\":[{\"id\": \"x\"}]" + "}";
 
     private static List<Object> readWithArguments(final GitLabSubscriptionUserCreditsUsageSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -36,6 +37,7 @@ class GitLabSubscriptionUserCreditsUsageSelectorImplTest {
         values.add(selector.enabled());
         values.add(selector.endDate());
         values.add(selector.isOutdatedClient());
+        values.add(selector.lastEventTransactionAt());
         values.add(selector.nonBillableUsage(GitLabSubscriptionUserCreditsUsageNonBillableUsageSelector::productId));
         values.add(selector.products(GitLabSubscriptionUserCreditsUsageProductSelector::id));
         values.add(selector.startDate());
@@ -61,6 +63,7 @@ class GitLabSubscriptionUserCreditsUsageSelectorImplTest {
                         true,
                         LocalDate.of(2024, 5, 1),
                         true,
+                        Instant.parse("2024-05-01T10:15:30Z"),
                         List.of("x"),
                         List.of("x"),
                         LocalDate.of(2024, 5, 1),

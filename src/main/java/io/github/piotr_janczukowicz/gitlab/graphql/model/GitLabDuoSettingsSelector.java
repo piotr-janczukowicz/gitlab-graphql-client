@@ -24,6 +24,10 @@ public interface GitLabDuoSettingsSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    @Nullable String claudeOauthApplicationId();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     @Nullable String duoAgentPlatformServiceUrl();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
@@ -33,6 +37,10 @@ public interface GitLabDuoSettingsSelector {
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
     @Nullable Boolean duoCoreFeaturesEnabled();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean duoProjectMemoryEnabled();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

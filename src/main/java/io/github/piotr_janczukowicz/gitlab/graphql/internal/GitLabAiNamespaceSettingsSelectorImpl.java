@@ -19,6 +19,11 @@ final class GitLabAiNamespaceSettingsSelectorImpl implements GitLabAiNamespaceSe
     }
 
     @Override
+    public boolean duoProjectMemoryEnabled() {
+        return cursor.requiredScalar("duoProjectMemoryEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean duoWorkflowMcpEnabled() {
         return cursor.requiredScalar("duoWorkflowMcpEnabled", LeafType.BOOLEAN);
     }
@@ -26,6 +31,11 @@ final class GitLabAiNamespaceSettingsSelectorImpl implements GitLabAiNamespaceSe
     @Override
     public boolean externalAgentAuditEventContentEnabled() {
         return cursor.requiredScalar("externalAgentAuditEventContentEnabled", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public boolean fileAttachmentsAllowed() {
+        return cursor.requiredScalar("fileAttachmentsAllowed", LeafType.BOOLEAN);
     }
 
     @Override

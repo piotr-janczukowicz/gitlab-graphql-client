@@ -16,7 +16,8 @@ public record GitLabQueryNamespaceSecurityProjectsFilter(
         @Nullable Boolean includeSubgroups,
         @Experimental @Nullable GitLabSortableAnalyzerType sortBy,
         @Experimental @Nullable GitLabScanProfileTriggerType triggerType,
-        @Experimental @Nullable Boolean hasTriageCoverage) {
+        @Experimental @Nullable Boolean hasTriageCoverage,
+        @Experimental @Nullable String securityScanProfileId) {
     public GitLabQueryNamespaceSecurityProjectsFilter {
         vulnerabilityCountFilters = ListUtils.copy(vulnerabilityCountFilters);
         securityAnalyzerFilters = ListUtils.copy(securityAnalyzerFilters);

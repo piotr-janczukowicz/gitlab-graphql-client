@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.annotation.Generated;
 public final class GitLabDuoWorkflowNoteLinksFilterBuilder {
 
     private GitLabDuoWorkflowNoteLinkType linkType;
+    private Boolean excludeSessionEvents;
 
     private GitLabDuoWorkflowNoteLinksFilterBuilder() {}
 
@@ -15,7 +16,8 @@ public final class GitLabDuoWorkflowNoteLinksFilterBuilder {
 
     public static GitLabDuoWorkflowNoteLinksFilterBuilder builder(final GitLabDuoWorkflowNoteLinksFilter from) {
         return new GitLabDuoWorkflowNoteLinksFilterBuilder()
-                .linkType(from.linkType());
+                .linkType(from.linkType())
+                .excludeSessionEvents(from.excludeSessionEvents());
     }
 
     public GitLabDuoWorkflowNoteLinksFilterBuilder linkType(final GitLabDuoWorkflowNoteLinkType linkType) {
@@ -23,7 +25,12 @@ public final class GitLabDuoWorkflowNoteLinksFilterBuilder {
         return this;
     }
 
+    public GitLabDuoWorkflowNoteLinksFilterBuilder excludeSessionEvents(final Boolean excludeSessionEvents) {
+        this.excludeSessionEvents = excludeSessionEvents;
+        return this;
+    }
+
     public GitLabDuoWorkflowNoteLinksFilter build() {
-        return new GitLabDuoWorkflowNoteLinksFilter(linkType);
+        return new GitLabDuoWorkflowNoteLinksFilter(linkType, excludeSessionEvents);
     }
 }

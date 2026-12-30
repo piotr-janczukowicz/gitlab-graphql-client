@@ -43,8 +43,8 @@ public interface GitLabAiCatalogItemConsumerSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    <R extends @Nullable Object> @Nullable R softwareFactoryUpdate(
-            Function<GitLabAiCatalogSoftwareFactoryUpdateSelector, R> selection);
+    <R extends @Nullable Object> @Nullable R softwareFactory(
+            Function<GitLabAiCatalogItemConsumerSoftwareFactorySelector, R> selection);
 
     <R extends @Nullable Object> R userPermissions(
             Function<GitLabAiCatalogItemConsumerPermissionsSelector, R> selection);

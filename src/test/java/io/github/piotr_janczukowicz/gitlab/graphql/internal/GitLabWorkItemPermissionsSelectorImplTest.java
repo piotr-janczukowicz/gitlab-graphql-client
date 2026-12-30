@@ -14,10 +14,11 @@ class GitLabWorkItemPermissionsSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"adminParentLink\":true" + "," + "\"adminWorkItem\":true" + ","
             + "\"adminWorkItemLink\":true" + "," + "\"blockedWorkItems\":true" + "," + "\"cloneWorkItem\":true" + ","
-            + "\"createNote\":true" + "," + "\"deleteWorkItem\":true" + "," + "\"generateWorkItemAgentPlan\":true" + ","
-            + "\"markNoteAsInternal\":true" + "," + "\"moveWorkItem\":true" + "," + "\"readWorkItem\":true" + ","
-            + "\"reportSpam\":true" + "," + "\"setWorkItemMetadata\":true" + "," + "\"summarizeComments\":true" + ","
-            + "\"updateWorkItem\":true" + "," + "\"updateWorkItemHierarchy\":true" + "}";
+            + "\"createNote\":true" + "," + "\"createWorkItemDecision\":true" + "," + "\"deleteWorkItem\":true" + ","
+            + "\"generateWorkItemAgentPlan\":true" + "," + "\"markNoteAsInternal\":true" + "," + "\"moveWorkItem\":true"
+            + "," + "\"readWorkItem\":true" + "," + "\"reportSpam\":true" + "," + "\"setWorkItemMetadata\":true" + ","
+            + "\"summarizeComments\":true" + "," + "\"updateWorkItem\":true" + "," + "\"updateWorkItemHierarchy\":true"
+            + "}";
 
     private static List<Object> readWithArguments(final GitLabWorkItemPermissionsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -27,6 +28,7 @@ class GitLabWorkItemPermissionsSelectorImplTest {
         values.add(selector.blockedWorkItems());
         values.add(selector.cloneWorkItem());
         values.add(selector.createNote());
+        values.add(selector.createWorkItemDecision());
         values.add(selector.deleteWorkItem());
         values.add(selector.generateWorkItemAgentPlan());
         values.add(selector.markNoteAsInternal());
@@ -51,6 +53,7 @@ class GitLabWorkItemPermissionsSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true);
+                        true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
+                        true);
     }
 }

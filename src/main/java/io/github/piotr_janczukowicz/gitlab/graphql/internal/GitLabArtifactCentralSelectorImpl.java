@@ -32,6 +32,16 @@ final class GitLabArtifactCentralSelectorImpl implements GitLabArtifactCentralSe
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R debianSigningKey(
+            final String id, final Function<GitLabArtifactCentralDebianSigningKeySelector, R> selection) {
+        requireNonNull(id, PARAM_ID);
+        return cursor.object(
+                "debianSigningKey",
+                child -> selection.apply(new GitLabArtifactCentralDebianSigningKeySelectorImpl(child)),
+                Argument.of(PARAM_ID, "ID!", id));
+    }
+
+    @Override
     public <R extends @Nullable Object> Connection<R> debianSigningKeys(
             final Paging paging, final Function<GitLabArtifactCentralDebianSigningKeySelector, R> selection) {
         requireNonNull(paging, "paging");

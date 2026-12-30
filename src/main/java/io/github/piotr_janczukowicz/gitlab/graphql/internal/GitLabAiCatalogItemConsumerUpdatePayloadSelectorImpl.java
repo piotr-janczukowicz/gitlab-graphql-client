@@ -33,4 +33,9 @@ final class GitLabAiCatalogItemConsumerUpdatePayloadSelectorImpl
         return cursor.object(
                 "itemConsumer", child -> selection.apply(new GitLabAiCatalogItemConsumerSelectorImpl(child)));
     }
+
+    @Override
+    public List<String> warnings() {
+        return cursor.requiredScalarList("warnings", LeafType.STRING);
+    }
 }

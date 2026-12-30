@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobTraceHtmlSummaryFilterBuilder;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -12,12 +13,13 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabCiJobTraceSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"htmlSummary\":\"x\"" + "}";
+    private static final String RESPONSE = "{" + "\"htmlSummary\":\"x\"" + "," + "\"size\":\"1\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabCiJobTraceSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.htmlSummary(
                 GitLabCiJobTraceHtmlSummaryFilterBuilder.builder().lastLines(1).build()));
+        values.add(selector.size());
         return values;
     }
 
@@ -34,7 +36,7 @@ class GitLabCiJobTraceSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x");
+        assertThat(values).containsExactly("x", BigInteger.ONE);
     }
 
     @Test

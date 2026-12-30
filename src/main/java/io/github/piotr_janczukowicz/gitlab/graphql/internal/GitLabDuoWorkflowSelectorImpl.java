@@ -32,8 +32,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSource
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatusGroup;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSubagentSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPoliciesFilter;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPoliciesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPolicyFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPolicyFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowToolAccessPolicySelector;
@@ -75,7 +73,6 @@ final class GitLabDuoWorkflowSelectorImpl implements GitLabDuoWorkflowSelector {
     private static final String AFTER = "after";
     private static final String PARAM_FILTER = "filter";
     private static final String LINK_TYPE = "linkType";
-    private static final String PARAM_PROJECT_ID = "projectId";
     private static final String PARAM_TOOL_CALL_ARGS = "toolCallArgs";
     private static final String PARAM_TOOL_NAME = "toolName";
 
@@ -358,7 +355,8 @@ final class GitLabDuoWorkflowSelectorImpl implements GitLabDuoWorkflowSelector {
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of(
-                        LINK_TYPE, "DuoWorkflowNoteLinkType", filter.linkType(), GitLabDuoWorkflowNoteLinkType::value));
+                        LINK_TYPE, "DuoWorkflowNoteLinkType", filter.linkType(), GitLabDuoWorkflowNoteLinkType::value),
+                Argument.of("excludeSessionEvents", "Boolean", filter.excludeSessionEvents()));
     }
 
     @Override
@@ -406,7 +404,7 @@ final class GitLabDuoWorkflowSelectorImpl implements GitLabDuoWorkflowSelector {
 
     @Override
     public @Nullable String projectId() {
-        return cursor.scalar(PARAM_PROJECT_ID, LeafType.STRING);
+        return cursor.scalar("projectId", LeafType.STRING);
     }
 
     @Override
@@ -474,21 +472,6 @@ final class GitLabDuoWorkflowSelectorImpl implements GitLabDuoWorkflowSelector {
     }
 
     @Override
-    public @Nullable GitLabJson toolAccessPolicies(final GitLabDuoWorkflowToolAccessPoliciesFilter filter) {
-        requireNonNull(filter, PARAM_FILTER);
-        return cursor.scalar(
-                "toolAccessPolicies",
-                LeafType.ofValueUnion(GitLabJson.class, GitLabJson.of("")),
-                Argument.of(PARAM_PROJECT_ID, "ProjectID", filter.projectId()));
-    }
-
-    @Override
-    public @Nullable GitLabJson toolAccessPolicies() {
-        return toolAccessPolicies(
-                GitLabDuoWorkflowToolAccessPoliciesFilterBuilder.builder().build());
-    }
-
-    @Override
     public <R extends @Nullable Object> @Nullable R toolAccessPolicy(
             final GitLabDuoWorkflowToolAccessPolicyFilter filter,
             final Function<GitLabDuoWorkflowToolAccessPolicySelector, R> selection) {
@@ -496,7 +479,7 @@ final class GitLabDuoWorkflowSelectorImpl implements GitLabDuoWorkflowSelector {
         return cursor.object(
                 "toolAccessPolicy",
                 child -> selection.apply(new GitLabDuoWorkflowToolAccessPolicySelectorImpl(child)),
-                Argument.of(PARAM_PROJECT_ID, "ProjectID", filter.projectId()));
+                Argument.of("projectId", "ProjectID", filter.projectId()));
     }
 
     @Override

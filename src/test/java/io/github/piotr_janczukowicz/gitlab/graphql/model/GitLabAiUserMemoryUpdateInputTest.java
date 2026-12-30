@@ -29,6 +29,7 @@ class GitLabAiUserMemoryUpdateInputTest {
                 .namespaceId("x")
                 .organizationId("x")
                 .content(OptionalNull.of("x"))
+                .version(OptionalNull.of("x"))
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -38,7 +39,8 @@ class GitLabAiUserMemoryUpdateInputTest {
                         entry("clientMutationId", "x"),
                         entry("namespaceId", "x"),
                         entry("organizationId", "x"),
-                        entry("content", "x"));
+                        entry("content", "x"),
+                        entry("version", "x"));
     }
 
     @Test
@@ -50,5 +52,16 @@ class GitLabAiUserMemoryUpdateInputTest {
         final Map<String, @Nullable Object> variable = input.toVariable();
 
         assertThat(variable).containsEntry("content", null);
+    }
+
+    @Test
+    void toVariable_shouldSendNull_whenVersionIsExplicitlyNull() {
+        final GitLabAiUserMemoryUpdateInput input = GitLabAiUserMemoryUpdateInputBuilder.builder()
+                .version(OptionalNull.ofNull())
+                .build();
+
+        final Map<String, @Nullable Object> variable = input.toVariable();
+
+        assertThat(variable).containsEntry("version", null);
     }
 }

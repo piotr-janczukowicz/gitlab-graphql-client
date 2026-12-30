@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
 import io.github.piotr_janczukowicz.annotation.Experimental;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.function.Function;
@@ -28,6 +29,8 @@ public interface GitLabSubscriptionUserCreditsUsageSelector {
     @Nullable LocalDate endDate();
 
     @Nullable Boolean isOutdatedClient();
+
+    @Nullable Instant lastEventTransactionAt();
 
     <R extends @Nullable Object> List<R> nonBillableUsage(
             Function<GitLabSubscriptionUserCreditsUsageNonBillableUsageSelector, R> selection);

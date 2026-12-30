@@ -8,7 +8,7 @@ public final class GitLabGovernPolicyDeleteInputBuilder {
     private String clientMutationId;
     private String organizationId;
     private String groupPath;
-    private Integer id;
+    private String id;
 
     private GitLabGovernPolicyDeleteInputBuilder() {}
 
@@ -39,7 +39,7 @@ public final class GitLabGovernPolicyDeleteInputBuilder {
         return this;
     }
 
-    public GitLabGovernPolicyDeleteInputBuilder id(final Integer id) {
+    public GitLabGovernPolicyDeleteInputBuilder id(final String id) {
         this.id = id;
         return this;
     }

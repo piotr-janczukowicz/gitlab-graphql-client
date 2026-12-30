@@ -9,6 +9,7 @@ import org.jspecify.annotations.Nullable;
 public record GitLabQueryDuoWorkflowWorkflowsFilter(
         @Nullable String projectPath,
         @Nullable String projectId,
+        @Experimental @Nullable String namespaceId,
         @Nullable String mergeRequestIid,
         @Nullable String type,
         @Nullable List<String> excludeTypes,

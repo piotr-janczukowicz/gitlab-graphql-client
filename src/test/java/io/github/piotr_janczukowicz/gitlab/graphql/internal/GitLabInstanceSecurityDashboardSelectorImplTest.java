@@ -107,6 +107,8 @@ class GitLabInstanceSecurityDashboardSelectorImplTest {
                         .dueDateAfter(LocalDate.of(2024, 5, 1))
                         .dueDateBefore(LocalDate.of(2024, 5, 1))
                         .dueDateWildcard(GitLabVulnerabilityDueDateWildcardId.NONE)
+                        .detectedAfter(LocalDate.of(2024, 5, 1))
+                        .detectedBefore(LocalDate.of(2024, 5, 1))
                         .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
                                 .operator(GitLabAttributeFilterOperator.IS_ONE_OF)
                                 .attributes(List.of("x"))

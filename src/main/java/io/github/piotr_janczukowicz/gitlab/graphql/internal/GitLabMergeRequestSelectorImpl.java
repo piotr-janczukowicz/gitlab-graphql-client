@@ -307,10 +307,14 @@ final class GitLabMergeRequestSelectorImpl implements GitLabMergeRequestSelector
     }
 
     @Override
-    public <R extends @Nullable Object> List<R> conflictFiles(
-            final Function<GitLabMergeRequestConflictSelector, R> selection) {
-        return cursor.list(
-                "conflictFiles", child -> selection.apply(new GitLabMergeRequestConflictSelectorImpl(child)));
+    public <R extends @Nullable Object> Connection<R> conflictFiles(
+            final Paging paging, final Function<GitLabMergeRequestConflictSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.page(
+                "conflictFiles",
+                child -> selection.apply(new GitLabMergeRequestConflictSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
     }
 
     @Override
@@ -961,6 +965,19 @@ final class GitLabMergeRequestSelectorImpl implements GitLabMergeRequestSelector
     @Override
     public @Nullable Boolean retargeted() {
         return cursor.scalar("retargeted", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> reviewDiscussions(
+            final String reviewId, final Paging paging, final Function<GitLabDiscussionSelector, R> selection) {
+        requireNonNull(reviewId, "reviewId");
+        requireNonNull(paging, PARAM_PAGING);
+        return cursor.requiredPage(
+                "reviewDiscussions",
+                child -> selection.apply(new GitLabDiscussionSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of("reviewId", "ReviewID!", reviewId));
     }
 
     @Override

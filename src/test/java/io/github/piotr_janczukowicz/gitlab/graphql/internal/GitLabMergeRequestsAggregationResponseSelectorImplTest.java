@@ -17,16 +17,19 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabMergeRequestsAggregationResponseSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"acceptanceRate\":1.5" + "," + "\"codeReviewTime\":{\"max\": 1}"
-            + "," + "\"dimensions\":{\"createdAt\": \"2024-05-01\"}" + "," + "\"throughputCount\":1" + ","
+    private static final String RESPONSE = "{" + "\"acceptanceRate\":1.5" + "," + "\"authorsCount\":1" + ","
+            + "\"codeReviewTime\":{\"max\": 1}" + "," + "\"dimensions\":{\"createdAt\": \"2024-05-01\"}" + ","
+            + "\"mergedPerAuthorRatio\":1.5" + "," + "\"throughputCount\":1" + ","
             + "\"timeToFirstReview\":{\"max\": 1}" + "," + "\"timeToMerge\":{\"max\": 1}" + ","
             + "\"timeToMergeQuantile\":1.5" + "," + "\"totalCount\":1" + "}";
 
     private static List<Object> readWithArguments(final GitLabMergeRequestsAggregationResponseSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.acceptanceRate());
+        values.add(selector.authorsCount());
         values.add(selector.codeReviewTime(GitLabMergeRequestsAggregationResponseCodeReviewTimeMetricsSelector::max));
         values.add(selector.dimensions(GitLabMergeRequestsAggregationResponseDimensionsSelector::createdAt));
+        values.add(selector.mergedPerAuthorRatio());
         values.add(selector.throughputCount());
         values.add(selector.timeToFirstReview(
                 GitLabMergeRequestsAggregationResponseTimeToFirstReviewMetricsSelector::max));
@@ -55,7 +58,7 @@ class GitLabMergeRequestsAggregationResponseSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(1.5, 1, LocalDate.of(2024, 5, 1), 1, 1, 1, 1.5, 1);
+        assertThat(values).containsExactly(1.5, 1, 1, LocalDate.of(2024, 5, 1), 1.5, 1, 1, 1, 1.5, 1);
     }
 
     @Test

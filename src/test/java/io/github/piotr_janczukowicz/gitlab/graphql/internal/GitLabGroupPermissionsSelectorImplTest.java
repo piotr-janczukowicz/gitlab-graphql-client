@@ -16,14 +16,14 @@ class GitLabGroupPermissionsSelectorImplTest {
             + "\"applySecurityScanProfiles\":true" + "," + "\"archiveGroup\":true" + "," + "\"canLeave\":true" + ","
             + "\"changeGroup\":true" + "," + "\"createCustomEmoji\":true" + "," + "\"createProjects\":true" + ","
             + "\"createSecurityScanProfiles\":true" + "," + "\"deleteSecurityScanProfiles\":true" + ","
-            + "\"generateDescription\":true" + "," + "\"readCrmContact\":true" + "," + "\"readCrmOrganization\":true"
-            + "," + "\"readCycleAnalytics\":true" + "," + "\"readDora4Analytics\":true" + ","
-            + "\"readEnterpriseAiAnalytics\":true" + "," + "\"readGroup\":true" + "," + "\"readOrbitSetting\":true"
-            + "," + "\"readOrbitTrial\":true" + "," + "\"readProAiAnalytics\":true" + ","
-            + "\"readRunnerCloudProvisioningInfo\":true" + "," + "\"readSecurityResource\":true" + ","
-            + "\"readSecurityScanProfiles\":true" + "," + "\"removeGroup\":true" + "," + "\"startOrbitTrial\":true"
-            + "," + "\"updateKnowledgeGraphSetting\":true" + "," + "\"updateSecurityScanProfiles\":true" + ","
-            + "\"viewEditPage\":true" + "}";
+            + "\"enableDependencyFirewall\":true" + "," + "\"generateDescription\":true" + ","
+            + "\"readCrmContact\":true" + "," + "\"readCrmOrganization\":true" + "," + "\"readCycleAnalytics\":true"
+            + "," + "\"readDora4Analytics\":true" + "," + "\"readEnterpriseAiAnalytics\":true" + ","
+            + "\"readGroup\":true" + "," + "\"readOrbitSetting\":true" + "," + "\"readOrbitTrial\":true" + ","
+            + "\"readProAiAnalytics\":true" + "," + "\"readRunnerCloudProvisioningInfo\":true" + ","
+            + "\"readSecurityResource\":true" + "," + "\"readSecurityScanProfiles\":true" + "," + "\"removeGroup\":true"
+            + "," + "\"startOrbitTrial\":true" + "," + "\"updateKnowledgeGraphSetting\":true" + ","
+            + "\"updateSecurityScanProfiles\":true" + "," + "\"viewEditPage\":true" + "}";
 
     private static List<Object> readWithArguments(final GitLabGroupPermissionsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -39,6 +39,7 @@ class GitLabGroupPermissionsSelectorImplTest {
         values.add(selector.createProjects());
         values.add(selector.createSecurityScanProfiles());
         values.add(selector.deleteSecurityScanProfiles());
+        values.add(selector.enableDependencyFirewall());
         values.add(selector.generateDescription());
         values.add(selector.readCrmContact());
         values.add(selector.readCrmOrganization());
@@ -72,6 +73,6 @@ class GitLabGroupPermissionsSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-                        true, true, true, true, true, true, true, true, true, true, true, true, true, true);
+                        true, true, true, true, true, true, true, true, true, true, true, true, true, true, true);
     }
 }

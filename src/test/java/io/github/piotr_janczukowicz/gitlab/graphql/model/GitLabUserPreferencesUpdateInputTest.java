@@ -44,6 +44,7 @@ class GitLabUserPreferencesUpdateInputTest {
                 .wikiUseAutoCommitMessage(true)
                 .duoDefaultNamespaceId(1)
                 .knowledgeGraphGoverningNamespaceId(1)
+                .policyAdvancedEditor(true)
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -68,7 +69,8 @@ class GitLabUserPreferencesUpdateInputTest {
                         entry("orbitSettings", GitLabJson.of("text")),
                         entry("wikiUseAutoCommitMessage", true),
                         entry("duoDefaultNamespaceId", 1),
-                        entry("knowledgeGraphGoverningNamespaceId", 1));
+                        entry("knowledgeGraphGoverningNamespaceId", 1),
+                        entry("policyAdvancedEditor", true));
     }
 
     @Test

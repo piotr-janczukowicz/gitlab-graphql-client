@@ -25,6 +25,7 @@ public final class GitLabUserPreferencesUpdateInputBuilder {
     private Boolean wikiUseAutoCommitMessage;
     private Integer duoDefaultNamespaceId;
     private Integer knowledgeGraphGoverningNamespaceId;
+    private Boolean policyAdvancedEditor;
 
     private GitLabUserPreferencesUpdateInputBuilder() {}
 
@@ -52,7 +53,8 @@ public final class GitLabUserPreferencesUpdateInputBuilder {
                 .orbitSettings(from.orbitSettings())
                 .wikiUseAutoCommitMessage(from.wikiUseAutoCommitMessage())
                 .duoDefaultNamespaceId(from.duoDefaultNamespaceId())
-                .knowledgeGraphGoverningNamespaceId(from.knowledgeGraphGoverningNamespaceId());
+                .knowledgeGraphGoverningNamespaceId(from.knowledgeGraphGoverningNamespaceId())
+                .policyAdvancedEditor(from.policyAdvancedEditor());
     }
 
     public GitLabUserPreferencesUpdateInputBuilder clientMutationId(final String clientMutationId) {
@@ -150,7 +152,12 @@ public final class GitLabUserPreferencesUpdateInputBuilder {
         return this;
     }
 
+    public GitLabUserPreferencesUpdateInputBuilder policyAdvancedEditor(final Boolean policyAdvancedEditor) {
+        this.policyAdvancedEditor = policyAdvancedEditor;
+        return this;
+    }
+
     public GitLabUserPreferencesUpdateInput build() {
-        return new GitLabUserPreferencesUpdateInput(clientMutationId, emojiSkinTone, extensionsMarketplaceOptInStatus, firstDayOfWeek, issuesSort, mergeRequestDashboardListType, mergeRequestDashboardShowDrafts, mergeRequestsSort, sidebarNavigationMode, useWorkItemsView, visibilityPipelineIdType, projectsSort, organizationGroupsProjectsSort, organizationGroupsProjectsDisplay, workItemsDisplaySettings, orbitSettings, wikiUseAutoCommitMessage, duoDefaultNamespaceId, knowledgeGraphGoverningNamespaceId);
+        return new GitLabUserPreferencesUpdateInput(clientMutationId, emojiSkinTone, extensionsMarketplaceOptInStatus, firstDayOfWeek, issuesSort, mergeRequestDashboardListType, mergeRequestDashboardShowDrafts, mergeRequestsSort, sidebarNavigationMode, useWorkItemsView, visibilityPipelineIdType, projectsSort, organizationGroupsProjectsSort, organizationGroupsProjectsDisplay, workItemsDisplaySettings, orbitSettings, wikiUseAutoCommitMessage, duoDefaultNamespaceId, knowledgeGraphGoverningNamespaceId, policyAdvancedEditor);
     }
 }

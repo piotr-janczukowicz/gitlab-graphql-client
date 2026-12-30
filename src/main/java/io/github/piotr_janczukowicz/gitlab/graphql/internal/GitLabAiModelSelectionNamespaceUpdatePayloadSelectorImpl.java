@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionErrorCode;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionNamespaceFeatureSettingSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionNamespaceUpdatePayloadSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
@@ -28,6 +29,14 @@ final class GitLabAiModelSelectionNamespaceUpdatePayloadSelectorImpl
     @Override
     public @Nullable String clientMutationId() {
         return cursor.scalar("clientMutationId", LeafType.STRING);
+    }
+
+    @Override
+    public List<GitLabAiModelSelectionErrorCode> errorCodes() {
+        return cursor.requiredScalarList(
+                "errorCodes",
+                LeafType.ofEnum(
+                        GitLabAiModelSelectionErrorCode::of, GitLabAiModelSelectionErrorCode.MODEL_REQUIRES_CREDITS));
     }
 
     @Override

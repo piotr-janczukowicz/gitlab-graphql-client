@@ -1,11 +1,16 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
+
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitAccessSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitDiscoveryCardPage;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitDiscoveryCardSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitIndexingSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitIndexingStatusSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitItemCountsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitNamespaceSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabOrbitTrialSelector;
+import io.github.piotr_janczukowicz.graphql.internal.Argument;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.time.Instant;
@@ -23,6 +28,16 @@ final class GitLabOrbitNamespaceSelectorImpl implements GitLabOrbitNamespaceSele
     @Override
     public <R extends @Nullable Object> @Nullable R access(final Function<GitLabOrbitAccessSelector, R> selection) {
         return cursor.object("access", child -> selection.apply(new GitLabOrbitAccessSelectorImpl(child)));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R discoveryCard(
+            final GitLabOrbitDiscoveryCardPage page, final Function<GitLabOrbitDiscoveryCardSelector, R> selection) {
+        requireNonNull(page, "page");
+        return cursor.object(
+                "discoveryCard",
+                child -> selection.apply(new GitLabOrbitDiscoveryCardSelectorImpl(child)),
+                Argument.of("page", "OrbitDiscoveryCardPage!", page, GitLabOrbitDiscoveryCardPage::value));
     }
 
     @Override

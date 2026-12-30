@@ -10,5 +10,7 @@ public interface GitLabPolicyApprovalGroupSelector {
 
     String id();
 
+    String webPath();
+
     String webUrl();
 }

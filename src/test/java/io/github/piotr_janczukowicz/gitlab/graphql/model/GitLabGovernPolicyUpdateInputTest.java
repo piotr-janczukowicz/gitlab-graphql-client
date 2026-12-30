@@ -27,11 +27,11 @@ class GitLabGovernPolicyUpdateInputTest {
     @Test
     void toVariable_shouldContainOnlyTheRequiredFields_whenNothingElseIsSet() {
         final GitLabGovernPolicyUpdateInput input =
-                GitLabGovernPolicyUpdateInputBuilder.builder().policyId(1).build();
+                GitLabGovernPolicyUpdateInputBuilder.builder().policyId("x").build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
 
-        assertThat(variable).containsExactly(entry("policyId", 1));
+        assertThat(variable).containsExactly(entry("policyId", "x"));
     }
 
     @Test
@@ -46,7 +46,7 @@ class GitLabGovernPolicyUpdateInputTest {
                 .lifecycleState("x")
                 .organizationId("x")
                 .groupPath("x")
-                .policyId(1)
+                .policyId("x")
                 .name("x")
                 .triggerType("x")
                 .rules(List.of(GitLabJson.of("text")))
@@ -65,7 +65,7 @@ class GitLabGovernPolicyUpdateInputTest {
                         entry("lifecycleState", "x"),
                         entry("organizationId", "x"),
                         entry("groupPath", "x"),
-                        entry("policyId", 1),
+                        entry("policyId", "x"),
                         entry("name", "x"),
                         entry("triggerType", "x"),
                         entry("rules", List.of(GitLabJson.of("text"))));
