@@ -41,7 +41,8 @@ public record GitLabWorkItemUpdateInput(
         @Nullable GitLabWorkItemWidgetColorInput colorWidget,
         @Experimental @Nullable List<GitLabWorkItemWidgetCustomFieldValueInputType> customFieldsWidget,
         @Experimental @Nullable GitLabWorkItemWidgetStatusInput statusWidget,
-        @Experimental @Nullable GitLabWorkItemWidgetAgentPlanInput agentPlanWidget) {
+        @Experimental @Nullable GitLabWorkItemWidgetAgentPlanInput agentPlanWidget,
+        @Experimental @Nullable GitLabWorkItemWidgetEscalationPolicyInput escalationPolicyWidget) {
     public GitLabWorkItemUpdateInput {
         requireNonNull(id, "id");
         customFieldsWidget = ListUtils.copy(customFieldsWidget);
@@ -95,6 +96,10 @@ public record GitLabWorkItemUpdateInput(
                         GitLabWorkItemWidgetCustomFieldValueInputType::toVariable)
                 .value("statusWidget", statusWidget, GitLabWorkItemWidgetStatusInput::toVariable)
                 .value("agentPlanWidget", agentPlanWidget, GitLabWorkItemWidgetAgentPlanInput::toVariable)
+                .value(
+                        "escalationPolicyWidget",
+                        escalationPolicyWidget,
+                        GitLabWorkItemWidgetEscalationPolicyInput::toVariable)
                 .build();
     }
 }

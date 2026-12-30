@@ -22,8 +22,8 @@ final class GitLabGovernSettingsPreviewSelectorImpl implements GitLabGovernSetti
     }
 
     @Override
-    public List<Integer> incompletePolicyIds() {
-        return cursor.requiredScalarList("incompletePolicyIds", LeafType.INT);
+    public List<String> incompletePolicyIds() {
+        return cursor.requiredScalarList("incompletePolicyIds", LeafType.STRING);
     }
 
     @Override
@@ -34,7 +34,7 @@ final class GitLabGovernSettingsPreviewSelectorImpl implements GitLabGovernSetti
     }
 
     @Override
-    public List<Integer> undecidedPolicyIds() {
-        return cursor.requiredScalarList("undecidedPolicyIds", LeafType.INT);
+    public List<String> undecidedPolicyIds() {
+        return cursor.requiredScalarList("undecidedPolicyIds", LeafType.STRING);
     }
 }

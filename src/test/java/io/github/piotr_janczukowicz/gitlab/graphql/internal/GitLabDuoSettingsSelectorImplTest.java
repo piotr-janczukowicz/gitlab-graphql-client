@@ -15,8 +15,9 @@ class GitLabDuoSettingsSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"aiGatewayTimeoutSeconds\":1" + "," + "\"aiGatewayUrl\":\"x\"" + ","
             + "\"allowAllUnixSockets\":true" + "," + "\"allowProjectExtension\":true" + ","
-            + "\"duoAgentPlatformServiceUrl\":\"x\"" + "," + "\"duoCliEnabled\":true" + ","
-            + "\"duoCoreFeaturesEnabled\":true" + "," + "\"includeRecommendedAllowed\":true" + ","
+            + "\"claudeOauthApplicationId\":\"x\"" + "," + "\"duoAgentPlatformServiceUrl\":\"x\"" + ","
+            + "\"duoCliEnabled\":true" + "," + "\"duoCoreFeaturesEnabled\":true" + ","
+            + "\"duoProjectMemoryEnabled\":true" + "," + "\"includeRecommendedAllowed\":true" + ","
             + "\"minimumAccessLevelEnableOnProjects\":\"NO_ACCESS\"" + ","
             + "\"minimumAccessLevelExecute\":\"NO_ACCESS\"" + "," + "\"minimumAccessLevelExecuteAsync\":\"NO_ACCESS\""
             + "," + "\"minimumAccessLevelManage\":\"NO_ACCESS\"" + "," + "\"requireSandbox\":true" + ","
@@ -29,9 +30,11 @@ class GitLabDuoSettingsSelectorImplTest {
         values.add(selector.aiGatewayUrl());
         values.add(selector.allowAllUnixSockets());
         values.add(selector.allowProjectExtension());
+        values.add(selector.claudeOauthApplicationId());
         values.add(selector.duoAgentPlatformServiceUrl());
         values.add(selector.duoCliEnabled());
         values.add(selector.duoCoreFeaturesEnabled());
+        values.add(selector.duoProjectMemoryEnabled());
         values.add(selector.includeRecommendedAllowed());
         values.add(selector.minimumAccessLevelEnableOnProjects());
         values.add(selector.minimumAccessLevelExecute());
@@ -58,6 +61,8 @@ class GitLabDuoSettingsSelectorImplTest {
                         true,
                         true,
                         "x",
+                        "x",
+                        true,
                         true,
                         true,
                         true,

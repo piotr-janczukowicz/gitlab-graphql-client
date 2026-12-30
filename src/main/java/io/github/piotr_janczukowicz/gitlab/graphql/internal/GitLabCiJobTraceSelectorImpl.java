@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCiJobTraceSelecto
 import io.github.piotr_janczukowicz.graphql.internal.Argument;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import java.math.BigInteger;
 
 final class GitLabCiJobTraceSelectorImpl implements GitLabCiJobTraceSelector {
 
@@ -27,5 +28,10 @@ final class GitLabCiJobTraceSelectorImpl implements GitLabCiJobTraceSelector {
     @Override
     public String htmlSummary() {
         return htmlSummary(GitLabCiJobTraceHtmlSummaryFilterBuilder.builder().build());
+    }
+
+    @Override
+    public BigInteger size() {
+        return cursor.requiredScalar("size", LeafType.BIG_INTEGER);
     }
 }

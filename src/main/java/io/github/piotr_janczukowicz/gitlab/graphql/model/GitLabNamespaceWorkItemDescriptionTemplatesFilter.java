@@ -6,4 +6,5 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabNamespaceWorkItemDescriptionTemplatesFilter(
         @Deprecated(since = "17.9") @Nullable String name,
-        @Deprecated(since = "17.8") @Nullable String search) {}
+        @Deprecated(since = "17.8") @Nullable String search,
+        @Nullable String nameSearch) {}

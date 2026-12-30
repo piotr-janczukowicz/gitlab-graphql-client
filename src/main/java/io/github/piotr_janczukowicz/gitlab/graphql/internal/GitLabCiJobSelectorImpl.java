@@ -143,6 +143,11 @@ final class GitLabCiJobSelectorImpl implements GitLabCiJobSelector {
     }
 
     @Override
+    public @Nullable Boolean hasOutdatedDeployment() {
+        return cursor.scalar("hasOutdatedDeployment", LeafType.BOOLEAN);
+    }
+
+    @Override
     public @Nullable String id() {
         return cursor.scalar("id", LeafType.STRING);
     }

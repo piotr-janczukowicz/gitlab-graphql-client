@@ -15,7 +15,7 @@ public enum GitLabSecurityScanProfileType {
     TRIAGE_AND_REMEDIATION("TRIAGE_AND_REMEDIATION"),
     BUSINESS_LOGIC("BUSINESS_LOGIC"),
     @Experimental
-    SKILLGUARD("SKILLGUARD"),
+    SKILL_ANALYZER("SKILL_ANALYZER"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabSecurityScanProfileType> VALUE_INDEX =

@@ -12,7 +12,7 @@ public record GitLabGovernPolicyDeleteInput(
         @Nullable String clientMutationId,
         @Nullable String organizationId,
         @Nullable String groupPath,
-        Integer id) {
+        String id) {
     public GitLabGovernPolicyDeleteInput {
         requireNonNull(id, "id");
     }

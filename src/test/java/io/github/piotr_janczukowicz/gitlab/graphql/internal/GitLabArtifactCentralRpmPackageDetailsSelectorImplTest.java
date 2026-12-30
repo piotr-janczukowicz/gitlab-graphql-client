@@ -17,13 +17,14 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabArtifactCentralRpmPackageDetailsSelectorImplTest {
 
-    private static final String RESPONSE =
-            "{" + "\"id\":\"x\"" + "," + "\"lastDownloadedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"name\":\"x\"" + ","
-                    + "\"versions\":{\"nodes\": [{\"architecture\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-                    + "," + "\"versionsCount\":1" + "}";
+    private static final String RESPONSE = "{" + "\"architectures\":[\"x\"]" + "," + "\"id\":\"x\"" + ","
+            + "\"lastDownloadedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"name\":\"x\"" + ","
+            + "\"versions\":{\"nodes\": [{\"architecture\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"versionsCount\":1" + "}";
 
     private static List<Object> readWithArguments(final GitLabArtifactCentralRpmPackageDetailsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.architectures());
         values.add(selector.id());
         values.add(selector.lastDownloadedAt());
         values.add(selector.name());
@@ -56,6 +57,7 @@ class GitLabArtifactCentralRpmPackageDetailsSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        List.of("x"),
                         "x",
                         Instant.parse("2024-05-01T10:15:30Z"),
                         "x",

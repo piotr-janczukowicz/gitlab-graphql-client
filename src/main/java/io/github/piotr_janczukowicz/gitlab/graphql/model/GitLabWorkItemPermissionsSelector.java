@@ -19,6 +19,10 @@ public interface GitLabWorkItemPermissionsSelector {
 
     boolean createNote();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    boolean createWorkItemDecision();
+
     boolean deleteWorkItem();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

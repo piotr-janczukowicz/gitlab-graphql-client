@@ -17,6 +17,7 @@ public final class GitLabQueryNamespaceSecurityProjectsFilterBuilder {
     private GitLabSortableAnalyzerType sortBy;
     private GitLabScanProfileTriggerType triggerType;
     private Boolean hasTriageCoverage;
+    private String securityScanProfileId;
 
     private GitLabQueryNamespaceSecurityProjectsFilterBuilder() {}
 
@@ -36,7 +37,8 @@ public final class GitLabQueryNamespaceSecurityProjectsFilterBuilder {
                 .includeSubgroups(from.includeSubgroups())
                 .sortBy(from.sortBy())
                 .triggerType(from.triggerType())
-                .hasTriageCoverage(from.hasTriageCoverage());
+                .hasTriageCoverage(from.hasTriageCoverage())
+                .securityScanProfileId(from.securityScanProfileId());
     }
 
     public GitLabQueryNamespaceSecurityProjectsFilterBuilder search(final String search) {
@@ -94,7 +96,12 @@ public final class GitLabQueryNamespaceSecurityProjectsFilterBuilder {
         return this;
     }
 
+    public GitLabQueryNamespaceSecurityProjectsFilterBuilder securityScanProfileId(final String securityScanProfileId) {
+        this.securityScanProfileId = securityScanProfileId;
+        return this;
+    }
+
     public GitLabQueryNamespaceSecurityProjectsFilter build() {
-        return new GitLabQueryNamespaceSecurityProjectsFilter(search, vulnerabilityCountFilters, securityAnalyzerFilters, attributeFilters, hasScanners, hasFailedOrWarning, hasStale, includeSubgroups, sortBy, triggerType, hasTriageCoverage);
+        return new GitLabQueryNamespaceSecurityProjectsFilter(search, vulnerabilityCountFilters, securityAnalyzerFilters, attributeFilters, hasScanners, hasFailedOrWarning, hasStale, includeSubgroups, sortBy, triggerType, hasTriageCoverage, securityScanProfileId);
     }
 }

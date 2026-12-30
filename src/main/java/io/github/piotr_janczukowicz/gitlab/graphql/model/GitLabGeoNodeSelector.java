@@ -159,6 +159,18 @@ public interface GitLabGeoNodeSelector {
     <R extends @Nullable Object> Connection<R> designManagementRepositoryRegistries(
             Paging paging, Function<GitLabDesignManagementRepositoryRegistrySelector, R> selection);
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> duoWorkflowsSessionFileRegistries(
+            Paging paging,
+            GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilter filter,
+            Function<GitLabDuoWorkflowsSessionFileRegistrySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> duoWorkflowsSessionFileRegistries(
+            Paging paging, Function<GitLabDuoWorkflowsSessionFileRegistrySelector, R> selection);
+
     @Nullable Boolean enabled();
 
     @Nullable Integer filesMaxCapacity();

@@ -8,6 +8,7 @@ public final class GitLabGroupAiCatalogItemsFilterBuilder {
 
     private List<GitLabAiCatalogItemType> itemTypes;
     private List<GitLabAiCatalogGroupItemEnabledBy> enabledBy;
+    private Boolean excludeFoundational;
     private String search;
     private GitLabAiCatalogItemsSort sort;
 
@@ -21,6 +22,7 @@ public final class GitLabGroupAiCatalogItemsFilterBuilder {
         return new GitLabGroupAiCatalogItemsFilterBuilder()
                 .itemTypes(from.itemTypes())
                 .enabledBy(from.enabledBy())
+                .excludeFoundational(from.excludeFoundational())
                 .search(from.search())
                 .sort(from.sort());
     }
@@ -35,6 +37,11 @@ public final class GitLabGroupAiCatalogItemsFilterBuilder {
         return this;
     }
 
+    public GitLabGroupAiCatalogItemsFilterBuilder excludeFoundational(final Boolean excludeFoundational) {
+        this.excludeFoundational = excludeFoundational;
+        return this;
+    }
+
     public GitLabGroupAiCatalogItemsFilterBuilder search(final String search) {
         this.search = search;
         return this;
@@ -46,6 +53,6 @@ public final class GitLabGroupAiCatalogItemsFilterBuilder {
     }
 
     public GitLabGroupAiCatalogItemsFilter build() {
-        return new GitLabGroupAiCatalogItemsFilter(itemTypes, enabledBy, search, sort);
+        return new GitLabGroupAiCatalogItemsFilter(itemTypes, enabledBy, excludeFoundational, search, sort);
     }
 }

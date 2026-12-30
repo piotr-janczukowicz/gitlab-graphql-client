@@ -33,6 +33,10 @@ class GitLabSecurityScanProfileSecretDetectionConfigurationInputTest {
                         .logOptions("x")
                         .excludedPaths(List.of("x"))
                         .rulesetGitReference("x")
+                        .enableGss(true)
+                        .gssEnableGenericSecrets(true)
+                        .gssMinConfidence(GitLabSecurityScanProfileGssMinConfidence.LOW)
+                        .gssAnalyzerVersion("x")
                         .runnerTags(List.of("x"))
                         .build();
 
@@ -46,6 +50,10 @@ class GitLabSecurityScanProfileSecretDetectionConfigurationInputTest {
                         entry("logOptions", "x"),
                         entry("excludedPaths", List.of("x")),
                         entry("rulesetGitReference", "x"),
+                        entry("enableGss", true),
+                        entry("gssEnableGenericSecrets", true),
+                        entry("gssMinConfidence", "LOW"),
+                        entry("gssAnalyzerVersion", "x"),
                         entry("runnerTags", List.of("x")));
     }
 }

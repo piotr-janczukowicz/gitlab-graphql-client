@@ -7,7 +7,8 @@ import java.util.List;
 public final class GitLabPolicyStorePoliciesFilterBuilder {
 
     private String triggerType;
-    private List<Integer> ids;
+    private List<String> ids;
+    private GitLabGovernPolicyLifecycleStateFilter lifecycleState;
 
     private GitLabPolicyStorePoliciesFilterBuilder() {}
 
@@ -18,7 +19,8 @@ public final class GitLabPolicyStorePoliciesFilterBuilder {
     public static GitLabPolicyStorePoliciesFilterBuilder builder(final GitLabPolicyStorePoliciesFilter from) {
         return new GitLabPolicyStorePoliciesFilterBuilder()
                 .triggerType(from.triggerType())
-                .ids(from.ids());
+                .ids(from.ids())
+                .lifecycleState(from.lifecycleState());
     }
 
     public GitLabPolicyStorePoliciesFilterBuilder triggerType(final String triggerType) {
@@ -26,12 +28,17 @@ public final class GitLabPolicyStorePoliciesFilterBuilder {
         return this;
     }
 
-    public GitLabPolicyStorePoliciesFilterBuilder ids(final List<Integer> ids) {
+    public GitLabPolicyStorePoliciesFilterBuilder ids(final List<String> ids) {
         this.ids = ids;
         return this;
     }
 
+    public GitLabPolicyStorePoliciesFilterBuilder lifecycleState(final GitLabGovernPolicyLifecycleStateFilter lifecycleState) {
+        this.lifecycleState = lifecycleState;
+        return this;
+    }
+
     public GitLabPolicyStorePoliciesFilter build() {
-        return new GitLabPolicyStorePoliciesFilter(triggerType, ids);
+        return new GitLabPolicyStorePoliciesFilter(triggerType, ids, lifecycleState);
     }
 }

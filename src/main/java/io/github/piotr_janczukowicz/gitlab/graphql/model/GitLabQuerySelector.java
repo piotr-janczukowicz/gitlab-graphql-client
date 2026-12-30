@@ -267,6 +267,15 @@ public interface GitLabQuerySelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R aiModelBoundary(
+            GitLabQueryAiModelBoundaryFilter filter, Function<GitLabAiModelBoundarySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R aiModelBoundary(Function<GitLabAiModelBoundarySelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> Connection<R> aiModelSelectionNamespaceSettings(
             String groupId,
             Paging paging,
@@ -314,6 +323,21 @@ public interface GitLabQuerySelector {
     @Experimental
     <R extends @Nullable Object> Connection<R> artifactCentralRoleAssignments(
             Paging paging, Function<GitLabArtifactCentralRoleAssignmentSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRoleGroupImportPreview(
+            String groupId,
+            List<String> resourceIds,
+            GitLabQueryArtifactCentralRoleGroupImportPreviewFilter filter,
+            Function<GitLabArtifactCentralRoleGroupImportPreviewSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralRoleGroupImportPreview(
+            String groupId,
+            List<String> resourceIds,
+            Function<GitLabArtifactCentralRoleGroupImportPreviewSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -502,6 +526,14 @@ public interface GitLabQuerySelector {
 
     <R extends @Nullable Object> Connection<R> devopsAdoptionEnabledNamespaces(
             Paging paging, Function<GitLabDevopsAdoptionEnabledNamespaceSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable GitLabAiDuoChatUnavailableReason duoChatUnavailableReason(GitLabQueryDuoChatUnavailableReasonFilter filter);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable GitLabAiDuoChatUnavailableReason duoChatUnavailableReason();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralAssignableUserSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralCurrentUserAccessSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSettingsSelector;
@@ -10,6 +11,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralMa
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralPackageDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralPackageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRemoteSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsImagesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsImagesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsPackagesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsSelector;
@@ -18,7 +21,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryPermissionsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryStatisticsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryVisibility;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSettingsDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamRepositoryAssociationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
@@ -39,6 +42,7 @@ final class GitLabArtifactCentralRepositoryDetailsSelectorImpl
     private static final String TYPE_INT_NON_NULL = "Int!";
     private static final String TYPE_STRING = "String";
     private static final String TYPE_ID_NON_NULL = "ID!";
+    private static final String TYPE_TIME = "Time";
     private static final String PARAM_SEARCH = "search";
     private static final String PARAM_PAGING = "paging";
     private static final String FIRST = "first";
@@ -50,6 +54,13 @@ final class GitLabArtifactCentralRepositoryDetailsSelectorImpl
 
     GitLabArtifactCentralRepositoryDetailsSelectorImpl(final Cursor cursor) {
         this.cursor = cursor;
+    }
+
+    @Override
+    public List<GitLabArtifactCentralArtifactFilter> artifactFilters() {
+        return cursor.requiredScalarList(
+                "artifactFilters",
+                LeafType.ofEnum(GitLabArtifactCentralArtifactFilter::of, GitLabArtifactCentralArtifactFilter.NAME));
     }
 
     @Override
@@ -132,13 +143,30 @@ final class GitLabArtifactCentralRepositoryDetailsSelectorImpl
 
     @Override
     public <R extends @Nullable Object> Connection<R> images(
-            final Paging paging, final Function<GitLabArtifactCentralImageSelector, R> selection) {
+            final Paging paging,
+            final GitLabArtifactCentralRepositoryDetailsImagesFilter filter,
+            final Function<GitLabArtifactCentralImageSelector, R> selection) {
         requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, "filter");
         return cursor.page(
                 "images",
                 child -> selection.apply(new GitLabArtifactCentralImageSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
-                Argument.of(AFTER, TYPE_STRING, paging.cursor()));
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of("createdAfter", TYPE_TIME, filter.createdAfter()),
+                Argument.of("createdBefore", TYPE_TIME, filter.createdBefore()),
+                Argument.of("lastDownloadedBefore", TYPE_TIME, filter.lastDownloadedBefore()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> images(
+            final Paging paging, final Function<GitLabArtifactCentralImageSelector, R> selection) {
+        return images(
+                paging,
+                GitLabArtifactCentralRepositoryDetailsImagesFilterBuilder.builder()
+                        .build(),
+                selection);
     }
 
     @Override
@@ -194,7 +222,12 @@ final class GitLabArtifactCentralRepositoryDetailsSelectorImpl
                 child -> selection.apply(new GitLabArtifactCentralPackageSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
-                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()));
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of("createdAfter", TYPE_TIME, filter.createdAfter()),
+                Argument.of("createdBefore", TYPE_TIME, filter.createdBefore()),
+                Argument.of("lastDownloadedBefore", TYPE_TIME, filter.lastDownloadedBefore()),
+                Argument.of("sizeMin", "BigInt", filter.sizeMin()),
+                Argument.of("sizeMax", "BigInt", filter.sizeMax()));
     }
 
     @Override
@@ -209,9 +242,10 @@ final class GitLabArtifactCentralRepositoryDetailsSelectorImpl
 
     @Override
     public <R extends @Nullable Object> @Nullable R rpmSettings(
-            final Function<GitLabArtifactCentralRpmSettingsSelector, R> selection) {
+            final Function<GitLabArtifactCentralRpmSettingsDetailsSelector, R> selection) {
         return cursor.object(
-                "rpmSettings", child -> selection.apply(new GitLabArtifactCentralRpmSettingsSelectorImpl(child)));
+                "rpmSettings",
+                child -> selection.apply(new GitLabArtifactCentralRpmSettingsDetailsSelectorImpl(child)));
     }
 
     @Override

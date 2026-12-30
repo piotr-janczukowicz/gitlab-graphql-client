@@ -12,6 +12,7 @@ public record GitLabProjectAiCatalogItemsFilter(
         @Nullable List<GitLabAiCatalogProjectItemEnabledBy> enabledBy,
         @Deprecated(since = "19.7") @Nullable Boolean allAvailable,
         @Nullable Boolean managed,
+        @Nullable Boolean excludeFoundational,
         @Nullable String search,
         @Nullable GitLabAiCatalogItemsSort sort) {
     public GitLabProjectAiCatalogItemsFilter {

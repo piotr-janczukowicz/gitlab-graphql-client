@@ -28,7 +28,7 @@ public interface GitLabGovernPolicySelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    int id();
+    String id();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental

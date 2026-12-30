@@ -15,6 +15,10 @@ public record GitLabSecurityScanProfileSecretDetectionConfigurationInput(
         @Experimental @Nullable String logOptions,
         @Experimental @Nullable List<String> excludedPaths,
         @Experimental @Nullable String rulesetGitReference,
+        @Experimental @Nullable Boolean enableGss,
+        @Experimental @Nullable Boolean gssEnableGenericSecrets,
+        @Experimental @Nullable GitLabSecurityScanProfileGssMinConfidence gssMinConfidence,
+        @Experimental @Nullable String gssAnalyzerVersion,
         @Experimental @Nullable List<String> runnerTags) {
     public GitLabSecurityScanProfileSecretDetectionConfigurationInput {
         excludedPaths = ListUtils.copy(excludedPaths);
@@ -29,6 +33,10 @@ public record GitLabSecurityScanProfileSecretDetectionConfigurationInput(
                 .value("logOptions", logOptions)
                 .value("excludedPaths", excludedPaths)
                 .value("rulesetGitReference", rulesetGitReference)
+                .value("enableGss", enableGss)
+                .value("gssEnableGenericSecrets", gssEnableGenericSecrets)
+                .value("gssMinConfidence", gssMinConfidence, GitLabSecurityScanProfileGssMinConfidence::value)
+                .value("gssAnalyzerVersion", gssAnalyzerVersion)
                 .value("runnerTags", runnerTags)
                 .build();
     }

@@ -98,6 +98,11 @@ final class GitLabUserPreferencesSelectorImpl implements GitLabUserPreferencesSe
     }
 
     @Override
+    public boolean policyAdvancedEditor() {
+        return cursor.requiredScalar("policyAdvancedEditor", LeafType.BOOLEAN);
+    }
+
+    @Override
     public @Nullable GitLabProjectSort projectsSort() {
         return cursor.scalar("projectsSort", LeafType.ofEnum(GitLabProjectSort::of, GitLabProjectSort.ID_ASC));
     }

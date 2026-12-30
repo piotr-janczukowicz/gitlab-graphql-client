@@ -30,6 +30,7 @@ final class GitLabArtifactCentralImageSelectorImpl implements GitLabArtifactCent
     private static final String CREATED_AFTER = "createdAfter";
     private static final String CREATED_BEFORE = "createdBefore";
     private static final String INCLUDE_REFERRERS = "includeReferrers";
+    private static final String INCLUDE_CHILDREN = "includeChildren";
 
     private final Cursor cursor;
 
@@ -59,7 +60,8 @@ final class GitLabArtifactCentralImageSelectorImpl implements GitLabArtifactCent
                 Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()),
                 Argument.of(
                         "sort", "ArtifactCentralManifestSort", filter.sort(), GitLabArtifactCentralManifestSort::value),
-                Argument.of(INCLUDE_REFERRERS, TYPE_BOOLEAN, filter.includeReferrers()));
+                Argument.of(INCLUDE_REFERRERS, TYPE_BOOLEAN, filter.includeReferrers()),
+                Argument.of(INCLUDE_CHILDREN, TYPE_BOOLEAN, filter.includeChildren()));
     }
 
     @Override
@@ -86,6 +88,7 @@ final class GitLabArtifactCentralImageSelectorImpl implements GitLabArtifactCent
                 Argument.of(
                         "sort", "ArtifactCentralManifestSort", filter.sort(), GitLabArtifactCentralManifestSort::value),
                 Argument.of(INCLUDE_REFERRERS, TYPE_BOOLEAN, filter.includeReferrers()),
+                Argument.of(INCLUDE_CHILDREN, TYPE_BOOLEAN, filter.includeChildren()),
                 Argument.of(CREATED_AFTER, TYPE_TIME, filter.createdAfter()),
                 Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()));
     }
@@ -109,7 +112,8 @@ final class GitLabArtifactCentralImageSelectorImpl implements GitLabArtifactCent
                 child -> selection.apply(new GitLabArtifactCentralListCountSelectorImpl(child)),
                 Argument.of(CREATED_AFTER, TYPE_TIME, filter.createdAfter()),
                 Argument.of(CREATED_BEFORE, TYPE_TIME, filter.createdBefore()),
-                Argument.of(INCLUDE_REFERRERS, TYPE_BOOLEAN, filter.includeReferrers()));
+                Argument.of(INCLUDE_REFERRERS, TYPE_BOOLEAN, filter.includeReferrers()),
+                Argument.of(INCLUDE_CHILDREN, TYPE_BOOLEAN, filter.includeChildren()));
     }
 
     @Override

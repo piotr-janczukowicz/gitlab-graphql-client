@@ -107,9 +107,4 @@ final class GitLabWorkItemDecisionSelectorImpl implements GitLabWorkItemDecision
         return cursor.requiredScalar(
                 "state", LeafType.ofEnum(GitLabWorkItemDecisionState::of, GitLabWorkItemDecisionState.ACTIVE));
     }
-
-    @Override
-    public @Nullable String title() {
-        return cursor.scalar("title", LeafType.STRING);
-    }
 }

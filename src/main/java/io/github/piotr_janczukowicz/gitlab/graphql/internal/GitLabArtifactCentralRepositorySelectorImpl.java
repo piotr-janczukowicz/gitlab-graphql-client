@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRemoteSettingsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryFormat;
@@ -13,6 +14,7 @@ import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
 import java.math.BigInteger;
 import java.time.Instant;
+import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
@@ -22,6 +24,13 @@ final class GitLabArtifactCentralRepositorySelectorImpl implements GitLabArtifac
 
     GitLabArtifactCentralRepositorySelectorImpl(final Cursor cursor) {
         this.cursor = cursor;
+    }
+
+    @Override
+    public List<GitLabArtifactCentralArtifactFilter> artifactFilters() {
+        return cursor.requiredScalarList(
+                "artifactFilters",
+                LeafType.ofEnum(GitLabArtifactCentralArtifactFilter::of, GitLabArtifactCentralArtifactFilter.NAME));
     }
 
     @Override

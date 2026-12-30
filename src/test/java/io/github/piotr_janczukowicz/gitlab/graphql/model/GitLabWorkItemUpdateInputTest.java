@@ -102,6 +102,8 @@ class GitLabWorkItemUpdateInputTest {
                 .statusWidget(GitLabWorkItemWidgetStatusInputBuilder.builder().build())
                 .agentPlanWidget(
                         GitLabWorkItemWidgetAgentPlanInputBuilder.builder().build())
+                .escalationPolicyWidget(GitLabWorkItemWidgetEscalationPolicyInputBuilder.builder()
+                        .build())
                 .build();
 
         final Map<String, @Nullable Object> variable = input.toVariable();
@@ -138,6 +140,7 @@ class GitLabWorkItemUpdateInputTest {
                         entry("colorWidget", Map.ofEntries(entry("color", "x"))),
                         entry("customFieldsWidget", List.of(Map.ofEntries(entry("customFieldId", "x")))),
                         entry("statusWidget", Map.ofEntries()),
-                        entry("agentPlanWidget", Map.ofEntries()));
+                        entry("agentPlanWidget", Map.ofEntries()),
+                        entry("escalationPolicyWidget", Map.ofEntries()));
     }
 }

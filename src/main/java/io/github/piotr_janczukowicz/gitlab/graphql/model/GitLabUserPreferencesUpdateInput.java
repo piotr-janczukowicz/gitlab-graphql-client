@@ -25,7 +25,8 @@ public record GitLabUserPreferencesUpdateInput(
         @Experimental @Nullable GitLabJson orbitSettings,
         @Experimental @Nullable Boolean wikiUseAutoCommitMessage,
         @Nullable Integer duoDefaultNamespaceId,
-        @Nullable Integer knowledgeGraphGoverningNamespaceId) {
+        @Nullable Integer knowledgeGraphGoverningNamespaceId,
+        @Experimental @Nullable Boolean policyAdvancedEditor) {
     public Map<String, @Nullable Object> toVariable() {
         return Variables.builder()
                 .value("clientMutationId", clientMutationId)
@@ -59,6 +60,7 @@ public record GitLabUserPreferencesUpdateInput(
                 .value("wikiUseAutoCommitMessage", wikiUseAutoCommitMessage)
                 .value("duoDefaultNamespaceId", duoDefaultNamespaceId)
                 .value("knowledgeGraphGoverningNamespaceId", knowledgeGraphGoverningNamespaceId)
+                .value("policyAdvancedEditor", policyAdvancedEditor)
                 .build();
     }
 }

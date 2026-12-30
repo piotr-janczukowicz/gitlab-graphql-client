@@ -15,7 +15,7 @@ public final class GitLabGovernPolicyUpdateInputBuilder {
     private String lifecycleState;
     private String organizationId;
     private String groupPath;
-    private Integer policyId;
+    private String policyId;
     private String name;
     private String triggerType;
     private List<GitLabJson> rules;
@@ -88,7 +88,7 @@ public final class GitLabGovernPolicyUpdateInputBuilder {
         return this;
     }
 
-    public GitLabGovernPolicyUpdateInputBuilder policyId(final Integer policyId) {
+    public GitLabGovernPolicyUpdateInputBuilder policyId(final String policyId) {
         this.policyId = policyId;
         return this;
     }

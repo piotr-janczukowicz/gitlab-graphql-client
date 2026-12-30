@@ -45,6 +45,11 @@ final class GitLabWorkItemPermissionsSelectorImpl implements GitLabWorkItemPermi
     }
 
     @Override
+    public boolean createWorkItemDecision() {
+        return cursor.requiredScalar("createWorkItemDecision", LeafType.BOOLEAN);
+    }
+
+    @Override
     public boolean deleteWorkItem() {
         return cursor.requiredScalar("deleteWorkItem", LeafType.BOOLEAN);
     }

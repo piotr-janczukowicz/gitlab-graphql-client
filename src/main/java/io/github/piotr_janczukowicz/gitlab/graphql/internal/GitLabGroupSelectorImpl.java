@@ -59,9 +59,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFramewo
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFrameworksNeedingAttentionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationInput;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContactSort;
@@ -85,6 +82,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashb
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyAggregationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallActivitySummarySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallRuleActivitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyLocationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyBlobSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyImageTtlGroupPolicySelector;
@@ -94,8 +92,14 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencySelecto
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencySort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraPerformanceScoreCountSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraProjectFilterInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowGroupEnablementSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSessionArtifactNegatedFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSessionArtifactSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSourceType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatusGroup;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowsWorkflowSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicBoardSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicSort;
@@ -178,6 +182,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDoraPerforma
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDoraSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDuoWorkflowSessionArtifactsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDuoWorkflowSessionArtifactsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDuoWorkflowWorkflowsFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDuoWorkflowWorkflowsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEnvironmentScopesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEnvironmentScopesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicFilter;
@@ -205,8 +211,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberRelati
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberRolesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberRolesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestViolationsFilter;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestViolationsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestsFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMilestonesFilter;
@@ -472,6 +476,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemTypeSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetCustomFieldFilterInputType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetStatusFilterInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemsSavedViewsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkflowEnvironment;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncDefectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncDefectSubjectKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncStatusSelector;
@@ -492,9 +497,9 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     private static final String TYPE_INT_NON_NULL = "Int!";
     private static final String TYPE_STRING = "String";
     private static final String TYPE_USER_ID = "UserID";
+    private static final String TYPE_BOOLEAN = "Boolean";
     private static final String TYPE_AI_GOVERNANCE_AGENT_CLASS = "AiGovernanceAgentClass";
     private static final String TYPE_TIME = "Time";
-    private static final String TYPE_BOOLEAN = "Boolean";
     private static final String TYPE_DATE = "Date";
     private static final String TYPE_SECURITY_POLICY_RELATION_TYPE = "SecurityPolicyRelationType";
     private static final String TYPE_STRING_NON_NULL = "String!";
@@ -506,9 +511,9 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     private static final String TYPE_SECURITY_TRACKED_REF_SCOPE = "SecurityTrackedRefScope";
     private static final String TYPE_INT = "Int";
     private static final String TYPE_ID_NON_NULL_LIST = "[ID!]";
+    private static final String TYPE_ID = "ID";
     private static final String TYPE_TIMEFRAME = "Timeframe";
     private static final String TYPE_ISSUABLE_SEARCHABLE_FIELD_NON_NULL_LIST = "[IssuableSearchableField!]";
-    private static final String TYPE_ID = "ID";
     private static final String TYPE_SUBSCRIPTION_STATUS = "SubscriptionStatus";
     private static final String TYPE_WORK_ITEM_WIDGET_CUSTOM_FIELD_FILTER_NON_NULL_LIST =
             "[WorkItemWidgetCustomFieldFilterInputType!]";
@@ -539,6 +544,7 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     private static final String AGENT_CLASS = "agentClass";
     private static final String PARAM_ID = "id";
     private static final String NOT = "not";
+    private static final String PROJECT_PATH = "projectPath";
     private static final String PARAM_START_DATE = "startDate";
     private static final String PARAM_END_DATE = "endDate";
     private static final String RELATIONSHIP = "relationship";
@@ -558,6 +564,9 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     private static final String TRACKED_REF_IDS = "trackedRefIds";
     private static final String TRACKED_REFS_SCOPE = "trackedRefsScope";
     private static final String MALWARE = "malware";
+    private static final String PROJECT_ID = "projectId";
+    private static final String PARAM_STATUSES = "statuses";
+    private static final String UPDATED_AFTER = "updatedAfter";
     private static final String IN = "in";
     private static final String PARAM_IID = "iid";
     private static final String IIDS = "iids";
@@ -570,7 +579,6 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     private static final String SUBSCRIBED = "subscribed";
     private static final String CREATED_AFTER = "createdAfter";
     private static final String CREATED_BEFORE = "createdBefore";
-    private static final String UPDATED_AFTER = "updatedAfter";
     private static final String UPDATED_BEFORE = "updatedBefore";
     private static final String OR = "or";
     private static final String ASSIGNEE_USERNAMES = "assigneeUsernames";
@@ -595,9 +603,8 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     private static final String PARAM_TITLE = "title";
     private static final String INCLUDE_ANCESTORS = "includeAncestors";
     private static final String INCLUDE_DESCENDANTS = "includeDescendants";
-    private static final String FILTERS = "filters";
     private static final String RELEASE_TAG = "releaseTag";
-    private static final String PROJECT_ID = "projectId";
+    private static final String FILTERS = "filters";
     private static final String REPORT_TYPE = "reportType";
     private static final String SECURITY_ATTRIBUTES_FILTERS = "securityAttributesFilters";
 
@@ -745,6 +752,7 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                         "[AiCatalogGroupItemEnabledBy!]",
                         filter.enabledBy(),
                         GitLabAiCatalogGroupItemEnabledBy::value),
+                Argument.of("excludeFoundational", TYPE_BOOLEAN, filter.excludeFoundational()),
                 Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
                 Argument.of(SORT, "AiCatalogItemsSort", filter.sort(), GitLabAiCatalogItemsSort::value));
     }
@@ -863,7 +871,7 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                         "AiGovernanceSessionNegatedFilterInput",
                         filter.not(),
                         GitLabAiGovernanceSessionNegatedFilterInput::toVariable),
-                Argument.of("projectPath", TYPE_STRING, filter.projectPath()));
+                Argument.of(PROJECT_PATH, TYPE_STRING, filter.projectPath()));
     }
 
     @Override
@@ -1657,6 +1665,13 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R dependencyFirewall(
+            final Function<GitLabDependencyFirewallSelector, R> selection) {
+        return cursor.object(
+                "dependencyFirewall", child -> selection.apply(new GitLabDependencyFirewallSelectorImpl(child)));
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R dependencyFirewallActivitySummary(
             final GitLabGroupDependencyFirewallActivitySummaryFilter filter,
             final Function<GitLabDependencyFirewallActivitySummarySelector, R> selection) {
@@ -1927,7 +1942,7 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                         GitLabDuoWorkflowSessionArtifactNegatedFilterInput::toVariable),
                 Argument.of("workflowId", "AiDuoWorkflowsWorkflowID", filter.workflowId()),
                 Argument.of("triggeredByUserId", TYPE_USER_ID, filter.triggeredByUserId()),
-                Argument.of("projectPath", TYPE_STRING, filter.projectPath()));
+                Argument.of(PROJECT_PATH, TYPE_STRING, filter.projectPath()));
     }
 
     @Override
@@ -1940,8 +1955,66 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R duoWorkflowStatusCheck(
+            final Function<GitLabDuoWorkflowGroupEnablementSelector, R> selection) {
+        return cursor.object(
+                "duoWorkflowStatusCheck",
+                child -> selection.apply(new GitLabDuoWorkflowGroupEnablementSelectorImpl(child)));
+    }
+
+    @Override
     public @Nullable String duoWorkflowUsableRunnerType() {
         return cursor.scalar("duoWorkflowUsableRunnerType", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> duoWorkflowWorkflows(
+            final Paging paging,
+            final GitLabGroupDuoWorkflowWorkflowsFilter filter,
+            final Function<GitLabDuoWorkflowSelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "duoWorkflowWorkflows",
+                child -> selection.apply(new GitLabDuoWorkflowSelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(PROJECT_PATH, TYPE_ID, filter.projectPath()),
+                Argument.of(PROJECT_ID, "ProjectID", filter.projectId()),
+                Argument.of("namespaceId", "NamespaceID", filter.namespaceId()),
+                Argument.of("mergeRequestIid", TYPE_STRING, filter.mergeRequestIid()),
+                Argument.of(TYPE, TYPE_STRING, filter.type()),
+                Argument.of("excludeTypes", TYPE_STRING_NON_NULL_LIST, filter.excludeTypes()),
+                Argument.of(
+                        "excludeSourceTypes",
+                        "[DuoWorkflowSourceType!]",
+                        filter.excludeSourceTypes(),
+                        GitLabDuoWorkflowSourceType::value),
+                Argument.of(
+                        "excludeCreatedInteractiveCliSessions",
+                        TYPE_BOOLEAN,
+                        filter.excludeCreatedInteractiveCliSessions()),
+                Argument.of(SORT, "DuoWorkflowsWorkflowSort", filter.sort(), GitLabDuoWorkflowsWorkflowSort::value),
+                Argument.of(
+                        "environment", "WorkflowEnvironment", filter.environment(), GitLabWorkflowEnvironment::value),
+                Argument.of("workflowId", "AiDuoWorkflowsWorkflowID", filter.workflowId()),
+                Argument.of(PARAM_IDS, "[AiDuoWorkflowsWorkflowID!]", filter.ids()),
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of(
+                        "statusGroup",
+                        "DuoWorkflowStatusGroup",
+                        filter.statusGroup(),
+                        GitLabDuoWorkflowStatusGroup::value),
+                Argument.of(PARAM_STATUSES, "[DuoWorkflowStatus!]", filter.statuses(), GitLabDuoWorkflowStatus::value),
+                Argument.of(UPDATED_AFTER, "ISO8601DateTime", filter.updatedAfter()),
+                Argument.of("workItemIid", TYPE_STRING, filter.workItemIid()));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> duoWorkflowWorkflows(
+            final Paging paging, final Function<GitLabDuoWorkflowSelector, R> selection) {
+        return duoWorkflowWorkflows(
+                paging, GitLabGroupDuoWorkflowWorkflowsFilterBuilder.builder().build(), selection);
     }
 
     @Override
@@ -2265,7 +2338,7 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of(
-                        "statuses",
+                        PARAM_STATUSES,
                         "[ImportSourceUserStatus!]",
                         filter.statuses(),
                         GitLabImportSourceUserStatus::value),
@@ -2646,35 +2719,6 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
     @Override
     public @Nullable Boolean mentionsDisabled() {
         return cursor.scalar("mentionsDisabled", LeafType.BOOLEAN);
-    }
-
-    @Deprecated(since = "19.6")
-    @Override
-    public <R extends @Nullable Object> Connection<R> mergeRequestViolations(
-            final Paging paging,
-            final GitLabGroupMergeRequestViolationsFilter filter,
-            final Function<GitLabComplianceViolationSelector, R> selection) {
-        requireNonNull(paging, PARAM_PAGING);
-        requireNonNull(filter, PARAM_FILTER);
-        return cursor.page(
-                "mergeRequestViolations",
-                child -> selection.apply(new GitLabComplianceViolationSelectorImpl(child)),
-                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
-                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
-                Argument.of(SORT, "ComplianceViolationSort", filter.sort(), GitLabComplianceViolationSort::value),
-                Argument.of(
-                        FILTERS,
-                        "ComplianceViolationInput",
-                        filter.filters(),
-                        GitLabComplianceViolationInput::toVariable));
-    }
-
-    @Deprecated(since = "19.6")
-    @Override
-    public <R extends @Nullable Object> Connection<R> mergeRequestViolations(
-            final Paging paging, final Function<GitLabComplianceViolationSelector, R> selection) {
-        return mergeRequestViolations(
-                paging, GitLabGroupMergeRequestViolationsFilterBuilder.builder().build(), selection);
     }
 
     @Override
@@ -3717,7 +3761,7 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
         requireNonNull(paging, PARAM_PAGING);
         requireNonNull(filter, PARAM_FILTER);
         return cursor.page(
-                "statuses",
+                PARAM_STATUSES,
                 child -> selection.apply(new GitLabWorkItemStatusSelectorImpl(child)),
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
@@ -4106,6 +4150,8 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                         "VulnerabilityDueDateWildcardId",
                         filter.dueDateWildcard(),
                         GitLabVulnerabilityDueDateWildcardId::value),
+                Argument.of("detectedAfter", TYPE_DATE, filter.detectedAfter()),
+                Argument.of("detectedBefore", TYPE_DATE, filter.detectedBefore()),
                 Argument.of(
                         TRACKED_REF_IDS,
                         TYPE_SECURITY_PROJECT_TRACKED_CONTEXT_ID_NON_NULL_LIST,
@@ -4322,6 +4368,8 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                         "VulnerabilityDueDateWildcardId",
                         filter.dueDateWildcard(),
                         GitLabVulnerabilityDueDateWildcardId::value),
+                Argument.of("detectedAfter", TYPE_DATE, filter.detectedAfter()),
+                Argument.of("detectedBefore", TYPE_DATE, filter.detectedBefore()),
                 Argument.of(
                         SECURITY_ATTRIBUTES_FILTERS,
                         TYPE_ATTRIBUTE_FILTER_INPUT_NON_NULL_LIST,
@@ -4427,7 +4475,8 @@ final class GitLabGroupSelectorImpl implements GitLabGroupSelector {
                 Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
                 Argument.of(AFTER, TYPE_STRING, paging.cursor()),
                 Argument.of(PARAM_NAME, TYPE_STRING, filter.name()),
-                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()));
+                Argument.of(PARAM_SEARCH, TYPE_STRING, filter.search()),
+                Argument.of("nameSearch", TYPE_STRING, filter.nameSearch()));
     }
 
     @Override

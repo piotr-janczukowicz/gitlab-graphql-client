@@ -219,6 +219,11 @@ public interface GitLabMutationSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
+    <R extends @Nullable Object> @Nullable R aiModelBoundaryUpdate(
+            GitLabAiModelBoundaryUpdateInput input, Function<GitLabAiModelBoundaryUpdatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
     <R extends @Nullable Object> @Nullable R aiModelSelectionNamespaceModelAllowlistUpdate(
             GitLabAiModelSelectionNamespaceModelAllowlistUpdateInput input,
             Function<GitLabAiModelSelectionNamespaceModelAllowlistUpdatePayloadSelector, R> selection);
@@ -228,6 +233,16 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R aiModelSelectionNamespaceUpdate(
             GitLabAiModelSelectionNamespaceUpdateInput input,
             Function<GitLabAiModelSelectionNamespaceUpdatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R aiProjectMemoryDelete(
+            GitLabAiProjectMemoryDeleteInput input, Function<GitLabAiProjectMemoryDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R aiProjectMemorySave(
+            GitLabAiProjectMemorySaveInput input, Function<GitLabAiProjectMemorySavePayloadSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -320,6 +335,18 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R artifactCentralDebianSigningKeyCreate(
             GitLabArtifactCentralDebianSigningKeyCreateInput input,
             Function<GitLabArtifactCentralDebianSigningKeyCreatePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralDebianSigningKeyDelete(
+            GitLabArtifactCentralDebianSigningKeyDeleteInput input,
+            Function<GitLabArtifactCentralDebianSigningKeyDeletePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R artifactCentralDebianSigningKeySetDefault(
+            GitLabArtifactCentralDebianSigningKeySetDefaultInput input,
+            Function<GitLabArtifactCentralDebianSigningKeySetDefaultPayloadSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -1447,6 +1474,12 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R deleteUserCustomAttribute(
             GitLabDeleteUserCustomAttributeInput input,
             Function<GitLabDeleteUserCustomAttributePayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R dependencyFirewallEnable(
+            GitLabDependencyFirewallEnableInput input,
+            Function<GitLabDependencyFirewallEnablePayloadSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R designManagementDelete(
             GitLabDesignManagementDeleteInput input,
@@ -3465,6 +3498,12 @@ public interface GitLabMutationSelector {
     <R extends @Nullable Object> @Nullable R vulnerabilityLinkMergeRequest(
             GitLabVulnerabilityLinkMergeRequestInput input,
             Function<GitLabVulnerabilityLinkMergeRequestPayloadSelector, R> selection);
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R vulnerabilityManagementBundleStartTrial(
+            GitLabVulnerabilityManagementBundleStartTrialInput input,
+            Function<GitLabVulnerabilityManagementBundleStartTrialPayloadSelector, R> selection);
 
     <R extends @Nullable Object> @Nullable R vulnerabilityResolve(
             GitLabVulnerabilityResolveInput input, Function<GitLabVulnerabilityResolvePayloadSelector, R> selection);

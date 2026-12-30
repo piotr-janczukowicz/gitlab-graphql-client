@@ -6,7 +6,7 @@ import org.jspecify.annotations.Nullable;
 
 @Experimental
 public record GitLabPolicyStorePolicyEvaluationsFilter(
-        @Experimental @Nullable Integer policyId,
+        @Experimental @Nullable String policyId,
         @Experimental @Nullable GitLabGovernPolicyEvaluationMode mode,
         @Experimental @Nullable GitLabGovernPolicyEvaluationVerdict verdict,
         @Experimental @Nullable Instant evaluatedAfter,

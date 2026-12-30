@@ -15,6 +15,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyBl
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyManifestRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementActionUploadRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementRepositoryRegistrySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowsSessionFileRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeAbuseReportUploadRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeAchievementUploadRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeAlertManagementMetricImageUploadRegistriesFilterBuilder;
@@ -28,6 +29,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDependency
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDependencyProxyManifestRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDesignManagementActionUploadRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDesignManagementRepositoryRegistriesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeGroupUploadRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeGroupWikiRepositoryRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeImportExportUploadUploadRegistriesFilterBuilder;
@@ -129,6 +131,8 @@ class GitLabGeoNodeSelectorImplTest {
             + "\"designManagementActionUploadRegistries\":{\"nodes\": [{\"checksumMismatch\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"designManagementRepositoryRegistries\":{\"nodes\": [{\"checksumMismatch\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + ","
+            + "\"duoWorkflowsSessionFileRegistries\":{\"nodes\": [{\"checksumMismatch\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"enabled\":true" + "," + "\"filesMaxCapacity\":1" + ","
             + "\"groupUploadRegistries\":{\"nodes\": [{\"checksumMismatch\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
@@ -327,6 +331,16 @@ class GitLabGeoNodeSelectorImplTest {
                         .sort(GitLabGeoRegistrySort.ID_ASC)
                         .build(),
                 GitLabDesignManagementRepositoryRegistrySelector::checksumMismatch));
+        values.add(selector.duoWorkflowsSessionFileRegistries(
+                Paging.first(1),
+                GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilterBuilder.builder()
+                        .ids(List.of("x"))
+                        .replicationState(GitLabReplicationStateEnum.PENDING)
+                        .verificationState(GitLabVerificationStateEnum.PENDING)
+                        .keyword("x")
+                        .sort(GitLabGeoRegistrySort.ID_ASC)
+                        .build(),
+                GitLabDuoWorkflowsSessionFileRegistrySelector::checksumMismatch));
         values.add(selector.enabled());
         values.add(selector.filesMaxCapacity());
         values.add(selector.groupUploadRegistries(
@@ -663,6 +677,8 @@ class GitLabGeoNodeSelectorImplTest {
                 Paging.first(1), GitLabDesignManagementActionUploadRegistrySelector::checksumMismatch));
         values.add(selector.designManagementRepositoryRegistries(
                 Paging.first(1), GitLabDesignManagementRepositoryRegistrySelector::checksumMismatch));
+        values.add(selector.duoWorkflowsSessionFileRegistries(
+                Paging.first(1), GitLabDuoWorkflowsSessionFileRegistrySelector::checksumMismatch));
         values.add(
                 selector.groupUploadRegistries(Paging.first(1), GitLabGroupUploadRegistrySelector::checksumMismatch));
         values.add(selector.groupWikiRepositoryRegistries(
@@ -746,6 +762,7 @@ class GitLabGeoNodeSelectorImplTest {
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
+                        new Connection<>(List.of(true), false, null),
                         true,
                         1,
                         new Connection<>(List.of(true), false, null),
@@ -805,6 +822,7 @@ class GitLabGeoNodeSelectorImplTest {
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(true), false, null),

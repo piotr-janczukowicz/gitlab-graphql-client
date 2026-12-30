@@ -11,6 +11,10 @@ public interface GitLabAiUserMemoryUpdatePayloadSelector {
 
     @Nullable String clientMutationId();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    @Nullable Boolean conflict();
+
     List<String> errors();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */

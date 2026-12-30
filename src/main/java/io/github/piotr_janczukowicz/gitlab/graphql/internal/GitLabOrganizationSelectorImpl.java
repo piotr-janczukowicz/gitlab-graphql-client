@@ -506,7 +506,8 @@ final class GitLabOrganizationSelectorImpl implements GitLabOrganizationSelector
                         "duoLicensedFeature",
                         "DuoLicensedFeature",
                         filter.duoLicensedFeature(),
-                        GitLabDuoLicensedFeature::value));
+                        GitLabDuoLicensedFeature::value),
+                Argument.of("includeLinkedGroup", TYPE_BOOLEAN, filter.includeLinkedGroup()));
     }
 
     @Override

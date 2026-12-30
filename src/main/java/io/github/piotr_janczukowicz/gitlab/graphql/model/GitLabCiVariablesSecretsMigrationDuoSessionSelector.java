@@ -11,6 +11,8 @@ public interface GitLabCiVariablesSecretsMigrationDuoSessionSelector {
 
     @Nullable String error();
 
+    @Nullable GitLabCiVariablesSecretsMigrationDuoSessionErrorReason errorReason();
+
     String id();
 
     <R extends @Nullable Object> @Nullable R mergeRequest(Function<GitLabMergeRequestSelector, R> selection);

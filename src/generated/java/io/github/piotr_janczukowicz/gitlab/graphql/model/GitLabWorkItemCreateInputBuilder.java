@@ -36,6 +36,7 @@ public final class GitLabWorkItemCreateInputBuilder {
     private String vulnerabilityId;
     private GitLabWorkItemWidgetStatusInput statusWidget;
     private GitLabWorkItemWidgetAgentPlanInput agentPlanWidget;
+    private GitLabWorkItemWidgetEscalationPolicyInput escalationPolicyWidget;
 
     private GitLabWorkItemCreateInputBuilder() {}
 
@@ -73,7 +74,8 @@ public final class GitLabWorkItemCreateInputBuilder {
                 .customFieldsWidget(from.customFieldsWidget())
                 .vulnerabilityId(from.vulnerabilityId())
                 .statusWidget(from.statusWidget())
-                .agentPlanWidget(from.agentPlanWidget());
+                .agentPlanWidget(from.agentPlanWidget())
+                .escalationPolicyWidget(from.escalationPolicyWidget());
     }
 
     public GitLabWorkItemCreateInputBuilder clientMutationId(final String clientMutationId) {
@@ -221,7 +223,12 @@ public final class GitLabWorkItemCreateInputBuilder {
         return this;
     }
 
+    public GitLabWorkItemCreateInputBuilder escalationPolicyWidget(final GitLabWorkItemWidgetEscalationPolicyInput escalationPolicyWidget) {
+        this.escalationPolicyWidget = escalationPolicyWidget;
+        return this;
+    }
+
     public GitLabWorkItemCreateInput build() {
-        return new GitLabWorkItemCreateInput(clientMutationId, assigneesWidget, confidential, descriptionWidget, milestoneWidget, createSource, createdAt, crmContactsWidget, description, developmentWidget, discussionsToResolve, escalationStatusWidget, hierarchyWidget, labelsWidget, linkedItemsWidget, namespacePath, projectPath, severityWidget, startAndDueDateWidget, title, workItemTypeId, weightWidget, healthStatusWidget, iterationWidget, colorWidget, customFieldsWidget, vulnerabilityId, statusWidget, agentPlanWidget);
+        return new GitLabWorkItemCreateInput(clientMutationId, assigneesWidget, confidential, descriptionWidget, milestoneWidget, createSource, createdAt, crmContactsWidget, description, developmentWidget, discussionsToResolve, escalationStatusWidget, hierarchyWidget, labelsWidget, linkedItemsWidget, namespacePath, projectPath, severityWidget, startAndDueDateWidget, title, workItemTypeId, weightWidget, healthStatusWidget, iterationWidget, colorWidget, customFieldsWidget, vulnerabilityId, statusWidget, agentPlanWidget, escalationPolicyWidget);
     }
 }

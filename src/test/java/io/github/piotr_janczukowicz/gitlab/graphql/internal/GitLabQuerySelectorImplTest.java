@@ -28,6 +28,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiConversationsTh
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiConversationsThreadsConversationType;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiCreditsDenialReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiDomainSettingType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiDuoChatUnavailableReason;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFeatureSettingSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowCapabilitySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowsMetadataClientType;
@@ -35,6 +36,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFoundationalCha
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiInstanceUsageEventSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMessageRole;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiMessageSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelBoundarySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionNamespaceFeatureSettingSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionOfferedModelSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiSelfHostedModelSelector;
@@ -47,6 +49,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerStatusEnu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAnalyzerTypeEnum;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRole;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleAssignmentSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRoleGroupImportPreviewSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAssigneeWildcardId;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAttributeFilterOperator;
@@ -200,9 +203,11 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiFeatureSet
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiFlowsMetadataFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiFoundationalChatAgentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiMessagesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiModelBoundaryFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiSelfHostedModelsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryAiToolRulesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleAssignmentsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactCentralRoleGroupImportPreviewFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBlobSearchFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryBoardListFilterBuilder;
@@ -219,6 +224,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryComplexitySe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryComplianceFrameworkTemplatesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryCustomDashboardsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDevopsAdoptionEnabledNamespacesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDuoChatUnavailableReasonFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryDuoWorkflowWorkflowsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryEpicBoardListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabQueryFrecentGroupsFilterBuilder;
@@ -387,7 +393,7 @@ class GitLabQuerySelectorImplTest {
             + "\"aiFoundationalChatAgents\":{\"nodes\": [{\"avatarUrl\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"aiMessages\":{\"nodes\": [{\"chunkId\": 1}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + ","
+            + "," + "\"aiModelBoundary\":{\"policyVersion\": 1}" + ","
             + "\"aiModelSelectionNamespaceSettings\":{\"nodes\": [{\"feature\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"aiSelfHostedModels\":{\"nodes\": [{\"apiToken\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -397,7 +403,7 @@ class GitLabQuerySelectorImplTest {
             + "\"aiUsageData\":{\"all\": {\"nodes\": [{\"event\": \"CODE_SUGGESTIONS_REQUESTED\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}}"
             + ","
             + "\"artifactCentralRoleAssignments\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + ","
+            + "," + "\"artifactCentralRoleGroupImportPreview\":{\"assignmentCount\": 1}" + ","
             + "\"artifactRegistryRoleAssignments\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"auditEventDefinitions\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -432,7 +438,7 @@ class GitLabQuerySelectorImplTest {
             + "," + "\"dependency\":{\"hasDependencyPaths\": true}" + ","
             + "\"designManagement\":{\"designAtVersion\": {\"event\": \"NONE\"}}" + ","
             + "\"devopsAdoptionEnabledNamespaces\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + ","
+            + "," + "\"duoChatUnavailableReason\":\"NONE\"" + ","
             + "\"duoDefaultNamespaceCandidates\":{\"nodes\": [{\"achievementsPath\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"duoSettings\":{\"aiGatewayTimeoutSeconds\": 1}" + ","
             + "\"duoWorkflowBranches\":[{\"forkThreadTs\": \"x\"}]" + ","
@@ -755,6 +761,12 @@ class GitLabQuerySelectorImplTest {
                         .threadId("x")
                         .build(),
                 GitLabAiMessageSelector::chunkId));
+        values.add(selector.aiModelBoundary(
+                GitLabQueryAiModelBoundaryFilterBuilder.builder()
+                        .fullPath("x")
+                        .instance(true)
+                        .build(),
+                GitLabAiModelBoundarySelector::policyVersion));
         values.add(selector.aiModelSelectionNamespaceSettings(
                 "x", Paging.first(1), GitLabAiModelSelectionNamespaceFeatureSettingSelector::feature));
         values.add(selector.aiSelfHostedModels(
@@ -782,6 +794,13 @@ class GitLabQuerySelectorImplTest {
                         .assigneeIds(List.of("x"))
                         .build(),
                 GitLabArtifactCentralRoleAssignmentSelector::createdAt));
+        values.add(selector.artifactCentralRoleGroupImportPreview(
+                "x",
+                List.of("x"),
+                GitLabQueryArtifactCentralRoleGroupImportPreviewFilterBuilder.builder()
+                        .role(GitLabArtifactCentralRole.ARTIFACT_VIEWER)
+                        .build(),
+                GitLabArtifactCentralRoleGroupImportPreviewSelector::assignmentCount));
         values.add(selector.artifactRegistryRoleAssignments(
                 Paging.first(1),
                 GitLabQueryArtifactRegistryRoleAssignmentsFilterBuilder.builder()
@@ -924,6 +943,10 @@ class GitLabQuerySelectorImplTest {
                         .displayNamespaceId("x")
                         .build(),
                 GitLabDevopsAdoptionEnabledNamespaceSelector::id));
+        values.add(selector.duoChatUnavailableReason(GitLabQueryDuoChatUnavailableReasonFilterBuilder.builder()
+                .projectId("x")
+                .groupId("x")
+                .build()));
         values.add(selector.duoDefaultNamespaceCandidates(Paging.first(1), GitLabNamespaceSelector::achievementsPath));
         values.add(selector.duoSettings(GitLabDuoSettingsSelector::aiGatewayTimeoutSeconds));
         values.add(selector.duoWorkflowBranches("x", "x", GitLabDuoWorkflowBranchSelector::forkThreadTs));
@@ -934,6 +957,7 @@ class GitLabQuerySelectorImplTest {
                 GitLabQueryDuoWorkflowWorkflowsFilterBuilder.builder()
                         .projectPath("x")
                         .projectId("x")
+                        .namespaceId("x")
                         .mergeRequestIid("x")
                         .type("x")
                         .excludeTypes(List.of("x"))
@@ -1194,6 +1218,7 @@ class GitLabQuerySelectorImplTest {
                         .sortBy(GitLabSortableAnalyzerType.SAST)
                         .triggerType(GitLabScanProfileTriggerType.DEFAULT_BRANCH_PIPELINE)
                         .hasTriageCoverage(true)
+                        .securityScanProfileId("x")
                         .build(),
                 GitLabProjectSelector::actualRepositorySizeLimit));
         values.add(selector.note("x", GitLabNoteSelector::agentSessionAction));
@@ -1455,6 +1480,8 @@ class GitLabQuerySelectorImplTest {
                         .dueDateAfter(LocalDate.of(2024, 5, 1))
                         .dueDateBefore(LocalDate.of(2024, 5, 1))
                         .dueDateWildcard(GitLabVulnerabilityDueDateWildcardId.NONE)
+                        .detectedAfter(LocalDate.of(2024, 5, 1))
+                        .detectedBefore(LocalDate.of(2024, 5, 1))
                         .trackedRefIds(List.of("x"))
                         .trackedRefsScope(GitLabSecurityTrackedRefScope.DEFAULT_BRANCHES)
                         .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
@@ -1547,10 +1574,13 @@ class GitLabQuerySelectorImplTest {
         values.add(
                 selector.aiFoundationalChatAgents(Paging.first(1), GitLabAiFoundationalChatAgentSelector::avatarUrl));
         values.add(selector.aiMessages(Paging.first(1), GitLabAiMessageSelector::chunkId));
+        values.add(selector.aiModelBoundary(GitLabAiModelBoundarySelector::policyVersion));
         values.add(selector.aiSelfHostedModels(Paging.first(1), GitLabAiSelfHostedModelSelector::apiToken));
         values.add(selector.aiToolRules("x", Paging.first(1), GitLabAiToolRuleSelector::actionType));
         values.add(selector.artifactCentralRoleAssignments(
                 Paging.first(1), GitLabArtifactCentralRoleAssignmentSelector::createdAt));
+        values.add(selector.artifactCentralRoleGroupImportPreview(
+                "x", List.of("x"), GitLabArtifactCentralRoleGroupImportPreviewSelector::assignmentCount));
         values.add(selector.artifactRegistryRoleAssignments(
                 Paging.first(1), GitLabArtifactCentralRoleAssignmentSelector::createdAt));
         values.add(selector.blobSearch("x", GitLabBlobSearchSelector::durationS));
@@ -1571,6 +1601,7 @@ class GitLabQuerySelectorImplTest {
         values.add(selector.customDashboards(Paging.first(1), GitLabCustomDashboardInterfaceSelector::config));
         values.add(selector.devopsAdoptionEnabledNamespaces(
                 Paging.first(1), GitLabDevopsAdoptionEnabledNamespaceSelector::id));
+        values.add(selector.duoChatUnavailableReason());
         values.add(selector.duoWorkflowWorkflows(Paging.first(1), GitLabDuoWorkflowSelector::agentName));
         values.add(selector.epicBoardList("x", GitLabEpicListSelector::collapsed));
         values.add(selector.frecentGroups(GitLabGroupSelector::achievementsPath));
@@ -1656,12 +1687,14 @@ class GitLabQuerySelectorImplTest {
                         "x",
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(1), false, null),
+                        1,
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of("x"), false, null),
                         List.of("x"),
                         new Connection<>(List.of(GitLabAiToolActionType.READ), false, null),
                         new Connection<>(List.of(GitLabAiUsageEventType.CODE_SUGGESTIONS_REQUESTED), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        1,
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of("x"), false, null),
@@ -1694,6 +1727,7 @@ class GitLabQuerySelectorImplTest {
                         true,
                         GitLabDesignVersionEvent.NONE,
                         new Connection<>(List.of("x"), false, null),
+                        GitLabAiDuoChatUnavailableReason.NONE,
                         new Connection<>(List.of("x"), false, null),
                         1,
                         List.of("x"),
@@ -1839,9 +1873,11 @@ class GitLabQuerySelectorImplTest {
                         List.of(GitLabJson.of(TEXT)),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(1), false, null),
+                        1,
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(GitLabAiToolActionType.READ), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
+                        1,
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         1.5,
                         true,
@@ -1857,6 +1893,7 @@ class GitLabQuerySelectorImplTest {
                         List.of("x"),
                         new Connection<>(List.of(GitLabJson.of(TEXT)), false, null),
                         new Connection<>(List.of("x"), false, null),
+                        GitLabAiDuoChatUnavailableReason.NONE,
                         new Connection<>(List.of("x"), false, null),
                         true,
                         List.of("x"),

@@ -2,4 +2,6 @@ package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
 import org.jspecify.annotations.Nullable;
 
-public record GitLabDuoWorkflowNoteLinksFilter(@Nullable GitLabDuoWorkflowNoteLinkType linkType) {}
+public record GitLabDuoWorkflowNoteLinksFilter(
+        @Nullable GitLabDuoWorkflowNoteLinkType linkType,
+        @Nullable Boolean excludeSessionEvents) {}

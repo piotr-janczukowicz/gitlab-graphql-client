@@ -16,13 +16,13 @@ import org.junit.jupiter.api.Test;
 class GitLabCiCatalogBundledResourceVersionSelectorImplTest {
 
     private static final String RESPONSE = "{"
-            + "\"components\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "\"components\":{\"nodes\": [{\"description\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"readmeHtml\":\"x\"" + ","
             + "\"releasedAt\":\"2024-05-01T10:15:30Z\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabCiCatalogBundledResourceVersionSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
-        values.add(selector.components(Paging.first(1), GitLabCiCatalogBundledComponentSelector::id));
+        values.add(selector.components(Paging.first(1), GitLabCiCatalogBundledComponentSelector::description));
         values.add(selector.id());
         values.add(selector.name());
         values.add(selector.readmeHtml());

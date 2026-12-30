@@ -19,6 +19,8 @@ public interface GitLabProjectInterfaceSelector {
 
     <R extends @Nullable Object> @Nullable R userPermissions(Function<GitLabProjectPermissionsSelector, R> selection);
 
+    @Nullable String webPath();
+
     @Nullable String webUrl();
 
     <S, R extends @Nullable Object> @Nullable R on(Class<S> type, Function<S, R> selection);

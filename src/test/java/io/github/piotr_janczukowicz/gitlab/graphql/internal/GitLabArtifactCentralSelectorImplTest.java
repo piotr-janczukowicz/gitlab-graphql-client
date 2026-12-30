@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 class GitLabArtifactCentralSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + ","
+            + "\"debianSigningKey\":{\"algorithm\": \"RSA3072\"}" + ","
             + "\"debianSigningKeys\":{\"nodes\": [{\"algorithm\": \"RSA3072\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"id\":\"x\"" + "," + "\"rpmSigningKey\":{\"algorithm\": \"RSA3072\"}" + ","
             + "\"rpmSigningKeys\":{\"nodes\": [{\"algorithm\": \"RSA3072\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -33,6 +34,7 @@ class GitLabArtifactCentralSelectorImplTest {
     private static List<Object> readWithArguments(final GitLabArtifactCentralSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.createdAt());
+        values.add(selector.debianSigningKey("x", GitLabArtifactCentralDebianSigningKeySelector::algorithm));
         values.add(
                 selector.debianSigningKeys(Paging.first(1), GitLabArtifactCentralDebianSigningKeySelector::algorithm));
         values.add(selector.id());
@@ -58,6 +60,7 @@ class GitLabArtifactCentralSelectorImplTest {
         assertThat(values)
                 .containsExactly(
                         Instant.parse("2024-05-01T10:15:30Z"),
+                        GitLabArtifactCentralDebianSigningKeyAlgorithm.RSA3072,
                         new Connection<>(List.of(GitLabArtifactCentralDebianSigningKeyAlgorithm.RSA3072), false, null),
                         "x",
                         GitLabArtifactCentralRpmSigningKeyAlgorithm.RSA3072,

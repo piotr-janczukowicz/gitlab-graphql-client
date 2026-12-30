@@ -9,6 +9,7 @@ public final class GitLabProjectDuoWorkflowWorkflowsFilterBuilder {
 
     private String projectPath;
     private String projectId;
+    private String namespaceId;
     private String mergeRequestIid;
     private String type;
     private List<String> excludeTypes;
@@ -34,6 +35,7 @@ public final class GitLabProjectDuoWorkflowWorkflowsFilterBuilder {
         return new GitLabProjectDuoWorkflowWorkflowsFilterBuilder()
                 .projectPath(from.projectPath())
                 .projectId(from.projectId())
+                .namespaceId(from.namespaceId())
                 .mergeRequestIid(from.mergeRequestIid())
                 .type(from.type())
                 .excludeTypes(from.excludeTypes())
@@ -57,6 +59,11 @@ public final class GitLabProjectDuoWorkflowWorkflowsFilterBuilder {
 
     public GitLabProjectDuoWorkflowWorkflowsFilterBuilder projectId(final String projectId) {
         this.projectId = projectId;
+        return this;
+    }
+
+    public GitLabProjectDuoWorkflowWorkflowsFilterBuilder namespaceId(final String namespaceId) {
+        this.namespaceId = namespaceId;
         return this;
     }
 
@@ -131,6 +138,6 @@ public final class GitLabProjectDuoWorkflowWorkflowsFilterBuilder {
     }
 
     public GitLabProjectDuoWorkflowWorkflowsFilter build() {
-        return new GitLabProjectDuoWorkflowWorkflowsFilter(projectPath, projectId, mergeRequestIid, type, excludeTypes, excludeSourceTypes, excludeCreatedInteractiveCliSessions, sort, environment, workflowId, ids, search, statusGroup, statuses, updatedAfter, workItemIid);
+        return new GitLabProjectDuoWorkflowWorkflowsFilter(projectPath, projectId, namespaceId, mergeRequestIid, type, excludeTypes, excludeSourceTypes, excludeCreatedInteractiveCliSessions, sort, environment, workflowId, ids, search, statusGroup, statuses, updatedAfter, workItemIid);
     }
 }

@@ -17,6 +17,11 @@ public interface GitLabProjectComplianceViolationSelector {
     @Experimental
     @Nullable String aiAuditEventId();
 
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> @Nullable R aiGovernanceSession(
+            Function<GitLabAiGovernanceSessionSelector, R> selection);
+
     <R extends @Nullable Object> R auditEvent(Function<GitLabAuditEventSelector, R> selection);
 
     <R extends @Nullable Object> Connection<R> commenters(Paging paging, Function<GitLabUserCoreSelector, R> selection);

@@ -14,7 +14,6 @@ public record GitLabWorkItemDecisionUpdateInput(
         @Nullable String clientMutationId,
         String id,
         @Nullable String question,
-        @Deprecated(since = "19.6") @Nullable String title,
         @Nullable String description,
         @Nullable String resolutionRationale,
         @Nullable String resolvedById,
@@ -33,7 +32,6 @@ public record GitLabWorkItemDecisionUpdateInput(
                 .value("clientMutationId", clientMutationId)
                 .value("id", id)
                 .value("question", question)
-                .value("title", title)
                 .value("description", description)
                 .value("resolutionRationale", resolutionRationale)
                 .value("resolvedById", resolvedById)

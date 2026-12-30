@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
 import io.github.piotr_janczukowicz.annotation.Generated;
+import io.github.piotr_janczukowicz.json.OptionalNull;
 
 @Generated
 public final class GitLabDuoSettingsUpdateInputBuilder {
@@ -12,6 +13,7 @@ public final class GitLabDuoSettingsUpdateInputBuilder {
     private Boolean selfHostedDuoAgentPlatformServiceSecure;
     private Boolean duoCoreFeaturesEnabled;
     private Boolean duoCliEnabled;
+    private Boolean duoProjectMemoryEnabled;
     private Boolean includeRecommendedAllowed;
     private Boolean allowAllUnixSockets;
     private Boolean allowProjectExtension;
@@ -22,6 +24,7 @@ public final class GitLabDuoSettingsUpdateInputBuilder {
     private GitLabAccessLevelEnum minimumAccessLevelExecuteAsync;
     private GitLabAccessLevelEnum minimumAccessLevelManage;
     private GitLabAccessLevelEnum minimumAccessLevelEnableOnProjects;
+    private OptionalNull<String> claudeOauthApplicationId;
 
     private GitLabDuoSettingsUpdateInputBuilder() {}
 
@@ -38,6 +41,7 @@ public final class GitLabDuoSettingsUpdateInputBuilder {
                 .selfHostedDuoAgentPlatformServiceSecure(from.selfHostedDuoAgentPlatformServiceSecure())
                 .duoCoreFeaturesEnabled(from.duoCoreFeaturesEnabled())
                 .duoCliEnabled(from.duoCliEnabled())
+                .duoProjectMemoryEnabled(from.duoProjectMemoryEnabled())
                 .includeRecommendedAllowed(from.includeRecommendedAllowed())
                 .allowAllUnixSockets(from.allowAllUnixSockets())
                 .allowProjectExtension(from.allowProjectExtension())
@@ -47,7 +51,8 @@ public final class GitLabDuoSettingsUpdateInputBuilder {
                 .minimumAccessLevelExecute(from.minimumAccessLevelExecute())
                 .minimumAccessLevelExecuteAsync(from.minimumAccessLevelExecuteAsync())
                 .minimumAccessLevelManage(from.minimumAccessLevelManage())
-                .minimumAccessLevelEnableOnProjects(from.minimumAccessLevelEnableOnProjects());
+                .minimumAccessLevelEnableOnProjects(from.minimumAccessLevelEnableOnProjects())
+                .claudeOauthApplicationId(from.claudeOauthApplicationId());
     }
 
     public GitLabDuoSettingsUpdateInputBuilder clientMutationId(final String clientMutationId) {
@@ -82,6 +87,11 @@ public final class GitLabDuoSettingsUpdateInputBuilder {
 
     public GitLabDuoSettingsUpdateInputBuilder duoCliEnabled(final Boolean duoCliEnabled) {
         this.duoCliEnabled = duoCliEnabled;
+        return this;
+    }
+
+    public GitLabDuoSettingsUpdateInputBuilder duoProjectMemoryEnabled(final Boolean duoProjectMemoryEnabled) {
+        this.duoProjectMemoryEnabled = duoProjectMemoryEnabled;
         return this;
     }
 
@@ -135,7 +145,12 @@ public final class GitLabDuoSettingsUpdateInputBuilder {
         return this;
     }
 
+    public GitLabDuoSettingsUpdateInputBuilder claudeOauthApplicationId(final OptionalNull<String> claudeOauthApplicationId) {
+        this.claudeOauthApplicationId = claudeOauthApplicationId;
+        return this;
+    }
+
     public GitLabDuoSettingsUpdateInput build() {
-        return new GitLabDuoSettingsUpdateInput(clientMutationId, aiGatewayUrl, aiGatewayTimeoutSeconds, duoAgentPlatformServiceUrl, selfHostedDuoAgentPlatformServiceSecure, duoCoreFeaturesEnabled, duoCliEnabled, includeRecommendedAllowed, allowAllUnixSockets, allowProjectExtension, requireSandbox, autoModelRoutingEnabled, webSearchEnabled, minimumAccessLevelExecute, minimumAccessLevelExecuteAsync, minimumAccessLevelManage, minimumAccessLevelEnableOnProjects);
+        return new GitLabDuoSettingsUpdateInput(clientMutationId, aiGatewayUrl, aiGatewayTimeoutSeconds, duoAgentPlatformServiceUrl, selfHostedDuoAgentPlatformServiceSecure, duoCoreFeaturesEnabled, duoCliEnabled, duoProjectMemoryEnabled, includeRecommendedAllowed, allowAllUnixSockets, allowProjectExtension, requireSandbox, autoModelRoutingEnabled, webSearchEnabled, minimumAccessLevelExecute, minimumAccessLevelExecuteAsync, minimumAccessLevelManage, minimumAccessLevelEnableOnProjects, claudeOauthApplicationId);
     }
 }

@@ -14,7 +14,7 @@ public enum GitLabSecurityReportTypeEnum {
     API_FUZZING("API_FUZZING"),
     CLUSTER_IMAGE_SCANNING("CLUSTER_IMAGE_SCANNING"),
     BUSINESS_LOGIC("BUSINESS_LOGIC"),
-    SKILLGUARD("SKILLGUARD");
+    SKILL_ANALYZER("SKILL_ANALYZER");
 
     private static final EnumUtils.ValueIndex<GitLabSecurityReportTypeEnum> VALUE_INDEX =
             EnumUtils.index(GitLabSecurityReportTypeEnum.class, GitLabSecurityReportTypeEnum::value);

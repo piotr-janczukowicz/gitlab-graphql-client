@@ -19,5 +19,7 @@ public interface GitLabProjectMinimalAccessSelector {
 
     <R extends @Nullable Object> R userPermissions(Function<GitLabProjectPermissionsSelector, R> selection);
 
+    @Nullable String webPath();
+
     @Nullable String webUrl();
 }

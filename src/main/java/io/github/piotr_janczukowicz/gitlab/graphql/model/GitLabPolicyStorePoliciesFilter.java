@@ -8,7 +8,8 @@ import org.jspecify.annotations.Nullable;
 @Experimental
 public record GitLabPolicyStorePoliciesFilter(
         @Experimental @Nullable String triggerType,
-        @Experimental @Nullable List<Integer> ids) {
+        @Experimental @Nullable List<String> ids,
+        @Experimental @Nullable GitLabGovernPolicyLifecycleStateFilter lifecycleState) {
     public GitLabPolicyStorePoliciesFilter {
         ids = ListUtils.copy(ids);
     }

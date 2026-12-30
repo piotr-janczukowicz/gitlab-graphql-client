@@ -47,6 +47,7 @@ final class GitLabInstanceSecurityDashboardSelectorImpl implements GitLabInstanc
     private static final String TYPE_INT_NON_NULL = "Int!";
     private static final String TYPE_STRING = "String";
     private static final String TYPE_BOOLEAN = "Boolean";
+    private static final String TYPE_DATE = "Date";
     private static final String PARAM_PAGING = "paging";
     private static final String PARAM_FILTER = "filter";
     private static final String FIRST = "first";
@@ -211,13 +212,15 @@ final class GitLabInstanceSecurityDashboardSelectorImpl implements GitLabInstanc
                         filter.trackedRefsScope(),
                         GitLabSecurityTrackedRefScope::value),
                 Argument.of("malware", TYPE_BOOLEAN, filter.malware()),
-                Argument.of("dueDateAfter", "Date", filter.dueDateAfter()),
-                Argument.of("dueDateBefore", "Date", filter.dueDateBefore()),
+                Argument.of("dueDateAfter", TYPE_DATE, filter.dueDateAfter()),
+                Argument.of("dueDateBefore", TYPE_DATE, filter.dueDateBefore()),
                 Argument.of(
                         "dueDateWildcard",
                         "VulnerabilityDueDateWildcardId",
                         filter.dueDateWildcard(),
                         GitLabVulnerabilityDueDateWildcardId::value),
+                Argument.of("detectedAfter", TYPE_DATE, filter.detectedAfter()),
+                Argument.of("detectedBefore", TYPE_DATE, filter.detectedBefore()),
                 Argument.of(
                         "securityAttributesFilters",
                         "[AttributeFilterInput!]",

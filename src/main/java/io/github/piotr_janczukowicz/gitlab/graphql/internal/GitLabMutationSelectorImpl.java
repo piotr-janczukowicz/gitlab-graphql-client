@@ -84,10 +84,16 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerDele
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerUpdateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiFlowTriggerUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelBoundaryUpdateInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelBoundaryUpdatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionNamespaceModelAllowlistUpdateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionNamespaceModelAllowlistUpdatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionNamespaceUpdateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiModelSelectionNamespaceUpdatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiProjectMemoryDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiProjectMemoryDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiProjectMemorySaveInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiProjectMemorySavePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiSelfHostedModelConnectionCheckInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiSelfHostedModelConnectionCheckPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiSelfHostedModelCreateInput;
@@ -122,6 +128,10 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralCo
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralContainerTagDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyCreateInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyCreatePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyDeleteInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeyDeletePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeySetDefaultInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianSigningKeySetDefaultPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDisableInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDisablePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralEnableInput;
@@ -560,6 +570,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeleteTerraformSt
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeleteTerraformStateProtectionRulePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeleteUserCustomAttributeInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDeleteUserCustomAttributePayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallEnableInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallEnablePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementDeleteInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementDeletePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementMoveInput;
@@ -1469,6 +1481,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityIssu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityIssueLinkCreatePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityLinkMergeRequestInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityLinkMergeRequestPayloadSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementBundleStartTrialInput;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityManagementBundleStartTrialPayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityResolveInput;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityResolvePayloadSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabVulnerabilityRevertToDetectedInput;
@@ -2120,6 +2134,21 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
     }
 
     @Override
+    public <R extends @Nullable Object> @Nullable R aiModelBoundaryUpdate(
+            final GitLabAiModelBoundaryUpdateInput input,
+            final Function<GitLabAiModelBoundaryUpdatePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "aiModelBoundaryUpdate",
+                child -> selection.apply(new GitLabAiModelBoundaryUpdatePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AiModelBoundaryUpdateInput!",
+                        input,
+                        GitLabAiModelBoundaryUpdateInput::toVariable));
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R aiModelSelectionNamespaceModelAllowlistUpdate(
             final GitLabAiModelSelectionNamespaceModelAllowlistUpdateInput input,
             final Function<GitLabAiModelSelectionNamespaceModelAllowlistUpdatePayloadSelector, R> selection) {
@@ -2148,6 +2177,33 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
                         "AiModelSelectionNamespaceUpdateInput!",
                         input,
                         GitLabAiModelSelectionNamespaceUpdateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiProjectMemoryDelete(
+            final GitLabAiProjectMemoryDeleteInput input,
+            final Function<GitLabAiProjectMemoryDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "aiProjectMemoryDelete",
+                child -> selection.apply(new GitLabAiProjectMemoryDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "AiProjectMemoryDeleteInput!",
+                        input,
+                        GitLabAiProjectMemoryDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiProjectMemorySave(
+            final GitLabAiProjectMemorySaveInput input,
+            final Function<GitLabAiProjectMemorySavePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "aiProjectMemorySave",
+                child -> selection.apply(new GitLabAiProjectMemorySavePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT, "AiProjectMemorySaveInput!", input, GitLabAiProjectMemorySaveInput::toVariable));
     }
 
     @Override
@@ -2386,6 +2442,36 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
                         "ArtifactCentralDebianSigningKeyCreateInput!",
                         input,
                         GitLabArtifactCentralDebianSigningKeyCreateInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralDebianSigningKeyDelete(
+            final GitLabArtifactCentralDebianSigningKeyDeleteInput input,
+            final Function<GitLabArtifactCentralDebianSigningKeyDeletePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralDebianSigningKeyDelete",
+                child -> selection.apply(new GitLabArtifactCentralDebianSigningKeyDeletePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralDebianSigningKeyDeleteInput!",
+                        input,
+                        GitLabArtifactCentralDebianSigningKeyDeleteInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R artifactCentralDebianSigningKeySetDefault(
+            final GitLabArtifactCentralDebianSigningKeySetDefaultInput input,
+            final Function<GitLabArtifactCentralDebianSigningKeySetDefaultPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "artifactCentralDebianSigningKeySetDefault",
+                child -> selection.apply(new GitLabArtifactCentralDebianSigningKeySetDefaultPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "ArtifactCentralDebianSigningKeySetDefaultInput!",
+                        input,
+                        GitLabArtifactCentralDebianSigningKeySetDefaultInput::toVariable));
     }
 
     @Override
@@ -5492,6 +5578,21 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
                         "DeleteUserCustomAttributeInput!",
                         input,
                         GitLabDeleteUserCustomAttributeInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R dependencyFirewallEnable(
+            final GitLabDependencyFirewallEnableInput input,
+            final Function<GitLabDependencyFirewallEnablePayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "dependencyFirewallEnable",
+                child -> selection.apply(new GitLabDependencyFirewallEnablePayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "DependencyFirewallEnableInput!",
+                        input,
+                        GitLabDependencyFirewallEnableInput::toVariable));
     }
 
     @Override
@@ -11587,6 +11688,21 @@ final class GitLabMutationSelectorImpl implements GitLabMutationSelector {
                         "VulnerabilityLinkMergeRequestInput!",
                         input,
                         GitLabVulnerabilityLinkMergeRequestInput::toVariable));
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R vulnerabilityManagementBundleStartTrial(
+            final GitLabVulnerabilityManagementBundleStartTrialInput input,
+            final Function<GitLabVulnerabilityManagementBundleStartTrialPayloadSelector, R> selection) {
+        requireNonNull(input, PARAM_INPUT);
+        return cursor.object(
+                "vulnerabilityManagementBundleStartTrial",
+                child -> selection.apply(new GitLabVulnerabilityManagementBundleStartTrialPayloadSelectorImpl(child)),
+                Argument.of(
+                        PARAM_INPUT,
+                        "VulnerabilityManagementBundleStartTrialInput!",
+                        input,
+                        GitLabVulnerabilityManagementBundleStartTrialInput::toVariable));
     }
 
     @Override

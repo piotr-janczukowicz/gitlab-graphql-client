@@ -15,6 +15,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyBl
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyManifestRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementActionUploadRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDesignManagementRepositoryRegistrySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowsSessionFileRegistrySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeAbuseReportUploadRegistriesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeAbuseReportUploadRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeAchievementUploadRegistriesFilter;
@@ -41,6 +42,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDesignMana
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDesignManagementActionUploadRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDesignManagementRepositoryRegistriesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDesignManagementRepositoryRegistriesFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeGroupUploadRegistriesFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeGroupUploadRegistriesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGeoNodeGroupWikiRepositoryRegistriesFilter;
@@ -666,6 +669,44 @@ final class GitLabGeoNodeSelectorImpl implements GitLabGeoNodeSelector {
         return designManagementRepositoryRegistries(
                 paging,
                 GitLabGeoNodeDesignManagementRepositoryRegistriesFilterBuilder.builder()
+                        .build(),
+                selection);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public <R extends @Nullable Object> Connection<R> duoWorkflowsSessionFileRegistries(
+            final Paging paging,
+            final GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilter filter,
+            final Function<GitLabDuoWorkflowsSessionFileRegistrySelector, R> selection) {
+        requireNonNull(paging, PARAM_PAGING);
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.page(
+                "duoWorkflowsSessionFileRegistries",
+                child -> selection.apply(new GitLabDuoWorkflowsSessionFileRegistrySelectorImpl(child)),
+                Argument.of(FIRST, TYPE_INT_NON_NULL, paging.count()),
+                Argument.of(AFTER, TYPE_STRING, paging.cursor()),
+                Argument.of(IDS, "[GeoDuoWorkflowsSessionFileRegistryID!]", filter.ids()),
+                Argument.of(
+                        REPLICATION_STATE,
+                        TYPE_REPLICATION_STATE_ENUM,
+                        filter.replicationState(),
+                        GitLabReplicationStateEnum::value),
+                Argument.of(
+                        VERIFICATION_STATE,
+                        TYPE_VERIFICATION_STATE_ENUM,
+                        filter.verificationState(),
+                        GitLabVerificationStateEnum::value),
+                Argument.of(KEYWORD, TYPE_STRING, filter.keyword()),
+                Argument.of(SORT, TYPE_GEO_REGISTRY_SORT, filter.sort(), GitLabGeoRegistrySort::value));
+    }
+
+    @Override
+    public <R extends @Nullable Object> Connection<R> duoWorkflowsSessionFileRegistries(
+            final Paging paging, final Function<GitLabDuoWorkflowsSessionFileRegistrySelector, R> selection) {
+        return duoWorkflowsSessionFileRegistries(
+                paging,
+                GitLabGeoNodeDuoWorkflowsSessionFileRegistriesFilterBuilder.builder()
                         .build(),
                 selection);
     }

@@ -30,6 +30,11 @@ final class GitLabMergeRequestsAggregationResponseSelectorImpl
     }
 
     @Override
+    public @Nullable Integer authorsCount() {
+        return cursor.scalar("authorsCount", LeafType.INT);
+    }
+
+    @Override
     public <R extends @Nullable Object> @Nullable R codeReviewTime(
             final Function<GitLabMergeRequestsAggregationResponseCodeReviewTimeMetricsSelector, R> selection) {
         return cursor.object(
@@ -44,6 +49,11 @@ final class GitLabMergeRequestsAggregationResponseSelectorImpl
         return cursor.object(
                 "dimensions",
                 child -> selection.apply(new GitLabMergeRequestsAggregationResponseDimensionsSelectorImpl(child)));
+    }
+
+    @Override
+    public @Nullable Double mergedPerAuthorRatio() {
+        return cursor.scalar("mergedPerAuthorRatio", LeafType.FLOAT);
     }
 
     @Override

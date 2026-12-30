@@ -14,5 +14,7 @@ public interface GitLabCiJobTokenAccessibleProjectSelector {
 
     String path();
 
+    @Nullable String webPath();
+
     @Nullable String webUrl();
 }

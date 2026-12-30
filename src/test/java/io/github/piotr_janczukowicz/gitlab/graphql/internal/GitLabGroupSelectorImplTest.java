@@ -66,9 +66,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceFramewo
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceCheckName;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceStandardsAdherenceSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationInputBuilder;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComponentVersionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabContactSort;
@@ -92,6 +89,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabCustomizableDashb
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyAggregationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallActivitySummarySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallRuleActivitySelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyFirewallStatus;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyLocationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyBlobSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencyProxyImageTtlGroupPolicySelector;
@@ -102,8 +101,14 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDependencySort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraMetricSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraPerformanceScoreCountSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDoraProjectFilterInputBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowGroupEnablementSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSessionArtifactNegatedFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSessionArtifactSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowSourceType;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatus;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowStatusGroup;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabDuoWorkflowsWorkflowSort;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEgressNodeSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicBoardSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabEpicSelector;
@@ -149,6 +154,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDependencyLo
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDescendantGroupsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDoraPerformanceScoreCountsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDuoWorkflowSessionArtifactsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupDuoWorkflowWorkflowsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEnvironmentScopesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupEpicsFilterBuilder;
@@ -164,7 +170,6 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupLabelsFilter
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberRelation;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberRolesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMemberSelector;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestViolationsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMergeRequestsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupMilestonesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGroupOrganizationStateCountsFilterBuilder;
@@ -389,6 +394,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemTypeSelec
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetCustomFieldFilterInputTypeBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemWidgetStatusFilterInputBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemsSavedViewsSort;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkflowEnvironment;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncDefectSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncDefectSubjectKind;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkforceSyncStatusSelector;
@@ -483,7 +489,8 @@ class GitLabGroupSelectorImplTest {
             + "\"dependencies\":{\"nodes\": [{\"hasDependencyPaths\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + ","
             + "\"dependencyAggregations\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"dependencyFirewallActivitySummary\":{\"activeRules\": 1}" + ","
+            + "," + "\"dependencyFirewall\":{\"status\": \"OFF\"}" + ","
+            + "\"dependencyFirewallActivitySummary\":{\"activeRules\": 1}" + ","
             + "\"dependencyFirewallRuleActivity\":[{\"activityCount\": 1}]" + ","
             + "\"dependencyLocations\":{\"nodes\": [{\"hasDependencyPaths\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"dependencyProxyBlobCount\":1" + ","
@@ -501,8 +508,11 @@ class GitLabGroupSelectorImplTest {
             + "\"duoMcpServerNames\":[\"x\"]" + "," + "\"duoSettingsPath\":\"x\"" + ","
             + "\"duoWorkflowRunnerAvailable\":true" + ","
             + "\"duoWorkflowSessionArtifacts\":{\"nodes\": [{\"agentType\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + "," + "\"duoWorkflowUsableRunnerType\":\"x\"" + "," + "\"editPath\":\"x\"" + ","
-            + "\"emailsDisabled\":true" + "," + "\"emailsEnabled\":true" + "," + "\"enforceFreeUserCap\":true" + ","
+            + "," + "\"duoWorkflowStatusCheck\":{\"enabledFoundationalFlows\": [\"x\"]}" + ","
+            + "\"duoWorkflowUsableRunnerType\":\"x\"" + ","
+            + "\"duoWorkflowWorkflows\":{\"nodes\": [{\"agentName\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
+            + "," + "\"editPath\":\"x\"" + "," + "\"emailsDisabled\":true" + "," + "\"emailsEnabled\":true" + ","
+            + "\"enforceFreeUserCap\":true" + ","
             + "\"environmentScopes\":{\"nodes\": [{\"name\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"epic\":{\"blocked\": true}" + "," + "\"epicBoard\":{\"displayColors\": true}" + ","
             + "\"epicBoards\":{\"nodes\": [{\"displayColors\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -544,8 +554,6 @@ class GitLabGroupSelectorImplTest {
             + "\"maxAccessLevel\":{\"humanAccess\": \"x\"}" + ","
             + "\"memberRoles\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"mentionsDisabled\":true" + ","
-            + "\"mergeRequestViolations\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
-            + ","
             + "\"mergeRequests\":{\"nodes\": [{\"allowCollaboration\": true}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"mergeRequestsEnabled\":true" + "," + "\"metadata\":{\"groupId\": \"x\"}" + ","
             + "\"milestones\":{\"nodes\": [{\"createdAt\": \"2024-05-01T10:15:30Z\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -697,6 +705,7 @@ class GitLabGroupSelectorImplTest {
                 GitLabGroupAiCatalogItemsFilterBuilder.builder()
                         .itemTypes(List.of(GitLabAiCatalogItemType.AGENT))
                         .enabledBy(List.of(GitLabAiCatalogGroupItemEnabledBy.INHERITANCE))
+                        .excludeFoundational(true)
                         .search("x")
                         .sort(GitLabAiCatalogItemsSort.CATALOG_PRIORITY)
                         .build(),
@@ -941,6 +950,7 @@ class GitLabGroupSelectorImplTest {
                         .projectIds(List.of("x"))
                         .build(),
                 GitLabDependencyAggregationSelector::id));
+        values.add(selector.dependencyFirewall(GitLabDependencyFirewallSelector::status));
         values.add(selector.dependencyFirewallActivitySummary(
                 GitLabGroupDependencyFirewallActivitySummaryFilterBuilder.builder()
                         .from(LocalDate.of(2024, 5, 1))
@@ -1013,7 +1023,30 @@ class GitLabGroupSelectorImplTest {
                         .projectPath("x")
                         .build(),
                 GitLabDuoWorkflowSessionArtifactSelector::agentType));
+        values.add(selector.duoWorkflowStatusCheck(GitLabDuoWorkflowGroupEnablementSelector::enabledFoundationalFlows));
         values.add(selector.duoWorkflowUsableRunnerType());
+        values.add(selector.duoWorkflowWorkflows(
+                Paging.first(1),
+                GitLabGroupDuoWorkflowWorkflowsFilterBuilder.builder()
+                        .projectPath("x")
+                        .projectId("x")
+                        .namespaceId("x")
+                        .mergeRequestIid("x")
+                        .type("x")
+                        .excludeTypes(List.of("x"))
+                        .excludeSourceTypes(List.of(GitLabDuoWorkflowSourceType.SLACK))
+                        .excludeCreatedInteractiveCliSessions(true)
+                        .sort(GitLabDuoWorkflowsWorkflowSort.STATUS_ASC)
+                        .environment(GitLabWorkflowEnvironment.CHAT_PARTIAL)
+                        .workflowId("x")
+                        .ids(List.of("x"))
+                        .search("x")
+                        .statusGroup(GitLabDuoWorkflowStatusGroup.ACTIVE)
+                        .statuses(List.of(GitLabDuoWorkflowStatus.CREATED))
+                        .updatedAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .workItemIid("x")
+                        .build(),
+                GitLabDuoWorkflowSelector::agentName));
         values.add(selector.editPath());
         values.add(selector.emailsDisabled());
         values.add(selector.emailsEnabled());
@@ -1272,13 +1305,6 @@ class GitLabGroupSelectorImplTest {
                         .build(),
                 GitLabMemberRoleSelector::createdAt));
         values.add(selector.mentionsDisabled());
-        values.add(selector.mergeRequestViolations(
-                Paging.first(1),
-                GitLabGroupMergeRequestViolationsFilterBuilder.builder()
-                        .sort(GitLabComplianceViolationSort.SEVERITY_LEVEL_DESC)
-                        .filters(GitLabComplianceViolationInputBuilder.builder().build())
-                        .build(),
-                GitLabComplianceViolationSelector::id));
         values.add(selector.mergeRequests(
                 Paging.first(1),
                 GitLabGroupMergeRequestsFilterBuilder.builder()
@@ -1710,6 +1736,8 @@ class GitLabGroupSelectorImplTest {
                         .dueDateAfter(LocalDate.of(2024, 5, 1))
                         .dueDateBefore(LocalDate.of(2024, 5, 1))
                         .dueDateWildcard(GitLabVulnerabilityDueDateWildcardId.NONE)
+                        .detectedAfter(LocalDate.of(2024, 5, 1))
+                        .detectedBefore(LocalDate.of(2024, 5, 1))
                         .trackedRefIds(List.of("x"))
                         .trackedRefsScope(GitLabSecurityTrackedRefScope.DEFAULT_BRANCHES)
                         .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
@@ -1777,6 +1805,8 @@ class GitLabGroupSelectorImplTest {
                         .dueDateAfter(LocalDate.of(2024, 5, 1))
                         .dueDateBefore(LocalDate.of(2024, 5, 1))
                         .dueDateWildcard(GitLabVulnerabilityDueDateWildcardId.NONE)
+                        .detectedAfter(LocalDate.of(2024, 5, 1))
+                        .detectedBefore(LocalDate.of(2024, 5, 1))
                         .securityAttributesFilters(List.of(GitLabAttributeFilterInputBuilder.builder()
                                 .operator(GitLabAttributeFilterOperator.IS_ONE_OF)
                                 .attributes(List.of("x"))
@@ -1804,6 +1834,7 @@ class GitLabGroupSelectorImplTest {
                 GitLabGroupWorkItemDescriptionTemplatesFilterBuilder.builder()
                         .name("x")
                         .search("x")
+                        .nameSearch("x")
                         .build(),
                 GitLabWorkItemDescriptionTemplateSelector::category));
         values.add(selector.workItemMoveTargets(
@@ -2019,6 +2050,7 @@ class GitLabGroupSelectorImplTest {
                 Paging.first(1), GitLabDoraPerformanceScoreCountSelector::highProjectsCount));
         values.add(selector.duoWorkflowSessionArtifacts(
                 Paging.first(1), GitLabDuoWorkflowSessionArtifactSelector::agentType));
+        values.add(selector.duoWorkflowWorkflows(Paging.first(1), GitLabDuoWorkflowSelector::agentName));
         values.add(selector.environmentScopes(Paging.first(1), GitLabCiGroupEnvironmentScopeSelector::name));
         values.add(selector.epic(GitLabEpicSelector::blocked));
         values.add(selector.epics(Paging.first(1), GitLabEpicSelector::blocked));
@@ -2032,7 +2064,6 @@ class GitLabGroupSelectorImplTest {
         values.add(selector.iterations(Paging.first(1), GitLabIterationSelector::createdAt));
         values.add(selector.labels(Paging.first(1), GitLabLabelSelector::archived));
         values.add(selector.memberRoles(Paging.first(1), GitLabMemberRoleSelector::createdAt));
-        values.add(selector.mergeRequestViolations(Paging.first(1), GitLabComplianceViolationSelector::id));
         values.add(selector.mergeRequests(Paging.first(1), GitLabMergeRequestSelector::allowCollaboration));
         values.add(selector.milestones(Paging.first(1), GitLabMilestoneSelector::createdAt));
         values.add(selector.organizationStateCounts(GitLabOrganizationStateCountsSelector::active));
@@ -2172,6 +2203,7 @@ class GitLabGroupSelectorImplTest {
                         new Connection<>(List.of(BigInteger.ONE), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of("x"), false, null),
+                        GitLabDependencyFirewallStatus.OFF,
                         1,
                         List.of(1),
                         new Connection<>(List.of(true), false, null),
@@ -2198,7 +2230,9 @@ class GitLabGroupSelectorImplTest {
                         "x",
                         true,
                         new Connection<>(List.of("x"), false, null),
+                        List.of("x"),
                         "x",
+                        new Connection<>(List.of("x"), false, null),
                         "x",
                         true,
                         true,
@@ -2252,7 +2286,6 @@ class GitLabGroupSelectorImplTest {
                         "x",
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         true,
-                        new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(true), false, null),
                         true,
                         "x",
@@ -2418,6 +2451,7 @@ class GitLabGroupSelectorImplTest {
                         new Connection<>(List.of(1), false, null),
                         new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of("x"), false, null),
+                        new Connection<>(List.of("x"), false, null),
                         true,
                         new Connection<>(List.of(true), false, null),
                         1,
@@ -2429,7 +2463,6 @@ class GitLabGroupSelectorImplTest {
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
-                        new Connection<>(List.of("x"), false, null),
                         new Connection<>(List.of(true), false, null),
                         new Connection<>(List.of(Instant.parse(VALUE_2024_05_01_T10_15_30_Z)), false, null),
                         1,

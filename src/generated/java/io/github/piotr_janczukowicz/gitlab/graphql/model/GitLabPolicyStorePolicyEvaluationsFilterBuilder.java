@@ -6,7 +6,7 @@ import java.time.Instant;
 @Generated
 public final class GitLabPolicyStorePolicyEvaluationsFilterBuilder {
 
-    private Integer policyId;
+    private String policyId;
     private GitLabGovernPolicyEvaluationMode mode;
     private GitLabGovernPolicyEvaluationVerdict verdict;
     private Instant evaluatedAfter;
@@ -27,7 +27,7 @@ public final class GitLabPolicyStorePolicyEvaluationsFilterBuilder {
                 .evaluatedBefore(from.evaluatedBefore());
     }
 
-    public GitLabPolicyStorePolicyEvaluationsFilterBuilder policyId(final Integer policyId) {
+    public GitLabPolicyStorePolicyEvaluationsFilterBuilder policyId(final String policyId) {
         this.policyId = policyId;
         return this;
     }

@@ -44,9 +44,9 @@ class GitLabCiJobSelectorImplTest {
             + "\"downstreamPipeline\":{\"active\": true}" + "," + "\"duration\":1" + ","
             + "\"erasedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"exitCode\":1" + ","
             + "\"expandedEnvironmentName\":\"x\"" + "," + "\"failureMessage\":\"x\"" + ","
-            + "\"finishedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"id\":\"x\"" + "," + "\"inputs\":[{\"name\": \"x\"}]"
-            + "," + "\"inputsSpec\":[{\"default\": \"text\"}]" + "," + "\"jobDescription\":\"x\"" + ","
-            + "\"kind\":\"BUILD\"" + "," + "\"manualJob\":true" + ","
+            + "\"finishedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"hasOutdatedDeployment\":true" + "," + "\"id\":\"x\""
+            + "," + "\"inputs\":[{\"name\": \"x\"}]" + "," + "\"inputsSpec\":[{\"default\": \"text\"}]" + ","
+            + "\"jobDescription\":\"x\"" + "," + "\"kind\":\"BUILD\"" + "," + "\"manualJob\":true" + ","
             + "\"manualVariables\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"name\":\"x\"" + ","
             + "\"needs\":{\"nodes\": [{\"id\": \"x\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
@@ -66,6 +66,7 @@ class GitLabCiJobSelectorImplTest {
             + "\"userId\":\"x\"" + "," + "\"userPermissions\":{\"cancelBuild\": true}" + "," + "\"webPath\":\"x\""
             + "}";
 
+    @SuppressWarnings("PMD.NcssCount")
     private static List<Object> readWithArguments(final GitLabCiJobSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.active());
@@ -86,6 +87,7 @@ class GitLabCiJobSelectorImplTest {
         values.add(selector.expandedEnvironmentName());
         values.add(selector.failureMessage());
         values.add(selector.finishedAt());
+        values.add(selector.hasOutdatedDeployment());
         values.add(selector.id());
         values.add(selector.inputs(GitLabCiInputsFieldSelector::name));
         values.add(selector.inputsSpec(GitLabCiInputsSpecSelector::defaultValue));
@@ -156,6 +158,7 @@ class GitLabCiJobSelectorImplTest {
                         "x",
                         "x",
                         Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
+                        true,
                         "x",
                         List.of("x"),
                         List.of(GitLabCiInputsValue.of("text")),

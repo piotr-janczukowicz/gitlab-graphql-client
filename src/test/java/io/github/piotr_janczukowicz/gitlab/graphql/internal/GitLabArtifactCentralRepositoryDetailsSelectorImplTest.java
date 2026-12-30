@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralArtifactFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralAssignableUserSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralCurrentUserAccessSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDebianPackageDetailsSelector;
@@ -10,6 +11,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralDe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralImageSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralManifestDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRemoteSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsImagesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryDetailsPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryFormat;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryKind;
@@ -17,7 +19,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRe
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryStatisticsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRepositoryVisibility;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRole;
-import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSettingsSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralRpmSettingsDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralUpstreamRepositoryAssociationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabArtifactCentralVersionDetailsSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabUserCoreSelector;
@@ -34,7 +36,10 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabArtifactCentralRepositoryDetailsSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"artifactsCount\":\"1\"" + ","
+    private static final String VALUE_2024_05_01_T10_15_30_Z = "2024-05-01T10:15:30Z";
+
+    private static final String RESPONSE = "{" + "\"artifactFilters\":[\"NAME\"]" + "," + "\"artifactsCount\":\"1\""
+            + ","
             + "\"assignableUsers\":{\"nodes\": [{\"inheritedRole\": \"ARTIFACT_VIEWER\"}], \"pageInfo\": {\"hasNextPage\": false, \"endCursor\": null}}"
             + "," + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"createdBy\":{\"active\": true}" + ","
             + "\"currentUserAccess\":{\"canReadInheritedRoles\": true}" + ","
@@ -54,6 +59,7 @@ class GitLabArtifactCentralRepositoryDetailsSelectorImplTest {
 
     private static List<Object> readWithArguments(final GitLabArtifactCentralRepositoryDetailsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.artifactFilters());
         values.add(selector.artifactsCount());
         values.add(selector.assignableUsers(
                 "x", Paging.first(1), GitLabArtifactCentralAssignableUserSelector::inheritedRole));
@@ -67,7 +73,15 @@ class GitLabArtifactCentralRepositoryDetailsSelectorImplTest {
         values.add(selector.format());
         values.add(selector.id());
         values.add(selector.image("x", GitLabArtifactCentralImageSelector::id));
-        values.add(selector.images(Paging.first(1), GitLabArtifactCentralImageSelector::id));
+        values.add(selector.images(
+                Paging.first(1),
+                GitLabArtifactCentralRepositoryDetailsImagesFilterBuilder.builder()
+                        .search("x")
+                        .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .lastDownloadedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .build(),
+                GitLabArtifactCentralImageSelector::id));
         values.add(selector.kind());
         values.add(selector.lastUpdatedAt());
         values.add(selector.manifest("x", "x", GitLabArtifactCentralManifestDetailsSelector::architecture));
@@ -81,11 +95,17 @@ class GitLabArtifactCentralRepositoryDetailsSelectorImplTest {
                 Paging.first(1),
                 GitLabArtifactCentralRepositoryDetailsPackagesFilterBuilder.builder()
                         .search("x")
+                        .createdAfter(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .createdBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .lastDownloadedBefore(Instant.parse(VALUE_2024_05_01_T10_15_30_Z))
+                        .sizeMin(BigInteger.ONE)
+                        .sizeMax(BigInteger.ONE)
                         .build(),
                 child -> child.on(
                         GitLabArtifactCentralDebianPackageSelector.class,
                         GitLabArtifactCentralDebianPackageSelector::id)));
-        values.add(selector.rpmSettings(GitLabArtifactCentralRpmSettingsSelector::secondarySigningKeyFingerprint));
+        values.add(
+                selector.rpmSettings(GitLabArtifactCentralRpmSettingsDetailsSelector::secondarySigningKeyFingerprint));
         values.add(selector.settings(GitLabArtifactCentralRemoteSettingsSelector::cacheValidityHours));
         values.add(selector.sizeBytes());
         values.add(selector.statistics(GitLabArtifactCentralRepositoryStatisticsSelector::imagesCount));
@@ -100,6 +120,7 @@ class GitLabArtifactCentralRepositoryDetailsSelectorImplTest {
     private static List<Object> readWithoutArguments(
             final GitLabArtifactCentralRepositoryDetailsSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.images(Paging.first(1), GitLabArtifactCentralImageSelector::id));
         values.add(selector.packages(
                 Paging.first(1),
                 child -> child.on(
@@ -119,9 +140,10 @@ class GitLabArtifactCentralRepositoryDetailsSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
+                        List.of(GitLabArtifactCentralArtifactFilter.NAME),
                         BigInteger.ONE,
                         new Connection<>(List.of(GitLabArtifactCentralRole.ARTIFACT_VIEWER), false, null),
-                        Instant.parse("2024-05-01T10:15:30Z"),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         true,
                         true,
                         "x",
@@ -132,7 +154,7 @@ class GitLabArtifactCentralRepositoryDetailsSelectorImplTest {
                         "x",
                         new Connection<>(List.of("x"), false, null),
                         GitLabArtifactCentralRepositoryKind.HOSTED,
-                        Instant.parse("2024-05-01T10:15:30Z"),
+                        Instant.parse(VALUE_2024_05_01_T10_15_30_Z),
                         "x",
                         "x",
                         "x",
@@ -157,6 +179,8 @@ class GitLabArtifactCentralRepositoryDetailsSelectorImplTest {
 
         final List<Object> values = readWithoutArguments(selector);
 
-        assertThat(values).containsExactly(new Connection<>(List.of("x"), false, null));
+        assertThat(values)
+                .containsExactly(
+                        new Connection<>(List.of("x"), false, null), new Connection<>(List.of("x"), false, null));
     }
 }

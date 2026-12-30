@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabWorkItemSoftwareFactorySelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import java.util.List;
 
 final class GitLabWorkItemSoftwareFactorySelectorImpl implements GitLabWorkItemSoftwareFactorySelector {
 
@@ -20,5 +21,10 @@ final class GitLabWorkItemSoftwareFactorySelectorImpl implements GitLabWorkItemS
     @Override
     public boolean inFactory() {
         return cursor.requiredScalar("inFactory", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public List<String> stages() {
+        return cursor.requiredScalarList("stages", LeafType.STRING);
     }
 }

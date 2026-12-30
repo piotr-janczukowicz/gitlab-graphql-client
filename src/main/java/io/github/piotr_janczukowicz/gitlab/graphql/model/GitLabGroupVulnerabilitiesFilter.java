@@ -36,6 +36,8 @@ public record GitLabGroupVulnerabilitiesFilter(
         @Experimental @Nullable LocalDate dueDateAfter,
         @Experimental @Nullable LocalDate dueDateBefore,
         @Experimental @Nullable GitLabVulnerabilityDueDateWildcardId dueDateWildcard,
+        @Experimental @Nullable LocalDate detectedAfter,
+        @Experimental @Nullable LocalDate detectedBefore,
         @Experimental @Nullable List<String> trackedRefIds,
         @Experimental @Nullable GitLabSecurityTrackedRefScope trackedRefsScope,
         @Nullable List<GitLabAttributeFilterInput> securityAttributesFilters,

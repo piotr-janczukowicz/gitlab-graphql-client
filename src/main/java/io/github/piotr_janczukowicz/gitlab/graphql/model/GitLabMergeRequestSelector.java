@@ -78,7 +78,8 @@ public interface GitLabMergeRequestSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    <R extends @Nullable Object> List<R> conflictFiles(Function<GitLabMergeRequestConflictSelector, R> selection);
+    <R extends @Nullable Object> Connection<R> conflictFiles(
+            Paging paging, Function<GitLabMergeRequestConflictSelector, R> selection);
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -344,6 +345,11 @@ public interface GitLabMergeRequestSelector {
             Paging paging, Function<GitLabMergeRequestResourceLabelEventSelector, R> selection);
 
     @Nullable Boolean retargeted();
+
+    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
+    @Experimental
+    <R extends @Nullable Object> Connection<R> reviewDiscussions(
+            String reviewId, Paging paging, Function<GitLabDiscussionSelector, R> selection);
 
     <R extends @Nullable Object> Connection<R> reviewers(
             Paging paging, Function<GitLabMergeRequestReviewerSelector, R> selection);

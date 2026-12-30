@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileGssMinConfidence;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileImageSuffix;
 import io.github.piotr_janczukowicz.graphql.internal.SelectorReads;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -12,13 +13,19 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabSecretDetectionConfigurationSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"excludedPaths\":[\"x\"]" + "," + "\"historicScan\":true" + ","
-            + "\"imageSuffix\":\"DEFAULT\"" + "," + "\"logOptions\":\"x\"" + "," + "\"rulesetGitReference\":\"x\"" + ","
-            + "\"runnerTags\":[\"x\"]" + "," + "\"secureAnalyzersPrefix\":\"x\"" + "}";
+    private static final String RESPONSE = "{" + "\"enableGss\":true" + "," + "\"excludedPaths\":[\"x\"]" + ","
+            + "\"gssAnalyzerVersion\":\"x\"" + "," + "\"gssEnableGenericSecrets\":true" + ","
+            + "\"gssMinConfidence\":\"LOW\"" + "," + "\"historicScan\":true" + "," + "\"imageSuffix\":\"DEFAULT\"" + ","
+            + "\"logOptions\":\"x\"" + "," + "\"rulesetGitReference\":\"x\"" + "," + "\"runnerTags\":[\"x\"]" + ","
+            + "\"secureAnalyzersPrefix\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabSecretDetectionConfigurationSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.enableGss());
         values.add(selector.excludedPaths());
+        values.add(selector.gssAnalyzerVersion());
+        values.add(selector.gssEnableGenericSecrets());
+        values.add(selector.gssMinConfidence());
         values.add(selector.historicScan());
         values.add(selector.imageSuffix());
         values.add(selector.logOptions());
@@ -39,6 +46,16 @@ class GitLabSecretDetectionConfigurationSelectorImplTest {
 
         assertThat(values)
                 .containsExactly(
-                        List.of("x"), true, GitLabSecurityScanProfileImageSuffix.DEFAULT, "x", "x", List.of("x"), "x");
+                        true,
+                        List.of("x"),
+                        "x",
+                        true,
+                        GitLabSecurityScanProfileGssMinConfidence.LOW,
+                        true,
+                        GitLabSecurityScanProfileImageSuffix.DEFAULT,
+                        "x",
+                        "x",
+                        List.of("x"),
+                        "x");
     }
 }

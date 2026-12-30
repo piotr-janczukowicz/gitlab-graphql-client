@@ -48,6 +48,11 @@ final class GitLabGroupInterfaceSelectorImpl implements GitLabGroupInterfaceSele
     }
 
     @Override
+    public @Nullable String webPath() {
+        return cursor.scalar("webPath", LeafType.STRING);
+    }
+
+    @Override
     public @Nullable String webUrl() {
         return cursor.scalar("webUrl", LeafType.STRING);
     }

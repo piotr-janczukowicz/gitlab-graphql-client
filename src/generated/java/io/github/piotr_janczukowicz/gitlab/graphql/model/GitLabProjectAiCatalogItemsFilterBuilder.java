@@ -11,6 +11,7 @@ public final class GitLabProjectAiCatalogItemsFilterBuilder {
     private List<GitLabAiCatalogProjectItemEnabledBy> enabledBy;
     private Boolean allAvailable;
     private Boolean managed;
+    private Boolean excludeFoundational;
     private String search;
     private GitLabAiCatalogItemsSort sort;
 
@@ -27,6 +28,7 @@ public final class GitLabProjectAiCatalogItemsFilterBuilder {
                 .enabledBy(from.enabledBy())
                 .allAvailable(from.allAvailable())
                 .managed(from.managed())
+                .excludeFoundational(from.excludeFoundational())
                 .search(from.search())
                 .sort(from.sort());
     }
@@ -56,6 +58,11 @@ public final class GitLabProjectAiCatalogItemsFilterBuilder {
         return this;
     }
 
+    public GitLabProjectAiCatalogItemsFilterBuilder excludeFoundational(final Boolean excludeFoundational) {
+        this.excludeFoundational = excludeFoundational;
+        return this;
+    }
+
     public GitLabProjectAiCatalogItemsFilterBuilder search(final String search) {
         this.search = search;
         return this;
@@ -67,6 +74,6 @@ public final class GitLabProjectAiCatalogItemsFilterBuilder {
     }
 
     public GitLabProjectAiCatalogItemsFilter build() {
-        return new GitLabProjectAiCatalogItemsFilter(itemTypes, enabled, enabledBy, allAvailable, managed, search, sort);
+        return new GitLabProjectAiCatalogItemsFilter(itemTypes, enabled, enabledBy, allAvailable, managed, excludeFoundational, search, sort);
     }
 }

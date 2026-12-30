@@ -19,7 +19,7 @@ class GitLabGovernPolicySelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"actions\":[\"text\"]" + ","
             + "\"createdAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"description\":\"x\"" + ","
-            + "\"group\":{\"achievementsPath\": \"x\"}" + "," + "\"id\":1" + "," + "\"inherited\":true" + ","
+            + "\"group\":{\"achievementsPath\": \"x\"}" + "," + "\"id\":\"x\"" + "," + "\"inherited\":true" + ","
             + "\"lifecycleState\":\"x\"" + "," + "\"mode\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"namespaceId\":1"
             + "," + "\"organizationId\":1" + "," + "\"policyRego\":\"x\"" + "," + "\"policyScope\":\"text\"" + ","
             + "\"rules\":[\"text\"]" + "," + "\"scopeDimensions\":[\"x\"]" + "," + "\"scopeRego\":\"x\"" + ","
@@ -64,7 +64,7 @@ class GitLabGovernPolicySelectorImplTest {
                         Instant.parse("2024-05-01T10:15:30Z"),
                         "x",
                         "x",
-                        1,
+                        "x",
                         true,
                         "x",
                         "x",

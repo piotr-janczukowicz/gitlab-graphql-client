@@ -41,7 +41,6 @@ class GitLabWorkItemDecisionCreateInputTest {
                 .clientMutationId("x")
                 .workItemId("x")
                 .question("x")
-                .title("x")
                 .description("x")
                 .discussionId("x")
                 .sourceLink("x")
@@ -60,7 +59,6 @@ class GitLabWorkItemDecisionCreateInputTest {
                         entry("clientMutationId", "x"),
                         entry("workItemId", "x"),
                         entry("question", "x"),
-                        entry("title", "x"),
                         entry("description", "x"),
                         entry("discussionId", "x"),
                         entry("sourceLink", "x"),

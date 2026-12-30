@@ -40,7 +40,6 @@ class GitLabWorkItemDecisionUpdateInputTest {
                 .clientMutationId("x")
                 .id("x")
                 .question("x")
-                .title("x")
                 .description("x")
                 .resolutionRationale("x")
                 .resolvedById("x")
@@ -60,7 +59,6 @@ class GitLabWorkItemDecisionUpdateInputTest {
                         entry("clientMutationId", "x"),
                         entry("id", "x"),
                         entry("question", "x"),
-                        entry("title", "x"),
                         entry("description", "x"),
                         entry("resolutionRationale", "x"),
                         entry("resolvedById", "x"),

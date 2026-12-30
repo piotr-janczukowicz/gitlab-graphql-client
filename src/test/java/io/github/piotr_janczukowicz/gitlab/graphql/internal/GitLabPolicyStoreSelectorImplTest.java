@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvalu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationVerdict;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyImpactSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyLifecycleStateFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabJson;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreActionSelector;
@@ -45,13 +46,14 @@ class GitLabPolicyStoreSelectorImplTest {
                 Paging.first(1),
                 GitLabPolicyStorePoliciesFilterBuilder.builder()
                         .triggerType("x")
-                        .ids(List.of(1))
+                        .ids(List.of("x"))
+                        .lifecycleState(GitLabGovernPolicyLifecycleStateFilter.ACTIVE)
                         .build(),
                 GitLabGovernPolicySelector::actions));
         values.add(selector.policyEvaluations(
                 Paging.first(1),
                 GitLabPolicyStorePolicyEvaluationsFilterBuilder.builder()
-                        .policyId(1)
+                        .policyId("x")
                         .mode(GitLabGovernPolicyEvaluationMode.AUDIT)
                         .verdict(GitLabGovernPolicyEvaluationVerdict.ALLOW)
                         .evaluatedAfter(Instant.parse("2024-05-01T10:15:30Z"))

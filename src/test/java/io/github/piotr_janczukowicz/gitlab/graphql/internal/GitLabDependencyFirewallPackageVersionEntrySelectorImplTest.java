@@ -11,12 +11,13 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabDependencyFirewallPackageVersionEntrySelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"name\":\"x\"" + "," + "\"reason\":\"x\"" + ","
-            + "\"referenceLink\":\"x\"" + "," + "\"version\":\"x\"" + "}";
+    private static final String RESPONSE = "{" + "\"exceptions\":[\"x\"]" + "," + "\"name\":\"x\"" + ","
+            + "\"reason\":\"x\"" + "," + "\"referenceLink\":\"x\"" + "," + "\"version\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(
             final GitLabDependencyFirewallPackageVersionEntrySelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.exceptions());
         values.add(selector.name());
         values.add(selector.reason());
         values.add(selector.referenceLink());
@@ -33,6 +34,6 @@ class GitLabDependencyFirewallPackageVersionEntrySelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", "x", "x");
+        assertThat(values).containsExactly(List.of("x"), "x", "x", "x", "x");
     }
 }

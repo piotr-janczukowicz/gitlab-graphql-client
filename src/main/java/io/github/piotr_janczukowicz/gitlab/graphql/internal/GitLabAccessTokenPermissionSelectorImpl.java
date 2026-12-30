@@ -36,6 +36,11 @@ final class GitLabAccessTokenPermissionSelectorImpl implements GitLabAccessToken
     }
 
     @Override
+    public boolean deprecated() {
+        return cursor.requiredScalar("deprecated", LeafType.BOOLEAN);
+    }
+
+    @Override
     public String description() {
         return cursor.requiredScalar("description", LeafType.STRING);
     }
@@ -43,6 +48,11 @@ final class GitLabAccessTokenPermissionSelectorImpl implements GitLabAccessToken
     @Override
     public String name() {
         return cursor.requiredScalar("name", LeafType.STRING);
+    }
+
+    @Override
+    public List<String> replacedBy() {
+        return cursor.requiredScalarList("replacedBy", LeafType.STRING);
     }
 
     @Override

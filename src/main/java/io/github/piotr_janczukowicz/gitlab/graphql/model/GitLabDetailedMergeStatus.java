@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.model;
 
+import io.github.piotr_janczukowicz.annotation.Experimental;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
 public enum GitLabDetailedMergeStatus {
@@ -17,6 +18,8 @@ public enum GitLabDetailedMergeStatus {
     EXTERNAL_STATUS_CHECKS("EXTERNAL_STATUS_CHECKS"),
     PREPARING("PREPARING"),
     JIRA_ASSOCIATION("JIRA_ASSOCIATION"),
+    @Experimental
+    MISSING_LINKED_WORK_ITEM("MISSING_LINKED_WORK_ITEM"),
     CONFLICT("CONFLICT"),
     NEED_REBASE("NEED_REBASE"),
     APPROVALS_SYNCING("APPROVALS_SYNCING"),

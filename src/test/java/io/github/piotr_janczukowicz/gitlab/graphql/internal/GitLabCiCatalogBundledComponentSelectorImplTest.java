@@ -13,11 +13,12 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabCiCatalogBundledComponentSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"id\":\"x\"" + "," + "\"includePath\":\"x\"" + ","
-            + "\"inputs\":[{\"default\": \"text\"}]" + "," + "\"name\":\"x\"" + "}";
+    private static final String RESPONSE = "{" + "\"description\":\"x\"" + "," + "\"id\":\"x\"" + ","
+            + "\"includePath\":\"x\"" + "," + "\"inputs\":[{\"default\": \"text\"}]" + "," + "\"name\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabCiCatalogBundledComponentSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
+        values.add(selector.description());
         values.add(selector.id());
         values.add(selector.includePath());
         values.add(selector.inputs(GitLabCiInputsSpecSelector::defaultValue));
@@ -34,6 +35,6 @@ class GitLabCiCatalogBundledComponentSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", List.of(GitLabCiInputsValue.of("text")), "x");
+        assertThat(values).containsExactly("x", "x", "x", List.of(GitLabCiInputsValue.of("text")), "x");
     }
 }

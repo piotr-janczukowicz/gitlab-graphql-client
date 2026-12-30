@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabGovernSettingsPreviewSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"error\":\"x\"" + "," + "\"incompletePolicyIds\":[1]" + ","
-            + "\"settings\":[{\"actual\": \"text\"}]" + "," + "\"undecidedPolicyIds\":[1]" + "}";
+    private static final String RESPONSE = "{" + "\"error\":\"x\"" + "," + "\"incompletePolicyIds\":[\"x\"]" + ","
+            + "\"settings\":[{\"actual\": \"text\"}]" + "," + "\"undecidedPolicyIds\":[\"x\"]" + "}";
 
     private static List<Object> readWithArguments(final GitLabGovernSettingsPreviewSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -34,6 +34,6 @@ class GitLabGovernSettingsPreviewSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", List.of(1), List.of(GitLabJson.of("text")), List.of(1));
+        assertThat(values).containsExactly("x", List.of("x"), List.of(GitLabJson.of("text")), List.of("x"));
     }
 }

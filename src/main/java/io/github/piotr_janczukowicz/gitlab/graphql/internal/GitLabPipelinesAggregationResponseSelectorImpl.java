@@ -9,6 +9,8 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregat
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseOutcomeRateFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseOutcomeRateFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseSourceRateFilter;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseSourceRateFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseTotalCountFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPipelinesAggregationResponseTotalCountFilterBuilder;
 import io.github.piotr_janczukowicz.graphql.internal.Argument;
@@ -66,6 +68,19 @@ final class GitLabPipelinesAggregationResponseSelectorImpl implements GitLabPipe
     @Override
     public @Nullable Double outcomeRate() {
         return outcomeRate(GitLabPipelinesAggregationResponseOutcomeRateFilterBuilder.builder()
+                .build());
+    }
+
+    @Override
+    public @Nullable Double sourceRate(final GitLabPipelinesAggregationResponseSourceRateFilter filter) {
+        requireNonNull(filter, PARAM_FILTER);
+        return cursor.scalar(
+                "sourceRate", LeafType.FLOAT, Argument.of("source", TYPE_STRING_NON_NULL_LIST, filter.source()));
+    }
+
+    @Override
+    public @Nullable Double sourceRate() {
+        return sourceRate(GitLabPipelinesAggregationResponseSourceRateFilterBuilder.builder()
                 .build());
     }
 

@@ -9,6 +9,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUserC
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSubscriptionUserCreditsUsageSelector;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.function.Function;
@@ -63,6 +64,11 @@ final class GitLabSubscriptionUserCreditsUsageSelectorImpl implements GitLabSubs
     @Override
     public @Nullable Boolean isOutdatedClient() {
         return cursor.scalar("isOutdatedClient", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable Instant lastEventTransactionAt() {
+        return cursor.scalar("lastEventTransactionAt", LeafType.INSTANT);
     }
 
     @Override

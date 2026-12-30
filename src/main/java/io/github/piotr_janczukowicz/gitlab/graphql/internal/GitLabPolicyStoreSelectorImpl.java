@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvalu
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyEvaluationVerdict;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyImpactSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicyLifecycleStateFilter;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabGovernPolicySelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreActionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabPolicyStoreImpactFilter;
@@ -71,7 +72,12 @@ final class GitLabPolicyStoreSelectorImpl implements GitLabPolicyStoreSelector {
                 Argument.of("first", "Int!", paging.count()),
                 Argument.of("after", TYPE_STRING, paging.cursor()),
                 Argument.of("triggerType", TYPE_STRING, filter.triggerType()),
-                Argument.of("ids", "[Int!]", filter.ids()));
+                Argument.of("ids", "[String!]", filter.ids()),
+                Argument.of(
+                        "lifecycleState",
+                        "GovernPolicyLifecycleStateFilter",
+                        filter.lifecycleState(),
+                        GitLabGovernPolicyLifecycleStateFilter::value));
     }
 
     @Override
@@ -92,7 +98,7 @@ final class GitLabPolicyStoreSelectorImpl implements GitLabPolicyStoreSelector {
                 child -> selection.apply(new GitLabGovernPolicyEvaluationSelectorImpl(child)),
                 Argument.of("first", "Int!", paging.count()),
                 Argument.of("after", TYPE_STRING, paging.cursor()),
-                Argument.of("policyId", "Int", filter.policyId()),
+                Argument.of("policyId", TYPE_STRING, filter.policyId()),
                 Argument.of(
                         "mode", "GovernPolicyEvaluationMode", filter.mode(), GitLabGovernPolicyEvaluationMode::value),
                 Argument.of(

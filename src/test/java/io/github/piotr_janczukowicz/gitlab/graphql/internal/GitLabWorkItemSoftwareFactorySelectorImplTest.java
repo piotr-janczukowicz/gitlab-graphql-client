@@ -11,12 +11,14 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabWorkItemSoftwareFactorySelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"canSend\":true" + "," + "\"inFactory\":true" + "}";
+    private static final String RESPONSE =
+            "{" + "\"canSend\":true" + "," + "\"inFactory\":true" + "," + "\"stages\":[\"x\"]" + "}";
 
     private static List<Object> readWithArguments(final GitLabWorkItemSoftwareFactorySelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.canSend());
         values.add(selector.inFactory());
+        values.add(selector.stages());
         return values;
     }
 
@@ -29,6 +31,6 @@ class GitLabWorkItemSoftwareFactorySelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly(true, true);
+        assertThat(values).containsExactly(true, true, List.of("x"));
     }
 }

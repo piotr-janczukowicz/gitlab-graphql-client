@@ -27,12 +27,10 @@ import io.github.piotr_janczukowicz.graphql.Connection;
 import io.github.piotr_janczukowicz.graphql.Paging;
 import io.github.piotr_janczukowicz.graphql.testsupport.AbstractGraphQLClientTest;
 import io.github.piotr_janczukowicz.http.HttpHeaderNames;
-import io.github.piotr_janczukowicz.http.HttpHeaders;
 import io.github.piotr_janczukowicz.http.HttpStatus;
 import io.github.piotr_janczukowicz.http.client.HttpException;
 import io.github.piotr_janczukowicz.http.client.authentication.AuthenticationProviders;
 import io.github.piotr_janczukowicz.http.testsupport.WireOptions;
-import io.github.piotr_janczukowicz.http.transport.HttpTransportConfiguration;
 import io.github.piotr_janczukowicz.pagination.PaginationConfiguration;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
 import io.github.piotr_janczukowicz.testsupport.IntegrationTest;
@@ -75,18 +73,7 @@ class GitLabGraphQLIntegrationTest
     @Override
     protected GitLabClient client(final URI server, final WireOptions options) {
         final GitLabClientConfiguration configuration = GitLabClientConfiguration.builder()
-                .baseUri(server)
-                .pagination(options.pagination())
-                .transport(HttpTransportConfiguration.builder()
-                        .connectTimeout(options.connectTimeout())
-                        .responseTimeout(options.responseTimeout())
-                        .maxResponseBytes(options.maxResponseBytes())
-                        .maxConcurrentRequests(options.maxConcurrentRequests())
-                        .maxSlotWait(options.maxSlotWait())
-                        .build())
-                .mutationInterval(options.mutationInterval())
-                .retry(options.retry())
-                .defaultHeaders(HttpHeaders.of(options.defaultHeaders()))
+                .settings(options.settings(server))
                 .build();
         return GitLabClients.create(AuthenticationProviders.bearer(options.token()), "test-agent/1.0", configuration);
     }
@@ -396,8 +383,9 @@ class GitLabGraphQLIntegrationTest
     @Test
     void of_shouldRefuseAndSendNothing_whenTheClientUsesAJobToken() throws Exception {
         HTTP.stub(POST, PATH, jsonOk("{\"data\":" + queryData() + "}"));
-        final GitLabClientConfiguration configuration =
-                GitLabClientConfiguration.builder().baseUri(HTTP.baseUri()).build();
+        final GitLabClientConfiguration configuration = GitLabClientConfiguration.builder()
+                .settings(s -> s.baseUri(HTTP.baseUri()))
+                .build();
 
         final Throwable thrown;
         try (GitLabClient client = GitLabClients.create(

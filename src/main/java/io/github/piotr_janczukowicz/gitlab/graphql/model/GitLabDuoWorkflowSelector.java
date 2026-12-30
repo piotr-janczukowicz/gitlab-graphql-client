@@ -185,14 +185,6 @@ public interface GitLabDuoWorkflowSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    @Nullable GitLabJson toolAccessPolicies(GitLabDuoWorkflowToolAccessPoliciesFilter filter);
-
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
-    @Nullable GitLabJson toolAccessPolicies();
-
-    /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
-    @Experimental
     <R extends @Nullable Object> @Nullable R toolAccessPolicy(
             GitLabDuoWorkflowToolAccessPolicyFilter filter,
             Function<GitLabDuoWorkflowToolAccessPolicySelector, R> selection);

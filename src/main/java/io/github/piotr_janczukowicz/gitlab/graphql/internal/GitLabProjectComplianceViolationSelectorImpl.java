@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiAuditEventSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAiGovernanceSessionSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabAuditEventSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceRequirementsControlSelector;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabComplianceViolationStatus;
@@ -47,6 +48,13 @@ final class GitLabProjectComplianceViolationSelectorImpl implements GitLabProjec
     @Override
     public @Nullable String aiAuditEventId() {
         return cursor.scalar("aiAuditEventId", LeafType.STRING);
+    }
+
+    @Override
+    public <R extends @Nullable Object> @Nullable R aiGovernanceSession(
+            final Function<GitLabAiGovernanceSessionSelector, R> selection) {
+        return cursor.object(
+                "aiGovernanceSession", child -> selection.apply(new GitLabAiGovernanceSessionSelectorImpl(child)));
     }
 
     @Override

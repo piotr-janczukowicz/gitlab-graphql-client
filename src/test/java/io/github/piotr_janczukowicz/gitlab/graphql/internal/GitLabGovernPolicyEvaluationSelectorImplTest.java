@@ -17,11 +17,12 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabGovernPolicyEvaluationSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"environmentId\":1" + ","
-            + "\"evaluatedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"id\":\"x\"" + "," + "\"mode\":\"AUDIT\"" + ","
-            + "\"policyId\":1" + "," + "\"policyVersion\":1" + "," + "\"project\":{\"actualRepositorySizeLimit\": 1.5}"
-            + "," + "\"projectId\":1" + "," + "\"triggerType\":\"DEPLOYMENT_REQUESTED\"" + "," + "\"userId\":1" + ","
-            + "\"verdict\":\"ALLOW\"" + "," + "\"violations\":[{\"createdAt\": \"2024-05-01T10:15:30Z\"}]" + "}";
+    private static final String RESPONSE =
+            "{" + "\"environmentId\":1" + "," + "\"evaluatedAt\":\"2024-05-01T10:15:30Z\"" + "," + "\"id\":\"x\"" + ","
+                    + "\"mode\":\"AUDIT\"" + "," + "\"policyId\":\"x\"" + "," + "\"policyVersion\":1" + ","
+                    + "\"project\":{\"actualRepositorySizeLimit\": 1.5}" + "," + "\"projectId\":1" + ","
+                    + "\"triggerType\":\"DEPLOYMENT_REQUESTED\"" + "," + "\"userId\":1" + "," + "\"verdict\":\"ALLOW\""
+                    + "," + "\"violations\":[{\"createdAt\": \"2024-05-01T10:15:30Z\"}]" + "}";
 
     private static List<Object> readWithArguments(final GitLabGovernPolicyEvaluationSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -55,7 +56,7 @@ class GitLabGovernPolicyEvaluationSelectorImplTest {
                         Instant.parse("2024-05-01T10:15:30Z"),
                         "x",
                         GitLabGovernPolicyEvaluationMode.AUDIT,
-                        1,
+                        "x",
                         1,
                         1.5,
                         1,

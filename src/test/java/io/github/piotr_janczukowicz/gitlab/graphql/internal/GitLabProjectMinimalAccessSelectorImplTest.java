@@ -14,7 +14,8 @@ class GitLabProjectMinimalAccessSelectorImplTest {
 
     private static final String RESPONSE = "{" + "\"avatarUrl\":\"x\"" + "," + "\"description\":\"x\"" + ","
             + "\"fullPath\":\"x\"" + "," + "\"id\":\"x\"" + "," + "\"name\":\"x\"" + "," + "\"nameWithNamespace\":\"x\""
-            + "," + "\"userPermissions\":{\"adminAiCatalogItem\": true}" + "," + "\"webUrl\":\"x\"" + "}";
+            + "," + "\"userPermissions\":{\"adminAiCatalogItem\": true}" + "," + "\"webPath\":\"x\"" + ","
+            + "\"webUrl\":\"x\"" + "}";
 
     private static List<Object> readWithArguments(final GitLabProjectMinimalAccessSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
@@ -25,6 +26,7 @@ class GitLabProjectMinimalAccessSelectorImplTest {
         values.add(selector.name());
         values.add(selector.nameWithNamespace());
         values.add(selector.userPermissions(GitLabProjectPermissionsSelector::adminAiCatalogItem));
+        values.add(selector.webPath());
         values.add(selector.webUrl());
         return values;
     }
@@ -38,6 +40,6 @@ class GitLabProjectMinimalAccessSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", "x", "x", "x", "x", "x", true, "x");
+        assertThat(values).containsExactly("x", "x", "x", "x", "x", "x", true, "x", "x");
     }
 }

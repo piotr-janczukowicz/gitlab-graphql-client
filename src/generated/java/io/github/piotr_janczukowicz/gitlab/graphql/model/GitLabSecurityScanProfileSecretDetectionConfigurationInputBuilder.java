@@ -12,6 +12,10 @@ public final class GitLabSecurityScanProfileSecretDetectionConfigurationInputBui
     private String logOptions;
     private List<String> excludedPaths;
     private String rulesetGitReference;
+    private Boolean enableGss;
+    private Boolean gssEnableGenericSecrets;
+    private GitLabSecurityScanProfileGssMinConfidence gssMinConfidence;
+    private String gssAnalyzerVersion;
     private List<String> runnerTags;
 
     private GitLabSecurityScanProfileSecretDetectionConfigurationInputBuilder() {}
@@ -28,6 +32,10 @@ public final class GitLabSecurityScanProfileSecretDetectionConfigurationInputBui
                 .logOptions(from.logOptions())
                 .excludedPaths(from.excludedPaths())
                 .rulesetGitReference(from.rulesetGitReference())
+                .enableGss(from.enableGss())
+                .gssEnableGenericSecrets(from.gssEnableGenericSecrets())
+                .gssMinConfidence(from.gssMinConfidence())
+                .gssAnalyzerVersion(from.gssAnalyzerVersion())
                 .runnerTags(from.runnerTags());
     }
 
@@ -61,12 +69,32 @@ public final class GitLabSecurityScanProfileSecretDetectionConfigurationInputBui
         return this;
     }
 
+    public GitLabSecurityScanProfileSecretDetectionConfigurationInputBuilder enableGss(final Boolean enableGss) {
+        this.enableGss = enableGss;
+        return this;
+    }
+
+    public GitLabSecurityScanProfileSecretDetectionConfigurationInputBuilder gssEnableGenericSecrets(final Boolean gssEnableGenericSecrets) {
+        this.gssEnableGenericSecrets = gssEnableGenericSecrets;
+        return this;
+    }
+
+    public GitLabSecurityScanProfileSecretDetectionConfigurationInputBuilder gssMinConfidence(final GitLabSecurityScanProfileGssMinConfidence gssMinConfidence) {
+        this.gssMinConfidence = gssMinConfidence;
+        return this;
+    }
+
+    public GitLabSecurityScanProfileSecretDetectionConfigurationInputBuilder gssAnalyzerVersion(final String gssAnalyzerVersion) {
+        this.gssAnalyzerVersion = gssAnalyzerVersion;
+        return this;
+    }
+
     public GitLabSecurityScanProfileSecretDetectionConfigurationInputBuilder runnerTags(final List<String> runnerTags) {
         this.runnerTags = runnerTags;
         return this;
     }
 
     public GitLabSecurityScanProfileSecretDetectionConfigurationInput build() {
-        return new GitLabSecurityScanProfileSecretDetectionConfigurationInput(secureAnalyzersPrefix, imageSuffix, historicScan, logOptions, excludedPaths, rulesetGitReference, runnerTags);
+        return new GitLabSecurityScanProfileSecretDetectionConfigurationInput(secureAnalyzersPrefix, imageSuffix, historicScan, logOptions, excludedPaths, rulesetGitReference, enableGss, gssEnableGenericSecrets, gssMinConfidence, gssAnalyzerVersion, runnerTags);
     }
 }

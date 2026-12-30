@@ -40,7 +40,8 @@ public record GitLabWorkItemCreateInput(
         @Experimental @Nullable List<GitLabWorkItemWidgetCustomFieldValueInputType> customFieldsWidget,
         @Experimental @Nullable String vulnerabilityId,
         @Experimental @Nullable GitLabWorkItemWidgetStatusInput statusWidget,
-        @Experimental @Nullable GitLabWorkItemWidgetAgentPlanInput agentPlanWidget) {
+        @Experimental @Nullable GitLabWorkItemWidgetAgentPlanInput agentPlanWidget,
+        @Experimental @Nullable GitLabWorkItemWidgetEscalationPolicyInput escalationPolicyWidget) {
     public GitLabWorkItemCreateInput {
         requireNonNull(title, "title");
         requireNonNull(workItemTypeId, "workItemTypeId");
@@ -87,6 +88,10 @@ public record GitLabWorkItemCreateInput(
                 .value("vulnerabilityId", vulnerabilityId)
                 .value("statusWidget", statusWidget, GitLabWorkItemWidgetStatusInput::toVariable)
                 .value("agentPlanWidget", agentPlanWidget, GitLabWorkItemWidgetAgentPlanInput::toVariable)
+                .value(
+                        "escalationPolicyWidget",
+                        escalationPolicyWidget,
+                        GitLabWorkItemWidgetEscalationPolicyInput::toVariable)
                 .build();
     }
 }

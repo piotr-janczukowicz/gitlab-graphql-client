@@ -9,6 +9,7 @@ public final class GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder
     private Instant createdAfter;
     private Instant createdBefore;
     private Boolean includeReferrers;
+    private Boolean includeChildren;
 
     private GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder() {}
 
@@ -20,7 +21,8 @@ public final class GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder
         return new GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder()
                 .createdAfter(from.createdAfter())
                 .createdBefore(from.createdBefore())
-                .includeReferrers(from.includeReferrers());
+                .includeReferrers(from.includeReferrers())
+                .includeChildren(from.includeChildren());
     }
 
     public GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder createdAfter(final Instant createdAfter) {
@@ -38,7 +40,12 @@ public final class GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder
         return this;
     }
 
+    public GitLabArtifactCentralImageMatchingManifestsCountFilterBuilder includeChildren(final Boolean includeChildren) {
+        this.includeChildren = includeChildren;
+        return this;
+    }
+
     public GitLabArtifactCentralImageMatchingManifestsCountFilter build() {
-        return new GitLabArtifactCentralImageMatchingManifestsCountFilter(createdAfter, createdBefore, includeReferrers);
+        return new GitLabArtifactCentralImageMatchingManifestsCountFilter(createdAfter, createdBefore, includeReferrers, includeChildren);
     }
 }

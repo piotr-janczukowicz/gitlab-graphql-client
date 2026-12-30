@@ -9,6 +9,7 @@ public enum GitLabMergeRequestReviewState {
     APPROVED("APPROVED"),
     UNAPPROVED("UNAPPROVED"),
     REVIEW_STARTED("REVIEW_STARTED"),
+    REVIEW_FAILED("REVIEW_FAILED"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitLabMergeRequestReviewState> VALUE_INDEX =

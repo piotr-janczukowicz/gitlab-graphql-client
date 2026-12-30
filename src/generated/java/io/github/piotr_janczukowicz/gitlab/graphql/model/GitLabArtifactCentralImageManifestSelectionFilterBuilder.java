@@ -10,6 +10,7 @@ public final class GitLabArtifactCentralImageManifestSelectionFilterBuilder {
     private Instant createdBefore;
     private GitLabArtifactCentralManifestSort sort;
     private Boolean includeReferrers;
+    private Boolean includeChildren;
 
     private GitLabArtifactCentralImageManifestSelectionFilterBuilder() {}
 
@@ -22,7 +23,8 @@ public final class GitLabArtifactCentralImageManifestSelectionFilterBuilder {
                 .createdAfter(from.createdAfter())
                 .createdBefore(from.createdBefore())
                 .sort(from.sort())
-                .includeReferrers(from.includeReferrers());
+                .includeReferrers(from.includeReferrers())
+                .includeChildren(from.includeChildren());
     }
 
     public GitLabArtifactCentralImageManifestSelectionFilterBuilder createdAfter(final Instant createdAfter) {
@@ -45,7 +47,12 @@ public final class GitLabArtifactCentralImageManifestSelectionFilterBuilder {
         return this;
     }
 
+    public GitLabArtifactCentralImageManifestSelectionFilterBuilder includeChildren(final Boolean includeChildren) {
+        this.includeChildren = includeChildren;
+        return this;
+    }
+
     public GitLabArtifactCentralImageManifestSelectionFilter build() {
-        return new GitLabArtifactCentralImageManifestSelectionFilter(createdAfter, createdBefore, sort, includeReferrers);
+        return new GitLabArtifactCentralImageManifestSelectionFilter(createdAfter, createdBefore, sort, includeReferrers, includeChildren);
     }
 }

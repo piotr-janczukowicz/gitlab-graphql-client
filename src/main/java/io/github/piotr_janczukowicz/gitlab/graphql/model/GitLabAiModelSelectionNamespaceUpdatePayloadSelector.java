@@ -16,5 +16,7 @@ public interface GitLabAiModelSelectionNamespaceUpdatePayloadSelector {
 
     @Nullable String clientMutationId();
 
+    List<GitLabAiModelSelectionErrorCode> errorCodes();
+
     List<String> errors();
 }

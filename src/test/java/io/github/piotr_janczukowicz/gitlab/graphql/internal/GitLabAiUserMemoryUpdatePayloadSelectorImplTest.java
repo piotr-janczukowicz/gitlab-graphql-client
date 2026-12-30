@@ -12,12 +12,13 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class GitLabAiUserMemoryUpdatePayloadSelectorImplTest {
 
-    private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"errors\":[\"x\"]" + ","
-            + "\"userMemory\":{\"content\": \"x\"}" + "}";
+    private static final String RESPONSE = "{" + "\"clientMutationId\":\"x\"" + "," + "\"conflict\":true" + ","
+            + "\"errors\":[\"x\"]" + "," + "\"userMemory\":{\"content\": \"x\"}" + "}";
 
     private static List<Object> readWithArguments(final GitLabAiUserMemoryUpdatePayloadSelectorImpl selector) {
         final List<Object> values = new ArrayList<>();
         values.add(selector.clientMutationId());
+        values.add(selector.conflict());
         values.add(selector.errors());
         values.add(selector.userMemory(GitLabAiUserMemorySelector::content));
         return values;
@@ -32,6 +33,6 @@ class GitLabAiUserMemoryUpdatePayloadSelectorImplTest {
 
         final List<Object> values = readWithArguments(selector);
 
-        assertThat(values).containsExactly("x", List.of("x"), "x");
+        assertThat(values).containsExactly("x", true, List.of("x"), "x");
     }
 }

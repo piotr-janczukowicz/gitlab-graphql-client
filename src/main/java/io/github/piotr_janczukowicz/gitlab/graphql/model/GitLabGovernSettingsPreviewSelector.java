@@ -15,7 +15,7 @@ public interface GitLabGovernSettingsPreviewSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    List<Integer> incompletePolicyIds();
+    List<String> incompletePolicyIds();
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
@@ -23,5 +23,5 @@ public interface GitLabGovernSettingsPreviewSelector {
 
     /** Experimental: it may change or disappear in any release, and may be switched off on an instance. */
     @Experimental
-    List<Integer> undecidedPolicyIds();
+    List<String> undecidedPolicyIds();
 }

@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.graphql.internal;
 
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecretDetectionConfigurationSelector;
+import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileGssMinConfidence;
 import io.github.piotr_janczukowicz.gitlab.graphql.model.GitLabSecurityScanProfileImageSuffix;
 import io.github.piotr_janczukowicz.graphql.internal.Cursor;
 import io.github.piotr_janczukowicz.graphql.internal.LeafType;
@@ -16,8 +17,31 @@ final class GitLabSecretDetectionConfigurationSelectorImpl implements GitLabSecr
     }
 
     @Override
+    public @Nullable Boolean enableGss() {
+        return cursor.scalar("enableGss", LeafType.BOOLEAN);
+    }
+
+    @Override
     public List<String> excludedPaths() {
         return cursor.scalarList("excludedPaths", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable String gssAnalyzerVersion() {
+        return cursor.scalar("gssAnalyzerVersion", LeafType.STRING);
+    }
+
+    @Override
+    public @Nullable Boolean gssEnableGenericSecrets() {
+        return cursor.scalar("gssEnableGenericSecrets", LeafType.BOOLEAN);
+    }
+
+    @Override
+    public @Nullable GitLabSecurityScanProfileGssMinConfidence gssMinConfidence() {
+        return cursor.scalar(
+                "gssMinConfidence",
+                LeafType.ofEnum(
+                        GitLabSecurityScanProfileGssMinConfidence::of, GitLabSecurityScanProfileGssMinConfidence.LOW));
     }
 
     @Override
